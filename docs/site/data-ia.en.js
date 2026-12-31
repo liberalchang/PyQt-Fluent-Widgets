@@ -950,14 +950,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-push.png",
+              "image": "assets/widgets/input/PushButton.png",
               "expectedImage": "assets/widgets/input/PushButton.png",
               "previewFactory": "push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-push.png",
-                  "alt": "PushButton text and icon styles",
-                  "caption": "PushButton: without icon / with icon"
+                  "src": "assets/widgets/input/PushButton.png",
+                  "alt": "PushButton widget screenshot",
+                  "caption": "PushButton"
                 }
               ],
               "summary": "A standard Fluent button that displays text (with an optional leading icon); API-compatible with `QPushButton`.",
@@ -982,14 +982,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-tool.png",
+              "image": "assets/widgets/input/ToolButton.png",
               "expectedImage": "assets/widgets/input/ToolButton.png",
               "previewFactory": "tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-tool.png",
-                  "alt": "ToolButton icon-only button",
-                  "caption": "ToolButton: compact icon-only button"
+                  "src": "assets/widgets/input/ToolButton.png",
+                  "alt": "ToolButton widget screenshot",
+                  "caption": "ToolButton"
                 }
               ],
               "summary": "A compact icon-only button, suited to toolbars, card top-right corners, or table action columns.",
@@ -1012,14 +1012,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-primary-push.png",
+              "image": "assets/widgets/input/PrimaryPushButton.png",
               "expectedImage": "assets/widgets/input/PrimaryPushButton.png",
               "previewFactory": "primary_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-primary-push.png",
-                  "alt": "PrimaryPushButton theme accent button",
-                  "caption": "PrimaryPushButton: accent-color primary action button"
+                  "src": "assets/widgets/input/PrimaryPushButton.png",
+                  "alt": "PrimaryPushButton widget screenshot",
+                  "caption": "PrimaryPushButton"
                 }
               ],
               "summary": "A primary action button filled with the theme accent color, automatically following `setThemeColor`.",
@@ -1041,14 +1041,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-primary-tool.png",
+              "image": "assets/widgets/input/PrimaryToolButton.png",
               "expectedImage": "assets/widgets/input/PrimaryToolButton.png",
               "previewFactory": "primary_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-primary-tool.png",
-                  "alt": "PrimaryToolButton accent-colored icon-only button",
-                  "caption": "PrimaryToolButton: accent-colored icon-only button"
+                  "src": "assets/widgets/input/PrimaryToolButton.png",
+                  "alt": "PrimaryToolButton widget screenshot",
+                  "caption": "PrimaryToolButton"
                 }
               ],
               "summary": "An accent-colored icon-only button used the same way as `QToolButton`; use it when you want to highlight an icon action.",
@@ -1069,14 +1069,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-transparent-push.png",
+              "image": "assets/widgets/input/TransparentPushButton.png",
               "expectedImage": "assets/widgets/input/TransparentPushButton.png",
               "previewFactory": "transparent_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-transparent-push.png",
-                  "alt": "TransparentPushButton transparent button",
-                  "caption": "TransparentPushButton: borderless transparent button"
+                  "src": "assets/widgets/input/TransparentPushButton.png",
+                  "alt": "TransparentPushButton widget screenshot",
+                  "caption": "TransparentPushButton"
                 }
               ],
               "summary": "A text/icon button with no border or background by default, showing a soft background on hover; used the same way as `QPushButton`.",
@@ -1097,14 +1097,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-transparent-tool.png",
+              "image": "assets/widgets/input/TransparentToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentToolButton.png",
               "previewFactory": "transparent_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-transparent-tool.png",
-                  "alt": "TransparentToolButton transparent icon-only button",
-                  "caption": "TransparentToolButton: commonly used in title bars and action bars"
+                  "src": "assets/widgets/input/TransparentToolButton.png",
+                  "alt": "TransparentToolButton widget screenshot",
+                  "caption": "TransparentToolButton"
                 }
               ],
               "summary": "A transparent-background icon-only button widely used in title bars, message action bars, and lightweight toolbars.",
@@ -1125,14 +1125,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-hyperlink.png",
+              "image": "assets/widgets/input/HyperlinkButton.png",
               "expectedImage": "assets/widgets/input/HyperlinkButton.png",
               "previewFactory": "hyperlink_button",
               "images": [
                 {
-                  "src": "assets/en/btn-hyperlink.png",
-                  "alt": "HyperlinkButton hyperlink button",
-                  "caption": "HyperlinkButton: text / icon hyperlink button"
+                  "src": "assets/widgets/input/HyperlinkButton.png",
+                  "alt": "HyperlinkButton widget screenshot",
+                  "caption": "HyperlinkButton"
                 }
               ],
               "summary": "An accent-colored text hyperlink button; clicking opens the target URL in the system browser by default.",
@@ -1155,14 +1155,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-toggle.png",
+              "image": "assets/widgets/input/TogglePushButton.png",
               "expectedImage": "assets/widgets/input/TogglePushButton.png",
               "previewFactory": "toggle_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-toggle.png",
-                  "alt": "Toggle button series",
-                  "caption": "Includes TogglePushButton / ToggleToolButton / TransparentToggle variants"
+                  "src": "assets/widgets/input/TogglePushButton.png",
+                  "alt": "TogglePushButton widget screenshot",
+                  "caption": "TogglePushButton"
                 }
               ],
               "summary": "A toggle button that can stay pressed/selected, with the selected state shown in the theme accent color.",
@@ -1190,14 +1190,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-toggle.png",
+              "image": "assets/widgets/input/ToggleToolButton.png",
               "expectedImage": "assets/widgets/input/ToggleToolButton.png",
               "previewFactory": "toggle_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-toggle.png",
-                  "alt": "ToggleToolButton selected-state preview",
-                  "caption": "Shared Toggle series image: the three hearts on the left are ToggleToolButton"
+                  "src": "assets/widgets/input/ToggleToolButton.png",
+                  "alt": "ToggleToolButton widget screenshot",
+                  "caption": "ToggleToolButton"
                 }
               ],
               "summary": "An icon-only toggle button suited to boolean tool states such as favorites, mute, or lock.",
@@ -1218,14 +1218,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-toggle.png",
+              "image": "assets/widgets/input/TransparentTogglePushButton.png",
               "expectedImage": "assets/widgets/input/TransparentTogglePushButton.png",
               "previewFactory": "transparent_toggle_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-toggle.png",
-                  "alt": "TransparentTogglePushButton transparent toggle button",
-                  "caption": "Shared Toggle series image: the four Pins on the left are TransparentTogglePushButton"
+                  "src": "assets/widgets/input/TransparentTogglePushButton.png",
+                  "alt": "TransparentTogglePushButton widget screenshot",
+                  "caption": "TransparentTogglePushButton"
                 }
               ],
               "summary": "A text/icon toggle button that is fully transparent when unchecked and highlighted when checked.",
@@ -1245,14 +1245,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-toggle.png",
+              "image": "assets/widgets/input/TransparentToggleToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentToggleToolButton.png",
               "previewFactory": "transparent_toggle_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-toggle.png",
-                  "alt": "TransparentToggleToolButton preview",
-                  "caption": "Shared Toggle series image: the rightmost Flag is TransparentToggleToolButton"
+                  "src": "assets/widgets/input/TransparentToggleToolButton.png",
+                  "alt": "TransparentToggleToolButton widget screenshot",
+                  "caption": "TransparentToggleToolButton"
                 }
               ],
               "summary": "A transparent-background icon-only toggle button, suited to lightweight toolbars in editors or canvases.",
@@ -1272,14 +1272,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-pill.png",
+              "image": "assets/widgets/input/PillPushButton.png",
               "expectedImage": "assets/widgets/input/PillPushButton.png",
               "previewFactory": "pill_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-pill.png",
-                  "alt": "PillPushButton and PillToolButton pill buttons",
-                  "caption": "PillPushButton (selected / unselected) and PillToolButton"
+                  "src": "assets/widgets/input/PillPushButton.png",
+                  "alt": "PillPushButton widget screenshot",
+                  "caption": "PillPushButton"
                 }
               ],
               "summary": "A fully rounded (pill-shaped) toggle button suited to filter tags and Chip groups.",
@@ -1299,14 +1299,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-pill.png",
+              "image": "assets/widgets/input/PillToolButton.png",
               "expectedImage": "assets/widgets/input/PillToolButton.png",
               "previewFactory": "pill_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-pill.png",
-                  "alt": "PillToolButton pill icon button",
-                  "caption": "Shared Pill series image: the filter icon on the right is PillToolButton"
+                  "src": "assets/widgets/input/PillToolButton.png",
+                  "alt": "PillToolButton widget screenshot",
+                  "caption": "PillToolButton"
                 }
               ],
               "summary": "A circular pill icon toggle button.",
@@ -1326,14 +1326,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-dropdown.png",
+              "image": "assets/widgets/input/DropDownPushButton.png",
               "expectedImage": "assets/widgets/input/DropDownPushButton.png",
               "previewFactory": "drop_down_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-dropdown.png",
-                  "alt": "Preview of all DropDown button variants",
-                  "caption": "From left to right: DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton"
+                  "src": "assets/widgets/input/DropDownPushButton.png",
+                  "alt": "DropDownPushButton widget screenshot",
+                  "caption": "DropDownPushButton"
                 }
               ],
               "summary": "Clicking anywhere on the button pops up the associated `RoundMenu`. The family also provides `PrimaryDropDownPushButton` and `TransparentDropDownPushButton`.",
@@ -1358,14 +1358,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-dropdown.png",
+              "image": "assets/widgets/input/DropDownToolButton.png",
               "expectedImage": "assets/widgets/input/DropDownToolButton.png",
               "previewFactory": "drop_down_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-dropdown.png",
-                  "alt": "DropDownToolButton icon drop-down button",
-                  "caption": "Shared DropDown image: the second-from-right and rightmost are the ToolButton variants"
+                  "src": "assets/widgets/input/DropDownToolButton.png",
+                  "alt": "DropDownToolButton widget screenshot",
+                  "caption": "DropDownToolButton"
                 }
               ],
               "summary": "An icon-only drop-down button. The family also provides `PrimaryDropDownToolButton` and `TransparentDropDownToolButton`.",
@@ -1389,14 +1389,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-split.png",
+              "image": "assets/widgets/input/SplitPushButton.png",
               "expectedImage": "assets/widgets/input/SplitPushButton.png",
               "previewFactory": "split_push_button",
               "images": [
                 {
-                  "src": "assets/en/btn-split.png",
-                  "alt": "Preview of all Split button variants",
-                  "caption": "From left to right: SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton"
+                  "src": "assets/widgets/input/SplitPushButton.png",
+                  "alt": "SplitPushButton widget screenshot",
+                  "caption": "SplitPushButton"
                 }
               ],
               "summary": "The left main area performs the default action directly, while the right arrow opens a flyout or menu (`setFlyout`). A primary-color variant `PrimarySplitPushButton` is also available.",
@@ -1421,14 +1421,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-split.png",
+              "image": "assets/widgets/input/SplitToolButton.png",
               "expectedImage": "assets/widgets/input/SplitToolButton.png",
               "previewFactory": "split_tool_button",
               "images": [
                 {
-                  "src": "assets/en/btn-split.png",
-                  "alt": "SplitToolButton icon split button",
-                  "caption": "Shared Split image: the two on the right are SplitToolButton / PrimarySplitToolButton"
+                  "src": "assets/widgets/input/SplitToolButton.png",
+                  "alt": "SplitToolButton widget screenshot",
+                  "caption": "SplitToolButton"
                 }
               ],
               "summary": "An icon-only split button; a primary-color emphasis variant `PrimarySplitToolButton` is also available.",
@@ -1451,14 +1451,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/btn-radio.png",
+              "image": "assets/widgets/input/RadioButton.png",
               "expectedImage": "assets/widgets/input/RadioButton.png",
               "previewFactory": "radio_button",
               "images": [
                 {
-                  "src": "assets/en/btn-radio.png",
-                  "alt": "RadioButton mutually exclusive radio button preview",
-                  "caption": "RadioButton: mutually exclusive selection within the same container"
+                  "src": "assets/widgets/input/RadioButton.png",
+                  "alt": "RadioButton widget screenshot",
+                  "caption": "RadioButton"
                 }
               ],
               "summary": "A mutually exclusive radio button; only one item can be selected within the same parent container (or the same `QButtonGroup`).",
@@ -1480,13 +1480,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/FilledPushButton.png",
+              "image": "assets/widgets/input/FilledPushButton.png",
               "expectedImage": "assets/widgets/input/FilledPushButton.png",
               "previewFactory": "filled_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/FilledPushButton.png",
-                  "alt": "FilledPushButton screenshot",
+                  "src": "assets/widgets/input/FilledPushButton.png",
+                  "alt": "FilledPushButton widget screenshot",
                   "caption": "FilledPushButton"
                 }
               ],
@@ -1511,13 +1511,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/FilledToolButton.png",
+              "image": "assets/widgets/input/FilledToolButton.png",
               "expectedImage": "assets/widgets/input/FilledToolButton.png",
               "previewFactory": "filled_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/FilledToolButton.png",
-                  "alt": "FilledToolButton screenshot",
+                  "src": "assets/widgets/input/FilledToolButton.png",
+                  "alt": "FilledToolButton widget screenshot",
                   "caption": "FilledToolButton"
                 }
               ],
@@ -1542,13 +1542,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/OutlinedPushButton.png",
+              "image": "assets/widgets/input/OutlinedPushButton.png",
               "expectedImage": "assets/widgets/input/OutlinedPushButton.png",
               "previewFactory": "outlined_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/OutlinedPushButton.png",
-                  "alt": "OutlinedPushButton screenshot",
+                  "src": "assets/widgets/input/OutlinedPushButton.png",
+                  "alt": "OutlinedPushButton widget screenshot",
                   "caption": "OutlinedPushButton"
                 }
               ],
@@ -1573,13 +1573,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/OutlinedToolButton.png",
+              "image": "assets/widgets/input/OutlinedToolButton.png",
               "expectedImage": "assets/widgets/input/OutlinedToolButton.png",
               "previewFactory": "outlined_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/OutlinedToolButton.png",
-                  "alt": "OutlinedToolButton screenshot",
+                  "src": "assets/widgets/input/OutlinedToolButton.png",
+                  "alt": "OutlinedToolButton widget screenshot",
                   "caption": "OutlinedToolButton"
                 }
               ],
@@ -1604,13 +1604,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/TextPushButton.png",
+              "image": "assets/widgets/input/TextPushButton.png",
               "expectedImage": "assets/widgets/input/TextPushButton.png",
               "previewFactory": "text_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/TextPushButton.png",
-                  "alt": "TextPushButton screenshot",
+                  "src": "assets/widgets/input/TextPushButton.png",
+                  "alt": "TextPushButton widget screenshot",
                   "caption": "TextPushButton"
                 }
               ],
@@ -1635,13 +1635,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/TextToolButton.png",
+              "image": "assets/widgets/input/TextToolButton.png",
               "expectedImage": "assets/widgets/input/TextToolButton.png",
               "previewFactory": "text_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/TextToolButton.png",
-                  "alt": "TextToolButton screenshot",
+                  "src": "assets/widgets/input/TextToolButton.png",
+                  "alt": "TextToolButton widget screenshot",
                   "caption": "TextToolButton"
                 }
               ],
@@ -1666,13 +1666,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/RoundPushButton.png",
+              "image": "assets/widgets/input/RoundPushButton.png",
               "expectedImage": "assets/widgets/input/RoundPushButton.png",
               "previewFactory": "round_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/RoundPushButton.png",
-                  "alt": "RoundPushButton screenshot",
+                  "src": "assets/widgets/input/RoundPushButton.png",
+                  "alt": "RoundPushButton widget screenshot",
                   "caption": "RoundPushButton"
                 }
               ],
@@ -1697,13 +1697,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/RoundToolButton.png",
+              "image": "assets/widgets/input/RoundToolButton.png",
               "expectedImage": "assets/widgets/input/RoundToolButton.png",
               "previewFactory": "round_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/RoundToolButton.png",
-                  "alt": "RoundToolButton screenshot",
+                  "src": "assets/widgets/input/RoundToolButton.png",
+                  "alt": "RoundToolButton widget screenshot",
                   "caption": "RoundToolButton"
                 }
               ],
@@ -1728,13 +1728,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/HyperlinkToolButton.png",
+              "image": "assets/widgets/input/HyperlinkToolButton.png",
               "expectedImage": "assets/widgets/input/HyperlinkToolButton.png",
               "previewFactory": "hyperlink_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/HyperlinkToolButton.png",
-                  "alt": "HyperlinkToolButton screenshot",
+                  "src": "assets/widgets/input/HyperlinkToolButton.png",
+                  "alt": "HyperlinkToolButton widget screenshot",
                   "caption": "HyperlinkToolButton"
                 }
               ],
@@ -1759,13 +1759,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/GlassPushButton.png",
+              "image": "assets/widgets/input/GlassPushButton.png",
               "expectedImage": "assets/widgets/input/GlassPushButton.png",
               "previewFactory": "glass_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/GlassPushButton.png",
-                  "alt": "GlassPushButton screenshot",
+                  "src": "assets/widgets/input/GlassPushButton.png",
+                  "alt": "GlassPushButton widget screenshot",
                   "caption": "GlassPushButton"
                 }
               ],
@@ -1790,13 +1790,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/LuminaPushButton.png",
+              "image": "assets/widgets/input/LuminaPushButton.png",
               "expectedImage": "assets/widgets/input/LuminaPushButton.png",
               "previewFactory": "lumina_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/LuminaPushButton.png",
-                  "alt": "LuminaPushButton screenshot",
+                  "src": "assets/widgets/input/LuminaPushButton.png",
+                  "alt": "LuminaPushButton widget screenshot",
                   "caption": "LuminaPushButton"
                 }
               ],
@@ -1821,13 +1821,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/TransparentCircleToolButton.png",
+              "image": "assets/widgets/input/TransparentCircleToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentCircleToolButton.png",
               "previewFactory": "transparent_circle_tool_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/TransparentCircleToolButton.png",
-                  "alt": "TransparentCircleToolButton screenshot",
+                  "src": "assets/widgets/input/TransparentCircleToolButton.png",
+                  "alt": "TransparentCircleToolButton widget screenshot",
                   "caption": "TransparentCircleToolButton"
                 }
               ],
@@ -1852,13 +1852,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-buttons",
               "subcategoryTitle": "Buttons",
-              "image": "assets/en/widgets/buttons/Chip.png",
+              "image": "assets/widgets/input/Chip.png",
               "expectedImage": "assets/widgets/input/Chip.png",
               "previewFactory": "chip",
               "images": [
                 {
-                  "src": "assets/en/widgets/buttons/Chip.png",
-                  "alt": "Chip screenshot",
+                  "src": "assets/widgets/input/Chip.png",
+                  "alt": "Chip widget screenshot",
                   "caption": "Chip"
                 }
               ],
@@ -1890,14 +1890,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-selection",
               "subcategoryTitle": "Selection",
-              "image": "assets/en/official-inputs-basic.png",
+              "image": "assets/widgets/input/CheckBox.png",
               "expectedImage": "assets/widgets/input/CheckBox.png",
               "previewFactory": "check_box",
               "images": [
                 {
-                  "src": "assets/en/official-inputs-basic.png",
-                  "alt": "Combined preview of CheckBox and SwitchButton",
-                  "caption": "The left two are CheckBox (Checked / Tristate), immediately followed by SwitchButton"
+                  "src": "assets/widgets/input/CheckBox.png",
+                  "alt": "CheckBox widget screenshot",
+                  "caption": "CheckBox"
                 }
               ],
               "summary": "A Fluent-style checkbox supporting two and three states (`Qt.PartiallyChecked`).",
@@ -1920,14 +1920,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-selection",
               "subcategoryTitle": "Selection",
-              "image": "assets/en/official-inputs-basic.png",
+              "image": "assets/widgets/input/SwitchButton.png",
               "expectedImage": "assets/widgets/input/SwitchButton.png",
               "previewFactory": "switch_button",
               "images": [
                 {
-                  "src": "assets/en/official-inputs-basic.png",
-                  "alt": "SwitchButton toggle preview",
-                  "caption": "Shared input composite image: the middle switch is SwitchButton"
+                  "src": "assets/widgets/input/SwitchButton.png",
+                  "alt": "SwitchButton widget screenshot",
+                  "caption": "SwitchButton"
                 }
               ],
               "summary": "A boolean toggle suited to changes that take effect immediately; use `IndicatorPosition.LEFT/RIGHT` to adjust the knob position.",
@@ -1951,13 +1951,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-selection",
               "subcategoryTitle": "Selection",
-              "image": "assets/en/widgets/selection/SubtitleCheckBox.png",
+              "image": "assets/widgets/input/SubtitleCheckBox.png",
               "expectedImage": "assets/widgets/input/SubtitleCheckBox.png",
               "previewFactory": "subtitle_check_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/selection/SubtitleCheckBox.png",
-                  "alt": "SubtitleCheckBox screenshot",
+                  "src": "assets/widgets/input/SubtitleCheckBox.png",
+                  "alt": "SubtitleCheckBox widget screenshot",
                   "caption": "SubtitleCheckBox"
                 }
               ],
@@ -1982,13 +1982,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-selection",
               "subcategoryTitle": "Selection",
-              "image": "assets/en/widgets/selection/SubtitleRadioButton.png",
+              "image": "assets/widgets/input/SubtitleRadioButton.png",
               "expectedImage": "assets/widgets/input/SubtitleRadioButton.png",
               "previewFactory": "subtitle_radio_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/selection/SubtitleRadioButton.png",
-                  "alt": "SubtitleRadioButton screenshot",
+                  "src": "assets/widgets/input/SubtitleRadioButton.png",
+                  "alt": "SubtitleRadioButton widget screenshot",
                   "caption": "SubtitleRadioButton"
                 }
               ],
@@ -2020,14 +2020,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/combos-preview.png",
+              "image": "assets/widgets/input/ComboBox.png",
               "expectedImage": "assets/widgets/input/ComboBox.png",
               "previewFactory": "combo_box",
               "images": [
                 {
-                  "src": "assets/en/combos-preview.png",
-                  "alt": "Side-by-side preview of three combo box variants",
-                  "caption": "Left: ComboBox / Center: EditableComboBox / Right: ModelComboBox"
+                  "src": "assets/widgets/input/ComboBox.png",
+                  "alt": "ComboBox widget screenshot",
+                  "caption": "ComboBox"
                 }
               ],
               "summary": "A rounded drop-down selection box supporting icon items and `userData` binding.",
@@ -2049,14 +2049,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/combos-preview.png",
+              "image": "assets/widgets/input/EditableComboBox.png",
               "expectedImage": "assets/widgets/input/EditableComboBox.png",
               "previewFactory": "editable_combo_box",
               "images": [
                 {
-                  "src": "assets/en/combos-preview.png",
-                  "alt": "EditableComboBox preview",
-                  "caption": "Shared combo box image: the middle one is EditableComboBox"
+                  "src": "assets/widgets/input/EditableComboBox.png",
+                  "alt": "EditableComboBox widget screenshot",
+                  "caption": "EditableComboBox"
                 }
               ],
               "summary": "Lets users type a custom value directly in the combo box or filter existing items.",
@@ -2076,14 +2076,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/combos-preview.png",
+              "image": "assets/widgets/input/ModelComboBox.png",
               "expectedImage": "assets/widgets/input/ModelComboBox.png",
               "previewFactory": "model_combo_box",
               "images": [
                 {
-                  "src": "assets/en/combos-preview.png",
-                  "alt": "ModelComboBox preview",
-                  "caption": "Shared combo box image: the right one is ModelComboBox"
+                  "src": "assets/widgets/input/ModelComboBox.png",
+                  "alt": "ModelComboBox widget screenshot",
+                  "caption": "ModelComboBox"
                 }
               ],
               "summary": "A combo box bound to a `QAbstractItemModel` (an editable variant, `EditableModelComboBox`, is also available), suited to dynamic model data sources.",
@@ -2107,9 +2107,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": null,
+              "image": "assets/widgets/input/ComboBoxMenu.png",
               "expectedImage": "assets/widgets/input/ComboBoxMenu.png",
               "previewFactory": "combo_box_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/input/ComboBoxMenu.png",
+                  "alt": "ComboBoxMenu widget screenshot",
+                  "caption": "ComboBoxMenu"
+                }
+              ],
               "summary": "The rounded drop-down menu class used by `ComboBox` / `EditableComboBox` / `ModelComboBox`; inherits `RoundMenu`.",
               "difference": "The original site's component list once wrote `ComboMenu` (an old name or typo); the actual class name in this repository is `ComboBoxMenu`, located in `fluentkit.components.widgets.combo_box`.",
               "api": {
@@ -2133,13 +2140,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/widgets/combos/FontComboBox.png",
+              "image": "assets/widgets/input/FontComboBox.png",
               "expectedImage": "assets/widgets/input/FontComboBox.png",
               "previewFactory": "font_combo_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/combos/FontComboBox.png",
-                  "alt": "FontComboBox screenshot",
+                  "src": "assets/widgets/input/FontComboBox.png",
+                  "alt": "FontComboBox widget screenshot",
                   "caption": "FontComboBox"
                 }
               ],
@@ -2164,13 +2171,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/widgets/combos/MultiSelectionComboBox.png",
+              "image": "assets/widgets/input/MultiSelectionComboBox.png",
               "expectedImage": "assets/widgets/input/MultiSelectionComboBox.png",
               "previewFactory": "multi_selection_combo_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/combos/MultiSelectionComboBox.png",
-                  "alt": "MultiSelectionComboBox screenshot",
+                  "src": "assets/widgets/input/MultiSelectionComboBox.png",
+                  "alt": "MultiSelectionComboBox widget screenshot",
                   "caption": "MultiSelectionComboBox"
                 }
               ],
@@ -2195,13 +2202,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/widgets/combos/TransparentComboBox.png",
+              "image": "assets/widgets/input/TransparentComboBox.png",
               "expectedImage": "assets/widgets/input/TransparentComboBox.png",
               "previewFactory": "transparent_combo_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/combos/TransparentComboBox.png",
-                  "alt": "TransparentComboBox screenshot",
+                  "src": "assets/widgets/input/TransparentComboBox.png",
+                  "alt": "TransparentComboBox widget screenshot",
                   "caption": "TransparentComboBox"
                 }
               ],
@@ -2226,13 +2233,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/widgets/combos/TreeComboBox.png",
+              "image": "assets/widgets/input/TreeComboBox.png",
               "expectedImage": "assets/widgets/input/TreeComboBox.png",
               "previewFactory": "tree_combo_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/combos/TreeComboBox.png",
-                  "alt": "TreeComboBox screenshot",
+                  "src": "assets/widgets/input/TreeComboBox.png",
+                  "alt": "TreeComboBox widget screenshot",
                   "caption": "TreeComboBox"
                 }
               ],
@@ -2257,13 +2264,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-combobox",
               "subcategoryTitle": "Combo Boxes",
-              "image": "assets/en/widgets/combos/MultiSelectionTreeComboBox.png",
+              "image": "assets/widgets/input/MultiSelectionTreeComboBox.png",
               "expectedImage": "assets/widgets/input/MultiSelectionTreeComboBox.png",
               "previewFactory": "multi_selection_tree_combo_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/combos/MultiSelectionTreeComboBox.png",
-                  "alt": "MultiSelectionTreeComboBox screenshot",
+                  "src": "assets/widgets/input/MultiSelectionTreeComboBox.png",
+                  "alt": "MultiSelectionTreeComboBox widget screenshot",
                   "caption": "MultiSelectionTreeComboBox"
                 }
               ],
@@ -2295,13 +2302,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/official-inputs-text.png",
+              "image": "assets/widgets/input/LineEdit.png",
               "expectedImage": "assets/widgets/input/LineEdit.png",
               "previewFactory": "line_edit",
               "images": [
                 {
-                  "src": "assets/en/official-inputs-text.png",
-                  "alt": "LineEdit widget preview",
+                  "src": "assets/widgets/input/LineEdit.png",
+                  "alt": "LineEdit widget screenshot",
                   "caption": "LineEdit"
                 }
               ],
@@ -2327,13 +2334,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/official-inputs-text.png",
+              "image": "assets/widgets/input/SearchLineEdit.png",
               "expectedImage": "assets/widgets/input/SearchLineEdit.png",
               "previewFactory": "search_line_edit",
               "images": [
                 {
-                  "src": "assets/en/official-inputs-text.png",
-                  "alt": "SearchLineEdit widget preview",
+                  "src": "assets/widgets/input/SearchLineEdit.png",
+                  "alt": "SearchLineEdit widget screenshot",
                   "caption": "SearchLineEdit"
                 }
               ],
@@ -2359,13 +2366,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/official-inputs-text.png",
+              "image": "assets/widgets/input/PasswordLineEdit.png",
               "expectedImage": "assets/widgets/input/PasswordLineEdit.png",
               "previewFactory": "password_line_edit",
               "images": [
                 {
-                  "src": "assets/en/official-inputs-text.png",
-                  "alt": "PasswordLineEdit widget preview",
+                  "src": "assets/widgets/input/PasswordLineEdit.png",
+                  "alt": "PasswordLineEdit widget screenshot",
                   "caption": "PasswordLineEdit"
                 }
               ],
@@ -2391,13 +2398,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/text-edit-preview.png",
+              "image": "assets/widgets/input/TextEdit.png",
               "expectedImage": "assets/widgets/input/TextEdit.png",
               "previewFactory": "text_edit",
               "images": [
                 {
-                  "src": "assets/en/text-edit-preview.png",
-                  "alt": "TextEdit widget preview",
+                  "src": "assets/widgets/input/TextEdit.png",
+                  "alt": "TextEdit widget screenshot",
                   "caption": "TextEdit"
                 }
               ],
@@ -2422,13 +2429,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/text-edit-preview.png",
+              "image": "assets/widgets/input/PlainTextEdit.png",
               "expectedImage": "assets/widgets/input/PlainTextEdit.png",
               "previewFactory": "plain_text_edit",
               "images": [
                 {
-                  "src": "assets/en/text-edit-preview.png",
-                  "alt": "PlainTextEdit widget preview",
+                  "src": "assets/widgets/input/PlainTextEdit.png",
+                  "alt": "PlainTextEdit widget screenshot",
                   "caption": "PlainTextEdit"
                 }
               ],
@@ -2453,13 +2460,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/text-edit-preview.png",
+              "image": "assets/widgets/input/TextBrowser.png",
               "expectedImage": "assets/widgets/input/TextBrowser.png",
               "previewFactory": "text_browser",
               "images": [
                 {
-                  "src": "assets/en/text-edit-preview.png",
-                  "alt": "TextBrowser widget preview",
+                  "src": "assets/widgets/input/TextBrowser.png",
+                  "alt": "TextBrowser widget screenshot",
                   "caption": "TextBrowser"
                 }
               ],
@@ -2484,13 +2491,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/LabelLineEdit.png",
+              "image": "assets/widgets/input/LabelLineEdit.png",
               "expectedImage": "assets/widgets/input/LabelLineEdit.png",
               "previewFactory": "label_line_edit",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/LabelLineEdit.png",
-                  "alt": "LabelLineEdit screenshot",
+                  "src": "assets/widgets/input/LabelLineEdit.png",
+                  "alt": "LabelLineEdit widget screenshot",
                   "caption": "LabelLineEdit"
                 }
               ],
@@ -2513,13 +2520,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/CodeEdit.png",
+              "image": "assets/widgets/input/CodeEdit.png",
               "expectedImage": "assets/widgets/input/CodeEdit.png",
               "previewFactory": "code_edit",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/CodeEdit.png",
-                  "alt": "CodeEdit screenshot",
+                  "src": "assets/widgets/input/CodeEdit.png",
+                  "alt": "CodeEdit widget screenshot",
                   "caption": "CodeEdit"
                 }
               ],
@@ -2544,13 +2551,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/PinBox.png",
+              "image": "assets/widgets/input/PinBox.png",
               "expectedImage": "assets/widgets/input/PinBox.png",
               "previewFactory": "pin_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/PinBox.png",
-                  "alt": "PinBox screenshot",
+                  "src": "assets/widgets/input/PinBox.png",
+                  "alt": "PinBox widget screenshot",
                   "caption": "PinBox"
                 }
               ],
@@ -2575,13 +2582,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/TokenLineEdit.png",
+              "image": "assets/widgets/input/TokenLineEdit.png",
               "expectedImage": "assets/widgets/input/TokenLineEdit.png",
               "previewFactory": "token_line_edit",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/TokenLineEdit.png",
-                  "alt": "TokenLineEdit screenshot",
+                  "src": "assets/widgets/input/TokenLineEdit.png",
+                  "alt": "TokenLineEdit widget screenshot",
                   "caption": "TokenLineEdit"
                 }
               ],
@@ -2606,13 +2613,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/OutlinedTextEdit.png",
+              "image": "assets/widgets/input/OutlinedTextEdit.png",
               "expectedImage": "assets/widgets/input/OutlinedTextEdit.png",
               "previewFactory": "outlined_text_edit",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/OutlinedTextEdit.png",
-                  "alt": "OutlinedTextEdit screenshot",
+                  "src": "assets/widgets/input/OutlinedTextEdit.png",
+                  "alt": "OutlinedTextEdit widget screenshot",
                   "caption": "OutlinedTextEdit"
                 }
               ],
@@ -2637,13 +2644,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/OutlinedPlainTextEdit.png",
+              "image": "assets/widgets/input/OutlinedPlainTextEdit.png",
               "expectedImage": "assets/widgets/input/OutlinedPlainTextEdit.png",
               "previewFactory": "outlined_plain_text_edit",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/OutlinedPlainTextEdit.png",
-                  "alt": "OutlinedPlainTextEdit screenshot",
+                  "src": "assets/widgets/input/OutlinedPlainTextEdit.png",
+                  "alt": "OutlinedPlainTextEdit widget screenshot",
                   "caption": "OutlinedPlainTextEdit"
                 }
               ],
@@ -2668,13 +2675,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/text-inputs/OutlinedTextBrowser.png",
+              "image": "assets/widgets/input/OutlinedTextBrowser.png",
               "expectedImage": "assets/widgets/input/OutlinedTextBrowser.png",
               "previewFactory": "outlined_text_browser",
               "images": [
                 {
-                  "src": "assets/en/widgets/text-inputs/OutlinedTextBrowser.png",
-                  "alt": "OutlinedTextBrowser screenshot",
+                  "src": "assets/widgets/input/OutlinedTextBrowser.png",
+                  "alt": "OutlinedTextBrowser widget screenshot",
                   "caption": "OutlinedTextBrowser"
                 }
               ],
@@ -2699,13 +2706,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-text",
               "subcategoryTitle": "Text Input",
-              "image": "assets/en/widgets/liber-input/chat-input.png",
+              "image": "assets/widgets/input/chat-input.png",
               "expectedImage": "assets/widgets/input/chat-input.png",
               "previewFactory": "chat_input",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-input/chat-input.png",
-                  "alt": "ChatInput screenshot",
+                  "src": "assets/widgets/input/chat-input.png",
+                  "alt": "ChatInput widget screenshot",
                   "caption": "ChatInput"
                 }
               ],
@@ -2738,14 +2745,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/sliders-preview.png",
+              "image": "assets/widgets/input/Slider.png",
               "expectedImage": "assets/widgets/input/Slider.png",
               "previewFactory": "slider",
               "images": [
                 {
-                  "src": "assets/en/sliders-preview.png",
-                  "alt": "Slider / ClickableSlider / SpinBox preview",
-                  "caption": "Top row: Slider, ClickableSlider; bottom row: SpinBox, DoubleSpinBox, CompactSpinBox"
+                  "src": "assets/widgets/input/Slider.png",
+                  "alt": "Slider widget screenshot",
+                  "caption": "Slider"
                 }
               ],
               "summary": "A Fluent-style horizontal/vertical slider that supports customizing the progress color with `setThemeColor` and provides a built-in `clicked(int)` signal.",
@@ -2768,13 +2775,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/widgets/sliders/ClickableSlider.png",
+              "image": "assets/widgets/input/ClickableSlider.png",
               "expectedImage": "assets/widgets/input/ClickableSlider.png",
               "previewFactory": "clickable_slider",
               "images": [
                 {
-                  "src": "assets/en/widgets/sliders/ClickableSlider.png",
-                  "alt": "ClickableSlider screenshot",
+                  "src": "assets/widgets/input/ClickableSlider.png",
+                  "alt": "ClickableSlider widget screenshot",
                   "caption": "ClickableSlider"
                 }
               ],
@@ -2796,13 +2803,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/widgets/sliders/ToolTipSlider.png",
+              "image": "assets/widgets/input/ToolTipSlider.png",
               "expectedImage": "assets/widgets/input/ToolTipSlider.png",
               "previewFactory": "tool_tip_slider",
               "images": [
                 {
-                  "src": "assets/en/widgets/sliders/ToolTipSlider.png",
-                  "alt": "ToolTipSlider screenshot",
+                  "src": "assets/widgets/input/ToolTipSlider.png",
+                  "alt": "ToolTipSlider widget screenshot",
                   "caption": "ToolTipSlider"
                 }
               ],
@@ -2825,13 +2832,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/sliders-preview.png",
+              "image": "assets/widgets/input/SpinBox.png",
               "expectedImage": "assets/widgets/input/SpinBox.png",
               "previewFactory": "spin_box",
               "images": [
                 {
-                  "src": "assets/en/sliders-preview.png",
-                  "alt": "SpinBox widget preview",
+                  "src": "assets/widgets/input/SpinBox.png",
+                  "alt": "SpinBox widget screenshot",
                   "caption": "SpinBox"
                 }
               ],
@@ -2864,13 +2871,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/sliders-preview.png",
+              "image": "assets/widgets/input/DoubleSpinBox.png",
               "expectedImage": "assets/widgets/input/DoubleSpinBox.png",
               "previewFactory": "double_spin_box",
               "images": [
                 {
-                  "src": "assets/en/sliders-preview.png",
-                  "alt": "DoubleSpinBox widget preview",
+                  "src": "assets/widgets/input/DoubleSpinBox.png",
+                  "alt": "DoubleSpinBox widget screenshot",
                   "caption": "DoubleSpinBox"
                 }
               ],
@@ -2903,13 +2910,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/sliders-preview.png",
+              "image": "assets/widgets/input/CompactSpinBox.png",
               "expectedImage": "assets/widgets/input/CompactSpinBox.png",
               "previewFactory": "compact_spin_box",
               "images": [
                 {
-                  "src": "assets/en/sliders-preview.png",
-                  "alt": "CompactSpinBox widget preview",
+                  "src": "assets/widgets/input/CompactSpinBox.png",
+                  "alt": "CompactSpinBox widget screenshot",
                   "caption": "CompactSpinBox"
                 }
               ],
@@ -2942,13 +2949,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/sliders-preview.png",
+              "image": "assets/widgets/input/CompactDoubleSpinBox.png",
               "expectedImage": "assets/widgets/input/CompactDoubleSpinBox.png",
               "previewFactory": "compact_double_spin_box",
               "images": [
                 {
-                  "src": "assets/en/sliders-preview.png",
-                  "alt": "CompactDoubleSpinBox widget preview",
+                  "src": "assets/widgets/input/CompactDoubleSpinBox.png",
+                  "alt": "CompactDoubleSpinBox widget screenshot",
                   "caption": "CompactDoubleSpinBox"
                 }
               ],
@@ -2981,9 +2988,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": null,
+              "image": "assets/widgets/input/HollowHandleStyle.png",
               "expectedImage": "assets/widgets/input/HollowHandleStyle.png",
               "previewFactory": "hollow_handle_style",
+              "images": [
+                {
+                  "src": "assets/widgets/input/HollowHandleStyle.png",
+                  "alt": "HollowHandleStyle widget screenshot",
+                  "caption": "HollowHandleStyle"
+                }
+              ],
               "summary": "A hollow-ring slider handle style proxy inheriting `QProxyStyle`, usable for customizing the track and handle drawing of a native `QSlider` (`Slider` uses this style internally by default).",
               "api": {
                 "importPath": "from fluentkit import HollowHandleStyle",
@@ -3003,13 +3017,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/widgets/sliders/RangeSlider.png",
+              "image": "assets/widgets/input/RangeSlider.png",
               "expectedImage": "assets/widgets/input/RangeSlider.png",
               "previewFactory": "range_slider",
               "images": [
                 {
-                  "src": "assets/en/widgets/sliders/RangeSlider.png",
-                  "alt": "RangeSlider screenshot",
+                  "src": "assets/widgets/input/RangeSlider.png",
+                  "alt": "RangeSlider widget screenshot",
                   "caption": "RangeSlider"
                 }
               ],
@@ -3034,13 +3048,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/widgets/liber-input/number-box.png",
+              "image": "assets/widgets/input/number-box.png",
               "expectedImage": "assets/widgets/input/number-box.png",
               "previewFactory": "number_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-input/number-box.png",
-                  "alt": "NumberBox screenshot",
+                  "src": "assets/widgets/input/number-box.png",
+                  "alt": "NumberBox widget screenshot",
                   "caption": "NumberBox"
                 }
               ],
@@ -3066,13 +3080,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-numeric",
               "subcategoryTitle": "Numeric & Sliders",
-              "image": "assets/en/widgets/liber-input/unit-spin-box.png",
+              "image": "assets/widgets/input/unit-spin-box.png",
               "expectedImage": "assets/widgets/input/unit-spin-box.png",
               "previewFactory": "unit_spin_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-input/unit-spin-box.png",
-                  "alt": "UnitSpinBox screenshot",
+                  "src": "assets/widgets/input/unit-spin-box.png",
+                  "alt": "UnitSpinBox widget screenshot",
                   "caption": "UnitSpinBox"
                 }
               ],
@@ -3105,13 +3119,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/CalendarPicker.png",
               "expectedImage": "assets/widgets/input/CalendarPicker.png",
               "previewFactory": "calendar_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "CalendarPicker widget preview",
+                  "src": "assets/widgets/input/CalendarPicker.png",
+                  "alt": "CalendarPicker widget screenshot",
                   "caption": "CalendarPicker"
                 }
               ],
@@ -3136,13 +3150,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/FastCalendarPicker.png",
               "expectedImage": "assets/widgets/input/FastCalendarPicker.png",
               "previewFactory": "fast_calendar_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "FastCalendarPicker widget preview",
+                  "src": "assets/widgets/input/FastCalendarPicker.png",
+                  "alt": "FastCalendarPicker widget screenshot",
                   "caption": "FastCalendarPicker"
                 }
               ],
@@ -3167,13 +3181,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/DatePicker.png",
               "expectedImage": "assets/widgets/input/DatePicker.png",
               "previewFactory": "date_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "DatePicker widget preview",
+                  "src": "assets/widgets/input/DatePicker.png",
+                  "alt": "DatePicker widget screenshot",
                   "caption": "DatePicker"
                 }
               ],
@@ -3199,13 +3213,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/ZhDatePicker.png",
               "expectedImage": "assets/widgets/input/ZhDatePicker.png",
               "previewFactory": "zh_date_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "ZhDatePicker widget preview",
+                  "src": "assets/widgets/input/ZhDatePicker.png",
+                  "alt": "ZhDatePicker widget screenshot",
                   "caption": "ZhDatePicker"
                 }
               ],
@@ -3231,13 +3245,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/TimePicker.png",
               "expectedImage": "assets/widgets/input/TimePicker.png",
               "previewFactory": "time_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "TimePicker widget preview",
+                  "src": "assets/widgets/input/TimePicker.png",
+                  "alt": "TimePicker widget screenshot",
                   "caption": "TimePicker"
                 }
               ],
@@ -3263,13 +3277,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/official-datetime.png",
+              "image": "assets/widgets/input/AMTimePicker.png",
               "expectedImage": "assets/widgets/input/AMTimePicker.png",
               "previewFactory": "amtime_picker",
               "images": [
                 {
-                  "src": "assets/en/official-datetime.png",
-                  "alt": "AMTimePicker widget preview",
+                  "src": "assets/widgets/input/AMTimePicker.png",
+                  "alt": "AMTimePicker widget screenshot",
                   "caption": "AMTimePicker"
                 }
               ],
@@ -3295,9 +3309,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": null,
+              "image": "assets/widgets/input/DatePickerBase.png",
               "expectedImage": "assets/widgets/input/DatePickerBase.png",
               "previewFactory": "date_picker_base",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DatePickerBase.png",
+                  "alt": "DatePickerBase widget screenshot",
+                  "caption": "DatePickerBase"
+                }
+              ],
               "summary": "The common base class for `DatePicker` and `ZhDatePicker` (inherits `PickerBase`); encapsulates date read/write and the year/month/day column formatter (`PickerColumnFormatter`) interfaces.",
               "api": {
                 "importPath": "from fluentkit import DatePickerBase",
@@ -3318,9 +3339,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": null,
+              "image": "assets/widgets/input/TimePickerBase.png",
               "expectedImage": "assets/widgets/input/TimePickerBase.png",
               "previewFactory": "time_picker_base",
+              "images": [
+                {
+                  "src": "assets/widgets/input/TimePickerBase.png",
+                  "alt": "TimePickerBase widget screenshot",
+                  "caption": "TimePickerBase"
+                }
+              ],
               "summary": "The common base class for `TimePicker` and `AMTimePicker` (inherits `PickerBase`); manages `QTime` read/write and the seconds-column visibility toggle.",
               "api": {
                 "importPath": "from fluentkit.components.date_time.time_picker import TimePickerBase",
@@ -3342,13 +3370,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/widgets/date-time/ProCalendarPicker.png",
+              "image": "assets/widgets/input/ProCalendarPicker.png",
               "expectedImage": "assets/widgets/input/ProCalendarPicker.png",
               "previewFactory": "pro_calendar_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/date-time/ProCalendarPicker.png",
-                  "alt": "ProCalendarPicker screenshot",
+                  "src": "assets/widgets/input/ProCalendarPicker.png",
+                  "alt": "ProCalendarPicker widget screenshot",
                   "caption": "ProCalendarPicker"
                 }
               ],
@@ -3373,13 +3401,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/widgets/date-time/RangeCalendarPicker.png",
+              "image": "assets/widgets/input/RangeCalendarPicker.png",
               "expectedImage": "assets/widgets/input/RangeCalendarPicker.png",
               "previewFactory": "range_calendar_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/date-time/RangeCalendarPicker.png",
-                  "alt": "RangeCalendarPicker screenshot",
+                  "src": "assets/widgets/input/RangeCalendarPicker.png",
+                  "alt": "RangeCalendarPicker widget screenshot",
                   "caption": "RangeCalendarPicker"
                 }
               ],
@@ -3404,13 +3432,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": "assets/en/widgets/date-time/CalendarTimePicker.png",
+              "image": "assets/widgets/input/CalendarTimePicker.png",
               "expectedImage": "assets/widgets/input/CalendarTimePicker.png",
               "previewFactory": "calendar_time_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/date-time/CalendarTimePicker.png",
-                  "alt": "CalendarTimePicker screenshot",
+                  "src": "assets/widgets/input/CalendarTimePicker.png",
+                  "alt": "CalendarTimePicker widget screenshot",
                   "caption": "CalendarTimePicker"
                 }
               ],
@@ -3435,10 +3463,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": null,
+              "image": "assets/widgets/input/DateEdit.png",
               "expectedImage": "assets/widgets/input/DateEdit.png",
               "previewFactory": "date_edit",
               "summary": "Date edit field with a calendar flyout, keyboard input, and formatted display.",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DateEdit.png",
+                  "alt": "DateEdit widget screenshot",
+                  "caption": "DateEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import DateEdit"
               }
@@ -3453,10 +3488,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": null,
+              "image": "assets/widgets/input/TimeEdit.png",
               "expectedImage": "assets/widgets/input/TimeEdit.png",
               "previewFactory": "time_edit",
               "summary": "Time edit field with a time spinner flyout.",
+              "images": [
+                {
+                  "src": "assets/widgets/input/TimeEdit.png",
+                  "alt": "TimeEdit widget screenshot",
+                  "caption": "TimeEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import TimeEdit"
               }
@@ -3471,10 +3513,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-datetime",
               "subcategoryTitle": "Date & Time",
-              "image": null,
+              "image": "assets/widgets/input/DateTimeEdit.png",
               "expectedImage": "assets/widgets/input/DateTimeEdit.png",
               "previewFactory": "date_time_edit",
               "summary": "Combined date and time edit field.",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DateTimeEdit.png",
+                  "alt": "DateTimeEdit widget screenshot",
+                  "caption": "DateTimeEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import DateTimeEdit"
               }
@@ -3496,9 +3545,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": null,
+              "image": "assets/widgets/input/ColorPickerButton.png",
               "expectedImage": "assets/widgets/input/ColorPickerButton.png",
               "previewFactory": "color_picker_button",
+              "images": [
+                {
+                  "src": "assets/widgets/input/ColorPickerButton.png",
+                  "alt": "ColorPickerButton widget screenshot",
+                  "caption": "ColorPickerButton"
+                }
+              ],
               "summary": "The built-in color picker button of the `ColorSettingCard` settings card; clicking it opens a `ColorDialog` to choose a color (different from the multi-purpose extended `ColorButton` under `dialog_box`).",
               "api": {
                 "importPath": "from fluentkit import ColorPickerButton",
@@ -3519,13 +3575,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/CircleColorPicker.png",
+              "image": "assets/widgets/input/CircleColorPicker.png",
               "expectedImage": "assets/widgets/input/CircleColorPicker.png",
               "previewFactory": "circle_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/CircleColorPicker.png",
-                  "alt": "CircleColorPicker screenshot",
+                  "src": "assets/widgets/input/CircleColorPicker.png",
+                  "alt": "CircleColorPicker widget screenshot",
                   "caption": "CircleColorPicker"
                 }
               ],
@@ -3549,13 +3605,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/ScreenColorPicker.png",
+              "image": "assets/widgets/input/ScreenColorPicker.png",
               "expectedImage": "assets/widgets/input/ScreenColorPicker.png",
               "previewFactory": "screen_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/ScreenColorPicker.png",
-                  "alt": "ScreenColorPicker screenshot",
+                  "src": "assets/widgets/input/ScreenColorPicker.png",
+                  "alt": "ScreenColorPicker widget screenshot",
                   "caption": "ScreenColorPicker"
                 }
               ],
@@ -3579,13 +3635,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/ColorButton.png",
               "expectedImage": "assets/widgets/input/ColorButton.png",
               "previewFactory": "color_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/ColorButton.png",
-                  "alt": "ColorButton widget preview",
+                  "src": "assets/widgets/input/ColorButton.png",
+                  "alt": "ColorButton widget screenshot",
                   "caption": "ColorButton"
                 }
               ],
@@ -3616,13 +3672,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/ColorPalette.png",
               "expectedImage": "assets/widgets/input/ColorPalette.png",
               "previewFactory": "color_palette",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/ColorButton.png",
-                  "alt": "ColorPalette widget preview",
+                  "src": "assets/widgets/input/ColorPalette.png",
+                  "alt": "ColorPalette widget screenshot",
                   "caption": "ColorPalette"
                 }
               ],
@@ -3653,13 +3709,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/DropDownColorPalette.png",
               "expectedImage": "assets/widgets/input/DropDownColorPalette.png",
               "previewFactory": "drop_down_color_palette",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/ColorButton.png",
-                  "alt": "DropDownColorPalette widget preview",
+                  "src": "assets/widgets/input/DropDownColorPalette.png",
+                  "alt": "DropDownColorPalette widget screenshot",
                   "caption": "DropDownColorPalette"
                 }
               ],
@@ -3690,13 +3746,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/CustomDropDownColorPalette.png",
+              "image": "assets/widgets/input/CustomDropDownColorPalette.png",
               "expectedImage": "assets/widgets/input/CustomDropDownColorPalette.png",
               "previewFactory": "custom_drop_down_color_palette",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/CustomDropDownColorPalette.png",
-                  "alt": "CustomDropDownColorPalette screenshot",
+                  "src": "assets/widgets/input/CustomDropDownColorPalette.png",
+                  "alt": "CustomDropDownColorPalette widget screenshot",
                   "caption": "CustomDropDownColorPalette"
                 }
               ],
@@ -3721,13 +3777,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/CustomDropDownColorPicker.png",
+              "image": "assets/widgets/input/CustomDropDownColorPicker.png",
               "expectedImage": "assets/widgets/input/CustomDropDownColorPicker.png",
               "previewFactory": "custom_drop_down_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/CustomDropDownColorPicker.png",
-                  "alt": "CustomDropDownColorPicker screenshot",
+                  "src": "assets/widgets/input/CustomDropDownColorPicker.png",
+                  "alt": "CustomDropDownColorPicker widget screenshot",
                   "caption": "CustomDropDownColorPicker"
                 }
               ],
@@ -3752,13 +3808,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/HorizontalCircleColorPicker.png",
+              "image": "assets/widgets/input/HorizontalCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/HorizontalCircleColorPicker.png",
               "previewFactory": "horizontal_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/HorizontalCircleColorPicker.png",
-                  "alt": "HorizontalCircleColorPicker screenshot",
+                  "src": "assets/widgets/input/HorizontalCircleColorPicker.png",
+                  "alt": "HorizontalCircleColorPicker widget screenshot",
                   "caption": "HorizontalCircleColorPicker"
                 }
               ],
@@ -3783,13 +3839,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/VerticalCircleColorPicker.png",
+              "image": "assets/widgets/input/VerticalCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/VerticalCircleColorPicker.png",
               "previewFactory": "vertical_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/VerticalCircleColorPicker.png",
-                  "alt": "VerticalCircleColorPicker screenshot",
+                  "src": "assets/widgets/input/VerticalCircleColorPicker.png",
+                  "alt": "VerticalCircleColorPicker widget screenshot",
                   "caption": "VerticalCircleColorPicker"
                 }
               ],
@@ -3814,13 +3870,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-color",
               "subcategoryTitle": "Color Pickers",
-              "image": "assets/en/widgets/color-pickers/FlowCircleColorPicker.png",
+              "image": "assets/widgets/input/FlowCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/FlowCircleColorPicker.png",
               "previewFactory": "flow_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/color-pickers/FlowCircleColorPicker.png",
-                  "alt": "FlowCircleColorPicker screenshot",
+                  "src": "assets/widgets/input/FlowCircleColorPicker.png",
+                  "alt": "FlowCircleColorPicker widget screenshot",
                   "caption": "FlowCircleColorPicker"
                 }
               ],
@@ -3852,13 +3908,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-path-shortcut",
               "subcategoryTitle": "Paths & Shortcuts",
-              "image": "assets/en/widgets/dialogs/ShortcutPicker.png",
+              "image": "assets/widgets/input/ShortcutPicker.png",
               "expectedImage": "assets/widgets/input/ShortcutPicker.png",
               "previewFactory": "shortcut_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/dialogs/ShortcutPicker.png",
-                  "alt": "ShortcutPicker screenshot",
+                  "src": "assets/widgets/input/ShortcutPicker.png",
+                  "alt": "ShortcutPicker widget screenshot",
                   "caption": "ShortcutPicker"
                 }
               ],
@@ -3883,13 +3939,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Input",
               "subcategory": "input-path-shortcut",
               "subcategoryTitle": "Paths & Shortcuts",
-              "image": "assets/en/widgets/liber-input/path-picker.png",
+              "image": "assets/widgets/input/path-picker.png",
               "expectedImage": "assets/widgets/input/path-picker.png",
               "previewFactory": "path_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-input/path-picker.png",
-                  "alt": "PathPicker screenshot",
+                  "src": "assets/widgets/input/path-picker.png",
+                  "alt": "PathPicker widget screenshot",
                   "caption": "PathPicker"
                 }
               ],
@@ -3940,13 +3996,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/flow-layout-preview.png",
+              "image": "assets/widgets/layout/FlowLayout.png",
               "expectedImage": "assets/widgets/layout/FlowLayout.png",
               "previewFactory": "flow_layout",
               "images": [
                 {
-                  "src": "assets/en/flow-layout-preview.png",
-                  "alt": "FlowLayout widget preview",
+                  "src": "assets/widgets/layout/FlowLayout.png",
+                  "alt": "FlowLayout widget screenshot",
                   "caption": "FlowLayout"
                 }
               ],
@@ -3973,13 +4029,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/flow-layout-preview.png",
+              "image": "assets/widgets/layout/AdaptiveFlowLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveFlowLayout.png",
               "previewFactory": "adaptive_flow_layout",
               "images": [
                 {
-                  "src": "assets/en/flow-layout-preview.png",
-                  "alt": "AdaptiveFlowLayout widget preview",
+                  "src": "assets/widgets/layout/AdaptiveFlowLayout.png",
+                  "alt": "AdaptiveFlowLayout widget screenshot",
                   "caption": "AdaptiveFlowLayout"
                 }
               ],
@@ -4006,13 +4062,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/flow-layout-preview.png",
+              "image": "assets/widgets/layout/ExpandLayout.png",
               "expectedImage": "assets/widgets/layout/ExpandLayout.png",
               "previewFactory": "expand_layout",
               "images": [
                 {
-                  "src": "assets/en/flow-layout-preview.png",
-                  "alt": "ExpandLayout widget preview",
+                  "src": "assets/widgets/layout/ExpandLayout.png",
+                  "alt": "ExpandLayout widget screenshot",
                   "caption": "ExpandLayout"
                 }
               ],
@@ -4039,9 +4095,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": null,
+              "image": "assets/widgets/layout/CardSeparator.png",
               "expectedImage": "assets/widgets/layout/CardSeparator.png",
               "previewFactory": "card_separator",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/CardSeparator.png",
+                  "alt": "CardSeparator widget screenshot",
+                  "caption": "CardSeparator"
+                }
+              ],
               "summary": "A 1px thin separator used between group rows inside `GroupHeaderCardWidget`; adapts automatically to light and dark themes.",
               "api": {
                 "importPath": "from fluentkit.components.widgets.card_widget import CardSeparator",
@@ -4061,9 +4124,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": null,
+              "image": "assets/widgets/layout/VBoxLayout.png",
               "expectedImage": "assets/widgets/layout/VBoxLayout.png",
               "previewFactory": "vbox_layout",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/VBoxLayout.png",
+                  "alt": "VBoxLayout widget screenshot",
+                  "caption": "VBoxLayout"
+                }
+              ],
               "summary": "A vertical layout helper inheriting `QVBoxLayout`, offering convenient methods to add widgets in bulk and safely remove/delete child widgets; top-aligned by default.",
               "api": {
                 "importPath": "from fluentkit import VBoxLayout",
@@ -4083,13 +4153,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/widgets/cards-layout/WaterfallLayout.png",
+              "image": "assets/widgets/layout/WaterfallLayout.png",
               "expectedImage": "assets/widgets/layout/WaterfallLayout.png",
               "previewFactory": "waterfall_layout",
               "images": [
                 {
-                  "src": "assets/en/widgets/cards-layout/WaterfallLayout.png",
-                  "alt": "WaterfallLayout screenshot",
+                  "src": "assets/widgets/layout/WaterfallLayout.png",
+                  "alt": "WaterfallLayout widget screenshot",
                   "caption": "WaterfallLayout"
                 }
               ],
@@ -4114,13 +4184,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/widgets/liber-layout/adaptive-layout.png",
+              "image": "assets/widgets/layout/AdaptiveLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveLayout.png",
               "previewFactory": "adaptive_layout",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-layout/adaptive-layout.png",
-                  "alt": "AdaptiveLayout widget preview",
+                  "src": "assets/widgets/layout/AdaptiveLayout.png",
+                  "alt": "AdaptiveLayout widget screenshot",
                   "caption": "AdaptiveLayout"
                 }
               ],
@@ -4146,13 +4216,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": "assets/en/widgets/liber-layout/adaptive-layout.png",
+              "image": "assets/widgets/layout/AdaptiveGridLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveGridLayout.png",
               "previewFactory": "adaptive_grid_layout",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-layout/adaptive-layout.png",
-                  "alt": "AdaptiveGridLayout widget preview",
+                  "src": "assets/widgets/layout/AdaptiveGridLayout.png",
+                  "alt": "AdaptiveGridLayout widget screenshot",
                   "caption": "AdaptiveGridLayout"
                 }
               ],
@@ -4178,10 +4248,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-containers",
               "subcategoryTitle": "Layout Containers",
-              "image": null,
+              "image": "assets/widgets/layout/AdaptivePanel.png",
               "expectedImage": "assets/widgets/layout/AdaptivePanel.png",
               "previewFactory": "adaptive_panel",
               "summary": "Container panel that adapts item layout to available width.",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/AdaptivePanel.png",
+                  "alt": "AdaptivePanel widget screenshot",
+                  "caption": "AdaptivePanel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import AdaptivePanel"
               }
@@ -4203,13 +4280,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "Split & Master-Detail",
-              "image": "assets/en/widgets/splitter/FluentSplitter.png",
+              "image": "assets/widgets/layout/FluentSplitter.png",
               "expectedImage": "assets/widgets/layout/FluentSplitter.png",
               "previewFactory": "fluent_splitter",
               "images": [
                 {
-                  "src": "assets/en/widgets/splitter/FluentSplitter.png",
-                  "alt": "FluentSplitter screenshot",
+                  "src": "assets/widgets/layout/FluentSplitter.png",
+                  "alt": "FluentSplitter widget screenshot",
                   "caption": "FluentSplitter"
                 }
               ],
@@ -4232,13 +4309,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "Split & Master-Detail",
-              "image": "assets/en/widgets/splitter/DragOnlySplitter.png",
+              "image": "assets/widgets/layout/DragOnlySplitter.png",
               "expectedImage": "assets/widgets/layout/DragOnlySplitter.png",
               "previewFactory": "drag_only_splitter",
               "images": [
                 {
-                  "src": "assets/en/widgets/splitter/DragOnlySplitter.png",
-                  "alt": "DragOnlySplitter screenshot",
+                  "src": "assets/widgets/layout/DragOnlySplitter.png",
+                  "alt": "DragOnlySplitter widget screenshot",
                   "caption": "DragOnlySplitter"
                 }
               ],
@@ -4260,13 +4337,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "Split & Master-Detail",
-              "image": "assets/en/widgets/liber-layout/list-details-view.png",
+              "image": "assets/widgets/layout/list-details-view.png",
               "expectedImage": "assets/widgets/layout/list-details-view.png",
               "previewFactory": "list_details_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-layout/list-details-view.png",
-                  "alt": "ListDetailsView screenshot",
+                  "src": "assets/widgets/layout/list-details-view.png",
+                  "alt": "ListDetailsView widget screenshot",
                   "caption": "ListDetailsView"
                 }
               ],
@@ -4299,13 +4376,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-dock",
               "subcategoryTitle": "Dock Panels",
-              "image": "assets/en/widgets/liber-layout/fluent-dock-widget.png",
+              "image": "assets/widgets/layout/fluent-dock-widget.png",
               "expectedImage": "assets/widgets/layout/fluent-dock-widget.png",
               "previewFactory": "fluent_dock_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-layout/fluent-dock-widget.png",
-                  "alt": "FluentDockWidget screenshot",
+                  "src": "assets/widgets/layout/fluent-dock-widget.png",
+                  "alt": "FluentDockWidget widget screenshot",
                   "caption": "FluentDockWidget"
                 }
               ],
@@ -4338,13 +4415,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": "assets/en/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/ScrollArea.png",
               "expectedImage": "assets/widgets/layout/ScrollArea.png",
               "previewFactory": "scroll_area",
               "images": [
                 {
-                  "src": "assets/en/tabs-scroll-preview.png",
-                  "alt": "ScrollArea widget preview",
+                  "src": "assets/widgets/layout/ScrollArea.png",
+                  "alt": "ScrollArea widget screenshot",
                   "caption": "ScrollArea"
                 }
               ],
@@ -4369,13 +4446,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": "assets/en/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/SingleDirectionScrollArea.png",
               "expectedImage": "assets/widgets/layout/SingleDirectionScrollArea.png",
               "previewFactory": "single_direction_scroll_area",
               "images": [
                 {
-                  "src": "assets/en/tabs-scroll-preview.png",
-                  "alt": "SingleDirectionScrollArea widget preview",
+                  "src": "assets/widgets/layout/SingleDirectionScrollArea.png",
+                  "alt": "SingleDirectionScrollArea widget screenshot",
                   "caption": "SingleDirectionScrollArea"
                 }
               ],
@@ -4400,13 +4477,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": "assets/en/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/SmoothScrollArea.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollArea.png",
               "previewFactory": "smooth_scroll_area",
               "images": [
                 {
-                  "src": "assets/en/tabs-scroll-preview.png",
-                  "alt": "SmoothScrollArea widget preview",
+                  "src": "assets/widgets/layout/SmoothScrollArea.png",
+                  "alt": "SmoothScrollArea widget screenshot",
                   "caption": "SmoothScrollArea"
                 }
               ],
@@ -4431,9 +4508,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScroll.png",
               "expectedImage": "assets/widgets/layout/SmoothScroll.png",
               "previewFactory": "smooth_scroll",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScroll.png",
+                  "alt": "SmoothScroll widget screenshot",
+                  "caption": "SmoothScroll"
+                }
+              ],
               "summary": "A smooth scrolling controller for `QScrollArea` that intercepts wheel events and drives the scroll bars with damped interpolation according to `SmoothMode`; supports enabling the dynamic frame-rate/easing engine.",
               "api": {
                 "importPath": "from fluentkit import SmoothScroll, SmoothMode",
@@ -4453,9 +4537,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScrollDelegate.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollDelegate.png",
               "previewFactory": "smooth_scroll_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScrollDelegate.png",
+                  "alt": "SmoothScrollDelegate widget screenshot",
+                  "caption": "SmoothScrollDelegate"
+                }
+              ],
               "summary": "A smooth-scrolling and Fluent scrollbar attachment delegate for any `QAbstractScrollArea` (such as `QListView`, `QTreeWidget`, `QTextEdit`), enabling smooth scrolling without changing the base class.",
               "api": {
                 "importPath": "from fluentkit import SmoothScrollDelegate",
@@ -4475,9 +4566,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": null,
+              "image": "assets/widgets/layout/ScrollBar.png",
               "expectedImage": "assets/widgets/layout/ScrollBar.png",
               "previewFactory": "scroll_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ScrollBar.png",
+                  "alt": "ScrollBar widget screenshot",
+                  "caption": "ScrollBar"
+                }
+              ],
               "summary": "An overlay Fluent scrollbar (inherits `QWidget`): shown as a narrow bar by default and expands automatically on hover, with customizable handle/arrow/track colors and display modes.",
               "api": {
                 "importPath": "from fluentkit import ScrollBar",
@@ -4498,9 +4596,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScrollBar.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollBar.png",
               "previewFactory": "smooth_scroll_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScrollBar.png",
+                  "alt": "SmoothScrollBar widget screenshot",
+                  "caption": "SmoothScrollBar"
+                }
+              ],
               "summary": "A smooth scrollbar inheriting `ScrollBar`, with built-in property animations implementing eased scrolling in `scrollValue` / `scrollTo`.",
               "api": {
                 "importPath": "from fluentkit import SmoothScrollBar",
@@ -4521,9 +4626,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Layout",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "Scrolling",
-              "image": null,
+              "image": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
               "expectedImage": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
               "previewFactory": "scroll_bar_handle_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
+                  "alt": "ScrollBarHandleDisplayMode widget screenshot",
+                  "caption": "ScrollBarHandleDisplayMode"
+                }
+              ],
               "summary": "Enums for scrollbar handle display modes (`ALWAYS` / `ON_HOVER`) and for the arrow-button display modes of the dot pager `PipsPager` (`ALWAYS` / `ON_HOVER` / `NEVER`).",
               "api": {
                 "importPath": "from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode"
@@ -4570,13 +4682,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/official-cards.png",
+              "image": "assets/widgets/cards/CardWidget.png",
               "expectedImage": "assets/widgets/cards/CardWidget.png",
               "previewFactory": "card_widget",
               "images": [
                 {
-                  "src": "assets/en/official-cards.png",
-                  "alt": "CardWidget widget preview",
+                  "src": "assets/widgets/cards/CardWidget.png",
+                  "alt": "CardWidget widget screenshot",
                   "caption": "CardWidget"
                 }
               ],
@@ -4605,13 +4717,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/official-cards.png",
+              "image": "assets/widgets/cards/ElevatedCardWidget.png",
               "expectedImage": "assets/widgets/cards/ElevatedCardWidget.png",
               "previewFactory": "elevated_card_widget",
               "images": [
                 {
-                  "src": "assets/en/official-cards.png",
-                  "alt": "ElevatedCardWidget widget preview",
+                  "src": "assets/widgets/cards/ElevatedCardWidget.png",
+                  "alt": "ElevatedCardWidget widget screenshot",
                   "caption": "ElevatedCardWidget"
                 }
               ],
@@ -4640,13 +4752,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/official-cards.png",
+              "image": "assets/widgets/cards/HeaderCardWidget.png",
               "expectedImage": "assets/widgets/cards/HeaderCardWidget.png",
               "previewFactory": "header_card_widget",
               "images": [
                 {
-                  "src": "assets/en/official-cards.png",
-                  "alt": "HeaderCardWidget widget preview",
+                  "src": "assets/widgets/cards/HeaderCardWidget.png",
+                  "alt": "HeaderCardWidget widget screenshot",
                   "caption": "HeaderCardWidget"
                 }
               ],
@@ -4675,13 +4787,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/widgets/cards-layout/AccentCardWidget.png",
+              "image": "assets/widgets/cards/AccentCardWidget.png",
               "expectedImage": "assets/widgets/cards/AccentCardWidget.png",
               "previewFactory": "accent_card_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/cards-layout/AccentCardWidget.png",
-                  "alt": "AccentCardWidget screenshot",
+                  "src": "assets/widgets/cards/AccentCardWidget.png",
+                  "alt": "AccentCardWidget widget screenshot",
                   "caption": "AccentCardWidget"
                 }
               ],
@@ -4706,13 +4818,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/widgets/cards-layout/DashboardCardWidget.png",
+              "image": "assets/widgets/cards/DashboardCardWidget.png",
               "expectedImage": "assets/widgets/cards/DashboardCardWidget.png",
               "previewFactory": "dashboard_card_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/cards-layout/DashboardCardWidget.png",
-                  "alt": "DashboardCardWidget screenshot",
+                  "src": "assets/widgets/cards/DashboardCardWidget.png",
+                  "alt": "DashboardCardWidget widget screenshot",
                   "caption": "DashboardCardWidget"
                 }
               ],
@@ -4737,13 +4849,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-cards",
               "subcategoryTitle": "Cards",
-              "image": "assets/en/widgets/cards-layout/ContentDashboardCardWidget.png",
+              "image": "assets/widgets/cards/ContentDashboardCardWidget.png",
               "expectedImage": "assets/widgets/cards/ContentDashboardCardWidget.png",
               "previewFactory": "content_dashboard_card_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/cards-layout/ContentDashboardCardWidget.png",
-                  "alt": "ContentDashboardCardWidget screenshot",
+                  "src": "assets/widgets/cards/ContentDashboardCardWidget.png",
+                  "alt": "ContentDashboardCardWidget widget screenshot",
                   "caption": "ContentDashboardCardWidget"
                 }
               ],
@@ -4775,13 +4887,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/SettingCardGroup.png",
               "expectedImage": "assets/widgets/cards/SettingCardGroup.png",
               "previewFactory": "setting_card_group",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "SettingCardGroup widget preview",
+                  "src": "assets/widgets/cards/SettingCardGroup.png",
+                  "alt": "SettingCardGroup widget screenshot",
                   "caption": "SettingCardGroup"
                 }
               ],
@@ -4819,13 +4931,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/SettingCard.png",
               "expectedImage": "assets/widgets/cards/SettingCard.png",
               "previewFactory": "setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "SettingCard widget preview",
+                  "src": "assets/widgets/cards/SettingCard.png",
+                  "alt": "SettingCard widget screenshot",
                   "caption": "SettingCard"
                 }
               ],
@@ -4863,13 +4975,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/SwitchSettingCard.png",
               "expectedImage": "assets/widgets/cards/SwitchSettingCard.png",
               "previewFactory": "switch_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "SwitchSettingCard widget preview",
+                  "src": "assets/widgets/cards/SwitchSettingCard.png",
+                  "alt": "SwitchSettingCard widget screenshot",
                   "caption": "SwitchSettingCard"
                 }
               ],
@@ -4907,13 +5019,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/ComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/cards/ComboBoxSettingCard.png",
               "previewFactory": "combo_box_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "ComboBoxSettingCard widget preview",
+                  "src": "assets/widgets/cards/ComboBoxSettingCard.png",
+                  "alt": "ComboBoxSettingCard widget screenshot",
                   "caption": "ComboBoxSettingCard"
                 }
               ],
@@ -4951,13 +5063,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/RangeSettingCard.png",
               "expectedImage": "assets/widgets/cards/RangeSettingCard.png",
               "previewFactory": "range_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "RangeSettingCard widget preview",
+                  "src": "assets/widgets/cards/RangeSettingCard.png",
+                  "alt": "RangeSettingCard widget screenshot",
                   "caption": "RangeSettingCard"
                 }
               ],
@@ -4995,13 +5107,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/ColorSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorSettingCard.png",
               "previewFactory": "color_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "ColorSettingCard widget preview",
+                  "src": "assets/widgets/cards/ColorSettingCard.png",
+                  "alt": "ColorSettingCard widget screenshot",
                   "caption": "ColorSettingCard"
                 }
               ],
@@ -5039,13 +5151,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/PushSettingCard.png",
               "expectedImage": "assets/widgets/cards/PushSettingCard.png",
               "previewFactory": "push_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "PushSettingCard widget preview",
+                  "src": "assets/widgets/cards/PushSettingCard.png",
+                  "alt": "PushSettingCard widget screenshot",
                   "caption": "PushSettingCard"
                 }
               ],
@@ -5083,13 +5195,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/official-settings.png",
+              "image": "assets/widgets/cards/OptionsSettingCard.png",
               "expectedImage": "assets/widgets/cards/OptionsSettingCard.png",
               "previewFactory": "options_setting_card",
               "images": [
                 {
-                  "src": "assets/en/official-settings.png",
-                  "alt": "OptionsSettingCard widget preview",
+                  "src": "assets/widgets/cards/OptionsSettingCard.png",
+                  "alt": "OptionsSettingCard widget screenshot",
                   "caption": "OptionsSettingCard"
                 }
               ],
@@ -5127,13 +5239,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/widgets/settings/MultiSelectionComboBoxSettingCard.png",
+              "image": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
               "previewFactory": "multi_selection_combo_box_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/MultiSelectionComboBoxSettingCard.png",
-                  "alt": "MultiSelectionComboBoxSettingCard screenshot",
+                  "src": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
+                  "alt": "MultiSelectionComboBoxSettingCard widget screenshot",
                   "caption": "MultiSelectionComboBoxSettingCard"
                 }
               ],
@@ -5158,13 +5270,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-setting",
               "subcategoryTitle": "Setting Cards",
-              "image": "assets/en/widgets/settings/ShortcutSettingCard.png",
+              "image": "assets/widgets/cards/ShortcutSettingCard.png",
               "expectedImage": "assets/widgets/cards/ShortcutSettingCard.png",
               "previewFactory": "shortcut_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/ShortcutSettingCard.png",
-                  "alt": "ShortcutSettingCard screenshot",
+                  "src": "assets/widgets/cards/ShortcutSettingCard.png",
+                  "alt": "ShortcutSettingCard widget screenshot",
                   "caption": "ShortcutSettingCard"
                 }
               ],
@@ -5196,13 +5308,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "Color Setting Cards",
-              "image": "assets/en/widgets/settings/ColorPaletteSettingCard.png",
+              "image": "assets/widgets/cards/ColorPaletteSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorPaletteSettingCard.png",
               "previewFactory": "color_palette_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/ColorPaletteSettingCard.png",
-                  "alt": "ColorPaletteSettingCard screenshot",
+                  "src": "assets/widgets/cards/ColorPaletteSettingCard.png",
+                  "alt": "ColorPaletteSettingCard widget screenshot",
                   "caption": "ColorPaletteSettingCard"
                 }
               ],
@@ -5227,13 +5339,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "Color Setting Cards",
-              "image": "assets/en/widgets/settings/CustomColorPaletteSettingCard.png",
+              "image": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
               "expectedImage": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
               "previewFactory": "custom_color_palette_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/CustomColorPaletteSettingCard.png",
-                  "alt": "CustomColorPaletteSettingCard screenshot",
+                  "src": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
+                  "alt": "CustomColorPaletteSettingCard widget screenshot",
                   "caption": "CustomColorPaletteSettingCard"
                 }
               ],
@@ -5258,13 +5370,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "Color Setting Cards",
-              "image": "assets/en/widgets/settings/ColorPickerSettingCard.png",
+              "image": "assets/widgets/cards/ColorPickerSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorPickerSettingCard.png",
               "previewFactory": "color_picker_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/ColorPickerSettingCard.png",
-                  "alt": "ColorPickerSettingCard screenshot",
+                  "src": "assets/widgets/cards/ColorPickerSettingCard.png",
+                  "alt": "ColorPickerSettingCard widget screenshot",
                   "caption": "ColorPickerSettingCard"
                 }
               ],
@@ -5289,13 +5401,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Cards & Settings",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "Color Setting Cards",
-              "image": "assets/en/widgets/settings/CustomColorPickerSettingCard.png",
+              "image": "assets/widgets/cards/CustomColorPickerSettingCard.png",
               "expectedImage": "assets/widgets/cards/CustomColorPickerSettingCard.png",
               "previewFactory": "custom_color_picker_setting_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/settings/CustomColorPickerSettingCard.png",
-                  "alt": "CustomColorPickerSettingCard screenshot",
+                  "src": "assets/widgets/cards/CustomColorPickerSettingCard.png",
+                  "alt": "CustomColorPickerSettingCard widget screenshot",
                   "caption": "CustomColorPickerSettingCard"
                 }
               ],
@@ -5345,13 +5457,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/ListWidget.png",
               "expectedImage": "assets/widgets/data/ListWidget.png",
               "previewFactory": "list_widget",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "ListWidget widget preview",
+                  "src": "assets/widgets/data/ListWidget.png",
+                  "alt": "ListWidget widget screenshot",
                   "caption": "ListWidget"
                 }
               ],
@@ -5379,13 +5491,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/ListView.png",
               "expectedImage": "assets/widgets/data/ListView.png",
               "previewFactory": "list_view",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "ListView widget preview",
+                  "src": "assets/widgets/data/ListView.png",
+                  "alt": "ListView widget screenshot",
                   "caption": "ListView"
                 }
               ],
@@ -5413,13 +5525,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/TreeWidget.png",
               "expectedImage": "assets/widgets/data/TreeWidget.png",
               "previewFactory": "tree_widget",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "TreeWidget widget preview",
+                  "src": "assets/widgets/data/TreeWidget.png",
+                  "alt": "TreeWidget widget screenshot",
                   "caption": "TreeWidget"
                 }
               ],
@@ -5447,13 +5559,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/TreeView.png",
               "expectedImage": "assets/widgets/data/TreeView.png",
               "previewFactory": "tree_view",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "TreeView widget preview",
+                  "src": "assets/widgets/data/TreeView.png",
+                  "alt": "TreeView widget screenshot",
                   "caption": "TreeView"
                 }
               ],
@@ -5481,13 +5593,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/RoundListWidget.png",
+              "image": "assets/widgets/data/RoundListWidget.png",
               "expectedImage": "assets/widgets/data/RoundListWidget.png",
               "previewFactory": "round_list_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/RoundListWidget.png",
-                  "alt": "RoundListWidget screenshot",
+                  "src": "assets/widgets/data/RoundListWidget.png",
+                  "alt": "RoundListWidget widget screenshot",
                   "caption": "RoundListWidget"
                 }
               ],
@@ -5512,13 +5624,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/RoundListView.png",
+              "image": "assets/widgets/data/RoundListView.png",
               "expectedImage": "assets/widgets/data/RoundListView.png",
               "previewFactory": "round_list_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/RoundListView.png",
-                  "alt": "RoundListView screenshot",
+                  "src": "assets/widgets/data/RoundListView.png",
+                  "alt": "RoundListView widget screenshot",
                   "caption": "RoundListView"
                 }
               ],
@@ -5543,13 +5655,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/TransparentRoundListWidget.png",
+              "image": "assets/widgets/data/TransparentRoundListWidget.png",
               "expectedImage": "assets/widgets/data/TransparentRoundListWidget.png",
               "previewFactory": "transparent_round_list_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/TransparentRoundListWidget.png",
-                  "alt": "TransparentRoundListWidget screenshot",
+                  "src": "assets/widgets/data/TransparentRoundListWidget.png",
+                  "alt": "TransparentRoundListWidget widget screenshot",
                   "caption": "TransparentRoundListWidget"
                 }
               ],
@@ -5574,13 +5686,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/TransparentRoundListView.png",
+              "image": "assets/widgets/data/TransparentRoundListView.png",
               "expectedImage": "assets/widgets/data/TransparentRoundListView.png",
               "previewFactory": "transparent_round_list_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/TransparentRoundListView.png",
-                  "alt": "TransparentRoundListView screenshot",
+                  "src": "assets/widgets/data/TransparentRoundListView.png",
+                  "alt": "TransparentRoundListView widget screenshot",
                   "caption": "TransparentRoundListView"
                 }
               ],
@@ -5605,13 +5717,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/CategoryCardListWidget.png",
+              "image": "assets/widgets/data/CategoryCardListWidget.png",
               "expectedImage": "assets/widgets/data/CategoryCardListWidget.png",
               "previewFactory": "category_card_list_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/CategoryCardListWidget.png",
-                  "alt": "CategoryCardListWidget screenshot",
+                  "src": "assets/widgets/data/CategoryCardListWidget.png",
+                  "alt": "CategoryCardListWidget widget screenshot",
                   "caption": "CategoryCardListWidget"
                 }
               ],
@@ -5636,13 +5748,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": "assets/en/widgets/data-views/CategoryCardListView.png",
+              "image": "assets/widgets/data/CategoryCardListView.png",
               "expectedImage": "assets/widgets/data/CategoryCardListView.png",
               "previewFactory": "category_card_list_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/CategoryCardListView.png",
-                  "alt": "CategoryCardListView screenshot",
+                  "src": "assets/widgets/data/CategoryCardListView.png",
+                  "alt": "CategoryCardListView widget screenshot",
                   "caption": "CategoryCardListView"
                 }
               ],
@@ -5667,9 +5779,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": null,
+              "image": "assets/widgets/data/ListItemDelegate.png",
               "expectedImage": "assets/widgets/data/ListItemDelegate.png",
               "previewFactory": "list_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/ListItemDelegate.png",
+                  "alt": "ListItemDelegate widget screenshot",
+                  "caption": "ListItemDelegate"
+                }
+              ],
               "summary": "Fluent drawing delegate base classes for `ListView`/`ListWidget`, `TableView`/`TableWidget`, and `TreeView`/`TreeWidget`, supporting themed hover, selection indicator bars, and material surface caching.",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -5692,9 +5811,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "Lists & Trees",
-              "image": null,
+              "image": "assets/widgets/data/TreeItemDelegate.png",
               "expectedImage": "assets/widgets/data/TreeItemDelegate.png",
               "previewFactory": "tree_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/TreeItemDelegate.png",
+                  "alt": "TreeItemDelegate widget screenshot",
+                  "caption": "TreeItemDelegate"
+                }
+              ],
               "summary": "Fluent drawing delegate base classes for `ListView`/`ListWidget`, `TableView`/`TableWidget`, and `TreeView`/`TreeWidget`, supporting themed hover, selection indicator bars, and material surface caching.",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -5724,13 +5850,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/TableWidget.png",
               "expectedImage": "assets/widgets/data/TableWidget.png",
               "previewFactory": "table_widget",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "TableWidget widget preview",
+                  "src": "assets/widgets/data/TableWidget.png",
+                  "alt": "TableWidget widget screenshot",
                   "caption": "TableWidget"
                 }
               ],
@@ -5754,13 +5880,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/official-data-views.png",
+              "image": "assets/widgets/data/TableView.png",
               "expectedImage": "assets/widgets/data/TableView.png",
               "previewFactory": "table_view",
               "images": [
                 {
-                  "src": "assets/en/official-data-views.png",
-                  "alt": "TableView widget preview",
+                  "src": "assets/widgets/data/TableView.png",
+                  "alt": "TableView widget screenshot",
                   "caption": "TableView"
                 }
               ],
@@ -5784,13 +5910,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/SortableTableWidget.png",
+              "image": "assets/widgets/data/SortableTableWidget.png",
               "expectedImage": "assets/widgets/data/SortableTableWidget.png",
               "previewFactory": "sortable_table",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/SortableTableWidget.png",
-                  "alt": "SortableTableWidget widget preview",
+                  "src": "assets/widgets/data/SortableTableWidget.png",
+                  "alt": "SortableTableWidget widget screenshot",
                   "caption": "SortableTableWidget"
                 }
               ],
@@ -5817,13 +5943,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/SortableTableWidget.png",
+              "image": "assets/widgets/data/SortableTableView.png",
               "expectedImage": "assets/widgets/data/SortableTableView.png",
               "previewFactory": "sortable_table_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/SortableTableWidget.png",
-                  "alt": "SortableTableView widget preview",
+                  "src": "assets/widgets/data/SortableTableView.png",
+                  "alt": "SortableTableView widget screenshot",
                   "caption": "SortableTableView"
                 }
               ],
@@ -5850,13 +5976,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/RoundTableWidget.png",
+              "image": "assets/widgets/data/RoundTableWidget.png",
               "expectedImage": "assets/widgets/data/RoundTableWidget.png",
               "previewFactory": "round_table_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/RoundTableWidget.png",
-                  "alt": "RoundTableWidget screenshot",
+                  "src": "assets/widgets/data/RoundTableWidget.png",
+                  "alt": "RoundTableWidget widget screenshot",
                   "caption": "RoundTableWidget"
                 }
               ],
@@ -5881,13 +6007,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/RoundTableView.png",
+              "image": "assets/widgets/data/RoundTableView.png",
               "expectedImage": "assets/widgets/data/RoundTableView.png",
               "previewFactory": "round_table_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/RoundTableView.png",
-                  "alt": "RoundTableView screenshot",
+                  "src": "assets/widgets/data/RoundTableView.png",
+                  "alt": "RoundTableView widget screenshot",
                   "caption": "RoundTableView"
                 }
               ],
@@ -5912,13 +6038,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/LineTableWidget.png",
+              "image": "assets/widgets/data/LineTableWidget.png",
               "expectedImage": "assets/widgets/data/LineTableWidget.png",
               "previewFactory": "line_table_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/LineTableWidget.png",
-                  "alt": "LineTableWidget screenshot",
+                  "src": "assets/widgets/data/LineTableWidget.png",
+                  "alt": "LineTableWidget widget screenshot",
                   "caption": "LineTableWidget"
                 }
               ],
@@ -5943,13 +6069,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/LineTableView.png",
+              "image": "assets/widgets/data/LineTableView.png",
               "expectedImage": "assets/widgets/data/LineTableView.png",
               "previewFactory": "line_table_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/LineTableView.png",
-                  "alt": "LineTableView screenshot",
+                  "src": "assets/widgets/data/LineTableView.png",
+                  "alt": "LineTableView widget screenshot",
                   "caption": "LineTableView"
                 }
               ],
@@ -5974,13 +6100,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/GridTableWidget.png",
+              "image": "assets/widgets/data/GridTableWidget.png",
               "expectedImage": "assets/widgets/data/GridTableWidget.png",
               "previewFactory": "grid_table_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/GridTableWidget.png",
-                  "alt": "GridTableWidget screenshot",
+                  "src": "assets/widgets/data/GridTableWidget.png",
+                  "alt": "GridTableWidget widget screenshot",
                   "caption": "GridTableWidget"
                 }
               ],
@@ -6005,13 +6131,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-views/GridTableView.png",
+              "image": "assets/widgets/data/GridTableView.png",
               "expectedImage": "assets/widgets/data/GridTableView.png",
               "previewFactory": "grid_table_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-views/GridTableView.png",
-                  "alt": "GridTableView screenshot",
+                  "src": "assets/widgets/data/GridTableView.png",
+                  "alt": "GridTableView widget screenshot",
                   "caption": "GridTableView"
                 }
               ],
@@ -6036,9 +6162,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": null,
+              "image": "assets/widgets/data/TableItemDelegate.png",
               "expectedImage": "assets/widgets/data/TableItemDelegate.png",
               "previewFactory": "table_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/TableItemDelegate.png",
+                  "alt": "TableItemDelegate widget screenshot",
+                  "caption": "TableItemDelegate"
+                }
+              ],
               "summary": "Fluent drawing delegate base classes for `ListView`/`ListWidget`, `TableView`/`TableWidget`, and `TreeView`/`TreeWidget`, supporting themed hover, selection indicator bars, and material surface caching.",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -6061,13 +6194,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/data/FluentTreeGrid.png",
               "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
               "previewFactory": "fluent_tree_grid",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "FluentTreeGrid widget preview",
+                  "src": "assets/widgets/data/FluentTreeGrid.png",
+                  "alt": "FluentTreeGrid widget screenshot",
                   "caption": "FluentTreeGrid"
                 }
               ],
@@ -6104,13 +6237,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/data/FrozenColumnTableView.png",
               "expectedImage": "assets/widgets/data/FrozenColumnTableView.png",
               "previewFactory": "frozen_column_table_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "FrozenColumnTableView widget preview",
+                  "src": "assets/widgets/data/FrozenColumnTableView.png",
+                  "alt": "FrozenColumnTableView widget screenshot",
                   "caption": "FrozenColumnTableView"
                 }
               ],
@@ -6147,13 +6280,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-table",
               "subcategoryTitle": "Tables",
-              "image": "assets/en/widgets/liber-data/fluent-data-grid.png",
+              "image": "assets/widgets/data/fluent-data-grid.png",
               "expectedImage": "assets/widgets/data/fluent-data-grid.png",
               "previewFactory": "fluent_data_grid",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-data/fluent-data-grid.png",
-                  "alt": "FluentDataGrid screenshot",
+                  "src": "assets/widgets/data/fluent-data-grid.png",
+                  "alt": "FluentDataGrid widget screenshot",
                   "caption": "FluentDataGrid"
                 }
               ],
@@ -6186,13 +6319,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-property-form",
               "subcategoryTitle": "Properties & Forms",
-              "image": "assets/en/widgets/liber-data/property-grid.png",
+              "image": "assets/widgets/data/property-grid.png",
               "expectedImage": "assets/widgets/data/property-grid.png",
               "previewFactory": "property_grid",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-data/property-grid.png",
-                  "alt": "PropertyGrid screenshot",
+                  "src": "assets/widgets/data/property-grid.png",
+                  "alt": "PropertyGrid widget screenshot",
                   "caption": "PropertyGrid"
                 }
               ],
@@ -6218,13 +6351,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-property-form",
               "subcategoryTitle": "Properties & Forms",
-              "image": "assets/en/widgets/liber-data/fluent-form.png",
+              "image": "assets/widgets/data/fluent-form.png",
               "expectedImage": "assets/widgets/data/fluent-form.png",
               "previewFactory": "fluent_form",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-data/fluent-form.png",
-                  "alt": "FluentForm screenshot",
+                  "src": "assets/widgets/data/fluent-form.png",
+                  "alt": "FluentForm widget screenshot",
                   "caption": "FluentForm"
                 }
               ],
@@ -6257,13 +6390,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data & Forms",
               "subcategory": "data-pager",
               "subcategoryTitle": "Pagination",
-              "image": "assets/en/widgets/tabs-scroll/Pager.png",
+              "image": "assets/widgets/data/Pager.png",
               "expectedImage": "assets/widgets/data/Pager.png",
               "previewFactory": "pager",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/Pager.png",
-                  "alt": "Pager screenshot",
+                  "src": "assets/widgets/data/Pager.png",
+                  "alt": "Pager widget screenshot",
                   "caption": "Pager"
                 }
               ],
@@ -6313,13 +6446,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": "assets/en/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationInterface.png",
               "expectedImage": "assets/widgets/navigation/NavigationInterface.png",
               "previewFactory": "navigation_interface",
               "images": [
                 {
-                  "src": "assets/en/windows-nav-preview.png",
-                  "alt": "NavigationInterface widget preview",
+                  "src": "assets/widgets/navigation/NavigationInterface.png",
+                  "alt": "NavigationInterface widget screenshot",
                   "caption": "NavigationInterface"
                 }
               ],
@@ -6344,13 +6477,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": "assets/en/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationBar.png",
               "expectedImage": "assets/widgets/navigation/NavigationBar.png",
               "previewFactory": "navigation_bar",
               "images": [
                 {
-                  "src": "assets/en/windows-nav-preview.png",
-                  "alt": "NavigationBar widget preview",
+                  "src": "assets/widgets/navigation/NavigationBar.png",
+                  "alt": "NavigationBar widget screenshot",
                   "caption": "NavigationBar"
                 }
               ],
@@ -6375,13 +6508,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": "assets/en/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationPanel.png",
               "expectedImage": "assets/widgets/navigation/NavigationPanel.png",
               "previewFactory": "navigation_panel",
               "images": [
                 {
-                  "src": "assets/en/windows-nav-preview.png",
-                  "alt": "NavigationPanel widget preview",
+                  "src": "assets/widgets/navigation/NavigationPanel.png",
+                  "alt": "NavigationPanel widget screenshot",
                   "caption": "NavigationPanel"
                 }
               ],
@@ -6406,9 +6539,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationAvatarWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationAvatarWidget.png",
               "previewFactory": "navigation_avatar_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationAvatarWidget.png",
+                  "alt": "NavigationAvatarWidget widget screenshot",
+                  "caption": "NavigationAvatarWidget"
+                }
+              ],
               "summary": "A sidebar navigation avatar widget (inherits `NavigationWidget`), often placed at the bottom of the navigation bar to show the current user's avatar and name, and to open the account menu or profile page on click.",
               "api": {
                 "importPath": "from fluentkit import NavigationAvatarWidget, NavigationItemPosition",
@@ -6429,9 +6569,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationTreeWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationTreeWidget.png",
               "previewFactory": "navigation_tree_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationTreeWidget.png",
+                  "alt": "NavigationTreeWidget widget screenshot",
+                  "caption": "NavigationTreeWidget"
+                }
+              ],
               "summary": "A sidebar navigation tree node supporting multi-level collapse/expand (inherits `NavigationTreeWidgetBase`); can nest child nodes and remember expand state.",
               "api": {
                 "importPath": "from fluentkit import NavigationTreeWidget, FluentIcon",
@@ -6452,9 +6599,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationWidget.png",
               "previewFactory": "navigation_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationWidget.png",
+                  "alt": "NavigationWidget widget screenshot",
+                  "caption": "NavigationWidget"
+                }
+              ],
               "summary": "The abstract base class for all sidebar navigation items (inherits `QWidget`), defining the protocol for compacted state, selected state, text color, and indicator bar color. Inherit from it to build custom navigation items.",
               "api": {
                 "importPath": "from fluentkit import NavigationWidget",
@@ -6475,9 +6629,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationPushButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationPushButton.png",
               "previewFactory": "navigation_push_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationPushButton.png",
+                  "alt": "NavigationPushButton widget screenshot",
+                  "caption": "NavigationPushButton"
+                }
+              ],
               "summary": "The standard sidebar navigation button (inherits `NavigationWidget`), used by `NavigationInterface` / `NavigationPanel` to show an icon and text.",
               "api": {
                 "importPath": "from fluentkit import NavigationPushButton, FluentIcon",
@@ -6497,9 +6658,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationToolButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationToolButton.png",
               "previewFactory": "navigation_tool_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationToolButton.png",
+                  "alt": "NavigationToolButton widget screenshot",
+                  "caption": "NavigationToolButton"
+                }
+              ],
               "summary": "A compact icon tool button for the sidebar navigation bar (inherits `NavigationPushButton`), used for icon-only actions such as top menu buttons and back buttons.",
               "api": {
                 "importPath": "from fluentkit import NavigationToolButton, FluentIcon",
@@ -6519,9 +6687,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationBarPushButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationBarPushButton.png",
               "previewFactory": "navigation_bar_push_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationBarPushButton.png",
+                  "alt": "NavigationBarPushButton widget screenshot",
+                  "caption": "NavigationBarPushButton"
+                }
+              ],
               "summary": "The vertical icon+text navigation button used internally by `NavigationBar` (inherits `NavigationPushButton`); supports specifying a selected-state icon and color independently.",
               "api": {
                 "importPath": "from fluentkit import NavigationBarPushButton, FluentIcon",
@@ -6541,9 +6716,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationSeparator.png",
               "expectedImage": "assets/widgets/navigation/NavigationSeparator.png",
               "previewFactory": "navigation_separator",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationSeparator.png",
+                  "alt": "NavigationSeparator widget screenshot",
+                  "caption": "NavigationSeparator"
+                }
+              ],
               "summary": "A horizontal separator line for the sidebar navigation bar (inherits `NavigationWidget`), used to separate navigation groups.",
               "api": {
                 "importPath": "from fluentkit import NavigationSeparator",
@@ -6563,9 +6745,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationItemHeader.png",
               "expectedImage": "assets/widgets/navigation/NavigationItemHeader.png",
               "previewFactory": "navigation_item_header",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationItemHeader.png",
+                  "alt": "NavigationItemHeader widget screenshot",
+                  "caption": "NavigationItemHeader"
+                }
+              ],
               "summary": "The sidebar navigation group title `NavigationItemHeader`, the bottom user card `NavigationUserCard` (new in v1.10.0), and the navigation display mode enum `NavigationDisplayMode` (`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`).",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6589,9 +6778,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationUserCard.png",
               "expectedImage": "assets/widgets/navigation/NavigationUserCard.png",
               "previewFactory": "navigation_user_card",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationUserCard.png",
+                  "alt": "NavigationUserCard widget screenshot",
+                  "caption": "NavigationUserCard"
+                }
+              ],
               "summary": "The sidebar navigation group title `NavigationItemHeader`, the bottom user card `NavigationUserCard` (new in v1.10.0), and the navigation display mode enum `NavigationDisplayMode` (`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`).",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6615,9 +6811,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationDisplayMode.png",
               "expectedImage": "assets/widgets/navigation/NavigationDisplayMode.png",
               "previewFactory": "navigation_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationDisplayMode.png",
+                  "alt": "NavigationDisplayMode widget screenshot",
+                  "caption": "NavigationDisplayMode"
+                }
+              ],
               "summary": "The sidebar navigation group title `NavigationItemHeader`, the bottom user card `NavigationUserCard` (new in v1.10.0), and the navigation display mode enum `NavigationDisplayMode` (`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`).",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6641,13 +6844,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": "assets/en/widgets/navigation-widgets/FilledNavigationBar.png",
+              "image": "assets/widgets/navigation/FilledNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/FilledNavigationBar.png",
               "previewFactory": "filled_navigation_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/FilledNavigationBar.png",
-                  "alt": "FilledNavigationBar screenshot",
+                  "src": "assets/widgets/navigation/FilledNavigationBar.png",
+                  "alt": "FilledNavigationBar widget screenshot",
                   "caption": "FilledNavigationBar"
                 }
               ],
@@ -6672,13 +6875,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "Sidebar Navigation",
-              "image": "assets/en/widgets/navigation-widgets/FilledMSNavigationBar.png",
+              "image": "assets/widgets/navigation/FilledMSNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/FilledMSNavigationBar.png",
               "previewFactory": "filled_msnavigation_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/FilledMSNavigationBar.png",
-                  "alt": "FilledMSNavigationBar screenshot",
+                  "src": "assets/widgets/navigation/FilledMSNavigationBar.png",
+                  "alt": "FilledMSNavigationBar widget screenshot",
                   "caption": "FilledMSNavigationBar"
                 }
               ],
@@ -6710,13 +6913,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": "assets/en/official-navigation.png",
+              "image": "assets/widgets/navigation/Pivot.png",
               "expectedImage": "assets/widgets/navigation/Pivot.png",
               "previewFactory": "pivot",
               "images": [
                 {
-                  "src": "assets/en/official-navigation.png",
-                  "alt": "Pivot widget preview",
+                  "src": "assets/widgets/navigation/Pivot.png",
+                  "alt": "Pivot widget screenshot",
                   "caption": "Pivot"
                 }
               ],
@@ -6744,13 +6947,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": "assets/en/official-navigation.png",
+              "image": "assets/widgets/navigation/SegmentedWidget.png",
               "expectedImage": "assets/widgets/navigation/SegmentedWidget.png",
               "previewFactory": "segmented_widget",
               "images": [
                 {
-                  "src": "assets/en/official-navigation.png",
-                  "alt": "SegmentedWidget widget preview",
+                  "src": "assets/widgets/navigation/SegmentedWidget.png",
+                  "alt": "SegmentedWidget widget screenshot",
                   "caption": "SegmentedWidget"
                 }
               ],
@@ -6778,14 +6981,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": "assets/en/breadcrumb-preview.png",
+              "image": "assets/widgets/navigation/BreadcrumbBar.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbBar.png",
               "previewFactory": "breadcrumb_bar",
               "images": [
                 {
-                  "src": "assets/en/breadcrumb-preview.png",
-                  "alt": "Live BreadcrumbBar breadcrumb preview",
-                  "caption": "BreadcrumbBar: Workspace > Docs > Widgets > BreadcrumbBar"
+                  "src": "assets/widgets/navigation/BreadcrumbBar.png",
+                  "alt": "BreadcrumbBar widget screenshot",
+                  "caption": "BreadcrumbBar"
                 }
               ],
               "summary": "A hierarchical-path breadcrumb that automatically collapses leading nodes when space is insufficient.",
@@ -6807,9 +7010,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/BreadcrumbWidget.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbWidget.png",
               "previewFactory": "breadcrumb_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/BreadcrumbWidget.png",
+                  "alt": "BreadcrumbWidget widget screenshot",
+                  "caption": "BreadcrumbWidget"
+                }
+              ],
               "summary": "The common base class for breadcrumb buttons and ellipsis buttons (inherits `QWidget`); only exposes the `clicked` signal.",
               "api": {
                 "importPath": "from fluentkit.components.navigation.breadcrumb import BreadcrumbWidget",
@@ -6830,9 +7040,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/BreadcrumbItem.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbItem.png",
               "previewFactory": "breadcrumb_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/BreadcrumbItem.png",
+                  "alt": "BreadcrumbItem widget screenshot",
+                  "caption": "BreadcrumbItem"
+                }
+              ],
               "summary": "A single path node of `BreadcrumbBar` (inherits `BreadcrumbWidget`), managing `routeKey`, text, root status, and selected state.",
               "api": {
                 "importPath": "from fluentkit import BreadcrumbItem",
@@ -6853,9 +7070,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/PivotItem.png",
               "expectedImage": "assets/widgets/navigation/PivotItem.png",
               "previewFactory": "pivot_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/PivotItem.png",
+                  "alt": "PivotItem widget screenshot",
+                  "caption": "PivotItem"
+                }
+              ],
               "summary": "A single item tab button in the `Pivot` navigation bar (inherits `PushButton`), supporting `isSelected` state changes and the `itemClicked` signal.",
               "api": {
                 "importPath": "from fluentkit import PivotItem",
@@ -6876,9 +7100,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedItem.png",
               "previewFactory": "segmented_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedItem.png",
+                  "alt": "SegmentedItem widget screenshot",
+                  "caption": "SegmentedItem"
+                }
+              ],
               "summary": "A pill segmented item of `SegmentedWidget` (inherits `PivotItem`), reusing `setSelected` and the `itemClicked` signal with segmented styling.",
               "api": {
                 "importPath": "from fluentkit import SegmentedItem",
@@ -6899,9 +7130,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToolItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToolItem.png",
               "previewFactory": "segmented_tool_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToolItem.png",
+                  "alt": "SegmentedToolItem widget screenshot",
+                  "caption": "SegmentedToolItem"
+                }
+              ],
               "summary": "The internal button item implementation of `SegmentedToolWidget` and `SegmentedToggleToolWidget`, supporting selected-state changes and icon display.",
               "api": {
                 "importPath": "from fluentkit import SegmentedToolItem, SegmentedToggleToolItem",
@@ -6925,9 +7163,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToggleToolItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToggleToolItem.png",
               "previewFactory": "segmented_toggle_tool_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToggleToolItem.png",
+                  "alt": "SegmentedToggleToolItem widget screenshot",
+                  "caption": "SegmentedToggleToolItem"
+                }
+              ],
               "summary": "The internal button item implementation of `SegmentedToolWidget` and `SegmentedToggleToolWidget`, supporting selected-state changes and icon display.",
               "api": {
                 "importPath": "from fluentkit import SegmentedToolItem, SegmentedToggleToolItem",
@@ -6951,13 +7196,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": "assets/en/widgets/top-navigation/TopNavigationBar.png",
+              "image": "assets/widgets/navigation/TopNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/TopNavigationBar.png",
               "previewFactory": "top_navigation_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/top-navigation/TopNavigationBar.png",
-                  "alt": "TopNavigationBar screenshot",
+                  "src": "assets/widgets/navigation/TopNavigationBar.png",
+                  "alt": "TopNavigationBar widget screenshot",
                   "caption": "TopNavigationBar"
                 }
               ],
@@ -6983,10 +7228,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "Top & Segmented Navigation",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
               "previewFactory": "segmented_toggle_tool_widget",
               "summary": "Toggleable segmented tool widget with icons.",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
+                  "alt": "SegmentedToggleToolWidget widget screenshot",
+                  "caption": "SegmentedToggleToolWidget"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import SegmentedToggleToolWidget"
               }
@@ -7008,13 +7260,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/tabs-scroll-preview.png",
+              "image": "assets/widgets/navigation/TabBar.png",
               "expectedImage": "assets/widgets/navigation/TabBar.png",
               "previewFactory": "tab_bar",
               "images": [
                 {
-                  "src": "assets/en/tabs-scroll-preview.png",
-                  "alt": "TabBar widget preview",
+                  "src": "assets/widgets/navigation/TabBar.png",
+                  "alt": "TabBar widget screenshot",
                   "caption": "TabBar"
                 }
               ],
@@ -7038,13 +7290,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/tabs-scroll-preview.png",
+              "image": "assets/widgets/navigation/TabWidget.png",
               "expectedImage": "assets/widgets/navigation/TabWidget.png",
               "previewFactory": "tab_widget",
               "images": [
                 {
-                  "src": "assets/en/tabs-scroll-preview.png",
-                  "alt": "TabWidget widget preview",
+                  "src": "assets/widgets/navigation/TabWidget.png",
+                  "alt": "TabWidget widget screenshot",
                   "caption": "TabWidget"
                 }
               ],
@@ -7068,13 +7320,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/FlipView.png",
               "expectedImage": "assets/widgets/navigation/FlipView.png",
               "previewFactory": "flip_view",
               "images": [
                 {
-                  "src": "assets/en/flip-pager-preview.png",
-                  "alt": "FlipView widget preview",
+                  "src": "assets/widgets/navigation/FlipView.png",
+                  "alt": "FlipView widget screenshot",
                   "caption": "FlipView"
                 }
               ],
@@ -7108,13 +7360,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/PipsPager.png",
               "expectedImage": "assets/widgets/navigation/PipsPager.png",
               "previewFactory": "pips_pager",
               "images": [
                 {
-                  "src": "assets/en/flip-pager-preview.png",
-                  "alt": "PipsPager widget preview",
+                  "src": "assets/widgets/navigation/PipsPager.png",
+                  "alt": "PipsPager widget screenshot",
                   "caption": "PipsPager"
                 }
               ],
@@ -7148,13 +7400,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/TransitionStackedWidget.png",
               "expectedImage": "assets/widgets/navigation/TransitionStackedWidget.png",
               "previewFactory": "transition_stacked_widget",
               "images": [
                 {
-                  "src": "assets/en/flip-pager-preview.png",
-                  "alt": "TransitionStackedWidget widget preview",
+                  "src": "assets/widgets/navigation/TransitionStackedWidget.png",
+                  "alt": "TransitionStackedWidget widget screenshot",
                   "caption": "TransitionStackedWidget"
                 }
               ],
@@ -7188,9 +7440,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": null,
+              "image": "assets/widgets/navigation/FlipImageDelegate.png",
               "expectedImage": "assets/widgets/navigation/FlipImageDelegate.png",
               "previewFactory": "flip_image_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/FlipImageDelegate.png",
+                  "alt": "FlipImageDelegate widget screenshot",
+                  "caption": "FlipImageDelegate"
+                }
+              ],
               "summary": "The default image drawing delegate for `FlipView` (inherits `QStyledItemDelegate`), responsible for rounded-corner clipping and proportional rendering of carousel images. Use `setBorderRadius` to adjust the corners or subclass it to customize drawing logic.",
               "api": {
                 "importPath": "from fluentkit import FlipImageDelegate",
@@ -7210,9 +7469,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": null,
+              "image": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
               "expectedImage": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
               "previewFactory": "pips_scroll_button_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
+                  "alt": "PipsScrollButtonDisplayMode widget screenshot",
+                  "caption": "PipsScrollButtonDisplayMode"
+                }
+              ],
               "summary": "Enums for scrollbar handle display modes (`ALWAYS` / `ON_HOVER`) and for the arrow-button display modes of the dot pager `PipsPager` (`ALWAYS` / `ON_HOVER` / `NEVER`).",
               "api": {
                 "importPath": "from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode"
@@ -7234,13 +7500,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/widgets/tabs-scroll/RoundTabBar.png",
+              "image": "assets/widgets/navigation/RoundTabBar.png",
               "expectedImage": "assets/widgets/navigation/RoundTabBar.png",
               "previewFactory": "round_tab_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/RoundTabBar.png",
-                  "alt": "RoundTabBar screenshot",
+                  "src": "assets/widgets/navigation/RoundTabBar.png",
+                  "alt": "RoundTabBar widget screenshot",
                   "caption": "RoundTabBar"
                 }
               ],
@@ -7265,13 +7531,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": "assets/en/widgets/tabs-scroll/RoundTabWidget.png",
+              "image": "assets/widgets/navigation/RoundTabWidget.png",
               "expectedImage": "assets/widgets/navigation/RoundTabWidget.png",
               "previewFactory": "round_tab_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/RoundTabWidget.png",
-                  "alt": "RoundTabWidget screenshot",
+                  "src": "assets/widgets/navigation/RoundTabWidget.png",
+                  "alt": "RoundTabWidget widget screenshot",
                   "caption": "RoundTabWidget"
                 }
               ],
@@ -7296,10 +7562,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": null,
+              "image": "assets/widgets/navigation/HorizontalPipsPager.png",
               "expectedImage": "assets/widgets/navigation/HorizontalPipsPager.png",
               "previewFactory": "horizontal_pips_pager",
               "summary": "Horizontal pips pager indicator.",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/HorizontalPipsPager.png",
+                  "alt": "HorizontalPipsPager widget screenshot",
+                  "caption": "HorizontalPipsPager"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import HorizontalPipsPager"
               }
@@ -7314,10 +7587,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": null,
+              "image": "assets/widgets/navigation/HorizontalFlipView.png",
               "expectedImage": "assets/widgets/navigation/HorizontalFlipView.png",
               "previewFactory": "horizontal_flip_view",
               "summary": "Horizontal flip view carousel.",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/HorizontalFlipView.png",
+                  "alt": "HorizontalFlipView widget screenshot",
+                  "caption": "HorizontalFlipView"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import HorizontalFlipView"
               }
@@ -7332,10 +7612,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "Tabs & Paging",
-              "image": null,
+              "image": "assets/widgets/navigation/VerticalFlipView.png",
               "expectedImage": "assets/widgets/navigation/VerticalFlipView.png",
               "previewFactory": "vertical_flip_view",
               "summary": "Vertical flip view carousel.",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/VerticalFlipView.png",
+                  "alt": "VerticalFlipView widget screenshot",
+                  "caption": "VerticalFlipView"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import VerticalFlipView"
               }
@@ -7357,13 +7644,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "Lite Filters",
-              "image": "assets/en/widgets/navigation-widgets/ExclusiveLiteFilter.png",
+              "image": "assets/widgets/navigation/ExclusiveLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/ExclusiveLiteFilter.png",
               "previewFactory": "exclusive_lite_filter",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/ExclusiveLiteFilter.png",
-                  "alt": "ExclusiveLiteFilter screenshot",
+                  "src": "assets/widgets/navigation/ExclusiveLiteFilter.png",
+                  "alt": "ExclusiveLiteFilter widget screenshot",
                   "caption": "ExclusiveLiteFilter"
                 }
               ],
@@ -7388,13 +7675,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "Lite Filters",
-              "image": "assets/en/widgets/navigation-widgets/MultiSelectionLiteFilter.png",
+              "image": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
               "previewFactory": "multi_selection_lite_filter",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/MultiSelectionLiteFilter.png",
-                  "alt": "MultiSelectionLiteFilter screenshot",
+                  "src": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
+                  "alt": "MultiSelectionLiteFilter widget screenshot",
                   "caption": "MultiSelectionLiteFilter"
                 }
               ],
@@ -7419,13 +7706,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "Lite Filters",
-              "image": "assets/en/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png",
+              "image": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
               "previewFactory": "outlined_exclusive_lite_filter",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png",
-                  "alt": "OutlinedExclusiveLiteFilter screenshot",
+                  "src": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
+                  "alt": "OutlinedExclusiveLiteFilter widget screenshot",
                   "caption": "OutlinedExclusiveLiteFilter"
                 }
               ],
@@ -7450,13 +7737,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Navigation",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "Lite Filters",
-              "image": "assets/en/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png",
+              "image": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
               "previewFactory": "outlined_multi_selection_lite_filter",
               "images": [
                 {
-                  "src": "assets/en/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png",
-                  "alt": "OutlinedMultiSelectionLiteFilter screenshot",
+                  "src": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
+                  "alt": "OutlinedMultiSelectionLiteFilter widget screenshot",
                   "caption": "OutlinedMultiSelectionLiteFilter"
                 }
               ],
@@ -7506,13 +7793,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": "assets/en/round-menu-preview.png",
+              "image": "assets/widgets/menu/RoundMenu.png",
               "expectedImage": "assets/widgets/menu/RoundMenu.png",
               "previewFactory": "round_menu",
               "images": [
                 {
-                  "src": "assets/en/round-menu-preview.png",
-                  "alt": "RoundMenu widget preview",
+                  "src": "assets/widgets/menu/RoundMenu.png",
+                  "alt": "RoundMenu widget screenshot",
                   "caption": "RoundMenu"
                 }
               ],
@@ -7539,13 +7826,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": "assets/en/round-menu-preview.png",
+              "image": "assets/widgets/menu/CheckableMenu.png",
               "expectedImage": "assets/widgets/menu/CheckableMenu.png",
               "previewFactory": "checkable_menu",
               "images": [
                 {
-                  "src": "assets/en/round-menu-preview.png",
-                  "alt": "CheckableMenu widget preview",
+                  "src": "assets/widgets/menu/CheckableMenu.png",
+                  "alt": "CheckableMenu widget screenshot",
                   "caption": "CheckableMenu"
                 }
               ],
@@ -7572,13 +7859,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": "assets/en/round-menu-preview.png",
+              "image": "assets/widgets/menu/SystemTrayMenu.png",
               "expectedImage": "assets/widgets/menu/SystemTrayMenu.png",
               "previewFactory": "system_tray_menu",
               "images": [
                 {
-                  "src": "assets/en/round-menu-preview.png",
-                  "alt": "SystemTrayMenu widget preview",
+                  "src": "assets/widgets/menu/SystemTrayMenu.png",
+                  "alt": "SystemTrayMenu widget screenshot",
                   "caption": "SystemTrayMenu"
                 }
               ],
@@ -7605,9 +7892,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": null,
+              "image": "assets/widgets/menu/CompleterMenu.png",
               "expectedImage": "assets/widgets/menu/CompleterMenu.png",
               "previewFactory": "completer_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/menu/CompleterMenu.png",
+                  "alt": "CompleterMenu widget screenshot",
+                  "caption": "CompleterMenu"
+                }
+              ],
               "summary": "The auto-complete popup menu for `LineEdit` (inherits `RoundMenu`); can bind a `QAbstractItemModel` or a string list and responds to candidate activation.",
               "api": {
                 "importPath": "from fluentkit.components.widgets.line_edit import CompleterMenu",
@@ -7629,9 +7923,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": null,
+              "image": "assets/widgets/menu/TextEditMenu.png",
               "expectedImage": "assets/widgets/menu/TextEditMenu.png",
               "previewFactory": "text_edit_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/menu/TextEditMenu.png",
+                  "alt": "TextEditMenu widget screenshot",
+                  "caption": "TextEditMenu"
+                }
+              ],
               "summary": "The Fluent context menu dedicated to the multi-line `QTextEdit` (inherits `EditMenu`), with built-in undo/cut/copy/paste/select-all actions.",
               "api": {
                 "importPath": "from fluentkit.components.widgets.menu import TextEditMenu",
@@ -7652,13 +7953,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": "assets/en/widgets/menu-bar/MenuBar.png",
+              "image": "assets/widgets/menu/MenuBar.png",
               "expectedImage": "assets/widgets/menu/MenuBar.png",
               "previewFactory": "menu_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/menu-bar/MenuBar.png",
-                  "alt": "MenuBar widget preview",
+                  "src": "assets/widgets/menu/MenuBar.png",
+                  "alt": "MenuBar widget screenshot",
                   "caption": "MenuBar"
                 }
               ],
@@ -7684,13 +7985,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-menu",
               "subcategoryTitle": "Menus",
-              "image": "assets/en/widgets/menu-bar/MenuBar.png",
+              "image": "assets/widgets/menu/MenuBarItem.png",
               "expectedImage": "assets/widgets/menu/MenuBarItem.png",
               "previewFactory": "menu_bar_item",
               "images": [
                 {
-                  "src": "assets/en/widgets/menu-bar/MenuBar.png",
-                  "alt": "MenuBarItem widget preview",
+                  "src": "assets/widgets/menu/MenuBarItem.png",
+                  "alt": "MenuBarItem widget screenshot",
                   "caption": "MenuBarItem"
                 }
               ],
@@ -7723,13 +8024,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/command-bar.png",
+              "image": "assets/widgets/menu/CommandBar.png",
               "expectedImage": "assets/widgets/menu/CommandBar.png",
               "previewFactory": "command_bar",
               "images": [
                 {
-                  "src": "assets/en/command-bar.png",
-                  "alt": "CommandBar widget preview",
+                  "src": "assets/widgets/menu/CommandBar.png",
+                  "alt": "CommandBar widget screenshot",
                   "caption": "CommandBar"
                 }
               ],
@@ -7755,13 +8056,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/command-bar.png",
+              "image": "assets/widgets/menu/CommandBarView.png",
               "expectedImage": "assets/widgets/menu/CommandBarView.png",
               "previewFactory": "command_bar_view",
               "images": [
                 {
-                  "src": "assets/en/command-bar.png",
-                  "alt": "CommandBarView widget preview",
+                  "src": "assets/widgets/menu/CommandBarView.png",
+                  "alt": "CommandBarView widget screenshot",
                   "caption": "CommandBarView"
                 }
               ],
@@ -7787,13 +8088,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/VerticalCommandBar.png",
               "expectedImage": "assets/widgets/menu/VerticalCommandBar.png",
               "previewFactory": "vertical_command_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "VerticalCommandBar widget preview",
+                  "src": "assets/widgets/menu/VerticalCommandBar.png",
+                  "alt": "VerticalCommandBar widget screenshot",
                   "caption": "VerticalCommandBar"
                 }
               ],
@@ -7823,13 +8124,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/ResponsiveCommandBar.png",
               "expectedImage": "assets/widgets/menu/ResponsiveCommandBar.png",
               "previewFactory": "responsive_command_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "ResponsiveCommandBar widget preview",
+                  "src": "assets/widgets/menu/ResponsiveCommandBar.png",
+                  "alt": "ResponsiveCommandBar widget screenshot",
                   "caption": "ResponsiveCommandBar"
                 }
               ],
@@ -7859,13 +8160,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/MovableCommandBar.png",
               "expectedImage": "assets/widgets/menu/MovableCommandBar.png",
               "previewFactory": "movable_command_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "MovableCommandBar widget preview",
+                  "src": "assets/widgets/menu/MovableCommandBar.png",
+                  "alt": "MovableCommandBar widget screenshot",
                   "caption": "MovableCommandBar"
                 }
               ],
@@ -7895,13 +8196,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/VerticalCommandBarView.png",
               "expectedImage": "assets/widgets/menu/VerticalCommandBarView.png",
               "previewFactory": "vertical_command_bar_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "VerticalCommandBarView widget preview",
+                  "src": "assets/widgets/menu/VerticalCommandBarView.png",
+                  "alt": "VerticalCommandBarView widget screenshot",
                   "caption": "VerticalCommandBarView"
                 }
               ],
@@ -7929,13 +8230,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/ResponsiveCommandBarView.png",
               "expectedImage": "assets/widgets/menu/ResponsiveCommandBarView.png",
               "previewFactory": "responsive_command_bar_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "ResponsiveCommandBarView widget preview",
+                  "src": "assets/widgets/menu/ResponsiveCommandBarView.png",
+                  "alt": "ResponsiveCommandBarView widget screenshot",
                   "caption": "ResponsiveCommandBarView"
                 }
               ],
@@ -7963,13 +8264,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/MovableCommandBarView.png",
               "expectedImage": "assets/widgets/menu/MovableCommandBarView.png",
               "previewFactory": "movable_command_bar_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "MovableCommandBarView widget preview",
+                  "src": "assets/widgets/menu/MovableCommandBarView.png",
+                  "alt": "MovableCommandBarView widget screenshot",
                   "caption": "MovableCommandBarView"
                 }
               ],
@@ -7997,13 +8298,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/liber-command/command-palette.png",
+              "image": "assets/widgets/menu/CommandManager.png",
               "expectedImage": "assets/widgets/menu/CommandManager.png",
               "previewFactory": "command_manager",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-command/command-palette.png",
-                  "alt": "CommandManager widget preview",
+                  "src": "assets/widgets/menu/CommandManager.png",
+                  "alt": "CommandManager widget screenshot",
                   "caption": "CommandManager"
                 }
               ],
@@ -8029,13 +8330,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "Command Bars",
-              "image": "assets/en/widgets/liber-command/command-palette.png",
+              "image": "assets/widgets/menu/CommandPalette.png",
               "expectedImage": "assets/widgets/menu/CommandPalette.png",
               "previewFactory": "command_palette",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-command/command-palette.png",
-                  "alt": "CommandPalette widget preview",
+                  "src": "assets/widgets/menu/CommandPalette.png",
+                  "alt": "CommandPalette widget screenshot",
                   "caption": "CommandPalette"
                 }
               ],
@@ -8068,13 +8369,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "Tool Panels",
-              "image": "assets/en/widgets/tool-panel/VerticalToolPanel.png",
+              "image": "assets/widgets/menu/VerticalToolPanel.png",
               "expectedImage": "assets/widgets/menu/VerticalToolPanel.png",
               "previewFactory": "vertical_tool_panel",
               "images": [
                 {
-                  "src": "assets/en/widgets/tool-panel/VerticalToolPanel.png",
-                  "alt": "VerticalToolPanel screenshot",
+                  "src": "assets/widgets/menu/VerticalToolPanel.png",
+                  "alt": "VerticalToolPanel widget screenshot",
                   "caption": "VerticalToolPanel"
                 }
               ],
@@ -8098,13 +8399,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "Tool Panels",
-              "image": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/VerticalToolPanelView.png",
               "expectedImage": "assets/widgets/menu/VerticalToolPanelView.png",
               "previewFactory": "vertical_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "VerticalToolPanelView widget preview",
+                  "src": "assets/widgets/menu/VerticalToolPanelView.png",
+                  "alt": "VerticalToolPanelView widget screenshot",
                   "caption": "VerticalToolPanelView"
                 }
               ],
@@ -8132,13 +8433,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "Tool Panels",
-              "image": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/HorizontalToolPanelView.png",
               "expectedImage": "assets/widgets/menu/HorizontalToolPanelView.png",
               "previewFactory": "horizontal_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "HorizontalToolPanelView widget preview",
+                  "src": "assets/widgets/menu/HorizontalToolPanelView.png",
+                  "alt": "HorizontalToolPanelView widget screenshot",
                   "caption": "HorizontalToolPanelView"
                 }
               ],
@@ -8166,13 +8467,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "Tool Panels",
-              "image": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/ScrollableToolPanelView.png",
               "expectedImage": "assets/widgets/menu/ScrollableToolPanelView.png",
               "previewFactory": "scrollable_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "ScrollableToolPanelView widget preview",
+                  "src": "assets/widgets/menu/ScrollableToolPanelView.png",
+                  "alt": "ScrollableToolPanelView widget screenshot",
                   "caption": "ScrollableToolPanelView"
                 }
               ],
@@ -8200,13 +8501,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Menus & Commands",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "Tool Panels",
-              "image": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/ResponsiveToolPanelView.png",
               "expectedImage": "assets/widgets/menu/ResponsiveToolPanelView.png",
               "previewFactory": "responsive_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "ResponsiveToolPanelView widget preview",
+                  "src": "assets/widgets/menu/ResponsiveToolPanelView.png",
+                  "alt": "ResponsiveToolPanelView widget screenshot",
                   "caption": "ResponsiveToolPanelView"
                 }
               ],
@@ -8259,13 +8560,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/acrylic-nav.png",
+              "image": "assets/widgets/windows/FluentWindow.png",
               "expectedImage": "assets/widgets/windows/FluentWindow.png",
               "previewFactory": "fluent_window",
               "images": [
                 {
-                  "src": "assets/en/acrylic-nav.png",
-                  "alt": "FluentWindow widget preview",
+                  "src": "assets/widgets/windows/FluentWindow.png",
+                  "alt": "FluentWindow widget screenshot",
                   "caption": "FluentWindow"
                 }
               ],
@@ -8292,13 +8593,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/acrylic-nav.png",
+              "image": "assets/widgets/windows/MSFluentWindow.png",
               "expectedImage": "assets/widgets/windows/MSFluentWindow.png",
               "previewFactory": "msfluent_window",
               "images": [
                 {
-                  "src": "assets/en/acrylic-nav.png",
-                  "alt": "MSFluentWindow widget preview",
+                  "src": "assets/widgets/windows/MSFluentWindow.png",
+                  "alt": "MSFluentWindow widget screenshot",
                   "caption": "MSFluentWindow"
                 }
               ],
@@ -8325,13 +8626,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/acrylic-nav.png",
+              "image": "assets/widgets/windows/SplitFluentWindow.png",
               "expectedImage": "assets/widgets/windows/SplitFluentWindow.png",
               "previewFactory": "split_fluent_window",
               "images": [
                 {
-                  "src": "assets/en/acrylic-nav.png",
-                  "alt": "SplitFluentWindow widget preview",
+                  "src": "assets/widgets/windows/SplitFluentWindow.png",
+                  "alt": "SplitFluentWindow widget screenshot",
                   "caption": "SplitFluentWindow"
                 }
               ],
@@ -8358,14 +8659,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/splash-screen-preview.png",
+              "image": "assets/widgets/windows/SplashScreen.png",
               "expectedImage": "assets/widgets/windows/SplashScreen.png",
               "previewFactory": "splash_screen",
               "images": [
                 {
-                  "src": "assets/en/splash-screen-preview.png",
-                  "alt": "Real render preview of the SplashScreen startup page",
-                  "caption": "SplashScreen as the host window's startup transition page"
+                  "src": "assets/widgets/windows/SplashScreen.png",
+                  "alt": "SplashScreen widget screenshot",
+                  "caption": "SplashScreen"
                 }
               ],
               "summary": "A cold-start transition page that fades out when initialization finishes by calling `finish`. For a QML-animated splash screen, see `HybridSplashScreen`.",
@@ -8387,9 +8688,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/FluentWidget.png",
               "expectedImage": "assets/widgets/windows/FluentWidget.png",
               "previewFactory": "fluent_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentWidget.png",
+                  "alt": "FluentWidget widget screenshot",
+                  "caption": "FluentWidget"
+                }
+              ],
               "summary": "A frameless Fluent window base class without a built-in navigation bar (inherits `BackgroundAnimationWidget` and `FramelessWindow`), supporting Mica/Acrylic background materials, rounded-corner preference, and custom title bar colors. Suitable for login pages, wizards, standalone tool windows, or main windows with a custom layout.",
               "api": {
                 "importPath": "from fluentkit import FluentWidget",
@@ -8409,9 +8717,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/FluentTitleBar.png",
               "expectedImage": "assets/widgets/windows/FluentTitleBar.png",
               "previewFactory": "fluent_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentTitleBar.png",
+                  "alt": "FluentTitleBar widget screenshot",
+                  "caption": "FluentTitleBar"
+                }
+              ],
               "summary": "The standard Fluent title bar used by `FluentWindow` by default (inherits `TitleBar`), containing the app icon and title text, with optional return button and embedded `MenuBar` support added in the extended edition.",
               "api": {
                 "importPath": "from fluentkit import FluentTitleBar",
@@ -8431,9 +8746,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/MSFluentTitleBar.png",
               "expectedImage": "assets/widgets/windows/MSFluentTitleBar.png",
               "previewFactory": "msfluent_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/MSFluentTitleBar.png",
+                  "alt": "MSFluentTitleBar widget screenshot",
+                  "caption": "MSFluentTitleBar"
+                }
+              ],
               "summary": "A Microsoft Store-style title bar inheriting `FluentTitleBar`; works with the `MSFluentWindow` layout to adjust icon and title spacing.",
               "api": {
                 "importPath": "from fluentkit import MSFluentTitleBar",
@@ -8453,9 +8775,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/SplitTitleBar.png",
               "expectedImage": "assets/widgets/windows/SplitTitleBar.png",
               "previewFactory": "split_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/SplitTitleBar.png",
+                  "alt": "SplitTitleBar widget screenshot",
+                  "caption": "SplitTitleBar"
+                }
+              ],
               "summary": "A split-style title bar used with `SplitFluentWindow` (inherits `TitleBar`), leaving room for the navigation bar on the left that extends to the top.",
               "api": {
                 "importPath": "from fluentkit import SplitTitleBar",
@@ -8475,13 +8804,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/widgets/windows/FilledFluentWindow.png",
+              "image": "assets/widgets/windows/FilledFluentWindow.png",
               "expectedImage": "assets/widgets/windows/FilledFluentWindow.png",
               "previewFactory": "filled_fluent_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/windows/FilledFluentWindow.png",
-                  "alt": "FilledFluentWindow screenshot",
+                  "src": "assets/widgets/windows/FilledFluentWindow.png",
+                  "alt": "FilledFluentWindow widget screenshot",
                   "caption": "FilledFluentWindow"
                 }
               ],
@@ -8506,13 +8835,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/widgets/windows/FilledMSFluentWindow.png",
+              "image": "assets/widgets/windows/FilledMSFluentWindow.png",
               "expectedImage": "assets/widgets/windows/FilledMSFluentWindow.png",
               "previewFactory": "filled_msfluent_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/windows/FilledMSFluentWindow.png",
-                  "alt": "FilledMSFluentWindow screenshot",
+                  "src": "assets/widgets/windows/FilledMSFluentWindow.png",
+                  "alt": "FilledMSFluentWindow widget screenshot",
                   "caption": "FilledMSFluentWindow"
                 }
               ],
@@ -8537,13 +8866,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/widgets/windows/FilledSplitFluentWindow.png",
+              "image": "assets/widgets/windows/FilledSplitFluentWindow.png",
               "expectedImage": "assets/widgets/windows/FilledSplitFluentWindow.png",
               "previewFactory": "filled_split_fluent_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/windows/FilledSplitFluentWindow.png",
-                  "alt": "FilledSplitFluentWindow screenshot",
+                  "src": "assets/widgets/windows/FilledSplitFluentWindow.png",
+                  "alt": "FilledSplitFluentWindow widget screenshot",
                   "caption": "FilledSplitFluentWindow"
                 }
               ],
@@ -8568,13 +8897,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": "assets/en/widgets/windows/FluentMainWindow.png",
+              "image": "assets/widgets/windows/FluentMainWindow.png",
               "expectedImage": "assets/widgets/windows/FluentMainWindow.png",
               "previewFactory": "fluent_main_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/windows/FluentMainWindow.png",
-                  "alt": "FluentMainWindow screenshot",
+                  "src": "assets/widgets/windows/FluentMainWindow.png",
+                  "alt": "FluentMainWindow widget screenshot",
                   "caption": "FluentMainWindow"
                 }
               ],
@@ -8599,9 +8928,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/FluentWidgetTitleBar.png",
               "expectedImage": "assets/widgets/windows/FluentWidgetTitleBar.png",
               "previewFactory": "fluent_widget_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentWidgetTitleBar.png",
+                  "alt": "FluentWidgetTitleBar widget screenshot",
+                  "caption": "FluentWidgetTitleBar"
+                }
+              ],
               "summary": "The title bar `FluentWidgetTitleBar` paired with the standalone frameless `FluentWidget` window, the title bar icon button `FluentTitleBarButton` (new in v1.11.0), and the background theme color table `FluentBackgroundTheme`.",
               "api": {
                 "importPath": "from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme",
@@ -8625,9 +8961,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent Window Family",
-              "image": null,
+              "image": "assets/widgets/windows/FluentTitleBarButton.png",
               "expectedImage": "assets/widgets/windows/FluentTitleBarButton.png",
               "previewFactory": "fluent_title_bar_button",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentTitleBarButton.png",
+                  "alt": "FluentTitleBarButton widget screenshot",
+                  "caption": "FluentTitleBarButton"
+                }
+              ],
               "summary": "The title bar `FluentWidgetTitleBar` paired with the standalone frameless `FluentWidget` window, the title bar icon button `FluentTitleBarButton` (new in v1.11.0), and the background theme color table `FluentBackgroundTheme`.",
               "api": {
                 "importPath": "from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme",
@@ -8658,13 +9001,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-top-nav",
               "subcategoryTitle": "Top Navigation Window",
-              "image": "assets/en/widgets/top-navigation/TopNavigationFluentWindow.png",
+              "image": "assets/widgets/windows/TopNavigationFluentWindow.png",
               "expectedImage": "assets/widgets/windows/TopNavigationFluentWindow.png",
               "previewFactory": "top_navigation_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/top-navigation/TopNavigationFluentWindow.png",
-                  "alt": "TopNavigationFluentWindow screenshot",
+                  "src": "assets/widgets/windows/TopNavigationFluentWindow.png",
+                  "alt": "TopNavigationFluentWindow widget screenshot",
                   "caption": "TopNavigationFluentWindow"
                 }
               ],
@@ -8695,13 +9038,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-drawer",
               "subcategoryTitle": "Drawer Window",
-              "image": "assets/en/widgets/drawer-window/DrawerWindow.png",
+              "image": "assets/widgets/windows/DrawerWindow.png",
               "expectedImage": "assets/widgets/windows/DrawerWindow.png",
               "previewFactory": "drawer_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/drawer-window/DrawerWindow.png",
-                  "alt": "DrawerWindow widget preview",
+                  "src": "assets/widgets/windows/DrawerWindow.png",
+                  "alt": "DrawerWindow widget screenshot",
                   "caption": "DrawerWindow"
                 }
               ],
@@ -8731,13 +9074,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-drawer",
               "subcategoryTitle": "Drawer Window",
-              "image": "assets/en/widgets/drawer-window/DrawerWindow.png",
+              "image": "assets/widgets/windows/Drawer.png",
               "expectedImage": "assets/widgets/windows/Drawer.png",
               "previewFactory": "drawer",
               "images": [
                 {
-                  "src": "assets/en/widgets/drawer-window/DrawerWindow.png",
-                  "alt": "Drawer widget preview",
+                  "src": "assets/widgets/windows/Drawer.png",
+                  "alt": "Drawer widget screenshot",
                   "caption": "Drawer"
                 }
               ],
@@ -8774,13 +9117,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-hybrid",
               "subcategoryTitle": "Hybrid Window",
-              "image": "assets/en/widgets/hybrid-window/FluentHybridWindow.png",
+              "image": "assets/widgets/windows/FluentHybridWindow.png",
               "expectedImage": "assets/widgets/windows/FluentHybridWindow.png",
               "previewFactory": "fluent_hybrid_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/hybrid-window/FluentHybridWindow.png",
-                  "alt": "FluentHybridWindow screenshot",
+                  "src": "assets/widgets/windows/FluentHybridWindow.png",
+                  "alt": "FluentHybridWindow widget screenshot",
                   "caption": "FluentHybridWindow"
                 }
               ],
@@ -8803,14 +9146,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-hybrid",
               "subcategoryTitle": "Hybrid Window",
-              "image": "assets/en/widgets/hybrid-window/HybridSplashScreen.png",
+              "image": "assets/widgets/windows/HybridSplashScreen.png",
               "expectedImage": "assets/widgets/windows/HybridSplashScreen.png",
               "previewFactory": "hybrid_splash_screen",
               "images": [
                 {
-                  "src": "assets/en/widgets/hybrid-window/HybridSplashScreen.png",
-                  "alt": "HybridSplashScreen (alias QmlSplashScreen) screenshot",
-                  "caption": "HybridSplashScreen (alias QmlSplashScreen)"
+                  "src": "assets/widgets/windows/HybridSplashScreen.png",
+                  "alt": "HybridSplashScreen widget screenshot",
+                  "caption": "HybridSplashScreen"
                 }
               ],
               "summary": "A splash screen implemented in QML with gradient and transition animations, supporting light/dark themes, icon color, title, and description text configuration.",
@@ -8842,13 +9185,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Windows",
               "subcategory": "windows-aux",
               "subcategoryTitle": "Auxiliary Windows",
-              "image": "assets/en/widgets/windows/GuideWindow.png",
+              "image": "assets/widgets/windows/GuideWindow.png",
               "expectedImage": "assets/widgets/windows/GuideWindow.png",
               "previewFactory": "guide_window",
               "images": [
                 {
-                  "src": "assets/en/widgets/windows/GuideWindow.png",
-                  "alt": "GuideWindow screenshot",
+                  "src": "assets/widgets/windows/GuideWindow.png",
+                  "alt": "GuideWindow widget screenshot",
                   "caption": "GuideWindow"
                 }
               ],
@@ -8898,14 +9241,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/official-feedback.png",
+              "image": "assets/widgets/feedback/InfoBar.png",
               "expectedImage": "assets/widgets/feedback/InfoBar.png",
               "previewFactory": "info_bar",
               "images": [
                 {
-                  "src": "assets/en/official-feedback.png",
-                  "alt": "Preview of InfoBar notifications and badges",
-                  "caption": "The top two are InfoBar (Success / Warning); bottom-left is InfoBadge / DotInfoBadge"
+                  "src": "assets/widgets/feedback/InfoBar.png",
+                  "alt": "InfoBar widget screenshot",
+                  "caption": "InfoBar"
                 }
               ],
               "summary": "Provides four convenience class methods `info`, `success`, `warning`, and `error`, supporting auto-dismiss, manual close, and 6 docking positions (`InfoBarPosition`). Use `position=InfoBarPosition.NONE` when embedding in a normal layout.",
@@ -8925,13 +9268,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/official-feedback.png",
+              "image": "assets/widgets/feedback/InfoBadge.png",
               "expectedImage": "assets/widgets/feedback/InfoBadge.png",
               "previewFactory": "info_badge",
               "images": [
                 {
-                  "src": "assets/en/official-feedback.png",
-                  "alt": "InfoBadge widget preview",
+                  "src": "assets/widgets/feedback/InfoBadge.png",
+                  "alt": "InfoBadge widget screenshot",
                   "caption": "InfoBadge"
                 }
               ],
@@ -8956,13 +9299,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/official-feedback.png",
+              "image": "assets/widgets/feedback/DotInfoBadge.png",
               "expectedImage": "assets/widgets/feedback/DotInfoBadge.png",
               "previewFactory": "dot_info_badge",
               "images": [
                 {
-                  "src": "assets/en/official-feedback.png",
-                  "alt": "DotInfoBadge widget preview",
+                  "src": "assets/widgets/feedback/DotInfoBadge.png",
+                  "alt": "DotInfoBadge widget screenshot",
                   "caption": "DotInfoBadge"
                 }
               ],
@@ -8987,13 +9330,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/official-feedback.png",
+              "image": "assets/widgets/feedback/IconInfoBadge.png",
               "expectedImage": "assets/widgets/feedback/IconInfoBadge.png",
               "previewFactory": "icon_info_badge",
               "images": [
                 {
-                  "src": "assets/en/official-feedback.png",
-                  "alt": "IconInfoBadge widget preview",
+                  "src": "assets/widgets/feedback/IconInfoBadge.png",
+                  "alt": "IconInfoBadge widget screenshot",
                   "caption": "IconInfoBadge"
                 }
               ],
@@ -9018,14 +9361,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/StateToolTip.png",
               "expectedImage": "assets/widgets/feedback/StateToolTip.png",
               "previewFactory": "state_tool_tip",
               "images": [
                 {
-                  "src": "assets/en/flyout-menu-preview.png",
-                  "alt": "Live capture preview of StateToolTip",
-                  "caption": "On the right is the StateToolTip showing an exporting status"
+                  "src": "assets/widgets/feedback/StateToolTip.png",
+                  "alt": "StateToolTip widget screenshot",
+                  "caption": "StateToolTip"
                 }
               ],
               "summary": "Floats in a window corner to show the status of a long-running background task; call `setState(True)` when done to switch to a check mark and dismiss automatically.",
@@ -9047,13 +9390,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/Toast.png",
+              "image": "assets/widgets/feedback/Toast.png",
               "expectedImage": "assets/widgets/feedback/Toast.png",
               "previewFactory": "toast",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/Toast.png",
-                  "alt": "Toast screenshot",
+                  "src": "assets/widgets/feedback/Toast.png",
+                  "alt": "Toast widget screenshot",
                   "caption": "Toast"
                 }
               ],
@@ -9078,13 +9421,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/ProgressToast.png",
+              "image": "assets/widgets/feedback/ProgressToast.png",
               "expectedImage": "assets/widgets/feedback/ProgressToast.png",
               "previewFactory": "progress_toast",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/ProgressToast.png",
-                  "alt": "ProgressToast screenshot",
+                  "src": "assets/widgets/feedback/ProgressToast.png",
+                  "alt": "ProgressToast widget screenshot",
                   "caption": "ProgressToast"
                 }
               ],
@@ -9109,13 +9452,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/IndeterminateProgressToast.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressToast.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressToast.png",
               "previewFactory": "indeterminate_progress_toast",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/IndeterminateProgressToast.png",
-                  "alt": "IndeterminateProgressToast screenshot",
+                  "src": "assets/widgets/feedback/IndeterminateProgressToast.png",
+                  "alt": "IndeterminateProgressToast widget screenshot",
                   "caption": "IndeterminateProgressToast"
                 }
               ],
@@ -9140,13 +9483,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/SimpleToastView.png",
+              "image": "assets/widgets/feedback/SimpleToastView.png",
               "expectedImage": "assets/widgets/feedback/SimpleToastView.png",
               "previewFactory": "simple_toast_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/SimpleToastView.png",
-                  "alt": "SimpleToastView screenshot",
+                  "src": "assets/widgets/feedback/SimpleToastView.png",
+                  "alt": "SimpleToastView widget screenshot",
                   "caption": "SimpleToastView"
                 }
               ],
@@ -9171,13 +9514,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/ProgressInfoBar.png",
+              "image": "assets/widgets/feedback/ProgressInfoBar.png",
               "expectedImage": "assets/widgets/feedback/ProgressInfoBar.png",
               "previewFactory": "progress_info_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/ProgressInfoBar.png",
-                  "alt": "ProgressInfoBar screenshot",
+                  "src": "assets/widgets/feedback/ProgressInfoBar.png",
+                  "alt": "ProgressInfoBar widget screenshot",
                   "caption": "ProgressInfoBar"
                 }
               ],
@@ -9202,13 +9545,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": "assets/en/widgets/feedback/RoundProgressInfoBar.png",
+              "image": "assets/widgets/feedback/RoundProgressInfoBar.png",
               "expectedImage": "assets/widgets/feedback/RoundProgressInfoBar.png",
               "previewFactory": "round_progress_info_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/RoundProgressInfoBar.png",
-                  "alt": "RoundProgressInfoBar screenshot",
+                  "src": "assets/widgets/feedback/RoundProgressInfoBar.png",
+                  "alt": "RoundProgressInfoBar widget screenshot",
                   "caption": "RoundProgressInfoBar"
                 }
               ],
@@ -9233,9 +9576,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoLevel.png",
               "expectedImage": "assets/widgets/feedback/InfoLevel.png",
               "previewFactory": "info_level",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoLevel.png",
+                  "alt": "InfoLevel widget screenshot",
+                  "caption": "InfoLevel"
+                }
+              ],
               "summary": "Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple `InfoBadge` widgets around a target widget or stack `InfoBar` notifications).",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9260,9 +9610,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBadgePosition.png",
               "expectedImage": "assets/widgets/feedback/InfoBadgePosition.png",
               "previewFactory": "info_badge_position",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBadgePosition.png",
+                  "alt": "InfoBadgePosition widget screenshot",
+                  "caption": "InfoBadgePosition"
+                }
+              ],
               "summary": "Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple `InfoBadge` widgets around a target widget or stack `InfoBar` notifications).",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9287,9 +9644,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBadgeManager.png",
               "expectedImage": "assets/widgets/feedback/InfoBadgeManager.png",
               "previewFactory": "info_badge_manager",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBadgeManager.png",
+                  "alt": "InfoBadgeManager widget screenshot",
+                  "caption": "InfoBadgeManager"
+                }
+              ],
               "summary": "Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple `InfoBadge` widgets around a target widget or stack `InfoBar` notifications).",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9314,9 +9678,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-info",
               "subcategoryTitle": "Info & Notifications",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBarManager.png",
               "expectedImage": "assets/widgets/feedback/InfoBarManager.png",
               "previewFactory": "info_bar_manager",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBarManager.png",
+                  "alt": "InfoBarManager widget screenshot",
+                  "caption": "InfoBarManager"
+                }
+              ],
               "summary": "Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple `InfoBadge` widgets around a target widget or stack `InfoBar` notifications).",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9348,13 +9719,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/feedback/NoInternetStatusWidget.png",
+              "image": "assets/widgets/feedback/NoInternetStatusWidget.png",
               "expectedImage": "assets/widgets/feedback/NoInternetStatusWidget.png",
               "previewFactory": "no_internet_status_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/NoInternetStatusWidget.png",
-                  "alt": "NoInternetStatusWidget screenshot",
+                  "src": "assets/widgets/feedback/NoInternetStatusWidget.png",
+                  "alt": "NoInternetStatusWidget widget screenshot",
                   "caption": "NoInternetStatusWidget"
                 }
               ],
@@ -9379,13 +9750,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/feedback/ArticleSkeleton.png",
+              "image": "assets/widgets/feedback/ArticleSkeleton.png",
               "expectedImage": "assets/widgets/feedback/ArticleSkeleton.png",
               "previewFactory": "article_skeleton",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/ArticleSkeleton.png",
-                  "alt": "ArticleSkeleton screenshot",
+                  "src": "assets/widgets/feedback/ArticleSkeleton.png",
+                  "alt": "ArticleSkeleton widget screenshot",
                   "caption": "ArticleSkeleton"
                 }
               ],
@@ -9410,13 +9781,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/feedback/CirclePersonaSkeleton.png",
+              "image": "assets/widgets/feedback/CirclePersonaSkeleton.png",
               "expectedImage": "assets/widgets/feedback/CirclePersonaSkeleton.png",
               "previewFactory": "circle_persona_skeleton",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/CirclePersonaSkeleton.png",
-                  "alt": "CirclePersonaSkeleton screenshot",
+                  "src": "assets/widgets/feedback/CirclePersonaSkeleton.png",
+                  "alt": "CirclePersonaSkeleton widget screenshot",
                   "caption": "CirclePersonaSkeleton"
                 }
               ],
@@ -9441,13 +9812,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/feedback/SquarePersonaSkeleton.png",
+              "image": "assets/widgets/feedback/SquarePersonaSkeleton.png",
               "expectedImage": "assets/widgets/feedback/SquarePersonaSkeleton.png",
               "previewFactory": "square_persona_skeleton",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/SquarePersonaSkeleton.png",
-                  "alt": "SquarePersonaSkeleton screenshot",
+                  "src": "assets/widgets/feedback/SquarePersonaSkeleton.png",
+                  "alt": "SquarePersonaSkeleton widget screenshot",
                   "caption": "SquarePersonaSkeleton"
                 }
               ],
@@ -9472,13 +9843,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/StateView.png",
               "expectedImage": "assets/widgets/feedback/StateView.png",
               "previewFactory": "state_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/state-feedback.png",
-                  "alt": "StateView widget preview",
+                  "src": "assets/widgets/feedback/StateView.png",
+                  "alt": "StateView widget screenshot",
                   "caption": "StateView"
                 }
               ],
@@ -9504,13 +9875,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/EmptyState.png",
               "expectedImage": "assets/widgets/feedback/EmptyState.png",
               "previewFactory": "empty_state",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/state-feedback.png",
-                  "alt": "EmptyState widget preview",
+                  "src": "assets/widgets/feedback/EmptyState.png",
+                  "alt": "EmptyState widget screenshot",
                   "caption": "EmptyState"
                 }
               ],
@@ -9536,13 +9907,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-state",
               "subcategoryTitle": "States & Skeletons",
-              "image": "assets/en/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/Skeleton.png",
               "expectedImage": "assets/widgets/feedback/Skeleton.png",
               "previewFactory": "skeleton",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/state-feedback.png",
-                  "alt": "Skeleton widget preview",
+                  "src": "assets/widgets/feedback/Skeleton.png",
+                  "alt": "Skeleton widget screenshot",
                   "caption": "Skeleton"
                 }
               ],
@@ -9575,13 +9946,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-status",
               "subcategoryTitle": "Status Badges",
-              "image": "assets/en/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/StatusBadge.png",
               "expectedImage": "assets/widgets/feedback/StatusBadge.png",
               "previewFactory": "status_badge",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/status-indicators.png",
-                  "alt": "StatusBadge widget preview",
+                  "src": "assets/widgets/feedback/StatusBadge.png",
+                  "alt": "StatusBadge widget screenshot",
                   "caption": "StatusBadge"
                 }
               ],
@@ -9607,13 +9978,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-status",
               "subcategoryTitle": "Status Badges",
-              "image": "assets/en/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/Tag.png",
               "expectedImage": "assets/widgets/feedback/Tag.png",
               "previewFactory": "tag",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/status-indicators.png",
-                  "alt": "Tag widget preview",
+                  "src": "assets/widgets/feedback/Tag.png",
+                  "alt": "Tag widget screenshot",
                   "caption": "Tag"
                 }
               ],
@@ -9639,13 +10010,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-status",
               "subcategoryTitle": "Status Badges",
-              "image": "assets/en/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/StatusBar.png",
               "expectedImage": "assets/widgets/feedback/StatusBar.png",
               "previewFactory": "status_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-feedback/status-indicators.png",
-                  "alt": "StatusBar widget preview",
+                  "src": "assets/widgets/feedback/StatusBar.png",
+                  "alt": "StatusBar widget screenshot",
                   "caption": "StatusBar"
                 }
               ],
@@ -9678,13 +10049,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/feedback/StarWidget.png",
+              "image": "assets/widgets/feedback/StarWidget.png",
               "expectedImage": "assets/widgets/feedback/StarWidget.png",
               "previewFactory": "star_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/StarWidget.png",
-                  "alt": "StarWidget screenshot",
+                  "src": "assets/widgets/feedback/StarWidget.png",
+                  "alt": "StarWidget widget screenshot",
                   "caption": "StarWidget"
                 }
               ],
@@ -9709,13 +10080,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/feedback/SingleScoreWidget.png",
+              "image": "assets/widgets/feedback/SingleScoreWidget.png",
               "expectedImage": "assets/widgets/feedback/SingleScoreWidget.png",
               "previewFactory": "single_score_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/SingleScoreWidget.png",
-                  "alt": "SingleScoreWidget screenshot",
+                  "src": "assets/widgets/feedback/SingleScoreWidget.png",
+                  "alt": "SingleScoreWidget widget screenshot",
                   "caption": "SingleScoreWidget"
                 }
               ],
@@ -9740,13 +10111,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/feedback/MultiScoreWidget.png",
+              "image": "assets/widgets/feedback/MultiScoreWidget.png",
               "expectedImage": "assets/widgets/feedback/MultiScoreWidget.png",
               "previewFactory": "multi_score_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/feedback/MultiScoreWidget.png",
-                  "alt": "MultiScoreWidget screenshot",
+                  "src": "assets/widgets/feedback/MultiScoreWidget.png",
+                  "alt": "MultiScoreWidget widget screenshot",
                   "caption": "MultiScoreWidget"
                 }
               ],
@@ -9771,13 +10142,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/progress-preview.png",
+              "image": "assets/widgets/feedback/ProgressBar.png",
               "expectedImage": "assets/widgets/feedback/ProgressBar.png",
               "previewFactory": "progress_bar",
               "images": [
                 {
-                  "src": "assets/en/progress-preview.png",
-                  "alt": "ProgressBar widget preview",
+                  "src": "assets/widgets/feedback/ProgressBar.png",
+                  "alt": "ProgressBar widget screenshot",
                   "caption": "ProgressBar"
                 }
               ],
@@ -9801,13 +10172,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/progress-preview.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressBar.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressBar.png",
               "previewFactory": "indeterminate_progress_bar",
               "images": [
                 {
-                  "src": "assets/en/progress-preview.png",
-                  "alt": "IndeterminateProgressBar widget preview",
+                  "src": "assets/widgets/feedback/IndeterminateProgressBar.png",
+                  "alt": "IndeterminateProgressBar widget screenshot",
                   "caption": "IndeterminateProgressBar"
                 }
               ],
@@ -9831,13 +10202,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/progress-preview.png",
+              "image": "assets/widgets/feedback/ProgressRing.png",
               "expectedImage": "assets/widgets/feedback/ProgressRing.png",
               "previewFactory": "progress_ring",
               "images": [
                 {
-                  "src": "assets/en/progress-preview.png",
-                  "alt": "ProgressRing widget preview",
+                  "src": "assets/widgets/feedback/ProgressRing.png",
+                  "alt": "ProgressRing widget screenshot",
                   "caption": "ProgressRing"
                 }
               ],
@@ -9861,13 +10232,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/progress-preview.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressRing.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressRing.png",
               "previewFactory": "indeterminate_progress_ring",
               "images": [
                 {
-                  "src": "assets/en/progress-preview.png",
-                  "alt": "IndeterminateProgressRing widget preview",
+                  "src": "assets/widgets/feedback/IndeterminateProgressRing.png",
+                  "alt": "IndeterminateProgressRing widget screenshot",
                   "caption": "IndeterminateProgressRing"
                 }
               ],
@@ -9891,13 +10262,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/FilledProgressBar.png",
+              "image": "assets/widgets/feedback/FilledProgressBar.png",
               "expectedImage": "assets/widgets/feedback/FilledProgressBar.png",
               "previewFactory": "filled_progress_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/FilledProgressBar.png",
-                  "alt": "FilledProgressBar screenshot",
+                  "src": "assets/widgets/feedback/FilledProgressBar.png",
+                  "alt": "FilledProgressBar widget screenshot",
                   "caption": "FilledProgressBar"
                 }
               ],
@@ -9922,13 +10293,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/ProgressPushButton.png",
+              "image": "assets/widgets/feedback/ProgressPushButton.png",
               "expectedImage": "assets/widgets/feedback/ProgressPushButton.png",
               "previewFactory": "progress_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/ProgressPushButton.png",
-                  "alt": "ProgressPushButton screenshot",
+                  "src": "assets/widgets/feedback/ProgressPushButton.png",
+                  "alt": "ProgressPushButton widget screenshot",
                   "caption": "ProgressPushButton"
                 }
               ],
@@ -9953,13 +10324,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/IndeterminateProgressPushButton.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
               "previewFactory": "indeterminate_progress_push_button",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/IndeterminateProgressPushButton.png",
-                  "alt": "IndeterminateProgressPushButton screenshot",
+                  "src": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
+                  "alt": "IndeterminateProgressPushButton widget screenshot",
                   "caption": "IndeterminateProgressPushButton"
                 }
               ],
@@ -9984,13 +10355,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/StepProgressBar.png",
+              "image": "assets/widgets/feedback/StepProgressBar.png",
               "expectedImage": "assets/widgets/feedback/StepProgressBar.png",
               "previewFactory": "step_progress_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/StepProgressBar.png",
-                  "alt": "StepProgressBar screenshot",
+                  "src": "assets/widgets/feedback/StepProgressBar.png",
+                  "alt": "StepProgressBar widget screenshot",
                   "caption": "StepProgressBar"
                 }
               ],
@@ -10015,13 +10386,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/MultiSegmentProgressRing.png",
+              "image": "assets/widgets/feedback/MultiSegmentProgressRing.png",
               "expectedImage": "assets/widgets/feedback/MultiSegmentProgressRing.png",
               "previewFactory": "multi_segment_progress_ring",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/MultiSegmentProgressRing.png",
-                  "alt": "MultiSegmentProgressRing screenshot",
+                  "src": "assets/widgets/feedback/MultiSegmentProgressRing.png",
+                  "alt": "MultiSegmentProgressRing widget screenshot",
                   "caption": "MultiSegmentProgressRing"
                 }
               ],
@@ -10046,13 +10417,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "Progress & Gauges",
-              "image": "assets/en/widgets/progress/RadialGauge.png",
+              "image": "assets/widgets/feedback/RadialGauge.png",
               "expectedImage": "assets/widgets/feedback/RadialGauge.png",
               "previewFactory": "radial_gauge",
               "images": [
                 {
-                  "src": "assets/en/widgets/progress/RadialGauge.png",
-                  "alt": "RadialGauge screenshot",
+                  "src": "assets/widgets/feedback/RadialGauge.png",
+                  "alt": "RadialGauge widget screenshot",
                   "caption": "RadialGauge"
                 }
               ],
@@ -10084,13 +10455,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageBox.png",
               "expectedImage": "assets/widgets/feedback/MessageBox.png",
               "previewFactory": "message_box",
               "images": [
                 {
-                  "src": "assets/en/dialogs-preview.png",
-                  "alt": "MessageBox widget preview",
+                  "src": "assets/widgets/feedback/MessageBox.png",
+                  "alt": "MessageBox widget screenshot",
                   "caption": "MessageBox"
                 }
               ],
@@ -10117,13 +10488,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/dialogs-preview.png",
+              "image": "assets/widgets/feedback/Dialog.png",
               "expectedImage": "assets/widgets/feedback/Dialog.png",
               "previewFactory": "dialog",
               "images": [
                 {
-                  "src": "assets/en/dialogs-preview.png",
-                  "alt": "Dialog widget preview",
+                  "src": "assets/widgets/feedback/Dialog.png",
+                  "alt": "Dialog widget screenshot",
                   "caption": "Dialog"
                 }
               ],
@@ -10150,13 +10521,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageDialog.png",
               "expectedImage": "assets/widgets/feedback/MessageDialog.png",
               "previewFactory": "message_dialog",
               "images": [
                 {
-                  "src": "assets/en/dialogs-preview.png",
-                  "alt": "MessageDialog widget preview",
+                  "src": "assets/widgets/feedback/MessageDialog.png",
+                  "alt": "MessageDialog widget screenshot",
                   "caption": "MessageDialog"
                 }
               ],
@@ -10183,13 +10554,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageBoxBase.png",
               "expectedImage": "assets/widgets/feedback/MessageBoxBase.png",
               "previewFactory": "message_box_base",
               "images": [
                 {
-                  "src": "assets/en/dialogs-preview.png",
-                  "alt": "MessageBoxBase widget preview",
+                  "src": "assets/widgets/feedback/MessageBoxBase.png",
+                  "alt": "MessageBoxBase widget screenshot",
                   "caption": "MessageBoxBase"
                 }
               ],
@@ -10216,13 +10587,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/folder-list-dialog-preview.png",
+              "image": "assets/widgets/feedback/FolderListDialog.png",
               "expectedImage": "assets/widgets/feedback/FolderListDialog.png",
               "previewFactory": "folder_list_dialog",
               "images": [
                 {
-                  "src": "assets/en/folder-list-dialog-preview.png",
-                  "alt": "FolderListDialog widget preview",
+                  "src": "assets/widgets/feedback/FolderListDialog.png",
+                  "alt": "FolderListDialog widget screenshot",
                   "caption": "FolderListDialog"
                 }
               ],
@@ -10247,13 +10618,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/folder-color-dialog-preview.png",
+              "image": "assets/widgets/feedback/ColorDialog.png",
               "expectedImage": "assets/widgets/feedback/ColorDialog.png",
               "previewFactory": "color_dialog",
               "images": [
                 {
-                  "src": "assets/en/folder-color-dialog-preview.png",
-                  "alt": "ColorDialog widget preview",
+                  "src": "assets/widgets/feedback/ColorDialog.png",
+                  "alt": "ColorDialog widget screenshot",
                   "caption": "ColorDialog"
                 }
               ],
@@ -10278,9 +10649,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": null,
+              "image": "assets/widgets/feedback/MaskDialogBase.png",
               "expectedImage": "assets/widgets/feedback/MaskDialogBase.png",
               "previewFactory": "mask_dialog_base",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/MaskDialogBase.png",
+                  "alt": "MaskDialogBase widget screenshot",
+                  "caption": "MaskDialogBase"
+                }
+              ],
               "summary": "The base class for dialogs with a translucent mask and soft shadow (inherits `QDialog`); `MessageBoxBase`, `ColorDialog`, and `FolderListDialog` are all built on it. Supports dragging to move and clicking the mask to close.",
               "api": {
                 "importPath": "from fluentkit import MaskDialogBase",
@@ -10300,13 +10678,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/widgets/dialogs/FlyoutDialog.png",
+              "image": "assets/widgets/feedback/FlyoutDialog.png",
               "expectedImage": "assets/widgets/feedback/FlyoutDialog.png",
               "previewFactory": "flyout_dialog",
               "images": [
                 {
-                  "src": "assets/en/widgets/dialogs/FlyoutDialog.png",
-                  "alt": "FlyoutDialog screenshot",
+                  "src": "assets/widgets/feedback/FlyoutDialog.png",
+                  "alt": "FlyoutDialog widget screenshot",
                   "caption": "FlyoutDialog"
                 }
               ],
@@ -10331,13 +10709,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/widgets/dialogs/TopNavigationDialog.png",
+              "image": "assets/widgets/feedback/TopNavigationDialog.png",
               "expectedImage": "assets/widgets/feedback/TopNavigationDialog.png",
               "previewFactory": "top_navigation_dialog",
               "images": [
                 {
-                  "src": "assets/en/widgets/dialogs/TopNavigationDialog.png",
-                  "alt": "TopNavigationDialog screenshot",
+                  "src": "assets/widgets/feedback/TopNavigationDialog.png",
+                  "alt": "TopNavigationDialog widget screenshot",
                   "caption": "TopNavigationDialog"
                 }
               ],
@@ -10362,13 +10740,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/widgets/dialogs/IndeterminateProgressRingDialog.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
               "previewFactory": "indeterminate_progress_ring_dialog",
               "images": [
                 {
-                  "src": "assets/en/widgets/dialogs/IndeterminateProgressRingDialog.png",
-                  "alt": "IndeterminateProgressRingDialog screenshot",
+                  "src": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
+                  "alt": "IndeterminateProgressRingDialog widget screenshot",
                   "caption": "IndeterminateProgressRingDialog"
                 }
               ],
@@ -10393,13 +10771,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "Dialogs",
-              "image": "assets/en/widgets/dialogs/ShortcutDialog.png",
+              "image": "assets/widgets/feedback/ShortcutDialog.png",
               "expectedImage": "assets/widgets/feedback/ShortcutDialog.png",
               "previewFactory": "shortcut_dialog",
               "images": [
                 {
-                  "src": "assets/en/widgets/dialogs/ShortcutDialog.png",
-                  "alt": "ShortcutDialog screenshot",
+                  "src": "assets/widgets/feedback/ShortcutDialog.png",
+                  "alt": "ShortcutDialog widget screenshot",
                   "caption": "ShortcutDialog"
                 }
               ],
@@ -10431,13 +10809,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": "assets/en/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/ToolTipFilter.png",
               "expectedImage": "assets/widgets/feedback/ToolTipFilter.png",
               "previewFactory": "tool_tip_filter",
               "images": [
                 {
-                  "src": "assets/en/flyout-menu-preview.png",
-                  "alt": "ToolTipFilter widget preview",
+                  "src": "assets/widgets/feedback/ToolTipFilter.png",
+                  "alt": "ToolTipFilter widget screenshot",
                   "caption": "ToolTipFilter"
                 }
               ],
@@ -10465,13 +10843,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": "assets/en/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/TeachingTip.png",
               "expectedImage": "assets/widgets/feedback/TeachingTip.png",
               "previewFactory": "teaching_tip",
               "images": [
                 {
-                  "src": "assets/en/flyout-menu-preview.png",
-                  "alt": "TeachingTip widget preview",
+                  "src": "assets/widgets/feedback/TeachingTip.png",
+                  "alt": "TeachingTip widget screenshot",
                   "caption": "TeachingTip"
                 }
               ],
@@ -10499,13 +10877,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": "assets/en/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/Flyout.png",
               "expectedImage": "assets/widgets/feedback/Flyout.png",
               "previewFactory": "flyout",
               "images": [
                 {
-                  "src": "assets/en/flyout-menu-preview.png",
-                  "alt": "Flyout widget preview",
+                  "src": "assets/widgets/feedback/Flyout.png",
+                  "alt": "Flyout widget screenshot",
                   "caption": "Flyout"
                 }
               ],
@@ -10533,9 +10911,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": null,
+              "image": "assets/widgets/feedback/ToolTip.png",
               "expectedImage": "assets/widgets/feedback/ToolTip.png",
               "previewFactory": "tool_tip",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/ToolTip.png",
+                  "alt": "ToolTip widget screenshot",
+                  "caption": "ToolTip"
+                }
+              ],
               "summary": "The Fluent-style hover tooltip bubble itself (inherits `QFrame`), which can be created standalone and positioned next to a target widget; usually paired with `ToolTipFilter` for delayed show/hide.",
               "api": {
                 "importPath": "from fluentkit import ToolTip, ToolTipPosition",
@@ -10555,9 +10940,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": null,
+              "image": "assets/widgets/feedback/TeachingTipTailPosition.png",
               "expectedImage": "assets/widgets/feedback/TeachingTipTailPosition.png",
               "previewFactory": "teaching_tip_tail_position",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/TeachingTipTailPosition.png",
+                  "alt": "TeachingTipTailPosition widget screenshot",
+                  "caption": "TeachingTipTailPosition"
+                }
+              ],
               "summary": "Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for `RoundMenu` (standard / indicator bar / right-aligned shortcut).",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10584,9 +10976,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": null,
+              "image": "assets/widgets/feedback/FlyoutAnimation.png",
               "expectedImage": "assets/widgets/feedback/FlyoutAnimation.png",
               "previewFactory": "flyout_animation",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/FlyoutAnimation.png",
+                  "alt": "FlyoutAnimation* widget screenshot",
+                  "caption": "FlyoutAnimation*"
+                }
+              ],
               "summary": "Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for `RoundMenu` (standard / indicator bar / right-aligned shortcut).",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10613,9 +11012,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Feedback & Dialogs",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "Flyouts & Tooltips",
-              "image": null,
+              "image": "assets/widgets/feedback/MenuDelegate.png",
               "expectedImage": "assets/widgets/feedback/MenuDelegate.png",
               "previewFactory": "menu_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/MenuDelegate.png",
+                  "alt": "Menu*Delegate widget screenshot",
+                  "caption": "Menu*Delegate"
+                }
+              ],
               "summary": "Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for `RoundMenu` (standard / indicator bar / right-aligned shortcut).",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10667,13 +11073,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Icons",
               "subcategory": "icons-library",
               "subcategoryTitle": "Icon Libraries",
-              "image": "assets/en/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/AntDesignIcon.png",
               "expectedImage": "assets/widgets/icons/AntDesignIcon.png",
               "previewFactory": "ant_design_icon",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-icons/extra-icons.png",
-                  "alt": "AntDesignIcon widget preview",
+                  "src": "assets/widgets/icons/AntDesignIcon.png",
+                  "alt": "AntDesignIcon widget screenshot",
                   "caption": "AntDesignIcon"
                 }
               ],
@@ -10699,13 +11105,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Icons",
               "subcategory": "icons-library",
               "subcategoryTitle": "Icon Libraries",
-              "image": "assets/en/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/DrawIcon.png",
               "expectedImage": "assets/widgets/icons/DrawIcon.png",
               "previewFactory": "draw_icon",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-icons/extra-icons.png",
-                  "alt": "DrawIcon widget preview",
+                  "src": "assets/widgets/icons/DrawIcon.png",
+                  "alt": "DrawIcon widget screenshot",
                   "caption": "DrawIcon"
                 }
               ],
@@ -10731,13 +11137,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Icons",
               "subcategory": "icons-library",
               "subcategoryTitle": "Icon Libraries",
-              "image": "assets/en/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/FluentIcon.png",
               "expectedImage": "assets/widgets/icons/FluentIcon.png",
               "previewFactory": "fluent_icon",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-icons/extra-icons.png",
-                  "alt": "FluentIcon widget preview",
+                  "src": "assets/widgets/icons/FluentIcon.png",
+                  "alt": "FluentIcon widget screenshot",
                   "caption": "FluentIcon"
                 }
               ],
@@ -10770,10 +11176,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Icons",
               "subcategory": "icons-browser",
               "subcategoryTitle": "Icon Browser & Guide",
-              "image": null,
+              "image": "assets/widgets/icons/icon-browser.png",
               "expectedImage": "assets/widgets/icons/icon-browser.png",
               "previewFactory": "icon_library_browser",
-              "summary": "Browse and preview FluentIcon, AntDesignIcon, and DrawIcon icons in the unified desktop Gallery."
+              "summary": "Browse and preview FluentIcon, AntDesignIcon, and DrawIcon icons in the unified desktop Gallery.",
+              "images": [
+                {
+                  "src": "assets/widgets/icons/icon-browser.png",
+                  "alt": "Icon Library Browser widget screenshot",
+                  "caption": "Icon Library Browser"
+                }
+              ]
             },
             {
               "id": "icon-guide",
@@ -10785,10 +11198,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Icons",
               "subcategory": "icons-browser",
               "subcategoryTitle": "Icon Browser & Guide",
-              "image": null,
+              "image": "assets/widgets/icons/icon-guide.png",
               "expectedImage": "assets/widgets/icons/icon-guide.png",
               "previewFactory": "icon_guide",
-              "summary": "Icon naming rules, sizes, and usage in buttons, navigation, and menus."
+              "summary": "Icon naming rules, sizes, and usage in buttons, navigation, and menus.",
+              "images": [
+                {
+                  "src": "assets/widgets/icons/icon-guide.png",
+                  "alt": "Icon Guide widget screenshot",
+                  "caption": "Icon Guide"
+                }
+              ]
             }
           ]
         }
@@ -10825,13 +11245,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": "assets/en/official-labels-icons.png",
+              "image": "assets/widgets/appearance/DisplayLabel.png",
               "expectedImage": "assets/widgets/appearance/DisplayLabel.png",
               "previewFactory": "display_label",
               "images": [
                 {
-                  "src": "assets/en/official-labels-icons.png",
-                  "alt": "DisplayLabel widget preview",
+                  "src": "assets/widgets/appearance/DisplayLabel.png",
+                  "alt": "DisplayLabel widget screenshot",
                   "caption": "DisplayLabel"
                 }
               ],
@@ -10862,13 +11282,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": "assets/en/official-labels-icons.png",
+              "image": "assets/widgets/appearance/TitleLabel.png",
               "expectedImage": "assets/widgets/appearance/TitleLabel.png",
               "previewFactory": "title_label",
               "images": [
                 {
-                  "src": "assets/en/official-labels-icons.png",
-                  "alt": "TitleLabel widget preview",
+                  "src": "assets/widgets/appearance/TitleLabel.png",
+                  "alt": "TitleLabel widget screenshot",
                   "caption": "TitleLabel"
                 }
               ],
@@ -10899,13 +11319,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": "assets/en/official-labels-icons.png",
+              "image": "assets/widgets/appearance/BodyLabel.png",
               "expectedImage": "assets/widgets/appearance/BodyLabel.png",
               "previewFactory": "body_label",
               "images": [
                 {
-                  "src": "assets/en/official-labels-icons.png",
-                  "alt": "BodyLabel widget preview",
+                  "src": "assets/widgets/appearance/BodyLabel.png",
+                  "alt": "BodyLabel widget screenshot",
                   "caption": "BodyLabel"
                 }
               ],
@@ -10936,13 +11356,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": "assets/en/official-labels-icons.png",
+              "image": "assets/widgets/appearance/HyperlinkLabel.png",
               "expectedImage": "assets/widgets/appearance/HyperlinkLabel.png",
               "previewFactory": "hyperlink_label",
               "images": [
                 {
-                  "src": "assets/en/official-labels-icons.png",
-                  "alt": "HyperlinkLabel widget preview",
+                  "src": "assets/widgets/appearance/HyperlinkLabel.png",
+                  "alt": "HyperlinkLabel widget screenshot",
                   "caption": "HyperlinkLabel"
                 }
               ],
@@ -10973,10 +11393,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": null,
+              "image": "assets/widgets/appearance/SubtitleLabel.png",
               "expectedImage": "assets/widgets/appearance/SubtitleLabel.png",
               "previewFactory": "subtitle_label",
               "summary": "Subtitle-style Fluent text label.",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/SubtitleLabel.png",
+                  "alt": "SubtitleLabel widget screenshot",
+                  "caption": "SubtitleLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import SubtitleLabel"
               }
@@ -10991,10 +11418,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": null,
+              "image": "assets/widgets/appearance/StrongBodyLabel.png",
               "expectedImage": "assets/widgets/appearance/StrongBodyLabel.png",
               "previewFactory": "strong_body_label",
               "summary": "Strong body-style Fluent text label.",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/StrongBodyLabel.png",
+                  "alt": "StrongBodyLabel widget screenshot",
+                  "caption": "StrongBodyLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import StrongBodyLabel"
               }
@@ -11009,10 +11443,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-text",
               "subcategoryTitle": "Text Labels",
-              "image": null,
+              "image": "assets/widgets/appearance/CaptionLabel.png",
               "expectedImage": "assets/widgets/appearance/CaptionLabel.png",
               "previewFactory": "caption_label",
               "summary": "Caption-style Fluent text label.",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/CaptionLabel.png",
+                  "alt": "CaptionLabel widget screenshot",
+                  "caption": "CaptionLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import CaptionLabel"
               }
@@ -11034,13 +11475,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "Icons, Avatars & Images",
-              "image": "assets/en/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/IconWidget.png",
               "expectedImage": "assets/widgets/appearance/IconWidget.png",
               "previewFactory": "icon_widget",
               "images": [
                 {
-                  "src": "assets/en/avatar-image-preview.png",
-                  "alt": "IconWidget widget preview",
+                  "src": "assets/widgets/appearance/IconWidget.png",
+                  "alt": "IconWidget widget screenshot",
                   "caption": "IconWidget"
                 }
               ],
@@ -11066,13 +11507,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "Icons, Avatars & Images",
-              "image": "assets/en/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/AvatarWidget.png",
               "expectedImage": "assets/widgets/appearance/AvatarWidget.png",
               "previewFactory": "avatar_widget",
               "images": [
                 {
-                  "src": "assets/en/avatar-image-preview.png",
-                  "alt": "AvatarWidget widget preview",
+                  "src": "assets/widgets/appearance/AvatarWidget.png",
+                  "alt": "AvatarWidget widget screenshot",
                   "caption": "AvatarWidget"
                 }
               ],
@@ -11098,13 +11539,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "Icons, Avatars & Images",
-              "image": "assets/en/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/ImageLabel.png",
               "expectedImage": "assets/widgets/appearance/ImageLabel.png",
               "previewFactory": "image_label",
               "images": [
                 {
-                  "src": "assets/en/avatar-image-preview.png",
-                  "alt": "ImageLabel widget preview",
+                  "src": "assets/widgets/appearance/ImageLabel.png",
+                  "alt": "ImageLabel widget screenshot",
                   "caption": "ImageLabel"
                 }
               ],
@@ -11130,9 +11571,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Appearance & Labels",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "Icons, Avatars & Images",
-              "image": null,
+              "image": "assets/widgets/appearance/PixmapLabel.png",
               "expectedImage": "assets/widgets/appearance/PixmapLabel.png",
               "previewFactory": "pixmap_label",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/PixmapLabel.png",
+                  "alt": "PixmapLabel widget screenshot",
+                  "caption": "PixmapLabel"
+                }
+              ],
               "summary": "A high-DPI bitmap display label (`QLabel` subclass) for crisp `QPixmap` rendering in fixed or adaptive areas.",
               "api": {
                 "importPath": "from fluentkit import PixmapLabel",
@@ -11177,13 +11625,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/multimedia/MediaPlayer.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayer.png",
               "previewFactory": "media_player",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "MediaPlayer widget preview",
+                  "src": "assets/widgets/multimedia/MediaPlayer.png",
+                  "alt": "MediaPlayer widget screenshot",
                   "caption": "MediaPlayer"
                 }
               ],
@@ -11210,13 +11658,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/multimedia/StandardMediaPlayBar.png",
               "expectedImage": "assets/widgets/multimedia/StandardMediaPlayBar.png",
               "previewFactory": "standard_media_play_bar",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "StandardMediaPlayBar widget preview",
+                  "src": "assets/widgets/multimedia/StandardMediaPlayBar.png",
+                  "alt": "StandardMediaPlayBar widget screenshot",
                   "caption": "StandardMediaPlayBar"
                 }
               ],
@@ -11243,13 +11691,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
               "expectedImage": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
               "previewFactory": "simple_media_play_bar",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "SimpleMediaPlayBar widget preview",
+                  "src": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
+                  "alt": "SimpleMediaPlayBar widget screenshot",
                   "caption": "SimpleMediaPlayBar"
                 }
               ],
@@ -11276,13 +11724,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/multimedia/VideoWidget.png",
               "expectedImage": "assets/widgets/multimedia/VideoWidget.png",
               "previewFactory": "video_widget",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "VideoWidget widget preview",
+                  "src": "assets/widgets/multimedia/VideoWidget.png",
+                  "alt": "VideoWidget widget screenshot",
                   "caption": "VideoWidget"
                 }
               ],
@@ -11309,9 +11757,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayerBase.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayerBase.png",
               "previewFactory": "media_player_base",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayerBase.png",
+                  "alt": "MediaPlayerBase widget screenshot",
+                  "caption": "MediaPlayerBase"
+                }
+              ],
               "summary": "An abstract media player base class (inherits `QObject`) unifying playback state, position, playback rate, volume, and video output signals and methods.",
               "api": {
                 "importPath": "from fluentkit.multimedia import MediaPlayerBase",
@@ -11333,9 +11788,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayBarBase.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayBarBase.png",
               "previewFactory": "media_play_bar_base",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayBarBase.png",
+                  "alt": "MediaPlayBarBase widget screenshot",
+                  "caption": "MediaPlayBarBase"
+                }
+              ],
               "summary": "The media playback control bar base class (inherits `QWidget`); both `SimpleMediaPlayBar` and `StandardMediaPlayBar` inherit from it and bind to `MediaPlayerBase`.",
               "api": {
                 "importPath": "from fluentkit.multimedia.media_play_bar import MediaPlayBarBase",
@@ -11356,9 +11818,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayBarButton.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayBarButton.png",
               "previewFactory": "media_play_bar_button",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayBarButton.png",
+                  "alt": "MediaPlayBarButton widget screenshot",
+                  "caption": "MediaPlayBarButton"
+                }
+              ],
               "summary": "The transparent tool button used inside playback bars (inherits `TransparentToolButton`), unifying the look of play/pause/volume icon buttons.",
               "api": {
                 "importPath": "from fluentkit.multimedia import MediaPlayBarButton",
@@ -11379,9 +11848,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": null,
+              "image": "assets/widgets/multimedia/VolumeView.png",
               "expectedImage": "assets/widgets/multimedia/VolumeView.png",
               "previewFactory": "volume_view",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/VolumeView.png",
+                  "alt": "VolumeView widget screenshot",
+                  "caption": "VolumeView"
+                }
+              ],
               "summary": "The volume adjustment popup view (inherits `FlyoutViewBase`), with a built-in mute button and volume slider, used with the playback bar's `Flyout`.",
               "api": {
                 "importPath": "from fluentkit.multimedia.media_play_bar import VolumeView",
@@ -11402,9 +11878,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "Media Players",
-              "image": null,
+              "image": "assets/widgets/multimedia/GraphicsVideoItem.png",
               "expectedImage": "assets/widgets/multimedia/GraphicsVideoItem.png",
               "previewFactory": "graphics_video_item",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/GraphicsVideoItem.png",
+                  "alt": "GraphicsVideoItem widget screenshot",
+                  "caption": "GraphicsVideoItem"
+                }
+              ],
               "summary": "The video graphics item used internally by `VideoWidget` (inherits `QGraphicsVideoItem`); overrides `paint` to work with Fluent rounded corners and render control.",
               "api": {
                 "importPath": "from fluentkit.multimedia.video_widget import GraphicsVideoItem",
@@ -11432,13 +11915,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/AvatarPicker.png",
+              "image": "assets/widgets/multimedia/AvatarPicker.png",
               "expectedImage": "assets/widgets/multimedia/AvatarPicker.png",
               "previewFactory": "avatar_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/AvatarPicker.png",
-                  "alt": "AvatarPicker screenshot",
+                  "src": "assets/widgets/multimedia/AvatarPicker.png",
+                  "alt": "AvatarPicker widget screenshot",
                   "caption": "AvatarPicker"
                 }
               ],
@@ -11463,13 +11946,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/ImageCropper.png",
+              "image": "assets/widgets/multimedia/ImageCropper.png",
               "expectedImage": "assets/widgets/multimedia/ImageCropper.png",
               "previewFactory": "image_cropper",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/ImageCropper.png",
-                  "alt": "ImageCropper screenshot",
+                  "src": "assets/widgets/multimedia/ImageCropper.png",
+                  "alt": "ImageCropper widget screenshot",
                   "caption": "ImageCropper"
                 }
               ],
@@ -11494,13 +11977,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/ImageComparisonSlider.png",
+              "image": "assets/widgets/multimedia/ImageComparisonSlider.png",
               "expectedImage": "assets/widgets/multimedia/ImageComparisonSlider.png",
               "previewFactory": "image_comparison_slider",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/ImageComparisonSlider.png",
-                  "alt": "ImageComparisonSlider screenshot",
+                  "src": "assets/widgets/multimedia/ImageComparisonSlider.png",
+                  "alt": "ImageComparisonSlider widget screenshot",
                   "caption": "ImageComparisonSlider"
                 }
               ],
@@ -11525,13 +12008,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/ImageMagnifierWidget.png",
+              "image": "assets/widgets/multimedia/ImageMagnifierWidget.png",
               "expectedImage": "assets/widgets/multimedia/ImageMagnifierWidget.png",
               "previewFactory": "image_magnifier_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/ImageMagnifierWidget.png",
-                  "alt": "ImageMagnifierWidget screenshot",
+                  "src": "assets/widgets/multimedia/ImageMagnifierWidget.png",
+                  "alt": "ImageMagnifierWidget widget screenshot",
                   "caption": "ImageMagnifierWidget"
                 }
               ],
@@ -11556,13 +12039,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/TextWatermarkWidget.png",
+              "image": "assets/widgets/multimedia/TextWatermarkWidget.png",
               "expectedImage": "assets/widgets/multimedia/TextWatermarkWidget.png",
               "previewFactory": "text_watermark_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/TextWatermarkWidget.png",
-                  "alt": "TextWatermarkWidget screenshot",
+                  "src": "assets/widgets/multimedia/TextWatermarkWidget.png",
+                  "alt": "TextWatermarkWidget widget screenshot",
                   "caption": "TextWatermarkWidget"
                 }
               ],
@@ -11587,13 +12070,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "Image Tools",
-              "image": "assets/en/widgets/material-media/ImageWatermarkWidget.png",
+              "image": "assets/widgets/multimedia/ImageWatermarkWidget.png",
               "expectedImage": "assets/widgets/multimedia/ImageWatermarkWidget.png",
               "previewFactory": "image_watermark_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/ImageWatermarkWidget.png",
-                  "alt": "ImageWatermarkWidget screenshot",
+                  "src": "assets/widgets/multimedia/ImageWatermarkWidget.png",
+                  "alt": "ImageWatermarkWidget widget screenshot",
                   "caption": "ImageWatermarkWidget"
                 }
               ],
@@ -11625,13 +12108,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "Audio & File Drop",
-              "image": "assets/en/widgets/material-media/AudiowaveformWidget.png",
+              "image": "assets/widgets/multimedia/AudiowaveformWidget.png",
               "expectedImage": "assets/widgets/multimedia/AudiowaveformWidget.png",
               "previewFactory": "audiowaveform_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/AudiowaveformWidget.png",
-                  "alt": "AudiowaveformWidget screenshot",
+                  "src": "assets/widgets/multimedia/AudiowaveformWidget.png",
+                  "alt": "AudiowaveformWidget widget screenshot",
                   "caption": "AudiowaveformWidget"
                 }
               ],
@@ -11656,13 +12139,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "Audio & File Drop",
-              "image": "assets/en/widgets/material-media/DropSingleFileWidget.png",
+              "image": "assets/widgets/multimedia/DropSingleFileWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropSingleFileWidget.png",
               "previewFactory": "drop_single_file_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/DropSingleFileWidget.png",
-                  "alt": "DropSingleFileWidget screenshot",
+                  "src": "assets/widgets/multimedia/DropSingleFileWidget.png",
+                  "alt": "DropSingleFileWidget widget screenshot",
                   "caption": "DropSingleFileWidget"
                 }
               ],
@@ -11687,13 +12170,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "Audio & File Drop",
-              "image": "assets/en/widgets/material-media/DropMultiFilesWidget.png",
+              "image": "assets/widgets/multimedia/DropMultiFilesWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropMultiFilesWidget.png",
               "previewFactory": "drop_multi_files_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/DropMultiFilesWidget.png",
-                  "alt": "DropMultiFilesWidget screenshot",
+                  "src": "assets/widgets/multimedia/DropMultiFilesWidget.png",
+                  "alt": "DropMultiFilesWidget widget screenshot",
                   "caption": "DropMultiFilesWidget"
                 }
               ],
@@ -11718,13 +12201,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "Audio & File Drop",
-              "image": "assets/en/widgets/material-media/DropSingleFolderWidget.png",
+              "image": "assets/widgets/multimedia/DropSingleFolderWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropSingleFolderWidget.png",
               "previewFactory": "drop_single_folder_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/DropSingleFolderWidget.png",
-                  "alt": "DropSingleFolderWidget screenshot",
+                  "src": "assets/widgets/multimedia/DropSingleFolderWidget.png",
+                  "alt": "DropSingleFolderWidget widget screenshot",
                   "caption": "DropSingleFolderWidget"
                 }
               ],
@@ -11749,13 +12232,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "Audio & File Drop",
-              "image": "assets/en/widgets/material-media/DropMultiFoldersWidget.png",
+              "image": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
               "previewFactory": "drop_multi_folders_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/material-media/DropMultiFoldersWidget.png",
-                  "alt": "DropMultiFoldersWidget screenshot",
+                  "src": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
+                  "alt": "DropMultiFoldersWidget widget screenshot",
                   "caption": "DropMultiFoldersWidget"
                 }
               ],
@@ -11787,13 +12270,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "Carousels & Timelines",
-              "image": "assets/en/widgets/tabs-scroll/HorizontalCarousel.png",
+              "image": "assets/widgets/multimedia/HorizontalCarousel.png",
               "expectedImage": "assets/widgets/multimedia/HorizontalCarousel.png",
               "previewFactory": "horizontal_carousel",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/HorizontalCarousel.png",
-                  "alt": "HorizontalCarousel screenshot",
+                  "src": "assets/widgets/multimedia/HorizontalCarousel.png",
+                  "alt": "HorizontalCarousel widget screenshot",
                   "caption": "HorizontalCarousel"
                 }
               ],
@@ -11818,13 +12301,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "Carousels & Timelines",
-              "image": "assets/en/widgets/tabs-scroll/VerticalCarousel.png",
+              "image": "assets/widgets/multimedia/VerticalCarousel.png",
               "expectedImage": "assets/widgets/multimedia/VerticalCarousel.png",
               "previewFactory": "vertical_carousel",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/VerticalCarousel.png",
-                  "alt": "VerticalCarousel screenshot",
+                  "src": "assets/widgets/multimedia/VerticalCarousel.png",
+                  "alt": "VerticalCarousel widget screenshot",
                   "caption": "VerticalCarousel"
                 }
               ],
@@ -11849,13 +12332,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "Carousels & Timelines",
-              "image": "assets/en/widgets/tabs-scroll/SqueezeCarousel.png",
+              "image": "assets/widgets/multimedia/SqueezeCarousel.png",
               "expectedImage": "assets/widgets/multimedia/SqueezeCarousel.png",
               "previewFactory": "squeeze_carousel",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/SqueezeCarousel.png",
-                  "alt": "SqueezeCarousel screenshot",
+                  "src": "assets/widgets/multimedia/SqueezeCarousel.png",
+                  "alt": "SqueezeCarousel widget screenshot",
                   "caption": "SqueezeCarousel"
                 }
               ],
@@ -11880,13 +12363,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "Carousels & Timelines",
-              "image": "assets/en/widgets/tabs-scroll/TimeLineWidget.png",
+              "image": "assets/widgets/multimedia/TimeLineWidget.png",
               "expectedImage": "assets/widgets/multimedia/TimeLineWidget.png",
               "previewFactory": "time_line_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/TimeLineWidget.png",
-                  "alt": "TimeLineWidget screenshot",
+                  "src": "assets/widgets/multimedia/TimeLineWidget.png",
+                  "alt": "TimeLineWidget widget screenshot",
                   "caption": "TimeLineWidget"
                 }
               ],
@@ -11911,13 +12394,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "Carousels & Timelines",
-              "image": "assets/en/widgets/tabs-scroll/TimeLineCard.png",
+              "image": "assets/widgets/multimedia/TimeLineCard.png",
               "expectedImage": "assets/widgets/multimedia/TimeLineCard.png",
               "previewFactory": "time_line_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/TimeLineCard.png",
-                  "alt": "TimeLineCard screenshot",
+                  "src": "assets/widgets/multimedia/TimeLineCard.png",
+                  "alt": "TimeLineCard widget screenshot",
                   "caption": "TimeLineCard"
                 }
               ],
@@ -11949,13 +12432,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Multimedia",
               "subcategory": "multimedia-other",
               "subcategoryTitle": "Other",
-              "image": "assets/en/widgets/tabs-scroll/ToolBox.png",
+              "image": "assets/widgets/multimedia/ToolBox.png",
               "expectedImage": "assets/widgets/multimedia/ToolBox.png",
               "previewFactory": "tool_box",
               "images": [
                 {
-                  "src": "assets/en/widgets/tabs-scroll/ToolBox.png",
-                  "alt": "ToolBox screenshot",
+                  "src": "assets/widgets/multimedia/ToolBox.png",
+                  "alt": "ToolBox widget screenshot",
                   "caption": "ToolBox"
                 }
               ],
@@ -12005,13 +12488,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-window",
               "subcategoryTitle": "Window Materials",
-              "image": "assets/en/widgets/common-utils/WindowMaterialAPIs.png",
+              "image": "assets/widgets/material/WindowMaterialAPIs.png",
               "expectedImage": "assets/widgets/material/WindowMaterialAPIs.png",
               "previewFactory": "fluent_window_material_and_surface_resolver_api",
               "images": [
                 {
-                  "src": "assets/en/widgets/common-utils/WindowMaterialAPIs.png",
-                  "alt": "Fluent Window Material and Surface Resolver API screenshot",
+                  "src": "assets/widgets/material/WindowMaterialAPIs.png",
+                  "alt": "Fluent Window Material and Surface Resolver API widget screenshot",
                   "caption": "Fluent Window Material and Surface Resolver API"
                 }
               ],
@@ -12076,10 +12559,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-window",
               "subcategoryTitle": "Window Materials",
-              "image": null,
+              "image": "assets/widgets/material/WindowMaterialController.png",
               "expectedImage": "assets/widgets/material/WindowMaterialController.png",
               "previewFactory": "window_material_controller",
               "summary": "Window material controller for Solid, Mica, Mica Alt, and Acrylic materials.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/WindowMaterialController.png",
+                  "alt": "WindowMaterialController widget screenshot",
+                  "caption": "WindowMaterialController"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import WindowMaterialController"
               }
@@ -12094,10 +12584,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-window",
               "subcategoryTitle": "Window Materials",
-              "image": null,
+              "image": "assets/widgets/material/material_surface.png",
               "expectedImage": "assets/widgets/material/material_surface.png",
               "previewFactory": "material_surface",
               "summary": "Material surface resolver that detects the material surface type of a widget window.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/material_surface.png",
+                  "alt": "material_surface widget screenshot",
+                  "caption": "material_surface"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import material_surface"
               }
@@ -12112,10 +12609,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-window",
               "subcategoryTitle": "Window Materials",
-              "image": null,
+              "image": "assets/widgets/material/WindowMaterial.png",
               "expectedImage": "assets/widgets/material/WindowMaterial.png",
               "previewFactory": "window_material",
               "summary": "Window material enum covering Solid, Mica, Mica Alt, Acrylic, and high-contrast modes.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/WindowMaterial.png",
+                  "alt": "WindowMaterial widget screenshot",
+                  "caption": "WindowMaterial"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import WindowMaterial"
               }
@@ -12130,10 +12634,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-window",
               "subcategoryTitle": "Window Materials",
-              "image": null,
+              "image": "assets/widgets/material/window-material-acceptance.png",
               "expectedImage": "assets/widgets/material/window-material-acceptance.png",
               "previewFactory": "window_material_acceptance_page",
-              "summary": "Acceptance demo page for window materials and transparent backgrounds."
+              "summary": "Acceptance demo page for window materials and transparent backgrounds.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/window-material-acceptance.png",
+                  "alt": "Window Material Acceptance Page widget screenshot",
+                  "caption": "Window Material Acceptance Page"
+                }
+              ]
             }
           ]
         },
@@ -12152,9 +12663,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
               "previewFactory": "acrylic_combo_box_setting_card",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
+                  "alt": "AcrylicComboBoxSettingCard widget screenshot",
+                  "caption": "AcrylicComboBoxSettingCard"
+                }
+              ],
               "summary": "A settings card using `AcrylicComboBox` to show an acrylic drop-down menu (inherits `SettingCard`); binds directly to `OptionsConfigItem` for config read/write.",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicComboBoxSettingCard",
@@ -12175,13 +12693,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicMenu.png",
               "previewFactory": "acrylic_menu",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "AcrylicMenu widget preview",
+                  "src": "assets/widgets/material/AcrylicMenu.png",
+                  "alt": "AcrylicMenu widget screenshot",
                   "caption": "AcrylicMenu"
                 }
               ],
@@ -12213,13 +12731,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicLineEdit.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEdit.png",
               "previewFactory": "acrylic_line_edit",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "AcrylicLineEdit widget preview",
+                  "src": "assets/widgets/material/AcrylicLineEdit.png",
+                  "alt": "AcrylicLineEdit widget screenshot",
                   "caption": "AcrylicLineEdit"
                 }
               ],
@@ -12251,13 +12769,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicComboBox.png",
               "expectedImage": "assets/widgets/material/AcrylicComboBox.png",
               "previewFactory": "acrylic_combo_box",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "AcrylicComboBox widget preview",
+                  "src": "assets/widgets/material/AcrylicComboBox.png",
+                  "alt": "AcrylicComboBox widget screenshot",
                   "caption": "AcrylicComboBox"
                 }
               ],
@@ -12289,13 +12807,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": "assets/en/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicLabel.png",
               "expectedImage": "assets/widgets/material/AcrylicLabel.png",
               "previewFactory": "acrylic_label",
               "images": [
                 {
-                  "src": "assets/en/material-media-preview.png",
-                  "alt": "AcrylicLabel widget preview",
+                  "src": "assets/widgets/material/AcrylicLabel.png",
+                  "alt": "AcrylicLabel widget screenshot",
                   "caption": "AcrylicLabel"
                 }
               ],
@@ -12327,9 +12845,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicBrush.png",
               "expectedImage": "assets/widgets/material/AcrylicBrush.png",
               "previewFactory": "acrylic_brush",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicBrush.png",
+                  "alt": "AcrylicBrush widget screenshot",
+                  "caption": "AcrylicBrush"
+                }
+              ],
               "summary": "The core acrylic effect brush (supports DPR clipping, async blur, and bounded caching); can grab the background in any `QWidget.paintEvent` and paint a translucent frosted-glass texture with noise overlay.",
               "api": {
                 "importPath": "from fluentkit.components.widgets.acrylic_label import AcrylicBrush",
@@ -12354,9 +12879,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicWidget.png",
               "expectedImage": "assets/widgets/material/AcrylicWidget.png",
               "previewFactory": "acrylic_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicWidget.png",
+                  "alt": "AcrylicWidget widget screenshot",
+                  "caption": "AcrylicWidget"
+                }
+              ],
               "summary": "An acrylic mixin base class with a built-in `self.acrylicBrush = AcrylicBrush(self, 30)` that automatically adapts to light/dark themes and popup material policy in `paintEvent`. Override `acrylicClipPath` to customize the rounded clipping region.",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicWidget",
@@ -12377,9 +12909,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCheckableMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCheckableMenu.png",
               "previewFactory": "acrylic_checkable_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCheckableMenu.png",
+                  "alt": "AcrylicCheckableMenu widget screenshot",
+                  "caption": "AcrylicCheckableMenu"
+                }
+              ],
               "summary": "An acrylic checkable menu (multiple-inherits `AcrylicMenuBase` and `CheckableMenu`), supporting check or radio indicators.",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicCheckableMenu",
@@ -12400,9 +12939,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicSystemTrayMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicSystemTrayMenu.png",
               "previewFactory": "acrylic_system_tray_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicSystemTrayMenu.png",
+                  "alt": "AcrylicSystemTrayMenu widget screenshot",
+                  "caption": "AcrylicSystemTrayMenu"
+                }
+              ],
               "summary": "An acrylic rounded menu for system trays (inherits `AcrylicMenu`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicSystemTrayMenu",
@@ -12423,9 +12969,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
               "previewFactory": "acrylic_checkable_system_tray_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
+                  "alt": "AcrylicCheckableSystemTrayMenu widget screenshot",
+                  "caption": "AcrylicCheckableSystemTrayMenu"
+                }
+              ],
               "summary": "A system tray acrylic menu supporting a selected-state indicator (inherits `AcrylicCheckableMenu`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicCheckableSystemTrayMenu",
@@ -12446,9 +12999,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCompleterMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCompleterMenu.png",
               "previewFactory": "acrylic_completer_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCompleterMenu.png",
+                  "alt": "AcrylicCompleterMenu widget screenshot",
+                  "caption": "AcrylicCompleterMenu"
+                }
+              ],
               "summary": "The acrylic auto-complete menu for `AcrylicLineEdit` (multiple-inherits `AcrylicMenuBase` and `CompleterMenu`).",
               "api": {
                 "importPath": "from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu",
@@ -12469,9 +13029,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicLineEditMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEditMenu.png",
               "previewFactory": "acrylic_line_edit_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicLineEditMenu.png",
+                  "alt": "AcrylicLineEditMenu widget screenshot",
+                  "caption": "AcrylicLineEditMenu"
+                }
+              ],
               "summary": "The acrylic context menu for single-line input boxes (multiple-inherits `AcrylicMenuBase` and `LineEditMenu`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicLineEditMenu",
@@ -12492,9 +13059,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicFlyoutView.png",
               "expectedImage": "assets/widgets/material/AcrylicFlyoutView.png",
               "previewFactory": "acrylic_flyout_view",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicFlyoutView.png",
+                  "alt": "AcrylicFlyoutView widget screenshot",
+                  "caption": "AcrylicFlyoutView"
+                }
+              ],
               "summary": "The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in `fluentkit.components.material`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12520,9 +13094,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicFlyoutViewBase.png",
               "expectedImage": "assets/widgets/material/AcrylicFlyoutViewBase.png",
               "previewFactory": "acrylic_flyout_view_base",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicFlyoutViewBase.png",
+                  "alt": "AcrylicFlyoutViewBase widget screenshot",
+                  "caption": "AcrylicFlyoutViewBase"
+                }
+              ],
               "summary": "The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in `fluentkit.components.material`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12548,9 +13129,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicLineEditBase.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEditBase.png",
               "previewFactory": "acrylic_line_edit_base",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicLineEditBase.png",
+                  "alt": "AcrylicLineEditBase widget screenshot",
+                  "caption": "AcrylicLineEditBase"
+                }
+              ],
               "summary": "The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in `fluentkit.components.material`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12576,9 +13164,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-adapted",
               "subcategoryTitle": "Material-Adapted Controls",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicToolTipFilter.png",
               "expectedImage": "assets/widgets/material/AcrylicToolTipFilter.png",
               "previewFactory": "acrylic_tool_tip_filter",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicToolTipFilter.png",
+                  "alt": "AcrylicToolTipFilter widget screenshot",
+                  "caption": "AcrylicToolTipFilter"
+                }
+              ],
               "summary": "The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in `fluentkit.components.material`).",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12611,9 +13206,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/setTheme.png",
               "expectedImage": "assets/widgets/material/setTheme.png",
               "previewFactory": "set_theme",
+              "images": [
+                {
+                  "src": "assets/widgets/material/setTheme.png",
+                  "alt": "setTheme widget screenshot",
+                  "caption": "setTheme"
+                }
+              ],
               "summary": "Globally controls the theme and primary accent color, and works with `SystemThemeListener` to follow dynamic system theme changes; `qconfig` provides JSON config read/write and validators (`BoolValidator`, `OptionsValidator`, `RangeValidator`).",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12631,9 +13233,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/setThemeColor.png",
               "expectedImage": "assets/widgets/material/setThemeColor.png",
               "previewFactory": "set_theme_color",
+              "images": [
+                {
+                  "src": "assets/widgets/material/setThemeColor.png",
+                  "alt": "setThemeColor widget screenshot",
+                  "caption": "setThemeColor"
+                }
+              ],
               "summary": "Globally controls the theme and primary accent color, and works with `SystemThemeListener` to follow dynamic system theme changes; `qconfig` provides JSON config read/write and validators (`BoolValidator`, `OptionsValidator`, `RangeValidator`).",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12642,7 +13251,7 @@ window.DOCS_IA_EN = {
               "codeKind": "snippet"
             },
             {
-              "id": "qconfig",
+              "id": "qconfig-singleton",
               "name": "qconfig",
               "origin": "official",
               "tag": "Official",
@@ -12651,9 +13260,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
-              "expectedImage": "assets/widgets/material/qconfig.png",
+              "image": "assets/widgets/material/qconfig-singleton.png",
+              "expectedImage": "assets/widgets/material/qconfig-singleton.png",
               "previewFactory": "qconfig",
+              "images": [
+                {
+                  "src": "assets/widgets/material/qconfig-singleton.png",
+                  "alt": "qconfig widget screenshot",
+                  "caption": "qconfig"
+                }
+              ],
               "summary": "Globally controls the theme and primary accent color, and works with `SystemThemeListener` to follow dynamic system theme changes; `qconfig` provides JSON config read/write and validators (`BoolValidator`, `OptionsValidator`, `RangeValidator`).",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12671,9 +13287,16 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/FluentTranslator.png",
               "expectedImage": "assets/widgets/material/FluentTranslator.png",
               "previewFactory": "fluent_translator",
+              "images": [
+                {
+                  "src": "assets/widgets/material/FluentTranslator.png",
+                  "alt": "FluentTranslator widget screenshot",
+                  "caption": "FluentTranslator"
+                }
+              ],
               "summary": "Globally controls the theme and primary accent color, and works with `SystemThemeListener` to follow dynamic system theme changes; `qconfig` provides JSON config read/write and validators (`BoolValidator`, `OptionsValidator`, `RangeValidator`).",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12691,13 +13314,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": "assets/en/widgets/common-utils/DesignTokensAndStyleHelpers.png",
+              "image": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
               "expectedImage": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
               "previewFactory": "design_tokens_stylesheets_and_helper_utilities_full_api",
               "images": [
                 {
-                  "src": "assets/en/widgets/common-utils/DesignTokensAndStyleHelpers.png",
-                  "alt": "Design Tokens, Stylesheets, and Helper Utilities Full API screenshot",
+                  "src": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
+                  "alt": "Design Tokens, Stylesheets, and Helper Utilities Full API widget screenshot",
                   "caption": "Design Tokens, Stylesheets, and Helper Utilities Full API"
                 }
               ],
@@ -12762,10 +13385,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/theme-designer.png",
               "expectedImage": "assets/widgets/material/theme-designer.png",
               "previewFactory": "theme_designer",
-              "summary": "Visual theme designer for accent color, light/dark modes, and three density levels."
+              "summary": "Visual theme designer for accent color, light/dark modes, and three density levels.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/theme-designer.png",
+                  "alt": "Theme Designer widget screenshot",
+                  "caption": "Theme Designer"
+                }
+              ]
             },
             {
               "id": "QConfig",
@@ -12777,10 +13407,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/QConfig.png",
               "expectedImage": "assets/widgets/material/QConfig.png",
               "previewFactory": "qconfig",
               "summary": "Global configuration singleton for theme mode, accent color, font, language, and animation switches.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/QConfig.png",
+                  "alt": "QConfig widget screenshot",
+                  "caption": "QConfig"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import QConfig"
               }
@@ -12795,10 +13432,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Materials & Theme",
               "subcategory": "material-theme",
               "subcategoryTitle": "Theme & Styling",
-              "image": null,
+              "image": "assets/widgets/material/theme-style-guide.png",
               "expectedImage": "assets/widgets/material/theme-style-guide.png",
               "previewFactory": "theme_styling_guide",
-              "summary": "Guide to theme tokens, stylesheets, and custom styling."
+              "summary": "Guide to theme tokens, stylesheets, and custom styling.",
+              "images": [
+                {
+                  "src": "assets/widgets/material/theme-style-guide.png",
+                  "alt": "Theme & Styling Guide widget screenshot",
+                  "caption": "Theme & Styling Guide"
+                }
+              ]
             }
           ]
         }
@@ -12835,13 +13479,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteSearchSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteSearchSelector.png",
               "previewFactory": "remote_search_selector",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteSearchSelector widget preview",
+                  "src": "assets/widgets/eng-data/RemoteSearchSelector.png",
+                  "alt": "RemoteSearchSelector widget screenshot",
                   "caption": "RemoteSearchSelector"
                 }
               ],
@@ -12878,13 +13522,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteSingleSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteSingleSelector.png",
               "previewFactory": "remote_single_selector",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteSingleSelector widget preview",
+                  "src": "assets/widgets/eng-data/RemoteSingleSelector.png",
+                  "alt": "RemoteSingleSelector widget screenshot",
                   "caption": "RemoteSingleSelector"
                 }
               ],
@@ -12921,13 +13565,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteMultiSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteMultiSelector.png",
               "previewFactory": "remote_multi_selector",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteMultiSelector widget preview",
+                  "src": "assets/widgets/eng-data/RemoteMultiSelector.png",
+                  "alt": "RemoteMultiSelector widget screenshot",
                   "caption": "RemoteMultiSelector"
                 }
               ],
@@ -12971,13 +13615,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a2-wizard",
               "subcategoryTitle": "A2 Async Form Wizard",
-              "image": "assets/en/widgets/data-workspace/AsyncFormWizard.png",
+              "image": "assets/widgets/eng-data/AsyncFormWizard.png",
               "expectedImage": "assets/widgets/eng-data/AsyncFormWizard.png",
               "previewFactory": "async_form_wizard",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/AsyncFormWizard.png",
-                  "alt": "AsyncFormWizard screenshot",
+                  "src": "assets/widgets/eng-data/AsyncFormWizard.png",
+                  "alt": "AsyncFormWizard widget screenshot",
                   "caption": "AsyncFormWizard"
                 }
               ],
@@ -13018,13 +13662,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/eng-data/LazyTreeGridModel.png",
               "expectedImage": "assets/widgets/eng-data/LazyTreeGridModel.png",
               "previewFactory": "lazy_tree_grid_model",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "LazyTreeGridModel widget preview",
+                  "src": "assets/widgets/eng-data/LazyTreeGridModel.png",
+                  "alt": "LazyTreeGridModel widget screenshot",
                   "caption": "LazyTreeGridModel"
                 }
               ],
@@ -13061,13 +13705,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/eng-data/GroupedDataModel.png",
               "expectedImage": "assets/widgets/eng-data/GroupedDataModel.png",
               "previewFactory": "grouped_data_model",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "GroupedDataModel widget preview",
+                  "src": "assets/widgets/eng-data/GroupedDataModel.png",
+                  "alt": "GroupedDataModel widget screenshot",
                   "caption": "GroupedDataModel"
                 }
               ],
@@ -13104,13 +13748,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/en/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/VirtualListView.png",
               "expectedImage": "assets/widgets/eng-data/VirtualListView.png",
               "previewFactory": "virtual_list_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/VirtualListView.png",
-                  "alt": "VirtualListView widget preview",
+                  "src": "assets/widgets/eng-data/VirtualListView.png",
+                  "alt": "VirtualListView widget screenshot",
                   "caption": "VirtualListView"
                 }
               ],
@@ -13144,13 +13788,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/en/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/PagedDataGridModel.png",
               "expectedImage": "assets/widgets/eng-data/PagedDataGridModel.png",
               "previewFactory": "paged_data_grid_model",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/VirtualListView.png",
-                  "alt": "PagedDataGridModel widget preview",
+                  "src": "assets/widgets/eng-data/PagedDataGridModel.png",
+                  "alt": "PagedDataGridModel widget screenshot",
                   "caption": "PagedDataGridModel"
                 }
               ],
@@ -13184,13 +13828,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/en/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/PagedDataSourceController.png",
               "expectedImage": "assets/widgets/eng-data/PagedDataSourceController.png",
               "previewFactory": "paged_data_source_controller",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/VirtualListView.png",
-                  "alt": "PagedDataSourceController widget preview",
+                  "src": "assets/widgets/eng-data/PagedDataSourceController.png",
+                  "alt": "PagedDataSourceController widget screenshot",
                   "caption": "PagedDataSourceController"
                 }
               ],
@@ -13231,14 +13875,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/en/widgets/data-workspace/FilterBuilder.png",
+              "image": "assets/widgets/eng-data/FilterBuilder.png",
               "expectedImage": "assets/widgets/eng-data/FilterBuilder.png",
               "previewFactory": "filter_builder",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/FilterBuilder.png",
-                  "alt": "FilterBuilder and Safe Filter AST screenshot",
-                  "caption": "FilterBuilder and Safe Filter AST"
+                  "src": "assets/widgets/eng-data/FilterBuilder.png",
+                  "alt": "FilterBuilder widget screenshot",
+                  "caption": "FilterBuilder"
                 }
               ],
               "summary": "Visual composite filter builder and serializable safe filter AST, supporting field type validation, nested condition groups, two-way JSON/dict conversion, and local evaluation.",
@@ -13275,13 +13919,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/en/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/PropertyInspector.png",
               "expectedImage": "assets/widgets/eng-data/PropertyInspector.png",
               "previewFactory": "property_inspector",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "PropertyInspector widget preview",
+                  "src": "assets/widgets/eng-data/PropertyInspector.png",
+                  "alt": "PropertyInspector widget screenshot",
                   "caption": "PropertyInspector"
                 }
               ],
@@ -13318,13 +13962,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/en/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/DataFormBinder.png",
               "expectedImage": "assets/widgets/eng-data/DataFormBinder.png",
               "previewFactory": "data_form_binder",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "DataFormBinder widget preview",
+                  "src": "assets/widgets/eng-data/DataFormBinder.png",
+                  "alt": "DataFormBinder widget screenshot",
                   "caption": "DataFormBinder"
                 }
               ],
@@ -13361,13 +14005,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/en/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/DataEditHistory.png",
               "expectedImage": "assets/widgets/eng-data/DataEditHistory.png",
               "previewFactory": "data_edit_history",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "DataEditHistory widget preview",
+                  "src": "assets/widgets/eng-data/DataEditHistory.png",
+                  "alt": "DataEditHistory widget screenshot",
                   "caption": "DataEditHistory"
                 }
               ],
@@ -13411,13 +14055,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 Async Request Governance",
-              "image": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/RequestEpochGuard.png",
               "expectedImage": "assets/widgets/eng-data/RequestEpochGuard.png",
               "previewFactory": "request_epoch_guard",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "RequestEpochGuard widget preview",
+                  "src": "assets/widgets/eng-data/RequestEpochGuard.png",
+                  "alt": "RequestEpochGuard widget screenshot",
                   "caption": "RequestEpochGuard"
                 }
               ],
@@ -13445,13 +14089,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 Async Request Governance",
-              "image": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/RequestToken.png",
               "expectedImage": "assets/widgets/eng-data/RequestToken.png",
               "previewFactory": "request_token",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "RequestToken widget preview",
+                  "src": "assets/widgets/eng-data/RequestToken.png",
+                  "alt": "RequestToken widget screenshot",
                   "caption": "RequestToken"
                 }
               ],
@@ -13479,13 +14123,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 Async Request Governance",
-              "image": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/SubmissionLock.png",
               "expectedImage": "assets/widgets/eng-data/SubmissionLock.png",
               "previewFactory": "submission_lock",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "SubmissionLock widget preview",
+                  "src": "assets/widgets/eng-data/SubmissionLock.png",
+                  "alt": "SubmissionLock widget screenshot",
                   "caption": "SubmissionLock"
                 }
               ],
@@ -13513,13 +14157,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 Async Request Governance",
-              "image": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "expectedImage": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "previewFactory": "async_paged_window_cache",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "AsyncPagedWindowCache widget preview",
+                  "src": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
+                  "alt": "AsyncPagedWindowCache widget screenshot",
                   "caption": "AsyncPagedWindowCache"
                 }
               ],
@@ -13554,14 +14198,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 Business Composition Pages",
-              "image": "assets/en/widgets/data-workspace/AppWorkflows.png",
+              "image": "assets/widgets/eng-data/AppWorkflows.png",
               "expectedImage": "assets/widgets/eng-data/AppWorkflows.png",
               "previewFactory": "end_to_end_business_workflow_examples",
               "images": [
                 {
-                  "src": "assets/en/widgets/data-workspace/AppWorkflows.png",
-                  "alt": "End-to-End Business Workflow Examples (examples.app_workflows) screenshot",
-                  "caption": "End-to-End Business Workflow Examples (examples.app_workflows)"
+                  "src": "assets/widgets/eng-data/AppWorkflows.png",
+                  "alt": "End-to-End Business Workflow Examples widget screenshot",
+                  "caption": "End-to-End Business Workflow Examples"
                 }
               ],
               "summary": "Aggregates **4** independently runnable end-to-end business workflow examples (`examples.app_workflows` has 10 exports: 4 Page/Window pairs, the `Deterministic100kPagedDataSource` mock source, and the `measure_100k_performance` benchmark function): 100k-row filtered paginated batch editing with conflict recovery (`filter_batch_edit_app.py`), drag-and-drop precheck import with failure retry pipeline (`drop_import_pipeline_app.py`), remote search selector comparison (`remote_selector_app.py`), and the async form step wizard (`async_form_wizard_app.py`).",
@@ -13599,13 +14243,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 Business Composition Pages",
-              "image": "assets/en/widgets/liber-data/file-manager-page.png",
+              "image": "assets/widgets/eng-data/file-manager-page.png",
               "expectedImage": "assets/widgets/eng-data/file-manager-page.png",
               "previewFactory": "data_management_page_file_manager_composite",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-data/file-manager-page.png",
-                  "alt": "Data Management Page (File Manager Composite) screenshot",
+                  "src": "assets/widgets/eng-data/file-manager-page.png",
+                  "alt": "Data Management Page (File Manager Composite) widget screenshot",
                   "caption": "Data Management Page (File Manager Composite)"
                 }
               ],
@@ -13631,10 +14275,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 Business Composition Pages",
-              "image": null,
+              "image": "assets/widgets/eng-data/paged-data-workspace.png",
               "expectedImage": "assets/widgets/eng-data/paged-data-workspace.png",
               "previewFactory": "paged_data_workspace",
-              "summary": "Paged data workspace example combining paging models, filtering, selection, and async request governance."
+              "summary": "Paged data workspace example combining paging models, filtering, selection, and async request governance.",
+              "images": [
+                {
+                  "src": "assets/widgets/eng-data/paged-data-workspace.png",
+                  "alt": "Paged Data Workspace widget screenshot",
+                  "caption": "Paged Data Workspace"
+                }
+              ]
             }
           ]
         }
@@ -13671,13 +14322,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 Document Tabs",
-              "image": "assets/en/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/DocumentTabView.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentTabView.png",
               "previewFactory": "document_tab_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "DocumentTabView widget preview",
+                  "src": "assets/widgets/eng-workspace/DocumentTabView.png",
+                  "alt": "DocumentTabView widget screenshot",
                   "caption": "DocumentTabView"
                 }
               ],
@@ -13710,13 +14361,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 Document Tabs",
-              "image": "assets/en/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/DocumentRecord.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentRecord.png",
               "previewFactory": "document_record",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "DocumentRecord widget preview",
+                  "src": "assets/widgets/eng-workspace/DocumentRecord.png",
+                  "alt": "DocumentRecord widget screenshot",
                   "caption": "DocumentRecord"
                 }
               ],
@@ -13749,13 +14400,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 Document Tabs",
-              "image": "assets/en/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/CloseDecision.png",
               "expectedImage": "assets/widgets/eng-workspace/CloseDecision.png",
               "previewFactory": "close_decision",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "CloseDecision widget preview",
+                  "src": "assets/widgets/eng-workspace/CloseDecision.png",
+                  "alt": "CloseDecision widget screenshot",
                   "caption": "CloseDecision"
                 }
               ],
@@ -13795,13 +14446,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "previewFactory": "workspace_manager",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "WorkspaceManager widget preview",
+                  "src": "assets/widgets/eng-workspace/WorkspaceManager.png",
+                  "alt": "WorkspaceManager widget screenshot",
                   "caption": "WorkspaceManager"
                 }
               ],
@@ -13835,13 +14486,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "previewFactory": "workspace_snapshot",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "WorkspaceSnapshot widget preview",
+                  "src": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
+                  "alt": "WorkspaceSnapshot widget screenshot",
                   "caption": "WorkspaceSnapshot"
                 }
               ],
@@ -13875,13 +14526,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/PresetStore.png",
               "expectedImage": "assets/widgets/eng-workspace/PresetStore.png",
               "previewFactory": "preset_store",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "PresetStore widget preview",
+                  "src": "assets/widgets/eng-workspace/PresetStore.png",
+                  "alt": "PresetStore widget screenshot",
                   "caption": "PresetStore"
                 }
               ],
@@ -13915,13 +14566,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/en/widgets/workspace-tools/ResponsiveWorkspace.png",
+              "image": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
               "expectedImage": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
               "previewFactory": "responsive_workspace",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/ResponsiveWorkspace.png",
-                  "alt": "ResponsiveWorkspace widget preview",
+                  "src": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
+                  "alt": "ResponsiveWorkspace widget screenshot",
                   "caption": "ResponsiveWorkspace"
                 }
               ],
@@ -13948,13 +14599,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/en/widgets/workspace-tools/ResponsiveWorkspace.png",
+              "image": "assets/widgets/eng-workspace/CompactPane.png",
               "expectedImage": "assets/widgets/eng-workspace/CompactPane.png",
               "previewFactory": "compact_pane",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/ResponsiveWorkspace.png",
-                  "alt": "CompactPane widget preview",
+                  "src": "assets/widgets/eng-workspace/CompactPane.png",
+                  "alt": "CompactPane widget screenshot",
                   "caption": "CompactPane"
                 }
               ],
@@ -13988,13 +14639,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 Docking & Auto-Hide",
-              "image": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "expectedImage": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "previewFactory": "auto_hide_dock_manager",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "AutoHideDockManager widget preview",
+                  "src": "assets/widgets/eng-workspace/AutoHideDockManager.png",
+                  "alt": "AutoHideDockManager widget screenshot",
                   "caption": "AutoHideDockManager"
                 }
               ],
@@ -14031,13 +14682,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 Docking & Auto-Hide",
-              "image": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/FluentDockHost.png",
               "expectedImage": "assets/widgets/eng-workspace/FluentDockHost.png",
               "previewFactory": "fluent_dock_host",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "FluentDockHost widget preview",
+                  "src": "assets/widgets/eng-workspace/FluentDockHost.png",
+                  "alt": "FluentDockHost widget screenshot",
                   "caption": "FluentDockHost"
                 }
               ],
@@ -14074,13 +14725,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 Docking & Auto-Hide",
-              "image": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "expectedImage": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "previewFactory": "layout_helper_enums",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "Layout Helper Enums widget preview",
+                  "src": "assets/widgets/eng-workspace/layout-helper-enums.png",
+                  "alt": "Layout Helper Enums widget screenshot",
                   "caption": "Layout Helper Enums"
                 }
               ],
@@ -14117,10 +14768,17 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 Docking & Auto-Hide",
-              "image": null,
+              "image": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "expectedImage": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "previewFactory": "multi_document_workspace",
-              "summary": "Multi-document workspace combining document tabs, workspace management, and a dock shell."
+              "summary": "Multi-document workspace combining document tabs, workspace management, and a dock shell.",
+              "images": [
+                {
+                  "src": "assets/widgets/eng-workspace/multi-document-workspace.png",
+                  "alt": "Multi-Document Workspace widget screenshot",
+                  "caption": "Multi-Document Workspace"
+                }
+              ]
             }
           ]
         },
@@ -14139,13 +14797,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 Undo & Redo",
-              "image": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "previewFactory": "undo_redo_manager",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoRedoManager widget preview",
+                  "src": "assets/widgets/eng-workspace/UndoRedoManager.png",
+                  "alt": "UndoRedoManager widget screenshot",
                   "caption": "UndoRedoManager"
                 }
               ],
@@ -14173,13 +14831,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 Undo & Redo",
-              "image": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoCommand.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoCommand.png",
               "previewFactory": "undo_command",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoCommand widget preview",
+                  "src": "assets/widgets/eng-workspace/UndoCommand.png",
+                  "alt": "UndoCommand widget screenshot",
                   "caption": "UndoCommand"
                 }
               ],
@@ -14207,13 +14865,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 Undo & Redo",
-              "image": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoStack.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoStack.png",
               "previewFactory": "undo_stack",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoStack widget preview",
+                  "src": "assets/widgets/eng-workspace/UndoStack.png",
+                  "alt": "UndoStack widget screenshot",
                   "caption": "UndoStack"
                 }
               ],
@@ -14248,13 +14906,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/en/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/TaskCenter.png",
               "expectedImage": "assets/widgets/eng-workspace/TaskCenter.png",
               "previewFactory": "task_center",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "TaskCenter widget preview",
+                  "src": "assets/widgets/eng-workspace/TaskCenter.png",
+                  "alt": "TaskCenter widget screenshot",
                   "caption": "TaskCenter"
                 }
               ],
@@ -14288,13 +14946,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/en/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/LogConsole.png",
               "expectedImage": "assets/widgets/eng-workspace/LogConsole.png",
               "previewFactory": "log_console",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "LogConsole widget preview",
+                  "src": "assets/widgets/eng-workspace/LogConsole.png",
+                  "alt": "LogConsole widget screenshot",
                   "caption": "LogConsole"
                 }
               ],
@@ -14328,13 +14986,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/en/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/NotificationCenter.png",
               "expectedImage": "assets/widgets/eng-workspace/NotificationCenter.png",
               "previewFactory": "notification_center",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "NotificationCenter widget preview",
+                  "src": "assets/widgets/eng-workspace/NotificationCenter.png",
+                  "alt": "NotificationCenter widget screenshot",
                   "caption": "NotificationCenter"
                 }
               ],
@@ -14368,13 +15026,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/en/widgets/workspace-tools/WorkspaceUtils.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "previewFactory": "atomic_file_writing_and_multi_screen_geometry_helpers",
               "images": [
                 {
-                  "src": "assets/en/widgets/workspace-tools/WorkspaceUtils.png",
-                  "alt": "Atomic File Writing and Multi-Screen Geometry Helpers screenshot",
+                  "src": "assets/widgets/eng-workspace/WorkspaceUtils.png",
+                  "alt": "Atomic File Writing and Multi-Screen Geometry Helpers widget screenshot",
                   "caption": "Atomic File Writing and Multi-Screen Geometry Helpers"
                 }
               ],
@@ -14427,13 +15085,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 Canvas",
-              "image": "assets/en/widgets/vispy/VispyWidget2D.png",
+              "image": "assets/widgets/eng-drawing/VispyWidget2D.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyWidget2D.png",
               "previewFactory": "vispy_widget2_d",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyWidget2D.png",
-                  "alt": "VispyWidget2D screenshot",
+                  "src": "assets/widgets/eng-drawing/VispyWidget2D.png",
+                  "alt": "VispyWidget2D widget screenshot",
                   "caption": "VispyWidget2D"
                 }
               ],
@@ -14458,13 +15116,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 Canvas",
-              "image": "assets/en/widgets/vispy/VispyWidget3D.png",
+              "image": "assets/widgets/eng-drawing/VispyWidget3D.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyWidget3D.png",
               "previewFactory": "vispy_widget3_d",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyWidget3D.png",
-                  "alt": "VispyWidget3D screenshot",
+                  "src": "assets/widgets/eng-drawing/VispyWidget3D.png",
+                  "alt": "VispyWidget3D widget screenshot",
                   "caption": "VispyWidget3D"
                 }
               ],
@@ -14489,13 +15147,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 Canvas",
-              "image": "assets/en/widgets/vispy/InteractiveDrawingWidget.png",
+              "image": "assets/widgets/eng-drawing/DrawingView.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingView.png",
               "previewFactory": "drawing_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/InteractiveDrawingWidget.png",
-                  "alt": "DrawingView widget preview",
+                  "src": "assets/widgets/eng-drawing/DrawingView.png",
+                  "alt": "DrawingView widget screenshot",
                   "caption": "DrawingView"
                 }
               ],
@@ -14523,13 +15181,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 Canvas",
-              "image": "assets/en/widgets/vispy/InteractiveDrawingWidget.png",
+              "image": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
               "expectedImage": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
               "previewFactory": "interactive_drawing_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/InteractiveDrawingWidget.png",
-                  "alt": "InteractiveDrawingWidget widget preview",
+                  "src": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
+                  "alt": "InteractiveDrawingWidget widget screenshot",
                   "caption": "InteractiveDrawingWidget"
                 }
               ],
@@ -14564,13 +15222,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c2-workbench",
               "subcategoryTitle": "C2 Workbench",
-              "image": "assets/en/widgets/vispy/DrawingViewWorkbench.png",
+              "image": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "previewFactory": "drawing_view_workbench",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/DrawingViewWorkbench.png",
-                  "alt": "DrawingViewWorkbench screenshot",
+                  "src": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
+                  "alt": "DrawingViewWorkbench widget screenshot",
                   "caption": "DrawingViewWorkbench"
                 }
               ],
@@ -14605,13 +15263,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c2-workbench",
               "subcategoryTitle": "C2 Workbench",
-              "image": "assets/en/widgets/vispy/DrawingViewWorkbenchBlank.png",
+              "image": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "previewFactory": "drawing_view_workbench_blank_canvas",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/DrawingViewWorkbenchBlank.png",
-                  "alt": "DrawingViewWorkbench (Blank Canvas) screenshot",
+                  "src": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
+                  "alt": "DrawingViewWorkbench (Blank Canvas) widget screenshot",
                   "caption": "DrawingViewWorkbench (Blank Canvas)"
                 }
               ],
@@ -14652,13 +15310,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c3-scene",
               "subcategoryTitle": "C3 3D Scenes",
-              "image": "assets/en/widgets/liber-drawing/scene-viewer-page.png",
+              "image": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "expectedImage": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "previewFactory": "3_d_file_viewer_composite_page",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-viewer-page.png",
-                  "alt": "3D File Viewer (Composite Page) screenshot",
+                  "src": "assets/widgets/eng-drawing/scene-viewer-page.png",
+                  "alt": "3D File Viewer (Composite Page) widget screenshot",
                   "caption": "3D File Viewer (Composite Page)"
                 }
               ],
@@ -14692,13 +15350,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-property-panel.png",
+              "image": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
               "expectedImage": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
               "previewFactory": "scene_property_panel",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-property-panel.png",
-                  "alt": "ScenePropertyPanel widget preview",
+                  "src": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
+                  "alt": "ScenePropertyPanel widget screenshot",
                   "caption": "ScenePropertyPanel"
                 }
               ],
@@ -14725,13 +15383,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-property-panel.png",
+              "image": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
               "expectedImage": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
               "previewFactory": "scene_property_binder",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-property-panel.png",
-                  "alt": "ScenePropertyBinder widget preview",
+                  "src": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
+                  "alt": "ScenePropertyBinder widget screenshot",
                   "caption": "ScenePropertyBinder"
                 }
               ],
@@ -14758,13 +15416,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/LayerPanel.png",
               "expectedImage": "assets/widgets/eng-drawing/LayerPanel.png",
               "previewFactory": "layer_panel",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "LayerPanel widget preview",
+                  "src": "assets/widgets/eng-drawing/LayerPanel.png",
+                  "alt": "LayerPanel widget screenshot",
                   "caption": "LayerPanel"
                 }
               ],
@@ -14791,13 +15449,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/AxisIndicator.png",
               "expectedImage": "assets/widgets/eng-drawing/AxisIndicator.png",
               "previewFactory": "axis_indicator",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "AxisIndicator widget preview",
+                  "src": "assets/widgets/eng-drawing/AxisIndicator.png",
+                  "alt": "AxisIndicator widget screenshot",
                   "caption": "AxisIndicator"
                 }
               ],
@@ -14824,13 +15482,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/ViewCube.png",
               "expectedImage": "assets/widgets/eng-drawing/ViewCube.png",
               "previewFactory": "view_cube",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "ViewCube widget preview",
+                  "src": "assets/widgets/eng-drawing/ViewCube.png",
+                  "alt": "ViewCube widget screenshot",
                   "caption": "ViewCube"
                 }
               ],
@@ -14857,13 +15515,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/ScaleBar.png",
               "expectedImage": "assets/widgets/eng-drawing/ScaleBar.png",
               "previewFactory": "scale_bar",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "ScaleBar widget preview",
+                  "src": "assets/widgets/eng-drawing/ScaleBar.png",
+                  "alt": "ScaleBar widget screenshot",
                   "caption": "ScaleBar"
                 }
               ],
@@ -14890,13 +15548,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/MeasureTool.png",
               "expectedImage": "assets/widgets/eng-drawing/MeasureTool.png",
               "previewFactory": "measure_tool",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "MeasureTool widget preview",
+                  "src": "assets/widgets/eng-drawing/MeasureTool.png",
+                  "alt": "MeasureTool widget screenshot",
                   "caption": "MeasureTool"
                 }
               ],
@@ -14930,13 +15588,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/VispyCoreModels.png",
+              "image": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "previewFactory": "vispy_canvas_layer_data_models_and_scene_metadata",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyCoreModels.png",
-                  "alt": "Vispy Canvas, Layer Data Models, and Scene Metadata screenshot",
+                  "src": "assets/widgets/eng-drawing/VispyCoreModels.png",
+                  "alt": "Vispy Canvas, Layer Data Models, and Scene Metadata widget screenshot",
                   "caption": "Vispy Canvas, Layer Data Models, and Scene Metadata"
                 }
               ],
@@ -14984,13 +15642,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/DrawingWorkbenchAPI.png",
+              "image": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "previewFactory": "drawing_view_data_models_color_popover_and_extension_protocols",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/DrawingWorkbenchAPI.png",
-                  "alt": "DrawingView Data Models, Color Popover, and Extension Protocols screenshot",
+                  "src": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
+                  "alt": "DrawingView Data Models, Color Popover, and Extension Protocols widget screenshot",
                   "caption": "DrawingView Data Models, Color Popover, and Extension Protocols"
                 }
               ],
@@ -15087,13 +15745,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "expectedImage": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "previewFactory": "streaming_scene_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "StreamingSceneView widget preview",
+                  "src": "assets/widgets/eng-drawing/StreamingSceneView.png",
+                  "alt": "StreamingSceneView widget screenshot",
                   "caption": "StreamingSceneView"
                 }
               ],
@@ -15147,13 +15805,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/SurfacePicker.png",
               "expectedImage": "assets/widgets/eng-drawing/SurfacePicker.png",
               "previewFactory": "surface_picker",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "SurfacePicker widget preview",
+                  "src": "assets/widgets/eng-drawing/SurfacePicker.png",
+                  "alt": "SurfacePicker widget screenshot",
                   "caption": "SurfacePicker"
                 }
               ],
@@ -15207,13 +15865,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/SceneProject.png",
               "expectedImage": "assets/widgets/eng-drawing/SceneProject.png",
               "previewFactory": "scene_project",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "SceneProject widget preview",
+                  "src": "assets/widgets/eng-drawing/SceneProject.png",
+                  "alt": "SceneProject widget screenshot",
                   "caption": "SceneProject"
                 }
               ],
@@ -15267,13 +15925,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 Data Models & Extension Protocols",
-              "image": "assets/en/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/io_ext.png",
               "expectedImage": "assets/widgets/eng-drawing/io_ext.png",
               "previewFactory": "io_ext",
               "images": [
                 {
-                  "src": "assets/en/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "io_ext widget preview",
+                  "src": "assets/widgets/eng-drawing/io_ext.png",
+                  "alt": "io_ext widget screenshot",
                   "caption": "io_ext"
                 }
               ],
@@ -15352,13 +16010,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d1-assistant",
               "subcategoryTitle": "D1 Assistants & Streaming Chat",
-              "image": "assets/en/widgets/chat-streaming/StreamingChatView.png",
+              "image": "assets/widgets/eng-ai/StreamingChatView.png",
               "expectedImage": "assets/widgets/eng-ai/StreamingChatView.png",
               "previewFactory": "streaming_chat_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/chat-streaming/StreamingChatView.png",
-                  "alt": "StreamingChatView screenshot",
+                  "src": "assets/widgets/eng-ai/StreamingChatView.png",
+                  "alt": "StreamingChatView widget screenshot",
                   "caption": "StreamingChatView"
                 }
               ],
@@ -15384,13 +16042,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d1-assistant",
               "subcategoryTitle": "D1 Assistants & Streaming Chat",
-              "image": "assets/en/widgets/liber-ai/assistant-panel.png",
+              "image": "assets/widgets/eng-ai/assistant-panel.png",
               "expectedImage": "assets/widgets/eng-ai/assistant-panel.png",
               "previewFactory": "assistant_panel_simulated_streaming",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-ai/assistant-panel.png",
-                  "alt": "AssistantPanel (Simulated Streaming) screenshot",
+                  "src": "assets/widgets/eng-ai/assistant-panel.png",
+                  "alt": "AssistantPanel (Simulated Streaming) widget screenshot",
                   "caption": "AssistantPanel (Simulated Streaming)"
                 }
               ],
@@ -15423,13 +16081,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/en/widgets/chat-native/ChatConversationView.png",
+              "image": "assets/widgets/eng-ai/ChatConversationView.png",
               "expectedImage": "assets/widgets/eng-ai/ChatConversationView.png",
               "previewFactory": "chat_conversation_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/chat-native/ChatConversationView.png",
-                  "alt": "ChatConversationView screenshot",
+                  "src": "assets/widgets/eng-ai/ChatConversationView.png",
+                  "alt": "ChatConversationView widget screenshot",
                   "caption": "ChatConversationView"
                 }
               ],
@@ -15454,13 +16112,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/en/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/ChatMessageWidget.png",
               "expectedImage": "assets/widgets/eng-ai/ChatMessageWidget.png",
               "previewFactory": "chat_message_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "ChatMessageWidget widget preview",
+                  "src": "assets/widgets/eng-ai/ChatMessageWidget.png",
+                  "alt": "ChatMessageWidget widget screenshot",
                   "caption": "ChatMessageWidget"
                 }
               ],
@@ -15494,13 +16152,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/en/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/CodeBlockWidget.png",
               "expectedImage": "assets/widgets/eng-ai/CodeBlockWidget.png",
               "previewFactory": "code_block_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "CodeBlockWidget widget preview",
+                  "src": "assets/widgets/eng-ai/CodeBlockWidget.png",
+                  "alt": "CodeBlockWidget widget screenshot",
                   "caption": "CodeBlockWidget"
                 }
               ],
@@ -15534,13 +16192,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/en/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/ChatBubble.png",
               "expectedImage": "assets/widgets/eng-ai/ChatBubble.png",
               "previewFactory": "chat_bubble",
               "images": [
                 {
-                  "src": "assets/en/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "ChatBubble widget preview",
+                  "src": "assets/widgets/eng-ai/ChatBubble.png",
+                  "alt": "ChatBubble widget screenshot",
                   "caption": "ChatBubble"
                 }
               ],
@@ -15574,14 +16232,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/en/widgets/ai-conversations/StreamingMarkdownParser.png",
+              "image": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
               "expectedImage": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
               "previewFactory": "streaming_markdown_parser",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/StreamingMarkdownParser.png",
-                  "alt": "StreamingMarkdownParser and Inline Rendering screenshot",
-                  "caption": "StreamingMarkdownParser and Inline Rendering"
+                  "src": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
+                  "alt": "StreamingMarkdownParser widget screenshot",
+                  "caption": "StreamingMarkdownParser"
                 }
               ],
               "summary": "Lightweight block-based Markdown parser for streaming output increments, plus code highlighting and inline HTML rendering utilities.",
@@ -15616,13 +16274,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/ai-conversations/ExtendedToolCallCard.png",
+              "image": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
               "expectedImage": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
               "previewFactory": "extended_tool_call_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ExtendedToolCallCard.png",
-                  "alt": "ExtendedToolCallCard widget preview",
+                  "src": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
+                  "alt": "ExtendedToolCallCard widget screenshot",
                   "caption": "ExtendedToolCallCard"
                 }
               ],
@@ -15652,13 +16310,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/ai-conversations/ExtendedToolCallCard.png",
+              "image": "assets/widgets/eng-ai/EditableApprovalCard.png",
               "expectedImage": "assets/widgets/eng-ai/EditableApprovalCard.png",
               "previewFactory": "editable_approval_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ExtendedToolCallCard.png",
-                  "alt": "EditableApprovalCard widget preview",
+                  "src": "assets/widgets/eng-ai/EditableApprovalCard.png",
+                  "alt": "EditableApprovalCard widget screenshot",
                   "caption": "EditableApprovalCard"
                 }
               ],
@@ -15688,13 +16346,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/SuggestionCardGroup.png",
               "expectedImage": "assets/widgets/eng-ai/SuggestionCardGroup.png",
               "previewFactory": "suggestion_card_group",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "SuggestionCardGroup widget preview",
+                  "src": "assets/widgets/eng-ai/SuggestionCardGroup.png",
+                  "alt": "SuggestionCardGroup widget screenshot",
                   "caption": "SuggestionCardGroup"
                 }
               ],
@@ -15731,13 +16389,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/SuggestionCard.png",
               "expectedImage": "assets/widgets/eng-ai/SuggestionCard.png",
               "previewFactory": "suggestion_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "SuggestionCard widget preview",
+                  "src": "assets/widgets/eng-ai/SuggestionCard.png",
+                  "alt": "SuggestionCard widget screenshot",
                   "caption": "SuggestionCard"
                 }
               ],
@@ -15774,13 +16432,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/diff-parsing-models.png",
               "expectedImage": "assets/widgets/eng-ai/diff-parsing-models.png",
               "previewFactory": "diff_parsing_models",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "Diff Parsing Models widget preview",
+                  "src": "assets/widgets/eng-ai/diff-parsing-models.png",
+                  "alt": "Diff Parsing Models widget screenshot",
                   "caption": "Diff Parsing Models"
                 }
               ],
@@ -15817,13 +16475,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/ToolCallCard.png",
               "expectedImage": "assets/widgets/eng-ai/ToolCallCard.png",
               "previewFactory": "tool_call_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "ToolCallCard widget preview",
+                  "src": "assets/widgets/eng-ai/ToolCallCard.png",
+                  "alt": "ToolCallCard widget screenshot",
                   "caption": "ToolCallCard"
                 }
               ],
@@ -15849,13 +16507,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/DiffView.png",
               "expectedImage": "assets/widgets/eng-ai/DiffView.png",
               "previewFactory": "diff_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "DiffView widget preview",
+                  "src": "assets/widgets/eng-ai/DiffView.png",
+                  "alt": "DiffView widget screenshot",
                   "caption": "DiffView"
                 }
               ],
@@ -15881,13 +16539,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/ApprovalCard.png",
               "expectedImage": "assets/widgets/eng-ai/ApprovalCard.png",
               "previewFactory": "approval_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "ApprovalCard widget preview",
+                  "src": "assets/widgets/eng-ai/ApprovalCard.png",
+                  "alt": "ApprovalCard widget screenshot",
                   "caption": "ApprovalCard"
                 }
               ],
@@ -15913,13 +16571,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/en/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/CitationView.png",
               "expectedImage": "assets/widgets/eng-ai/CitationView.png",
               "previewFactory": "citation_view",
               "images": [
                 {
-                  "src": "assets/en/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "CitationView widget preview",
+                  "src": "assets/widgets/eng-ai/CitationView.png",
+                  "alt": "CitationView widget screenshot",
                   "caption": "CitationView"
                 }
               ],
@@ -15952,13 +16610,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/ConversationWorkspace.png",
+              "image": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "previewFactory": "conversation_workspace",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ConversationWorkspace.png",
-                  "alt": "ConversationWorkspace screenshot",
+                  "src": "assets/widgets/eng-ai/ConversationWorkspace.png",
+                  "alt": "ConversationWorkspace widget screenshot",
                   "caption": "ConversationWorkspace"
                 }
               ],
@@ -15989,13 +16647,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/VirtualMessageList.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageList.png",
               "previewFactory": "virtual_message_list",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "VirtualMessageList widget preview",
+                  "src": "assets/widgets/eng-ai/VirtualMessageList.png",
+                  "alt": "VirtualMessageList widget screenshot",
                   "caption": "VirtualMessageList"
                 }
               ],
@@ -16023,13 +16681,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "previewFactory": "virtual_message_row_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "VirtualMessageRowWidget widget preview",
+                  "src": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
+                  "alt": "VirtualMessageRowWidget widget screenshot",
                   "caption": "VirtualMessageRowWidget"
                 }
               ],
@@ -16057,13 +16715,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/ScrollAnchor.png",
               "expectedImage": "assets/widgets/eng-ai/ScrollAnchor.png",
               "previewFactory": "scroll_anchor",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "ScrollAnchor widget preview",
+                  "src": "assets/widgets/eng-ai/ScrollAnchor.png",
+                  "alt": "ScrollAnchor widget screenshot",
                   "caption": "ScrollAnchor"
                 }
               ],
@@ -16091,13 +16749,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/AttachmentChip.png",
               "expectedImage": "assets/widgets/eng-ai/AttachmentChip.png",
               "previewFactory": "attachment_chip",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "AttachmentChip widget preview",
+                  "src": "assets/widgets/eng-ai/AttachmentChip.png",
+                  "alt": "AttachmentChip widget screenshot",
                   "caption": "AttachmentChip"
                 }
               ],
@@ -16130,13 +16788,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/AttachmentStrip.png",
               "expectedImage": "assets/widgets/eng-ai/AttachmentStrip.png",
               "previewFactory": "attachment_strip",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "AttachmentStrip widget preview",
+                  "src": "assets/widgets/eng-ai/AttachmentStrip.png",
+                  "alt": "AttachmentStrip widget screenshot",
                   "caption": "AttachmentStrip"
                 }
               ],
@@ -16169,13 +16827,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/SceneCitationCard.png",
               "expectedImage": "assets/widgets/eng-ai/SceneCitationCard.png",
               "previewFactory": "scene_citation_card",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "SceneCitationCard widget preview",
+                  "src": "assets/widgets/eng-ai/SceneCitationCard.png",
+                  "alt": "SceneCitationCard widget screenshot",
                   "caption": "SceneCitationCard"
                 }
               ],
@@ -16208,13 +16866,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/SceneCitationList.png",
               "expectedImage": "assets/widgets/eng-ai/SceneCitationList.png",
               "previewFactory": "scene_citation_list",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "SceneCitationList widget preview",
+                  "src": "assets/widgets/eng-ai/SceneCitationList.png",
+                  "alt": "SceneCitationList widget screenshot",
                   "caption": "SceneCitationList"
                 }
               ],
@@ -16247,13 +16905,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "previewFactory": "conversation_coordinator",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "ConversationCoordinator widget preview",
+                  "src": "assets/widgets/eng-ai/ConversationCoordinator.png",
+                  "alt": "ConversationCoordinator widget screenshot",
                   "caption": "ConversationCoordinator"
                 }
               ],
@@ -16302,13 +16960,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/ConversationRepository.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationRepository.png",
               "previewFactory": "conversation_repository",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "ConversationRepository widget preview",
+                  "src": "assets/widgets/eng-ai/ConversationRepository.png",
+                  "alt": "ConversationRepository widget screenshot",
                   "caption": "ConversationRepository"
                 }
               ],
@@ -16357,13 +17015,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/MockEventReplayer.png",
               "expectedImage": "assets/widgets/eng-ai/MockEventReplayer.png",
               "previewFactory": "mock_event_replayer",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "MockEventReplayer widget preview",
+                  "src": "assets/widgets/eng-ai/MockEventReplayer.png",
+                  "alt": "MockEventReplayer widget screenshot",
                   "caption": "MockEventReplayer"
                 }
               ],
@@ -16419,13 +17077,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d5-adapters",
               "subcategoryTitle": "D5 Host Adapters",
-              "image": "assets/en/widgets/ai-conversations/ConversationAdapters.png",
+              "image": "assets/widgets/eng-ai/ConversationAdapters.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationAdapters.png",
               "previewFactory": "view_persistence_task_center_and_host_adapters",
               "images": [
                 {
-                  "src": "assets/en/widgets/ai-conversations/ConversationAdapters.png",
-                  "alt": "View, Persistence, Task Center, and Host Adapters screenshot",
+                  "src": "assets/widgets/eng-ai/ConversationAdapters.png",
+                  "alt": "View, Persistence, Task Center, and Host Adapters widget screenshot",
                   "caption": "View, Persistence, Task Center, and Host Adapters"
                 }
               ],
@@ -16484,13 +17142,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Chart Management",
               "subcategory": "eng-charts-e1-widget",
               "subcategoryTitle": "E1 Chart Widgets",
-              "image": "assets/en/widgets/echarts/EChartsWidget.png",
+              "image": "assets/widgets/eng-charts/EChartsWidget.png",
               "expectedImage": "assets/widgets/eng-charts/EChartsWidget.png",
               "previewFactory": "echarts_widget",
               "images": [
                 {
-                  "src": "assets/en/widgets/echarts/EChartsWidget.png",
-                  "alt": "EChartsWidget widget preview",
+                  "src": "assets/widgets/eng-charts/EChartsWidget.png",
+                  "alt": "EChartsWidget widget screenshot",
                   "caption": "EChartsWidget"
                 }
               ],
@@ -16518,13 +17176,13 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Chart Management",
               "subcategory": "eng-charts-e1-widget",
               "subcategoryTitle": "E1 Chart Widgets",
-              "image": "assets/en/widgets/echarts/EChartsWidget.png",
+              "image": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
               "expectedImage": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
               "previewFactory": "echarts_widget_strict",
               "images": [
                 {
-                  "src": "assets/en/widgets/echarts/EChartsWidget.png",
-                  "alt": "EChartsWidgetStrict widget preview",
+                  "src": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
+                  "alt": "EChartsWidgetStrict widget screenshot",
                   "caption": "EChartsWidgetStrict"
                 }
               ],
@@ -16559,14 +17217,14 @@ window.DOCS_IA_EN = {
               "categoryTitle": "Chart Management",
               "subcategory": "eng-charts-e2-manager",
               "subcategoryTitle": "E2 Chart Management & Fallback",
-              "image": "assets/en/widgets/echarts/ChartManager.png",
+              "image": "assets/widgets/eng-charts/ChartManager.png",
               "expectedImage": "assets/widgets/eng-charts/ChartManager.png",
               "previewFactory": "chart_manager",
               "images": [
                 {
-                  "src": "assets/en/widgets/echarts/ChartManager.png",
-                  "alt": "ChartManager and the presets Library screenshot",
-                  "caption": "ChartManager and the presets Library"
+                  "src": "assets/widgets/eng-charts/ChartManager.png",
+                  "alt": "ChartManager widget screenshot",
+                  "caption": "ChartManager"
                 }
               ],
               "summary": "Centrally manages configuration registration, hot updates, reloading, and unregistration for multiple `EChartsWidget` instances; the `presets` submodule provides line, bar, donut/pie, scatter, map, candlestick, radar, treemap, gauge, 3D, and `managed_*` presets.",

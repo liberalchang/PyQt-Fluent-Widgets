@@ -872,6 +872,16 @@ function makeWidgetRecord(lang, parent, groupTitle, component, subId, opts) {
       caption: cleanM(img.caption || img.alt || name)
     };
   });
+  const expectedImage = `assets/widgets/${cat.id}/${opts.id}.png`;
+  const dedicatedExists = fs.existsSync(path.join(SITE_DIR, expectedImage));
+  if (opts.legacyImages) opts.legacyImages.set(opts.id, images.length ? images[0].src : null);
+  const dedicatedImages = dedicatedExists
+    ? [{
+        src: expectedImage,
+        alt: lang === 'en' ? `${name} widget screenshot` : `${name} 控件截图`,
+        caption: name
+      }]
+    : images;
   const record = {
     id: opts.id,
     name,
@@ -882,11 +892,11 @@ function makeWidgetRecord(lang, parent, groupTitle, component, subId, opts) {
     categoryTitle: txt(lang, cat.title, cat.titleEn),
     subcategory: subId,
     subcategoryTitle: txt(lang, subMeta.title, subMeta.titleEn),
-    image: images.length ? images[0].src : null,
-    expectedImage: `assets/widgets/${cat.id}/${opts.id}.png`,
+    image: dedicatedImages.length ? dedicatedImages[0].src : null,
+    expectedImage,
     previewFactory: opts.previewFactory
   };
-  if (images.length) record.images = images;
+  if (dedicatedImages.length) record.images = dedicatedImages;
   const copyFields = ['summary', 'difference', 'api', 'keywords', 'notes', 'code', 'codeKind', 'codeTitle', 'extraDep', 'examples', 'aliases'];
   for (const f of copyFields) {
     if (parent[f] !== undefined) record[f] = deepCleanM(parent[f]);
@@ -921,6 +931,7 @@ function buildLanguage(lang) {
     }
   }
   const usedIds = new Map();
+  const legacyImages = new Map();
   const legacyRoutes = {};
   const legacyWidgetRoutes = {};
   const pageFirstTarget = {};
@@ -966,6 +977,9 @@ function buildLanguage(lang) {
         if (usedIds.has(id)) {
           id = widgetIdFor(component);
         }
+        // Windows/macOS filesystems are case-insensitive: keep the legacy
+        // `qconfig` singleton distinct from the `QConfig` class screenshot.
+        if (id === 'qconfig') id = 'qconfig-singleton';
         const name = lang === 'en' ? compEn : compZh;
         const factoryName = (factoryMap.get(parentZh.name) && !isSplit)
           ? factoryMap.get(parentZh.name)
@@ -975,7 +989,8 @@ function buildLanguage(lang) {
           previewFactory: factoryName,
           isSplit,
           aliases: component.aliases || [],
-          id
+          id,
+          legacyImages
         });
         register(subId, record);
         if (!pageFirstTarget[page.id]) {
@@ -1002,21 +1017,31 @@ function buildLanguage(lang) {
       const safeId = /^[A-Za-z_][A-Za-z0-9_.-]*$/.test(id) ? id : slugify(extra.en || extra.name);
       if (usedIds.has(safeId)) continue;
       const origin = extra.origin || 'custom';
+      const extraCat = INDEX.subIndex.get(subId).cat;
+      const expectedImage = `assets/widgets/${extraCat.id}/${safeId}.png`;
+      const extraDedicated = fs.existsSync(path.join(SITE_DIR, expectedImage));
       const record = {
         id: safeId,
         name,
         origin,
         tag: ORIGIN_TAG[origin][lang],
-        section: INDEX.subIndex.get(subId).cat.section.id,
-        category: INDEX.subIndex.get(subId).cat.id,
-        categoryTitle: txt(lang, INDEX.subIndex.get(subId).cat.title, INDEX.subIndex.get(subId).cat.titleEn),
+        section: extraCat.section.id,
+        category: extraCat.id,
+        categoryTitle: txt(lang, extraCat.title, extraCat.titleEn),
         subcategory: subId,
         subcategoryTitle: txt(lang, INDEX.subIndex.get(subId).title, INDEX.subIndex.get(subId).titleEn),
-        image: null,
-        expectedImage: `assets/widgets/${INDEX.subIndex.get(subId).cat.id}/${safeId}.png`,
+        image: extraDedicated ? expectedImage : null,
+        expectedImage,
         previewFactory: toFactory(extra.en || name),
         summary: lang === 'en' ? extra.summaryEn : extra.summary
       };
+      if (extraDedicated) {
+        record.images = [{
+          src: expectedImage,
+          alt: lang === 'en' ? `${name} widget screenshot` : `${name} 控件截图`,
+          caption: name
+        }];
+      }
       if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(extra.name)) {
         record.api = { importPath: `from fluentkit import ${extra.name}` };
       }
@@ -1127,7 +1152,7 @@ function buildLanguage(lang) {
     legacyRoutes,
     legacyWidgetRoutes
   };
-  return { data, widgetsBySub, splitSource };
+  return { data, widgetsBySub, splitSource, legacyImages };
 }
 
 function main() {
@@ -1186,7 +1211,7 @@ function main() {
           subcategoryTitle: w.subcategoryTitle,
           expectedPath: w.expectedImage,
           previewFactory: w.previewFactory,
-          fallbackImage: w.image || null,
+          fallbackImage: zh.legacyImages.get(w.id) || (w.image && w.image !== w.expectedImage ? w.image : null),
           fallbackFrom: zh.splitSource.get(w.id) || null,
           needsDedicatedScreenshot: true
         });

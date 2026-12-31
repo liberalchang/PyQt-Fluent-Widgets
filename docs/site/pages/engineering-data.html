@@ -20,13 +20,13 @@
   <meta property="og:description" content="远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/data-workspace/RemoteSearchSelector.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png">
   <meta property="og:image:alt" content="数据工作区与业务组合 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="数据工作区与业务组合 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/data-workspace/RemoteSearchSelector.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"数据工作区与业务组合 | PySide6-Fluent-Kit 文档","description":"远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/data-workspace/RemoteSearchSelector.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"数据工作区与业务组合","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"数据工作区与业务组合 | PySide6-Fluent-Kit 文档","description":"远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"数据工作区与业务组合","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -112,7 +112,7 @@
 <h3>RemoteSearchSelector <span class="seo-tag">二开</span></h3>
 <p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RemoteSearchSelector.png" alt="RemoteSearchSelector 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/RemoteSearchSelector.png" alt="RemoteSearchSelector 控件截图" loading="lazy">
 <figcaption>RemoteSearchSelector</figcaption>
 </figure>
 </div>
@@ -133,7 +133,7 @@ sys.exit(app.exec)</code></pre>
 <h3>RemoteSingleSelector <span class="seo-tag">二开</span></h3>
 <p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RemoteSearchSelector.png" alt="RemoteSingleSelector 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/RemoteSingleSelector.png" alt="RemoteSingleSelector 控件截图" loading="lazy">
 <figcaption>RemoteSingleSelector</figcaption>
 </figure>
 </div>
@@ -154,7 +154,7 @@ sys.exit(app.exec)</code></pre>
 <h3>RemoteMultiSelector <span class="seo-tag">二开</span></h3>
 <p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RemoteSearchSelector.png" alt="RemoteMultiSelector 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/RemoteMultiSelector.png" alt="RemoteMultiSelector 控件截图" loading="lazy">
 <figcaption>RemoteMultiSelector</figcaption>
 </figure>
 </div>
@@ -177,7 +177,7 @@ sys.exit(app.exec)</code></pre>
 <h3>AsyncFormWizard <span class="seo-tag">二开</span></h3>
 <p>异步表单步骤向导，集成 <code>StepProgressBar</code>、<code>FluentForm</code>、<code>StateView</code>、<code>ProgressPushButton</code> 与 <code>FlowLayout</code> 自适应操作栏。支持同步+异步双阶段校验、提交前按顺序复验未通过步骤（修改字段或恢复草稿后旧审批自动失效）、<code>RequestEpochGuard</code> 乱序丢弃、草稿快照导出恢复、取消重入以及 <code>SubmissionLock</code> 幂等提交与失败重试。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/AsyncFormWizard.png" alt="AsyncFormWizard 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/AsyncFormWizard.png" alt="AsyncFormWizard 控件截图" loading="lazy">
 <figcaption>AsyncFormWizard</figcaption>
 </figure>
 </div>
@@ -200,7 +200,7 @@ sys.exit(app.exec)</code></pre>
 <h3>LazyTreeGridModel <span class="seo-tag">二开</span></h3>
 <p>树形网格与冻结列视图（及 <code>FluentDataGrid</code> 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/FluentTreeGrid.png" alt="LazyTreeGridModel 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/LazyTreeGridModel.png" alt="LazyTreeGridModel 控件截图" loading="lazy">
 <figcaption>LazyTreeGridModel</figcaption>
 </figure>
 </div>
@@ -212,7 +212,7 @@ tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;
 <h3>GroupedDataModel <span class="seo-tag">二开</span></h3>
 <p>树形网格与冻结列视图（及 <code>FluentDataGrid</code> 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/FluentTreeGrid.png" alt="GroupedDataModel 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/GroupedDataModel.png" alt="GroupedDataModel 控件截图" loading="lazy">
 <figcaption>GroupedDataModel</figcaption>
 </figure>
 </div>
@@ -224,7 +224,7 @@ tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;
 <h3>VirtualListView <span class="seo-tag">二开</span></h3>
 <p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/VirtualListView.png" alt="VirtualListView 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/VirtualListView.png" alt="VirtualListView 控件截图" loading="lazy">
 <figcaption>VirtualListView</figcaption>
 </figure>
 </div>
@@ -235,7 +235,7 @@ tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;
 <h3>PagedDataGridModel <span class="seo-tag">二开</span></h3>
 <p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/VirtualListView.png" alt="PagedDataGridModel 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/PagedDataGridModel.png" alt="PagedDataGridModel 控件截图" loading="lazy">
 <figcaption>PagedDataGridModel</figcaption>
 </figure>
 </div>
@@ -246,7 +246,7 @@ tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;
 <h3>PagedDataSourceController <span class="seo-tag">二开</span></h3>
 <p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/VirtualListView.png" alt="PagedDataSourceController 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/PagedDataSourceController.png" alt="PagedDataSourceController 控件截图" loading="lazy">
 <figcaption>PagedDataSourceController</figcaption>
 </figure>
 </div>
@@ -259,8 +259,8 @@ tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;
 <h3>FilterBuilder <span class="seo-tag">二开</span></h3>
 <p>可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/FilterBuilder.png" alt="FilterBuilder 与安全过滤 AST 控件截图" loading="lazy">
-<figcaption>FilterBuilder 与安全过滤 AST</figcaption>
+<figure><img src="../assets/widgets/eng-data/FilterBuilder.png" alt="FilterBuilder 控件截图" loading="lazy">
+<figcaption>FilterBuilder</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter</code></td></tr><tr><th>构造签名</th><td><code>FilterBuilder(schema, ...)</code></td></tr><tr><th>常用方法</th><td><code>addRow</code>、<code>clearConditions</code>、<code>setFilterGroup(group)</code>、<code>filterGroup</code>、<code>toJson</code>、<code>loadJson(text)</code></td></tr><tr><th>常用信号</th><td><code>filterChanged</code>、<code>validationError</code></td></tr></tbody></table></div>
@@ -271,7 +271,7 @@ fb.filterChanged.connect(lambda g: print(fb.toJson))</code></pre>
 <h3>PropertyInspector <span class="seo-tag">二开</span></h3>
 <p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/PropertyInspector.png" alt="PropertyInspector 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/PropertyInspector.png" alt="PropertyInspector 控件截图" loading="lazy">
 <figcaption>PropertyInspector</figcaption>
 </figure>
 </div>
@@ -283,7 +283,7 @@ history = DataEditHistory</code></pre>
 <h3>DataFormBinder <span class="seo-tag">二开</span></h3>
 <p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/PropertyInspector.png" alt="DataFormBinder 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/DataFormBinder.png" alt="DataFormBinder 控件截图" loading="lazy">
 <figcaption>DataFormBinder</figcaption>
 </figure>
 </div>
@@ -295,7 +295,7 @@ history = DataEditHistory</code></pre>
 <h3>DataEditHistory <span class="seo-tag">二开</span></h3>
 <p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/PropertyInspector.png" alt="DataEditHistory 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/DataEditHistory.png" alt="DataEditHistory 控件截图" loading="lazy">
 <figcaption>DataEditHistory</figcaption>
 </figure>
 </div>
@@ -309,7 +309,7 @@ history = DataEditHistory</code></pre>
 <h3>RequestEpochGuard <span class="seo-tag">二开</span></h3>
 <p>统一并发与缓存守卫（纯逻辑层，零 <code>QtWidgets</code> 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RequestEpochGuard.png" alt="RequestEpochGuard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/RequestEpochGuard.png" alt="RequestEpochGuard 控件截图" loading="lazy">
 <figcaption>RequestEpochGuard</figcaption>
 </figure>
 </div>
@@ -322,7 +322,7 @@ cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, g
 <h3>RequestToken <span class="seo-tag">二开</span></h3>
 <p>统一并发与缓存守卫（纯逻辑层，零 <code>QtWidgets</code> 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RequestEpochGuard.png" alt="RequestToken 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/RequestToken.png" alt="RequestToken 控件截图" loading="lazy">
 <figcaption>RequestToken</figcaption>
 </figure>
 </div>
@@ -335,7 +335,7 @@ cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, g
 <h3>SubmissionLock <span class="seo-tag">二开</span></h3>
 <p>统一并发与缓存守卫（纯逻辑层，零 <code>QtWidgets</code> 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RequestEpochGuard.png" alt="SubmissionLock 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/SubmissionLock.png" alt="SubmissionLock 控件截图" loading="lazy">
 <figcaption>SubmissionLock</figcaption>
 </figure>
 </div>
@@ -348,7 +348,7 @@ cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, g
 <h3>AsyncPagedWindowCache <span class="seo-tag">二开</span></h3>
 <p>统一并发与缓存守卫（纯逻辑层，零 <code>QtWidgets</code> 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/RequestEpochGuard.png" alt="AsyncPagedWindowCache 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-data/AsyncPagedWindowCache.png" alt="AsyncPagedWindowCache 控件截图" loading="lazy">
 <figcaption>AsyncPagedWindowCache</figcaption>
 </figure>
 </div>
@@ -363,8 +363,8 @@ cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, g
 <h3>完整业务工作流示例 <span class="seo-tag">二开</span></h3>
 <p>聚合 <strong>4 个</strong>独立可运行的端到端业务工作流示例（<code>examples.app_workflows</code> 共 10 项导出：4 对 Page/Window、<code>Deterministic100kPagedDataSource</code> 模拟源与 <code>measure_100k_performance</code> 性能函数）：10 万行筛选分页批量编辑与冲突恢复（<code>filter_batch_edit_app.py</code>）、拖拽预检导入与失败重试流水线（<code>drop_import_pipeline_app.py</code>）、远程搜索选择器对照（<code>remote_selector_app.py</code>）与异步表单步骤向导（<code>async_form_wizard_app.py</code>）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/data-workspace/AppWorkflows.png" alt="完整业务工作流示例 (examples.app_workflows) 控件截图" loading="lazy">
-<figcaption>完整业务工作流示例 (examples.app_workflows)</figcaption>
+<figure><img src="../assets/widgets/eng-data/AppWorkflows.png" alt="完整业务工作流示例 控件截图" loading="lazy">
+<figcaption>完整业务工作流示例</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from examples.app_workflows import FilterBatchEditPage, FilterBatchEditWindow, DropImportPipelinePage, DropImportPipelineWindow, Deterministic100kPagedDataSource, measure_100k_performance, RemoteSelectorDemoPage, RemoteSelectorDemoWindow, AsyncFormWizardDemoPage, AsyncFormWizardDemoWindow</code></td></tr></tbody></table></div>
@@ -377,8 +377,8 @@ cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, g
 <h3>数据管理页（文件管理组合） <span class="seo-tag">二开</span></h3>
 <p>按规划 3.1 验证的组合工作页：标题与总项数 + 主操作「新建」+ CommandBar 辅助命令 + FluentDataGrid 行高/斑马纹/分隔线/筛选/排序/多选 + 底部已选数与分页 + StateView 四态切换。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-data/file-manager-page.png" alt="数据管理页（文件管理组合） 统一桌面 Gallery 预览" loading="lazy">
-<figcaption>数据管理页（文件管理组合）（统一桌面 Gallery 渲染）</figcaption>
+<figure><img src="../assets/widgets/eng-data/file-manager-page.png" alt="数据管理页（文件管理组合） 控件截图" loading="lazy">
+<figcaption>数据管理页（文件管理组合）</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from examples.liber_gallery.pages.file_manager_page import FileManagerPage</code></td></tr><tr><th>构造签名</th><td><code>FileManagerPage(parent=None, *, totalItems=128, pageSize=20)</code></td></tr><tr><th>常用方法</th><td>setPage(page), createRecord(name, category), setViewMode(state), setGridRowHeight(px)</td></tr><tr><th>常用信号</th><td>recordCountChanged(int), selectionSummaryChanged(str)</td></tr></tbody></table></div>
@@ -388,6 +388,11 @@ page.show</code></pre>
       <section id="paged-data-workspace" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a6-workflow">
 <h3>分页数据工作区 <span class="seo-tag">二开</span></h3>
 <p>结合分页模型、过滤、选择与异步请求治理的分页数据工作区组合示例。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/eng-data/paged-data-workspace.png" alt="分页数据工作区 控件截图" loading="lazy">
+<figcaption>分页数据工作区</figcaption>
+</figure>
+</div>
 </section>
       </section>
       <nav class="seo-pager" aria-label="页面翻页">

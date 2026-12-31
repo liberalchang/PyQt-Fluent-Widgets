@@ -20,13 +20,13 @@
   <meta property="og:description" content="提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/feedback/InfoBar.png">
   <meta property="og:image:alt" content="反馈与弹窗 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="反馈与弹窗 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"反馈与弹窗 | PySide6-Fluent-Kit 文档","description":"提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 反馈与弹窗, 基础控件, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"反馈与弹窗","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/feedback/InfoBar.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"反馈与弹窗 | PySide6-Fluent-Kit 文档","description":"提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/feedback/InfoBar.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 反馈与弹窗, 基础控件, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"反馈与弹窗","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -112,8 +112,8 @@
 <h3>InfoBar <span class="seo-tag">官方</span></h3>
 <p>提供 <code>info</code>、<code>success</code>、<code>warning</code>、<code>error</code> 四个便捷类方法，支持自动消失、手动关闭与 6 个停靠方位（<code>InfoBarPosition</code>）。嵌入普通布局时使用 <code>position=InfoBarPosition.NONE</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/official-feedback.png" alt="InfoBar 消息条与徽标预览" loading="lazy">
-<figcaption>上方两条为 InfoBar（Success / Warning），左下为 InfoBadge / DotInfoBadge</figcaption>
+<figure><img src="../assets/widgets/feedback/InfoBar.png" alt="InfoBar 控件截图" loading="lazy">
+<figcaption>InfoBar</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoBar, InfoBarPosition</code></td></tr></tbody></table></div>
@@ -125,7 +125,7 @@ InfoBar.success( title=&quot;保存成功&quot;, content=&quot;配置已写入�
 <h3>InfoBadge <span class="seo-tag">官方</span></h3>
 <p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
 <div class="seo-images">
-<figure><img src="../assets/official-feedback.png" alt="InfoBadge 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/InfoBadge.png" alt="InfoBadge 控件截图" loading="lazy">
 <figcaption>InfoBadge</figcaption>
 </figure>
 </div>
@@ -137,7 +137,7 @@ dot = DotInfoBadge.info</code></pre>
 <h3>DotInfoBadge <span class="seo-tag">官方</span></h3>
 <p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
 <div class="seo-images">
-<figure><img src="../assets/official-feedback.png" alt="DotInfoBadge 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/DotInfoBadge.png" alt="DotInfoBadge 控件截图" loading="lazy">
 <figcaption>DotInfoBadge</figcaption>
 </figure>
 </div>
@@ -149,7 +149,7 @@ dot = DotInfoBadge.info</code></pre>
 <h3>IconInfoBadge <span class="seo-tag">官方</span></h3>
 <p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
 <div class="seo-images">
-<figure><img src="../assets/official-feedback.png" alt="IconInfoBadge 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/IconInfoBadge.png" alt="IconInfoBadge 控件截图" loading="lazy">
 <figcaption>IconInfoBadge</figcaption>
 </figure>
 </div>
@@ -161,8 +161,8 @@ dot = DotInfoBadge.info</code></pre>
 <h3>StateToolTip <span class="seo-tag">官方</span></h3>
 <p>悬浮在窗口角落展示耗时后台任务状态，完成后调用 <code>setState(True)</code> 自动切换勾选并退出。</p>
 <div class="seo-images">
-<figure><img src="../assets/flyout-menu-preview.png" alt="StateToolTip 实拍预览" loading="lazy">
-<figcaption>右侧为 StateToolTip 正在导出状态浮窗</figcaption>
+<figure><img src="../assets/widgets/feedback/StateToolTip.png" alt="StateToolTip 控件截图" loading="lazy">
+<figcaption>StateToolTip</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateToolTip</code></td></tr><tr><th>构造签名</th><td><code>StateToolTip(title, content, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle(t)</code>、<code>setContent(c)</code>、<code>setState(isDone)</code></td></tr></tbody></table></div>
@@ -245,6 +245,11 @@ widget.show</code></pre>
       <section id="InfoLevel" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
 <h3>InfoLevel <span class="seo-tag">官方</span></h3>
 <p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/InfoLevel.png" alt="InfoLevel 控件截图" loading="lazy">
+<figcaption>InfoLevel</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
 badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
@@ -252,6 +257,11 @@ badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePositio
       <section id="InfoBadgePosition" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
 <h3>InfoBadgePosition <span class="seo-tag">官方</span></h3>
 <p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/InfoBadgePosition.png" alt="InfoBadgePosition 控件截图" loading="lazy">
+<figcaption>InfoBadgePosition</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
 badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
@@ -259,6 +269,11 @@ badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePositio
       <section id="InfoBadgeManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
 <h3>InfoBadgeManager <span class="seo-tag">官方</span></h3>
 <p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/InfoBadgeManager.png" alt="InfoBadgeManager 控件截图" loading="lazy">
+<figcaption>InfoBadgeManager</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
 badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
@@ -266,6 +281,11 @@ badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePositio
       <section id="InfoBarManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
 <h3>InfoBarManager <span class="seo-tag">官方</span></h3>
 <p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/InfoBarManager.png" alt="InfoBarManager 控件截图" loading="lazy">
+<figcaption>InfoBarManager</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
 badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
@@ -320,7 +340,7 @@ badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePositio
 <h3>StateView <span class="seo-tag">二开</span></h3>
 <p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="StateView 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/StateView.png" alt="StateView 控件截图" loading="lazy">
 <figcaption>StateView</figcaption>
 </figure>
 </div>
@@ -334,7 +354,7 @@ sv.setState(ViewState.ERROR)</code></pre>
 <h3>EmptyState <span class="seo-tag">二开</span></h3>
 <p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="EmptyState 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/EmptyState.png" alt="EmptyState 控件截图" loading="lazy">
 <figcaption>EmptyState</figcaption>
 </figure>
 </div>
@@ -348,7 +368,7 @@ sv.setState(ViewState.ERROR)</code></pre>
 <h3>Skeleton <span class="seo-tag">二开</span></h3>
 <p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="Skeleton 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/Skeleton.png" alt="Skeleton 控件截图" loading="lazy">
 <figcaption>Skeleton</figcaption>
 </figure>
 </div>
@@ -364,7 +384,7 @@ sv.setState(ViewState.ERROR)</code></pre>
 <h3>StatusBadge <span class="seo-tag">二开</span></h3>
 <p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="StatusBadge 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/StatusBadge.png" alt="StatusBadge 控件截图" loading="lazy">
 <figcaption>StatusBadge</figcaption>
 </figure>
 </div>
@@ -378,7 +398,7 @@ bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
 <h3>Tag <span class="seo-tag">二开</span></h3>
 <p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="Tag 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/Tag.png" alt="Tag 控件截图" loading="lazy">
 <figcaption>Tag</figcaption>
 </figure>
 </div>
@@ -392,7 +412,7 @@ bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
 <h3>StatusBar <span class="seo-tag">二开</span></h3>
 <p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="StatusBar 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/StatusBar.png" alt="StatusBar 控件截图" loading="lazy">
 <figcaption>StatusBar</figcaption>
 </figure>
 </div>
@@ -441,7 +461,7 @@ bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
 <h3>ProgressBar <span class="seo-tag">官方</span></h3>
 <p>线性进度条，支持 <code>pause</code>、<code>resume</code>、<code>error</code> 语义状态切换。</p>
 <div class="seo-images">
-<figure><img src="../assets/progress-preview.png" alt="ProgressBar 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ProgressBar.png" alt="ProgressBar 控件截图" loading="lazy">
 <figcaption>ProgressBar</figcaption>
 </figure>
 </div>
@@ -454,7 +474,7 @@ loading = IndeterminateProgressBar</code></pre>
 <h3>IndeterminateProgressBar <span class="seo-tag">官方</span></h3>
 <p>线性进度条，支持 <code>pause</code>、<code>resume</code>、<code>error</code> 语义状态切换。</p>
 <div class="seo-images">
-<figure><img src="../assets/progress-preview.png" alt="IndeterminateProgressBar 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressBar.png" alt="IndeterminateProgressBar 控件截图" loading="lazy">
 <figcaption>IndeterminateProgressBar</figcaption>
 </figure>
 </div>
@@ -467,7 +487,7 @@ loading = IndeterminateProgressBar</code></pre>
 <h3>ProgressRing <span class="seo-tag">官方</span></h3>
 <p>环形进度指示器，<code>ProgressRing</code> 支持 <code>setTextVisible(True)</code> 显示百分比文本。</p>
 <div class="seo-images">
-<figure><img src="../assets/progress-preview.png" alt="ProgressRing 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ProgressRing.png" alt="ProgressRing 控件截图" loading="lazy">
 <figcaption>ProgressRing</figcaption>
 </figure>
 </div>
@@ -482,7 +502,7 @@ spinner = IndeterminateProgressRing</code></pre>
 <h3>IndeterminateProgressRing <span class="seo-tag">官方</span></h3>
 <p>环形进度指示器，<code>ProgressRing</code> 支持 <code>setTextVisible(True)</code> 显示百分比文本。</p>
 <div class="seo-images">
-<figure><img src="../assets/progress-preview.png" alt="IndeterminateProgressRing 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressRing.png" alt="IndeterminateProgressRing 控件截图" loading="lazy">
 <figcaption>IndeterminateProgressRing</figcaption>
 </figure>
 </div>
@@ -497,7 +517,7 @@ spinner = IndeterminateProgressRing</code></pre>
 <h3>FilledProgressBar <span class="seo-tag">二开</span></h3>
 <p>填充进度条。可通过 <code>from fluentkit import FilledProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/FilledProgressBar.png" alt="FilledProgressBar 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/FilledProgressBar.png" alt="FilledProgressBar 控件截图" loading="lazy">
 <figcaption>FilledProgressBar</figcaption>
 </figure>
 </div>
@@ -508,7 +528,7 @@ spinner = IndeterminateProgressRing</code></pre>
 <h3>ProgressPushButton <span class="seo-tag">二开</span></h3>
 <p>进度按钮。可通过 <code>from fluentkit import ProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/ProgressPushButton.png" alt="ProgressPushButton 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ProgressPushButton.png" alt="ProgressPushButton 控件截图" loading="lazy">
 <figcaption>ProgressPushButton</figcaption>
 </figure>
 </div>
@@ -520,7 +540,7 @@ widget.setValue(60)</code></pre>
 <h3>IndeterminateProgressPushButton <span class="seo-tag">二开</span></h3>
 <p>加载状态按钮。可通过 <code>from fluentkit import IndeterminateProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/IndeterminateProgressPushButton.png" alt="IndeterminateProgressPushButton 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressPushButton.png" alt="IndeterminateProgressPushButton 控件截图" loading="lazy">
 <figcaption>IndeterminateProgressPushButton</figcaption>
 </figure>
 </div>
@@ -532,7 +552,7 @@ widget.start</code></pre>
 <h3>StepProgressBar <span class="seo-tag">二开</span></h3>
 <p>步骤进度条。可通过 <code>from fluentkit import StepProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/StepProgressBar.png" alt="StepProgressBar 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/StepProgressBar.png" alt="StepProgressBar 控件截图" loading="lazy">
 <figcaption>StepProgressBar</figcaption>
 </figure>
 </div>
@@ -544,7 +564,7 @@ widget.setCurrentStep(1)</code></pre>
 <h3>MultiSegmentProgressRing <span class="seo-tag">二开</span></h3>
 <p>分段进度环。可通过 <code>from fluentkit import MultiSegmentProgressRing</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/MultiSegmentProgressRing.png" alt="MultiSegmentProgressRing 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/MultiSegmentProgressRing.png" alt="MultiSegmentProgressRing 控件截图" loading="lazy">
 <figcaption>MultiSegmentProgressRing</figcaption>
 </figure>
 </div>
@@ -555,7 +575,7 @@ widget.setCurrentStep(1)</code></pre>
 <h3>RadialGauge <span class="seo-tag">二开</span></h3>
 <p>仪表盘。可通过 <code>from fluentkit import RadialGauge</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/progress/RadialGauge.png" alt="RadialGauge 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/RadialGauge.png" alt="RadialGauge 控件截图" loading="lazy">
 <figcaption>RadialGauge</figcaption>
 </figure>
 </div>
@@ -568,7 +588,7 @@ widget.setCurrentStep(1)</code></pre>
 <h3>MessageBox <span class="seo-tag">官方</span></h3>
 <p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
 <div class="seo-images">
-<figure><img src="../assets/dialogs-preview.png" alt="MessageBox 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/MessageBox.png" alt="MessageBox 控件截图" loading="lazy">
 <figcaption>MessageBox</figcaption>
 </figure>
 </div>
@@ -581,7 +601,7 @@ from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog
 <h3>Dialog <span class="seo-tag">官方</span></h3>
 <p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
 <div class="seo-images">
-<figure><img src="../assets/dialogs-preview.png" alt="Dialog 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/Dialog.png" alt="Dialog 控件截图" loading="lazy">
 <figcaption>Dialog</figcaption>
 </figure>
 </div>
@@ -594,7 +614,7 @@ from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog
 <h3>MessageDialog <span class="seo-tag">官方</span></h3>
 <p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
 <div class="seo-images">
-<figure><img src="../assets/dialogs-preview.png" alt="MessageDialog 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/MessageDialog.png" alt="MessageDialog 控件截图" loading="lazy">
 <figcaption>MessageDialog</figcaption>
 </figure>
 </div>
@@ -607,7 +627,7 @@ from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog
 <h3>MessageBoxBase <span class="seo-tag">官方</span></h3>
 <p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
 <div class="seo-images">
-<figure><img src="../assets/dialogs-preview.png" alt="MessageBoxBase 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/MessageBoxBase.png" alt="MessageBoxBase 控件截图" loading="lazy">
 <figcaption>MessageBoxBase</figcaption>
 </figure>
 </div>
@@ -620,7 +640,7 @@ from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog
 <h3>FolderListDialog <span class="seo-tag">官方</span></h3>
 <p><code>FolderListDialog</code> 管理目录列表；<code>ColorDialog</code> 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。</p>
 <div class="seo-images">
-<figure><img src="../assets/folder-list-dialog-preview.png" alt="FolderListDialog 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/FolderListDialog.png" alt="FolderListDialog 控件截图" loading="lazy">
 <figcaption>FolderListDialog</figcaption>
 </figure>
 </div>
@@ -634,7 +654,7 @@ dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
 <h3>ColorDialog <span class="seo-tag">官方</span></h3>
 <p><code>FolderListDialog</code> 管理目录列表；<code>ColorDialog</code> 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。</p>
 <div class="seo-images">
-<figure><img src="../assets/folder-color-dialog-preview.png" alt="ColorDialog 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ColorDialog.png" alt="ColorDialog 控件截图" loading="lazy">
 <figcaption>ColorDialog</figcaption>
 </figure>
 </div>
@@ -647,6 +667,11 @@ dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
       <section id="MaskDialogBase" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
 <h3>MaskDialogBase <span class="seo-tag">官方</span></h3>
 <p>带半透明遮罩层与柔和阴影的对话框基类（继承 <code>QDialog</code>），<code>MessageBoxBase</code>、<code>ColorDialog</code>、<code>FolderListDialog</code> 均基于此类构建。支持拖拽移动与点击遮罩关闭。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/MaskDialogBase.png" alt="MaskDialogBase 控件截图" loading="lazy">
+<figcaption>MaskDialogBase</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MaskDialogBase</code></td></tr><tr><th>构造签名</th><td><code>MaskDialogBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setShadowEffect(blurRadius=60, offset=(0, 10), color=...)</code>、<code>setMaskColor(color)</code>、<code>setClosableOnMaskClicked(isClosable)</code>、<code>isClosableOnMaskClicked</code>、<code>setDraggable(draggable)</code>、<code>isDraggable</code>、<code>done(code)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
 from fluentkit import MaskDialogBase, BodyLabel, PrimaryPushButton class CustomMaskDialog(MaskDialogBase): def __init__(self, parent): super.__init__(parent) self.setClosableOnMaskClicked(True) self.setDraggable(True) lay = QVBoxLayout(self.widget) lay.addWidget(BodyLabel(&quot;自定义遮罩弹窗内容&quot;, self.widget)) ok = PrimaryPushButton(&quot;关闭&quot;, self.widget) ok.clicked.connect(self.accept) lay.addWidget(ok)</code></pre>
@@ -655,7 +680,7 @@ from fluentkit import MaskDialogBase, BodyLabel, PrimaryPushButton class CustomM
 <h3>FlyoutDialog <span class="seo-tag">PRO</span></h3>
 <p>弹出对话框。可通过 <code>from fluentkit import FlyoutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/dialogs/FlyoutDialog.png" alt="FlyoutDialog 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/FlyoutDialog.png" alt="FlyoutDialog 控件截图" loading="lazy">
 <figcaption>FlyoutDialog</figcaption>
 </figure>
 </div>
@@ -667,7 +692,7 @@ widget.show</code></pre>
 <h3>TopNavigationDialog <span class="seo-tag">PRO</span></h3>
 <p>顶部导航对话框。可通过 <code>from fluentkit import TopNavigationDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/dialogs/TopNavigationDialog.png" alt="TopNavigationDialog 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/TopNavigationDialog.png" alt="TopNavigationDialog 控件截图" loading="lazy">
 <figcaption>TopNavigationDialog</figcaption>
 </figure>
 </div>
@@ -679,7 +704,7 @@ widget.show</code></pre>
 <h3>IndeterminateProgressRingDialog <span class="seo-tag">PRO</span></h3>
 <p>等待对话框。可通过 <code>from fluentkit import IndeterminateProgressRingDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/dialogs/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog 控件截图" loading="lazy">
 <figcaption>IndeterminateProgressRingDialog</figcaption>
 </figure>
 </div>
@@ -691,7 +716,7 @@ widget.show</code></pre>
 <h3>ShortcutDialog <span class="seo-tag">PRO</span></h3>
 <p>快捷键对话框。可通过 <code>from fluentkit import ShortcutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/dialogs/ShortcutDialog.png" alt="ShortcutDialog 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ShortcutDialog.png" alt="ShortcutDialog 控件截图" loading="lazy">
 <figcaption>ShortcutDialog</figcaption>
 </figure>
 </div>
@@ -705,7 +730,7 @@ widget.show</code></pre>
 <h3>ToolTipFilter <span class="seo-tag">官方</span></h3>
 <p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
 <div class="seo-images">
-<figure><img src="../assets/flyout-menu-preview.png" alt="ToolTipFilter 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/ToolTipFilter.png" alt="ToolTipFilter 控件截图" loading="lazy">
 <figcaption>ToolTipFilter</figcaption>
 </figure>
 </div>
@@ -728,7 +753,7 @@ sys.exit(app.exec)</code></pre>
 <h3>TeachingTip <span class="seo-tag">官方</span></h3>
 <p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
 <div class="seo-images">
-<figure><img src="../assets/flyout-menu-preview.png" alt="TeachingTip 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/TeachingTip.png" alt="TeachingTip 控件截图" loading="lazy">
 <figcaption>TeachingTip</figcaption>
 </figure>
 </div>
@@ -751,7 +776,7 @@ sys.exit(app.exec)</code></pre>
 <h3>Flyout <span class="seo-tag">官方</span></h3>
 <p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
 <div class="seo-images">
-<figure><img src="../assets/flyout-menu-preview.png" alt="Flyout 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/feedback/Flyout.png" alt="Flyout 控件截图" loading="lazy">
 <figcaption>Flyout</figcaption>
 </figure>
 </div>
@@ -773,6 +798,11 @@ sys.exit(app.exec)</code></pre>
       <section id="ToolTip" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
 <h3>ToolTip <span class="seo-tag">官方</span></h3>
 <p>Fluent 风格悬浮提示气泡本体（继承 <code>QFrame</code>），可单独创建并在指定目标控件旁定位显示；通常配合 <code>ToolTipFilter</code> 按延迟自动弹出与隐藏。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ToolTip.png" alt="ToolTip 控件截图" loading="lazy">
+<figcaption>ToolTip</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTip, ToolTipPosition</code></td></tr><tr><th>构造签名</th><td><code>ToolTip(text=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>text</code>、<code>setText(text)</code>、<code>duration</code>、<code>setDuration(duration)</code>、<code>adjustPos(widget, position)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ToolTip, ToolTipPosition # window 为父级 QWidget，btn 为目标按钮
 tip = ToolTip(&quot;快捷键：Ctrl+K&quot;, parent=window)
@@ -783,6 +813,11 @@ tip.show</code></pre>
       <section id="TeachingTipTailPosition" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
 <h3>TeachingTipTailPosition <span class="seo-tag">官方</span></h3>
 <p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/TeachingTipTailPosition.png" alt="TeachingTipTailPosition 控件截图" loading="lazy">
+<figcaption>TeachingTipTailPosition</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
 menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
@@ -790,6 +825,11 @@ menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
       <section id="FlyoutAnimation" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
 <h3>FlyoutAnimation* <span class="seo-tag">官方</span></h3>
 <p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/FlyoutAnimation.png" alt="FlyoutAnimation* 控件截图" loading="lazy">
+<figcaption>FlyoutAnimation*</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
 menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
@@ -797,6 +837,11 @@ menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
       <section id="MenuDelegate" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
 <h3>Menu*Delegate <span class="seo-tag">官方</span></h3>
 <p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/MenuDelegate.png" alt="Menu*Delegate 控件截图" loading="lazy">
+<figcaption>Menu*Delegate</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
 menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>

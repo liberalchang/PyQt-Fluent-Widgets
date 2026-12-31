@@ -950,14 +950,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-push.png",
+              "image": "assets/widgets/input/PushButton.png",
               "expectedImage": "assets/widgets/input/PushButton.png",
               "previewFactory": "push_button",
               "images": [
                 {
-                  "src": "assets/btn-push.png",
-                  "alt": "PushButton 文字与带图标样式",
-                  "caption": "PushButton：无图标 / 带图标"
+                  "src": "assets/widgets/input/PushButton.png",
+                  "alt": "PushButton 控件截图",
+                  "caption": "PushButton"
                 }
               ],
               "summary": "用于显示文本（可选前置图标）的标准 Fluent 按钮，接口兼容 `QPushButton`。",
@@ -982,14 +982,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-tool.png",
+              "image": "assets/widgets/input/ToolButton.png",
               "expectedImage": "assets/widgets/input/ToolButton.png",
               "previewFactory": "tool_button",
               "images": [
                 {
-                  "src": "assets/btn-tool.png",
-                  "alt": "ToolButton 纯图标按钮",
-                  "caption": "ToolButton：纯图标紧凑按钮"
+                  "src": "assets/widgets/input/ToolButton.png",
+                  "alt": "ToolButton 控件截图",
+                  "caption": "ToolButton"
                 }
               ],
               "summary": "仅显示图标的紧凑型按钮，适合工具栏、卡片右上角或表格操作列。",
@@ -1012,14 +1012,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-primary-push.png",
+              "image": "assets/widgets/input/PrimaryPushButton.png",
               "expectedImage": "assets/widgets/input/PrimaryPushButton.png",
               "previewFactory": "primary_push_button",
               "images": [
                 {
-                  "src": "assets/btn-primary-push.png",
-                  "alt": "PrimaryPushButton 主题强调色按钮",
-                  "caption": "PrimaryPushButton：强调色主操作按钮"
+                  "src": "assets/widgets/input/PrimaryPushButton.png",
+                  "alt": "PrimaryPushButton 控件截图",
+                  "caption": "PrimaryPushButton"
                 }
               ],
               "summary": "使用主题强调色填充的主操作按钮，自动跟随 `setThemeColor` 联动。",
@@ -1041,14 +1041,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-primary-tool.png",
+              "image": "assets/widgets/input/PrimaryToolButton.png",
               "expectedImage": "assets/widgets/input/PrimaryToolButton.png",
               "previewFactory": "primary_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-primary-tool.png",
-                  "alt": "PrimaryToolButton 强调色纯图标按钮",
-                  "caption": "PrimaryToolButton：强调色纯图标按钮"
+                  "src": "assets/widgets/input/PrimaryToolButton.png",
+                  "alt": "PrimaryToolButton 控件截图",
+                  "caption": "PrimaryToolButton"
                 }
               ],
               "summary": "只用于显示图标的强调色按钮，使用方式与 `QToolButton` 相同，当你想突出某项图标操作时使用。",
@@ -1069,14 +1069,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-transparent-push.png",
+              "image": "assets/widgets/input/TransparentPushButton.png",
               "expectedImage": "assets/widgets/input/TransparentPushButton.png",
               "previewFactory": "transparent_push_button",
               "images": [
                 {
-                  "src": "assets/btn-transparent-push.png",
-                  "alt": "TransparentPushButton 透明按钮",
-                  "caption": "TransparentPushButton：无边框透明按钮"
+                  "src": "assets/widgets/input/TransparentPushButton.png",
+                  "alt": "TransparentPushButton 控件截图",
+                  "caption": "TransparentPushButton"
                 }
               ],
               "summary": "默认无边框无底色、悬停时浮现柔和背景的文本/图标按钮，使用方式与 `QPushButton` 相同。",
@@ -1097,14 +1097,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-transparent-tool.png",
+              "image": "assets/widgets/input/TransparentToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentToolButton.png",
               "previewFactory": "transparent_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-transparent-tool.png",
-                  "alt": "TransparentToolButton 透明纯图标按钮",
-                  "caption": "TransparentToolButton：标题栏与操作条常用"
+                  "src": "assets/widgets/input/TransparentToolButton.png",
+                  "alt": "TransparentToolButton 控件截图",
+                  "caption": "TransparentToolButton"
                 }
               ],
               "summary": "透明背景的纯图标按钮，广泛用于标题栏、消息操作栏与轻量工具条。",
@@ -1125,14 +1125,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-hyperlink.png",
+              "image": "assets/widgets/input/HyperlinkButton.png",
               "expectedImage": "assets/widgets/input/HyperlinkButton.png",
               "previewFactory": "hyperlink_button",
               "images": [
                 {
-                  "src": "assets/btn-hyperlink.png",
-                  "alt": "HyperlinkButton 超链接按钮",
-                  "caption": "HyperlinkButton：文字 / 带图标超链接按钮"
+                  "src": "assets/widgets/input/HyperlinkButton.png",
+                  "alt": "HyperlinkButton 控件截图",
+                  "caption": "HyperlinkButton"
                 }
               ],
               "summary": "强调色文字超链接按钮，点击后默认用系统浏览器打开目标 URL。",
@@ -1155,14 +1155,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-toggle.png",
+              "image": "assets/widgets/input/TogglePushButton.png",
               "expectedImage": "assets/widgets/input/TogglePushButton.png",
               "previewFactory": "toggle_push_button",
               "images": [
                 {
-                  "src": "assets/btn-toggle.png",
-                  "alt": "Toggle 切换按钮系列",
-                  "caption": "含 TogglePushButton / ToggleToolButton / TransparentToggle 变体"
+                  "src": "assets/widgets/input/TogglePushButton.png",
+                  "alt": "TogglePushButton 控件截图",
+                  "caption": "TogglePushButton"
                 }
               ],
               "summary": "可保持按下/选中状态的切换按钮，选中态以主题强调色呈现。",
@@ -1190,14 +1190,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-toggle.png",
+              "image": "assets/widgets/input/ToggleToolButton.png",
               "expectedImage": "assets/widgets/input/ToggleToolButton.png",
               "previewFactory": "toggle_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-toggle.png",
-                  "alt": "ToggleToolButton 选中状态预览",
-                  "caption": "共用 Toggle 系列图：左 3 心形为 ToggleToolButton"
+                  "src": "assets/widgets/input/ToggleToolButton.png",
+                  "alt": "ToggleToolButton 控件截图",
+                  "caption": "ToggleToolButton"
                 }
               ],
               "summary": "纯图标切换按钮，适合收藏、静音、锁定等布尔工具状态。",
@@ -1218,14 +1218,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-toggle.png",
+              "image": "assets/widgets/input/TransparentTogglePushButton.png",
               "expectedImage": "assets/widgets/input/TransparentTogglePushButton.png",
               "previewFactory": "transparent_toggle_push_button",
               "images": [
                 {
-                  "src": "assets/btn-toggle.png",
-                  "alt": "TransparentTogglePushButton 透明切换按钮",
-                  "caption": "共用 Toggle 系列图：左 4 Pin 为 TransparentTogglePushButton"
+                  "src": "assets/widgets/input/TransparentTogglePushButton.png",
+                  "alt": "TransparentTogglePushButton 控件截图",
+                  "caption": "TransparentTogglePushButton"
                 }
               ],
               "summary": "未选中时完全透明、选中后高亮的文本/图标切换按钮。",
@@ -1245,14 +1245,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-toggle.png",
+              "image": "assets/widgets/input/TransparentToggleToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentToggleToolButton.png",
               "previewFactory": "transparent_toggle_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-toggle.png",
-                  "alt": "TransparentToggleToolButton 预览",
-                  "caption": "共用 Toggle 系列图：最右 Flag 为 TransparentToggleToolButton"
+                  "src": "assets/widgets/input/TransparentToggleToolButton.png",
+                  "alt": "TransparentToggleToolButton 控件截图",
+                  "caption": "TransparentToggleToolButton"
                 }
               ],
               "summary": "透明背景的纯图标切换按钮，适合编辑器或画布轻量工具栏。",
@@ -1272,14 +1272,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-pill.png",
+              "image": "assets/widgets/input/PillPushButton.png",
               "expectedImage": "assets/widgets/input/PillPushButton.png",
               "previewFactory": "pill_push_button",
               "images": [
                 {
-                  "src": "assets/btn-pill.png",
-                  "alt": "PillPushButton 与 PillToolButton 胶囊按钮",
-                  "caption": "PillPushButton（选中 / 未选中）与 PillToolButton"
+                  "src": "assets/widgets/input/PillPushButton.png",
+                  "alt": "PillPushButton 控件截图",
+                  "caption": "PillPushButton"
                 }
               ],
               "summary": "完全圆角（胶囊形）切换按钮，适合筛选标签与 Chip 组。",
@@ -1299,14 +1299,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-pill.png",
+              "image": "assets/widgets/input/PillToolButton.png",
               "expectedImage": "assets/widgets/input/PillToolButton.png",
               "previewFactory": "pill_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-pill.png",
-                  "alt": "PillToolButton 胶囊图标按钮",
-                  "caption": "共用 Pill 系列图：右侧筛选图标为 PillToolButton"
+                  "src": "assets/widgets/input/PillToolButton.png",
+                  "alt": "PillToolButton 控件截图",
+                  "caption": "PillToolButton"
                 }
               ],
               "summary": "圆形胶囊图标切换按钮。",
@@ -1326,14 +1326,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-dropdown.png",
+              "image": "assets/widgets/input/DropDownPushButton.png",
               "expectedImage": "assets/widgets/input/DropDownPushButton.png",
               "previewFactory": "drop_down_push_button",
               "images": [
                 {
-                  "src": "assets/btn-dropdown.png",
-                  "alt": "DropDown 按钮全变体预览",
-                  "caption": "从左至右：DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton"
+                  "src": "assets/widgets/input/DropDownPushButton.png",
+                  "alt": "DropDownPushButton 控件截图",
+                  "caption": "DropDownPushButton"
                 }
               ],
               "summary": "点击按钮任意位置即弹出关联 `RoundMenu`。同族提供 `PrimaryDropDownPushButton` 与 `TransparentDropDownPushButton`。",
@@ -1358,14 +1358,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-dropdown.png",
+              "image": "assets/widgets/input/DropDownToolButton.png",
               "expectedImage": "assets/widgets/input/DropDownToolButton.png",
               "previewFactory": "drop_down_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-dropdown.png",
-                  "alt": "DropDownToolButton 图标下拉按钮",
-                  "caption": "共用 DropDown 图：右二与最右为 ToolButton 变体"
+                  "src": "assets/widgets/input/DropDownToolButton.png",
+                  "alt": "DropDownToolButton 控件截图",
+                  "caption": "DropDownToolButton"
                 }
               ],
               "summary": "纯图标下拉按钮。同族提供 `PrimaryDropDownToolButton` 与 `TransparentDropDownToolButton`。",
@@ -1389,14 +1389,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-split.png",
+              "image": "assets/widgets/input/SplitPushButton.png",
               "expectedImage": "assets/widgets/input/SplitPushButton.png",
               "previewFactory": "split_push_button",
               "images": [
                 {
-                  "src": "assets/btn-split.png",
-                  "alt": "Split 拆分按钮全变体预览",
-                  "caption": "从左至右：SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton"
+                  "src": "assets/widgets/input/SplitPushButton.png",
+                  "alt": "SplitPushButton 控件截图",
+                  "caption": "SplitPushButton"
                 }
               ],
               "summary": "左侧主区域直接执行默认动作，右侧箭头展开浮层或菜单（`setFlyout`）。另有主色变体 `PrimarySplitPushButton`。",
@@ -1421,14 +1421,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-split.png",
+              "image": "assets/widgets/input/SplitToolButton.png",
               "expectedImage": "assets/widgets/input/SplitToolButton.png",
               "previewFactory": "split_tool_button",
               "images": [
                 {
-                  "src": "assets/btn-split.png",
-                  "alt": "SplitToolButton 图标拆分按钮",
-                  "caption": "共用 Split 图：右侧两个为 SplitToolButton / PrimarySplitToolButton"
+                  "src": "assets/widgets/input/SplitToolButton.png",
+                  "alt": "SplitToolButton 控件截图",
+                  "caption": "SplitToolButton"
                 }
               ],
               "summary": "纯图标拆分按钮，另有主色强调变体 `PrimarySplitToolButton`。",
@@ -1451,14 +1451,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/btn-radio.png",
+              "image": "assets/widgets/input/RadioButton.png",
               "expectedImage": "assets/widgets/input/RadioButton.png",
               "previewFactory": "radio_button",
               "images": [
                 {
-                  "src": "assets/btn-radio.png",
-                  "alt": "RadioButton 互斥单选按钮预览",
-                  "caption": "RadioButton：同一容器内互斥单选"
+                  "src": "assets/widgets/input/RadioButton.png",
+                  "alt": "RadioButton 控件截图",
+                  "caption": "RadioButton"
                 }
               ],
               "summary": "互斥单选按钮，同一父容器（或同一 `QButtonGroup`）内仅允许选中一项。",
@@ -1480,12 +1480,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/FilledPushButton.png",
+              "image": "assets/widgets/input/FilledPushButton.png",
               "expectedImage": "assets/widgets/input/FilledPushButton.png",
               "previewFactory": "filled_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/FilledPushButton.png",
+                  "src": "assets/widgets/input/FilledPushButton.png",
                   "alt": "FilledPushButton 控件截图",
                   "caption": "FilledPushButton"
                 }
@@ -1511,12 +1511,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/FilledToolButton.png",
+              "image": "assets/widgets/input/FilledToolButton.png",
               "expectedImage": "assets/widgets/input/FilledToolButton.png",
               "previewFactory": "filled_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/FilledToolButton.png",
+                  "src": "assets/widgets/input/FilledToolButton.png",
                   "alt": "FilledToolButton 控件截图",
                   "caption": "FilledToolButton"
                 }
@@ -1542,12 +1542,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/OutlinedPushButton.png",
+              "image": "assets/widgets/input/OutlinedPushButton.png",
               "expectedImage": "assets/widgets/input/OutlinedPushButton.png",
               "previewFactory": "outlined_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/OutlinedPushButton.png",
+                  "src": "assets/widgets/input/OutlinedPushButton.png",
                   "alt": "OutlinedPushButton 控件截图",
                   "caption": "OutlinedPushButton"
                 }
@@ -1573,12 +1573,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/OutlinedToolButton.png",
+              "image": "assets/widgets/input/OutlinedToolButton.png",
               "expectedImage": "assets/widgets/input/OutlinedToolButton.png",
               "previewFactory": "outlined_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/OutlinedToolButton.png",
+                  "src": "assets/widgets/input/OutlinedToolButton.png",
                   "alt": "OutlinedToolButton 控件截图",
                   "caption": "OutlinedToolButton"
                 }
@@ -1604,12 +1604,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/TextPushButton.png",
+              "image": "assets/widgets/input/TextPushButton.png",
               "expectedImage": "assets/widgets/input/TextPushButton.png",
               "previewFactory": "text_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/TextPushButton.png",
+                  "src": "assets/widgets/input/TextPushButton.png",
                   "alt": "TextPushButton 控件截图",
                   "caption": "TextPushButton"
                 }
@@ -1635,12 +1635,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/TextToolButton.png",
+              "image": "assets/widgets/input/TextToolButton.png",
               "expectedImage": "assets/widgets/input/TextToolButton.png",
               "previewFactory": "text_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/TextToolButton.png",
+                  "src": "assets/widgets/input/TextToolButton.png",
                   "alt": "TextToolButton 控件截图",
                   "caption": "TextToolButton"
                 }
@@ -1666,12 +1666,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/RoundPushButton.png",
+              "image": "assets/widgets/input/RoundPushButton.png",
               "expectedImage": "assets/widgets/input/RoundPushButton.png",
               "previewFactory": "round_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/RoundPushButton.png",
+                  "src": "assets/widgets/input/RoundPushButton.png",
                   "alt": "RoundPushButton 控件截图",
                   "caption": "RoundPushButton"
                 }
@@ -1697,12 +1697,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/RoundToolButton.png",
+              "image": "assets/widgets/input/RoundToolButton.png",
               "expectedImage": "assets/widgets/input/RoundToolButton.png",
               "previewFactory": "round_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/RoundToolButton.png",
+                  "src": "assets/widgets/input/RoundToolButton.png",
                   "alt": "RoundToolButton 控件截图",
                   "caption": "RoundToolButton"
                 }
@@ -1728,12 +1728,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/HyperlinkToolButton.png",
+              "image": "assets/widgets/input/HyperlinkToolButton.png",
               "expectedImage": "assets/widgets/input/HyperlinkToolButton.png",
               "previewFactory": "hyperlink_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/HyperlinkToolButton.png",
+                  "src": "assets/widgets/input/HyperlinkToolButton.png",
                   "alt": "HyperlinkToolButton 控件截图",
                   "caption": "HyperlinkToolButton"
                 }
@@ -1759,12 +1759,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/GlassPushButton.png",
+              "image": "assets/widgets/input/GlassPushButton.png",
               "expectedImage": "assets/widgets/input/GlassPushButton.png",
               "previewFactory": "glass_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/GlassPushButton.png",
+                  "src": "assets/widgets/input/GlassPushButton.png",
                   "alt": "GlassPushButton 控件截图",
                   "caption": "GlassPushButton"
                 }
@@ -1790,12 +1790,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/LuminaPushButton.png",
+              "image": "assets/widgets/input/LuminaPushButton.png",
               "expectedImage": "assets/widgets/input/LuminaPushButton.png",
               "previewFactory": "lumina_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/LuminaPushButton.png",
+                  "src": "assets/widgets/input/LuminaPushButton.png",
                   "alt": "LuminaPushButton 控件截图",
                   "caption": "LuminaPushButton"
                 }
@@ -1821,12 +1821,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/TransparentCircleToolButton.png",
+              "image": "assets/widgets/input/TransparentCircleToolButton.png",
               "expectedImage": "assets/widgets/input/TransparentCircleToolButton.png",
               "previewFactory": "transparent_circle_tool_button",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/TransparentCircleToolButton.png",
+                  "src": "assets/widgets/input/TransparentCircleToolButton.png",
                   "alt": "TransparentCircleToolButton 控件截图",
                   "caption": "TransparentCircleToolButton"
                 }
@@ -1852,12 +1852,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-buttons",
               "subcategoryTitle": "按钮",
-              "image": "assets/widgets/buttons/Chip.png",
+              "image": "assets/widgets/input/Chip.png",
               "expectedImage": "assets/widgets/input/Chip.png",
               "previewFactory": "chip",
               "images": [
                 {
-                  "src": "assets/widgets/buttons/Chip.png",
+                  "src": "assets/widgets/input/Chip.png",
                   "alt": "Chip 控件截图",
                   "caption": "Chip"
                 }
@@ -1890,14 +1890,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-selection",
               "subcategoryTitle": "选择",
-              "image": "assets/official-inputs-basic.png",
+              "image": "assets/widgets/input/CheckBox.png",
               "expectedImage": "assets/widgets/input/CheckBox.png",
               "previewFactory": "check_box",
               "images": [
                 {
-                  "src": "assets/official-inputs-basic.png",
-                  "alt": "CheckBox 与 SwitchButton 组合预览",
-                  "caption": "左侧两个为 CheckBox（Checked / Tristate），紧邻为 SwitchButton"
+                  "src": "assets/widgets/input/CheckBox.png",
+                  "alt": "CheckBox 控件截图",
+                  "caption": "CheckBox"
                 }
               ],
               "summary": "Fluent 风格复选框，支持两态与三态（`Qt.PartiallyChecked`）。",
@@ -1920,14 +1920,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-selection",
               "subcategoryTitle": "选择",
-              "image": "assets/official-inputs-basic.png",
+              "image": "assets/widgets/input/SwitchButton.png",
               "expectedImage": "assets/widgets/input/SwitchButton.png",
               "previewFactory": "switch_button",
               "images": [
                 {
-                  "src": "assets/official-inputs-basic.png",
-                  "alt": "SwitchButton 开关预览",
-                  "caption": "共用输入组合图：中间开关为 SwitchButton"
+                  "src": "assets/widgets/input/SwitchButton.png",
+                  "alt": "SwitchButton 控件截图",
+                  "caption": "SwitchButton"
                 }
               ],
               "summary": "适合立即生效的布尔开关，配合 `IndicatorPosition.LEFT/RIGHT` 调整圆点位置。",
@@ -1951,12 +1951,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-selection",
               "subcategoryTitle": "选择",
-              "image": "assets/widgets/selection/SubtitleCheckBox.png",
+              "image": "assets/widgets/input/SubtitleCheckBox.png",
               "expectedImage": "assets/widgets/input/SubtitleCheckBox.png",
               "previewFactory": "subtitle_check_box",
               "images": [
                 {
-                  "src": "assets/widgets/selection/SubtitleCheckBox.png",
+                  "src": "assets/widgets/input/SubtitleCheckBox.png",
                   "alt": "SubtitleCheckBox 控件截图",
                   "caption": "SubtitleCheckBox"
                 }
@@ -1982,12 +1982,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-selection",
               "subcategoryTitle": "选择",
-              "image": "assets/widgets/selection/SubtitleRadioButton.png",
+              "image": "assets/widgets/input/SubtitleRadioButton.png",
               "expectedImage": "assets/widgets/input/SubtitleRadioButton.png",
               "previewFactory": "subtitle_radio_button",
               "images": [
                 {
-                  "src": "assets/widgets/selection/SubtitleRadioButton.png",
+                  "src": "assets/widgets/input/SubtitleRadioButton.png",
                   "alt": "SubtitleRadioButton 控件截图",
                   "caption": "SubtitleRadioButton"
                 }
@@ -2020,14 +2020,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/combos-preview.png",
+              "image": "assets/widgets/input/ComboBox.png",
               "expectedImage": "assets/widgets/input/ComboBox.png",
               "previewFactory": "combo_box",
               "images": [
                 {
-                  "src": "assets/combos-preview.png",
-                  "alt": "三种下拉框并排预览",
-                  "caption": "左：ComboBox / 中：EditableComboBox / 右：ModelComboBox"
+                  "src": "assets/widgets/input/ComboBox.png",
+                  "alt": "ComboBox 控件截图",
+                  "caption": "ComboBox"
                 }
               ],
               "summary": "圆角下拉菜单选择框，支持图标项与 `userData` 数据绑定。",
@@ -2049,14 +2049,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/combos-preview.png",
+              "image": "assets/widgets/input/EditableComboBox.png",
               "expectedImage": "assets/widgets/input/EditableComboBox.png",
               "previewFactory": "editable_combo_box",
               "images": [
                 {
-                  "src": "assets/combos-preview.png",
-                  "alt": "EditableComboBox 预览",
-                  "caption": "共用下拉框图：中间为 EditableComboBox"
+                  "src": "assets/widgets/input/EditableComboBox.png",
+                  "alt": "EditableComboBox 控件截图",
+                  "caption": "EditableComboBox"
                 }
               ],
               "summary": "允许用户在下拉框中直接输入自定义值或筛选已有项。",
@@ -2076,14 +2076,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/combos-preview.png",
+              "image": "assets/widgets/input/ModelComboBox.png",
               "expectedImage": "assets/widgets/input/ModelComboBox.png",
               "previewFactory": "model_combo_box",
               "images": [
                 {
-                  "src": "assets/combos-preview.png",
-                  "alt": "ModelComboBox 预览",
-                  "caption": "共用下拉框图：右侧为 ModelComboBox"
+                  "src": "assets/widgets/input/ModelComboBox.png",
+                  "alt": "ModelComboBox 控件截图",
+                  "caption": "ModelComboBox"
                 }
               ],
               "summary": "绑定 `QAbstractItemModel` 的下拉框（另有可编辑变体 `EditableModelComboBox`），适合动态模型数据源。",
@@ -2107,9 +2107,16 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": null,
+              "image": "assets/widgets/input/ComboBoxMenu.png",
               "expectedImage": "assets/widgets/input/ComboBoxMenu.png",
               "previewFactory": "combo_box_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/input/ComboBoxMenu.png",
+                  "alt": "ComboBoxMenu 控件截图",
+                  "caption": "ComboBoxMenu"
+                }
+              ],
               "summary": "供 `ComboBox` / `EditableComboBox` / `ModelComboBox` 使用的圆角下拉菜单类，继承 `RoundMenu`。",
               "difference": "原站组件列表页曾写作 `ComboMenu`（旧名/笔误）；当前仓库实际类名为 `ComboBoxMenu`，位于 `fluentkit.components.widgets.combo_box`。",
               "api": {
@@ -2133,12 +2140,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/widgets/combos/FontComboBox.png",
+              "image": "assets/widgets/input/FontComboBox.png",
               "expectedImage": "assets/widgets/input/FontComboBox.png",
               "previewFactory": "font_combo_box",
               "images": [
                 {
-                  "src": "assets/widgets/combos/FontComboBox.png",
+                  "src": "assets/widgets/input/FontComboBox.png",
                   "alt": "FontComboBox 控件截图",
                   "caption": "FontComboBox"
                 }
@@ -2164,12 +2171,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/widgets/combos/MultiSelectionComboBox.png",
+              "image": "assets/widgets/input/MultiSelectionComboBox.png",
               "expectedImage": "assets/widgets/input/MultiSelectionComboBox.png",
               "previewFactory": "multi_selection_combo_box",
               "images": [
                 {
-                  "src": "assets/widgets/combos/MultiSelectionComboBox.png",
+                  "src": "assets/widgets/input/MultiSelectionComboBox.png",
                   "alt": "MultiSelectionComboBox 控件截图",
                   "caption": "MultiSelectionComboBox"
                 }
@@ -2195,12 +2202,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/widgets/combos/TransparentComboBox.png",
+              "image": "assets/widgets/input/TransparentComboBox.png",
               "expectedImage": "assets/widgets/input/TransparentComboBox.png",
               "previewFactory": "transparent_combo_box",
               "images": [
                 {
-                  "src": "assets/widgets/combos/TransparentComboBox.png",
+                  "src": "assets/widgets/input/TransparentComboBox.png",
                   "alt": "TransparentComboBox 控件截图",
                   "caption": "TransparentComboBox"
                 }
@@ -2226,12 +2233,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/widgets/combos/TreeComboBox.png",
+              "image": "assets/widgets/input/TreeComboBox.png",
               "expectedImage": "assets/widgets/input/TreeComboBox.png",
               "previewFactory": "tree_combo_box",
               "images": [
                 {
-                  "src": "assets/widgets/combos/TreeComboBox.png",
+                  "src": "assets/widgets/input/TreeComboBox.png",
                   "alt": "TreeComboBox 控件截图",
                   "caption": "TreeComboBox"
                 }
@@ -2257,12 +2264,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-combobox",
               "subcategoryTitle": "下拉",
-              "image": "assets/widgets/combos/MultiSelectionTreeComboBox.png",
+              "image": "assets/widgets/input/MultiSelectionTreeComboBox.png",
               "expectedImage": "assets/widgets/input/MultiSelectionTreeComboBox.png",
               "previewFactory": "multi_selection_tree_combo_box",
               "images": [
                 {
-                  "src": "assets/widgets/combos/MultiSelectionTreeComboBox.png",
+                  "src": "assets/widgets/input/MultiSelectionTreeComboBox.png",
                   "alt": "MultiSelectionTreeComboBox 控件截图",
                   "caption": "MultiSelectionTreeComboBox"
                 }
@@ -2295,13 +2302,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/official-inputs-text.png",
+              "image": "assets/widgets/input/LineEdit.png",
               "expectedImage": "assets/widgets/input/LineEdit.png",
               "previewFactory": "line_edit",
               "images": [
                 {
-                  "src": "assets/official-inputs-text.png",
-                  "alt": "LineEdit 控件预览",
+                  "src": "assets/widgets/input/LineEdit.png",
+                  "alt": "LineEdit 控件截图",
                   "caption": "LineEdit"
                 }
               ],
@@ -2327,13 +2334,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/official-inputs-text.png",
+              "image": "assets/widgets/input/SearchLineEdit.png",
               "expectedImage": "assets/widgets/input/SearchLineEdit.png",
               "previewFactory": "search_line_edit",
               "images": [
                 {
-                  "src": "assets/official-inputs-text.png",
-                  "alt": "SearchLineEdit 控件预览",
+                  "src": "assets/widgets/input/SearchLineEdit.png",
+                  "alt": "SearchLineEdit 控件截图",
                   "caption": "SearchLineEdit"
                 }
               ],
@@ -2359,13 +2366,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/official-inputs-text.png",
+              "image": "assets/widgets/input/PasswordLineEdit.png",
               "expectedImage": "assets/widgets/input/PasswordLineEdit.png",
               "previewFactory": "password_line_edit",
               "images": [
                 {
-                  "src": "assets/official-inputs-text.png",
-                  "alt": "PasswordLineEdit 控件预览",
+                  "src": "assets/widgets/input/PasswordLineEdit.png",
+                  "alt": "PasswordLineEdit 控件截图",
                   "caption": "PasswordLineEdit"
                 }
               ],
@@ -2391,13 +2398,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/text-edit-preview.png",
+              "image": "assets/widgets/input/TextEdit.png",
               "expectedImage": "assets/widgets/input/TextEdit.png",
               "previewFactory": "text_edit",
               "images": [
                 {
-                  "src": "assets/text-edit-preview.png",
-                  "alt": "TextEdit 控件预览",
+                  "src": "assets/widgets/input/TextEdit.png",
+                  "alt": "TextEdit 控件截图",
                   "caption": "TextEdit"
                 }
               ],
@@ -2422,13 +2429,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/text-edit-preview.png",
+              "image": "assets/widgets/input/PlainTextEdit.png",
               "expectedImage": "assets/widgets/input/PlainTextEdit.png",
               "previewFactory": "plain_text_edit",
               "images": [
                 {
-                  "src": "assets/text-edit-preview.png",
-                  "alt": "PlainTextEdit 控件预览",
+                  "src": "assets/widgets/input/PlainTextEdit.png",
+                  "alt": "PlainTextEdit 控件截图",
                   "caption": "PlainTextEdit"
                 }
               ],
@@ -2453,13 +2460,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/text-edit-preview.png",
+              "image": "assets/widgets/input/TextBrowser.png",
               "expectedImage": "assets/widgets/input/TextBrowser.png",
               "previewFactory": "text_browser",
               "images": [
                 {
-                  "src": "assets/text-edit-preview.png",
-                  "alt": "TextBrowser 控件预览",
+                  "src": "assets/widgets/input/TextBrowser.png",
+                  "alt": "TextBrowser 控件截图",
                   "caption": "TextBrowser"
                 }
               ],
@@ -2484,12 +2491,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/LabelLineEdit.png",
+              "image": "assets/widgets/input/LabelLineEdit.png",
               "expectedImage": "assets/widgets/input/LabelLineEdit.png",
               "previewFactory": "label_line_edit",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/LabelLineEdit.png",
+                  "src": "assets/widgets/input/LabelLineEdit.png",
                   "alt": "LabelLineEdit 控件截图",
                   "caption": "LabelLineEdit"
                 }
@@ -2513,12 +2520,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/CodeEdit.png",
+              "image": "assets/widgets/input/CodeEdit.png",
               "expectedImage": "assets/widgets/input/CodeEdit.png",
               "previewFactory": "code_edit",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/CodeEdit.png",
+                  "src": "assets/widgets/input/CodeEdit.png",
                   "alt": "CodeEdit 控件截图",
                   "caption": "CodeEdit"
                 }
@@ -2544,12 +2551,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/PinBox.png",
+              "image": "assets/widgets/input/PinBox.png",
               "expectedImage": "assets/widgets/input/PinBox.png",
               "previewFactory": "pin_box",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/PinBox.png",
+                  "src": "assets/widgets/input/PinBox.png",
                   "alt": "PinBox 控件截图",
                   "caption": "PinBox"
                 }
@@ -2575,12 +2582,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/TokenLineEdit.png",
+              "image": "assets/widgets/input/TokenLineEdit.png",
               "expectedImage": "assets/widgets/input/TokenLineEdit.png",
               "previewFactory": "token_line_edit",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/TokenLineEdit.png",
+                  "src": "assets/widgets/input/TokenLineEdit.png",
                   "alt": "TokenLineEdit 控件截图",
                   "caption": "TokenLineEdit"
                 }
@@ -2606,12 +2613,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/OutlinedTextEdit.png",
+              "image": "assets/widgets/input/OutlinedTextEdit.png",
               "expectedImage": "assets/widgets/input/OutlinedTextEdit.png",
               "previewFactory": "outlined_text_edit",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/OutlinedTextEdit.png",
+                  "src": "assets/widgets/input/OutlinedTextEdit.png",
                   "alt": "OutlinedTextEdit 控件截图",
                   "caption": "OutlinedTextEdit"
                 }
@@ -2637,12 +2644,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/OutlinedPlainTextEdit.png",
+              "image": "assets/widgets/input/OutlinedPlainTextEdit.png",
               "expectedImage": "assets/widgets/input/OutlinedPlainTextEdit.png",
               "previewFactory": "outlined_plain_text_edit",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/OutlinedPlainTextEdit.png",
+                  "src": "assets/widgets/input/OutlinedPlainTextEdit.png",
                   "alt": "OutlinedPlainTextEdit 控件截图",
                   "caption": "OutlinedPlainTextEdit"
                 }
@@ -2668,12 +2675,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/text-inputs/OutlinedTextBrowser.png",
+              "image": "assets/widgets/input/OutlinedTextBrowser.png",
               "expectedImage": "assets/widgets/input/OutlinedTextBrowser.png",
               "previewFactory": "outlined_text_browser",
               "images": [
                 {
-                  "src": "assets/widgets/text-inputs/OutlinedTextBrowser.png",
+                  "src": "assets/widgets/input/OutlinedTextBrowser.png",
                   "alt": "OutlinedTextBrowser 控件截图",
                   "caption": "OutlinedTextBrowser"
                 }
@@ -2699,14 +2706,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-text",
               "subcategoryTitle": "文本输入",
-              "image": "assets/widgets/liber-input/chat-input.png",
+              "image": "assets/widgets/input/chat-input.png",
               "expectedImage": "assets/widgets/input/chat-input.png",
               "previewFactory": "chat_input",
               "images": [
                 {
-                  "src": "assets/widgets/liber-input/chat-input.png",
-                  "alt": "ChatInput 统一桌面 Gallery 预览",
-                  "caption": "ChatInput（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/input/chat-input.png",
+                  "alt": "ChatInput 控件截图",
+                  "caption": "ChatInput"
                 }
               ],
               "summary": "AI 对话多行输入控件，支持 Enter/Ctrl+Enter 发送模式切换、字符上限、流式停止按钮与自动增高。",
@@ -2738,14 +2745,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/sliders-preview.png",
+              "image": "assets/widgets/input/Slider.png",
               "expectedImage": "assets/widgets/input/Slider.png",
               "previewFactory": "slider",
               "images": [
                 {
-                  "src": "assets/sliders-preview.png",
-                  "alt": "Slider / ClickableSlider / SpinBox 预览",
-                  "caption": "上排：Slider、ClickableSlider；下排：SpinBox、DoubleSpinBox、CompactSpinBox"
+                  "src": "assets/widgets/input/Slider.png",
+                  "alt": "Slider 控件截图",
+                  "caption": "Slider"
                 }
               ],
               "summary": "Fluent 风格水平/垂直滑动条，支持 `setThemeColor` 定制进度色，内置 `clicked(int)` 信号。",
@@ -2768,12 +2775,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/widgets/sliders/ClickableSlider.png",
+              "image": "assets/widgets/input/ClickableSlider.png",
               "expectedImage": "assets/widgets/input/ClickableSlider.png",
               "previewFactory": "clickable_slider",
               "images": [
                 {
-                  "src": "assets/widgets/sliders/ClickableSlider.png",
+                  "src": "assets/widgets/input/ClickableSlider.png",
                   "alt": "ClickableSlider 控件截图",
                   "caption": "ClickableSlider"
                 }
@@ -2796,12 +2803,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/widgets/sliders/ToolTipSlider.png",
+              "image": "assets/widgets/input/ToolTipSlider.png",
               "expectedImage": "assets/widgets/input/ToolTipSlider.png",
               "previewFactory": "tool_tip_slider",
               "images": [
                 {
-                  "src": "assets/widgets/sliders/ToolTipSlider.png",
+                  "src": "assets/widgets/input/ToolTipSlider.png",
                   "alt": "ToolTipSlider 控件截图",
                   "caption": "ToolTipSlider"
                 }
@@ -2825,13 +2832,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/sliders-preview.png",
+              "image": "assets/widgets/input/SpinBox.png",
               "expectedImage": "assets/widgets/input/SpinBox.png",
               "previewFactory": "spin_box",
               "images": [
                 {
-                  "src": "assets/sliders-preview.png",
-                  "alt": "SpinBox 控件预览",
+                  "src": "assets/widgets/input/SpinBox.png",
+                  "alt": "SpinBox 控件截图",
                   "caption": "SpinBox"
                 }
               ],
@@ -2864,13 +2871,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/sliders-preview.png",
+              "image": "assets/widgets/input/DoubleSpinBox.png",
               "expectedImage": "assets/widgets/input/DoubleSpinBox.png",
               "previewFactory": "double_spin_box",
               "images": [
                 {
-                  "src": "assets/sliders-preview.png",
-                  "alt": "DoubleSpinBox 控件预览",
+                  "src": "assets/widgets/input/DoubleSpinBox.png",
+                  "alt": "DoubleSpinBox 控件截图",
                   "caption": "DoubleSpinBox"
                 }
               ],
@@ -2903,13 +2910,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/sliders-preview.png",
+              "image": "assets/widgets/input/CompactSpinBox.png",
               "expectedImage": "assets/widgets/input/CompactSpinBox.png",
               "previewFactory": "compact_spin_box",
               "images": [
                 {
-                  "src": "assets/sliders-preview.png",
-                  "alt": "CompactSpinBox 控件预览",
+                  "src": "assets/widgets/input/CompactSpinBox.png",
+                  "alt": "CompactSpinBox 控件截图",
                   "caption": "CompactSpinBox"
                 }
               ],
@@ -2942,13 +2949,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/sliders-preview.png",
+              "image": "assets/widgets/input/CompactDoubleSpinBox.png",
               "expectedImage": "assets/widgets/input/CompactDoubleSpinBox.png",
               "previewFactory": "compact_double_spin_box",
               "images": [
                 {
-                  "src": "assets/sliders-preview.png",
-                  "alt": "CompactDoubleSpinBox 控件预览",
+                  "src": "assets/widgets/input/CompactDoubleSpinBox.png",
+                  "alt": "CompactDoubleSpinBox 控件截图",
                   "caption": "CompactDoubleSpinBox"
                 }
               ],
@@ -2981,9 +2988,16 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": null,
+              "image": "assets/widgets/input/HollowHandleStyle.png",
               "expectedImage": "assets/widgets/input/HollowHandleStyle.png",
               "previewFactory": "hollow_handle_style",
+              "images": [
+                {
+                  "src": "assets/widgets/input/HollowHandleStyle.png",
+                  "alt": "HollowHandleStyle 控件截图",
+                  "caption": "HollowHandleStyle"
+                }
+              ],
               "summary": "继承 `QProxyStyle` 的中空圆环滑块样式代理，可用于定制原生 `QSlider` 的轨道与把手绘制（`Slider` 内部默认使用该样式）。",
               "api": {
                 "importPath": "from fluentkit import HollowHandleStyle",
@@ -3003,12 +3017,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/widgets/sliders/RangeSlider.png",
+              "image": "assets/widgets/input/RangeSlider.png",
               "expectedImage": "assets/widgets/input/RangeSlider.png",
               "previewFactory": "range_slider",
               "images": [
                 {
-                  "src": "assets/widgets/sliders/RangeSlider.png",
+                  "src": "assets/widgets/input/RangeSlider.png",
                   "alt": "RangeSlider 控件截图",
                   "caption": "RangeSlider"
                 }
@@ -3034,14 +3048,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/widgets/liber-input/number-box.png",
+              "image": "assets/widgets/input/number-box.png",
               "expectedImage": "assets/widgets/input/number-box.png",
               "previewFactory": "number_box",
               "images": [
                 {
-                  "src": "assets/widgets/liber-input/number-box.png",
-                  "alt": "NumberBox 统一桌面 Gallery 预览",
-                  "caption": "NumberBox（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/input/number-box.png",
+                  "alt": "NumberBox 控件截图",
+                  "caption": "NumberBox"
                 }
               ],
               "summary": "遵循 Fluent 设计的通用数值输入框，支持上下限、步进、小数位、越界夹取与键盘步进。",
@@ -3066,14 +3080,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-numeric",
               "subcategoryTitle": "数值与滑动",
-              "image": "assets/widgets/liber-input/unit-spin-box.png",
+              "image": "assets/widgets/input/unit-spin-box.png",
               "expectedImage": "assets/widgets/input/unit-spin-box.png",
               "previewFactory": "unit_spin_box",
               "images": [
                 {
-                  "src": "assets/widgets/liber-input/unit-spin-box.png",
-                  "alt": "UnitSpinBox 统一桌面 Gallery 预览",
-                  "caption": "UnitSpinBox（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/input/unit-spin-box.png",
+                  "alt": "UnitSpinBox 控件截图",
+                  "caption": "UnitSpinBox"
                 }
               ],
               "summary": "带单位切换与系数换算的数值输入控件，自动维护基准值 baseValue，适合工程参数录入。",
@@ -3105,13 +3119,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/CalendarPicker.png",
               "expectedImage": "assets/widgets/input/CalendarPicker.png",
               "previewFactory": "calendar_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "CalendarPicker 控件预览",
+                  "src": "assets/widgets/input/CalendarPicker.png",
+                  "alt": "CalendarPicker 控件截图",
                   "caption": "CalendarPicker"
                 }
               ],
@@ -3136,13 +3150,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/FastCalendarPicker.png",
               "expectedImage": "assets/widgets/input/FastCalendarPicker.png",
               "previewFactory": "fast_calendar_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "FastCalendarPicker 控件预览",
+                  "src": "assets/widgets/input/FastCalendarPicker.png",
+                  "alt": "FastCalendarPicker 控件截图",
                   "caption": "FastCalendarPicker"
                 }
               ],
@@ -3167,13 +3181,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/DatePicker.png",
               "expectedImage": "assets/widgets/input/DatePicker.png",
               "previewFactory": "date_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "DatePicker 控件预览",
+                  "src": "assets/widgets/input/DatePicker.png",
+                  "alt": "DatePicker 控件截图",
                   "caption": "DatePicker"
                 }
               ],
@@ -3199,13 +3213,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/ZhDatePicker.png",
               "expectedImage": "assets/widgets/input/ZhDatePicker.png",
               "previewFactory": "zh_date_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "ZhDatePicker 控件预览",
+                  "src": "assets/widgets/input/ZhDatePicker.png",
+                  "alt": "ZhDatePicker 控件截图",
                   "caption": "ZhDatePicker"
                 }
               ],
@@ -3231,13 +3245,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/TimePicker.png",
               "expectedImage": "assets/widgets/input/TimePicker.png",
               "previewFactory": "time_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "TimePicker 控件预览",
+                  "src": "assets/widgets/input/TimePicker.png",
+                  "alt": "TimePicker 控件截图",
                   "caption": "TimePicker"
                 }
               ],
@@ -3263,13 +3277,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/official-datetime.png",
+              "image": "assets/widgets/input/AMTimePicker.png",
               "expectedImage": "assets/widgets/input/AMTimePicker.png",
               "previewFactory": "amtime_picker",
               "images": [
                 {
-                  "src": "assets/official-datetime.png",
-                  "alt": "AMTimePicker 控件预览",
+                  "src": "assets/widgets/input/AMTimePicker.png",
+                  "alt": "AMTimePicker 控件截图",
                   "caption": "AMTimePicker"
                 }
               ],
@@ -3295,9 +3309,16 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": null,
+              "image": "assets/widgets/input/DatePickerBase.png",
               "expectedImage": "assets/widgets/input/DatePickerBase.png",
               "previewFactory": "date_picker_base",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DatePickerBase.png",
+                  "alt": "DatePickerBase 控件截图",
+                  "caption": "DatePickerBase"
+                }
+              ],
               "summary": "`DatePicker` 与 `ZhDatePicker` 的公共基类（继承 `PickerBase`），封装日期读写与年/月/日列格式化器（`PickerColumnFormatter`）接口。",
               "api": {
                 "importPath": "from fluentkit import DatePickerBase",
@@ -3318,9 +3339,16 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": null,
+              "image": "assets/widgets/input/TimePickerBase.png",
               "expectedImage": "assets/widgets/input/TimePickerBase.png",
               "previewFactory": "time_picker_base",
+              "images": [
+                {
+                  "src": "assets/widgets/input/TimePickerBase.png",
+                  "alt": "TimePickerBase 控件截图",
+                  "caption": "TimePickerBase"
+                }
+              ],
               "summary": "`TimePicker` 与 `AMTimePicker` 的公共基类（继承 `PickerBase`），管理 `QTime` 读写及秒列显示开关。",
               "api": {
                 "importPath": "from fluentkit.components.date_time.time_picker import TimePickerBase",
@@ -3342,12 +3370,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/widgets/date-time/ProCalendarPicker.png",
+              "image": "assets/widgets/input/ProCalendarPicker.png",
               "expectedImage": "assets/widgets/input/ProCalendarPicker.png",
               "previewFactory": "pro_calendar_picker",
               "images": [
                 {
-                  "src": "assets/widgets/date-time/ProCalendarPicker.png",
+                  "src": "assets/widgets/input/ProCalendarPicker.png",
                   "alt": "ProCalendarPicker 控件截图",
                   "caption": "ProCalendarPicker"
                 }
@@ -3373,12 +3401,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/widgets/date-time/RangeCalendarPicker.png",
+              "image": "assets/widgets/input/RangeCalendarPicker.png",
               "expectedImage": "assets/widgets/input/RangeCalendarPicker.png",
               "previewFactory": "range_calendar_picker",
               "images": [
                 {
-                  "src": "assets/widgets/date-time/RangeCalendarPicker.png",
+                  "src": "assets/widgets/input/RangeCalendarPicker.png",
                   "alt": "RangeCalendarPicker 控件截图",
                   "caption": "RangeCalendarPicker"
                 }
@@ -3404,12 +3432,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": "assets/widgets/date-time/CalendarTimePicker.png",
+              "image": "assets/widgets/input/CalendarTimePicker.png",
               "expectedImage": "assets/widgets/input/CalendarTimePicker.png",
               "previewFactory": "calendar_time_picker",
               "images": [
                 {
-                  "src": "assets/widgets/date-time/CalendarTimePicker.png",
+                  "src": "assets/widgets/input/CalendarTimePicker.png",
                   "alt": "CalendarTimePicker 控件截图",
                   "caption": "CalendarTimePicker"
                 }
@@ -3435,10 +3463,17 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": null,
+              "image": "assets/widgets/input/DateEdit.png",
               "expectedImage": "assets/widgets/input/DateEdit.png",
               "previewFactory": "date_edit",
               "summary": "带日历弹层的日期编辑框，支持键盘输入与格式化显示。",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DateEdit.png",
+                  "alt": "DateEdit 控件截图",
+                  "caption": "DateEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import DateEdit"
               }
@@ -3453,10 +3488,17 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": null,
+              "image": "assets/widgets/input/TimeEdit.png",
               "expectedImage": "assets/widgets/input/TimeEdit.png",
               "previewFactory": "time_edit",
               "summary": "带时间滚轮弹层的时间编辑框。",
+              "images": [
+                {
+                  "src": "assets/widgets/input/TimeEdit.png",
+                  "alt": "TimeEdit 控件截图",
+                  "caption": "TimeEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import TimeEdit"
               }
@@ -3471,10 +3513,17 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-datetime",
               "subcategoryTitle": "日期与时间",
-              "image": null,
+              "image": "assets/widgets/input/DateTimeEdit.png",
               "expectedImage": "assets/widgets/input/DateTimeEdit.png",
               "previewFactory": "date_time_edit",
               "summary": "同时编辑日期与时间的组合编辑框。",
+              "images": [
+                {
+                  "src": "assets/widgets/input/DateTimeEdit.png",
+                  "alt": "DateTimeEdit 控件截图",
+                  "caption": "DateTimeEdit"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import DateTimeEdit"
               }
@@ -3496,9 +3545,16 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": null,
+              "image": "assets/widgets/input/ColorPickerButton.png",
               "expectedImage": "assets/widgets/input/ColorPickerButton.png",
               "previewFactory": "color_picker_button",
+              "images": [
+                {
+                  "src": "assets/widgets/input/ColorPickerButton.png",
+                  "alt": "ColorPickerButton 控件截图",
+                  "caption": "ColorPickerButton"
+                }
+              ],
               "summary": "设置卡片 `ColorSettingCard` 内置的颜色选择按钮，点击弹出 `ColorDialog` 选择颜色（与 `dialog_box` 下多功能二开 `ColorButton` 不同）。",
               "api": {
                 "importPath": "from fluentkit import ColorPickerButton",
@@ -3519,12 +3575,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/CircleColorPicker.png",
+              "image": "assets/widgets/input/CircleColorPicker.png",
               "expectedImage": "assets/widgets/input/CircleColorPicker.png",
               "previewFactory": "circle_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/CircleColorPicker.png",
+                  "src": "assets/widgets/input/CircleColorPicker.png",
                   "alt": "CircleColorPicker 控件截图",
                   "caption": "CircleColorPicker"
                 }
@@ -3549,12 +3605,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/ScreenColorPicker.png",
+              "image": "assets/widgets/input/ScreenColorPicker.png",
               "expectedImage": "assets/widgets/input/ScreenColorPicker.png",
               "previewFactory": "screen_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/ScreenColorPicker.png",
+                  "src": "assets/widgets/input/ScreenColorPicker.png",
                   "alt": "ScreenColorPicker 控件截图",
                   "caption": "ScreenColorPicker"
                 }
@@ -3579,13 +3635,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/ColorButton.png",
               "expectedImage": "assets/widgets/input/ColorButton.png",
               "previewFactory": "color_button",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/ColorButton.png",
-                  "alt": "ColorButton 控件预览",
+                  "src": "assets/widgets/input/ColorButton.png",
+                  "alt": "ColorButton 控件截图",
                   "caption": "ColorButton"
                 }
               ],
@@ -3616,13 +3672,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/ColorPalette.png",
               "expectedImage": "assets/widgets/input/ColorPalette.png",
               "previewFactory": "color_palette",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/ColorButton.png",
-                  "alt": "ColorPalette 控件预览",
+                  "src": "assets/widgets/input/ColorPalette.png",
+                  "alt": "ColorPalette 控件截图",
                   "caption": "ColorPalette"
                 }
               ],
@@ -3653,13 +3709,13 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/ColorButton.png",
+              "image": "assets/widgets/input/DropDownColorPalette.png",
               "expectedImage": "assets/widgets/input/DropDownColorPalette.png",
               "previewFactory": "drop_down_color_palette",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/ColorButton.png",
-                  "alt": "DropDownColorPalette 控件预览",
+                  "src": "assets/widgets/input/DropDownColorPalette.png",
+                  "alt": "DropDownColorPalette 控件截图",
                   "caption": "DropDownColorPalette"
                 }
               ],
@@ -3690,12 +3746,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/CustomDropDownColorPalette.png",
+              "image": "assets/widgets/input/CustomDropDownColorPalette.png",
               "expectedImage": "assets/widgets/input/CustomDropDownColorPalette.png",
               "previewFactory": "custom_drop_down_color_palette",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/CustomDropDownColorPalette.png",
+                  "src": "assets/widgets/input/CustomDropDownColorPalette.png",
                   "alt": "CustomDropDownColorPalette 控件截图",
                   "caption": "CustomDropDownColorPalette"
                 }
@@ -3721,12 +3777,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/CustomDropDownColorPicker.png",
+              "image": "assets/widgets/input/CustomDropDownColorPicker.png",
               "expectedImage": "assets/widgets/input/CustomDropDownColorPicker.png",
               "previewFactory": "custom_drop_down_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/CustomDropDownColorPicker.png",
+                  "src": "assets/widgets/input/CustomDropDownColorPicker.png",
                   "alt": "CustomDropDownColorPicker 控件截图",
                   "caption": "CustomDropDownColorPicker"
                 }
@@ -3752,12 +3808,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/HorizontalCircleColorPicker.png",
+              "image": "assets/widgets/input/HorizontalCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/HorizontalCircleColorPicker.png",
               "previewFactory": "horizontal_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/HorizontalCircleColorPicker.png",
+                  "src": "assets/widgets/input/HorizontalCircleColorPicker.png",
                   "alt": "HorizontalCircleColorPicker 控件截图",
                   "caption": "HorizontalCircleColorPicker"
                 }
@@ -3783,12 +3839,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/VerticalCircleColorPicker.png",
+              "image": "assets/widgets/input/VerticalCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/VerticalCircleColorPicker.png",
               "previewFactory": "vertical_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/VerticalCircleColorPicker.png",
+                  "src": "assets/widgets/input/VerticalCircleColorPicker.png",
                   "alt": "VerticalCircleColorPicker 控件截图",
                   "caption": "VerticalCircleColorPicker"
                 }
@@ -3814,12 +3870,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-color",
               "subcategoryTitle": "颜色选择",
-              "image": "assets/widgets/color-pickers/FlowCircleColorPicker.png",
+              "image": "assets/widgets/input/FlowCircleColorPicker.png",
               "expectedImage": "assets/widgets/input/FlowCircleColorPicker.png",
               "previewFactory": "flow_circle_color_picker",
               "images": [
                 {
-                  "src": "assets/widgets/color-pickers/FlowCircleColorPicker.png",
+                  "src": "assets/widgets/input/FlowCircleColorPicker.png",
                   "alt": "FlowCircleColorPicker 控件截图",
                   "caption": "FlowCircleColorPicker"
                 }
@@ -3852,12 +3908,12 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-path-shortcut",
               "subcategoryTitle": "路径与快捷键",
-              "image": "assets/widgets/dialogs/ShortcutPicker.png",
+              "image": "assets/widgets/input/ShortcutPicker.png",
               "expectedImage": "assets/widgets/input/ShortcutPicker.png",
               "previewFactory": "shortcut_picker",
               "images": [
                 {
-                  "src": "assets/widgets/dialogs/ShortcutPicker.png",
+                  "src": "assets/widgets/input/ShortcutPicker.png",
                   "alt": "ShortcutPicker 控件截图",
                   "caption": "ShortcutPicker"
                 }
@@ -3883,14 +3939,14 @@ window.DOCS_IA = {
               "categoryTitle": "输入",
               "subcategory": "input-path-shortcut",
               "subcategoryTitle": "路径与快捷键",
-              "image": "assets/widgets/liber-input/path-picker.png",
+              "image": "assets/widgets/input/path-picker.png",
               "expectedImage": "assets/widgets/input/path-picker.png",
               "previewFactory": "path_picker",
               "images": [
                 {
-                  "src": "assets/widgets/liber-input/path-picker.png",
-                  "alt": "PathPicker 统一桌面 Gallery 预览",
-                  "caption": "PathPicker（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/input/path-picker.png",
+                  "alt": "PathPicker 控件截图",
+                  "caption": "PathPicker"
                 }
               ],
               "summary": "统一的文件/目录路径选择控件，支持文件过滤、存在性校验、清空按钮与可注入对话框处理器。",
@@ -3940,13 +3996,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/flow-layout-preview.png",
+              "image": "assets/widgets/layout/FlowLayout.png",
               "expectedImage": "assets/widgets/layout/FlowLayout.png",
               "previewFactory": "flow_layout",
               "images": [
                 {
-                  "src": "assets/flow-layout-preview.png",
-                  "alt": "FlowLayout 控件预览",
+                  "src": "assets/widgets/layout/FlowLayout.png",
+                  "alt": "FlowLayout 控件截图",
                   "caption": "FlowLayout"
                 }
               ],
@@ -3973,13 +4029,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/flow-layout-preview.png",
+              "image": "assets/widgets/layout/AdaptiveFlowLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveFlowLayout.png",
               "previewFactory": "adaptive_flow_layout",
               "images": [
                 {
-                  "src": "assets/flow-layout-preview.png",
-                  "alt": "AdaptiveFlowLayout 控件预览",
+                  "src": "assets/widgets/layout/AdaptiveFlowLayout.png",
+                  "alt": "AdaptiveFlowLayout 控件截图",
                   "caption": "AdaptiveFlowLayout"
                 }
               ],
@@ -4006,13 +4062,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/flow-layout-preview.png",
+              "image": "assets/widgets/layout/ExpandLayout.png",
               "expectedImage": "assets/widgets/layout/ExpandLayout.png",
               "previewFactory": "expand_layout",
               "images": [
                 {
-                  "src": "assets/flow-layout-preview.png",
-                  "alt": "ExpandLayout 控件预览",
+                  "src": "assets/widgets/layout/ExpandLayout.png",
+                  "alt": "ExpandLayout 控件截图",
                   "caption": "ExpandLayout"
                 }
               ],
@@ -4039,9 +4095,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": null,
+              "image": "assets/widgets/layout/CardSeparator.png",
               "expectedImage": "assets/widgets/layout/CardSeparator.png",
               "previewFactory": "card_separator",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/CardSeparator.png",
+                  "alt": "CardSeparator 控件截图",
+                  "caption": "CardSeparator"
+                }
+              ],
               "summary": "用于 `GroupHeaderCardWidget` 内部各分组行之间的 1px 细分割线，自动适配亮/暗主题。",
               "api": {
                 "importPath": "from fluentkit.components.widgets.card_widget import CardSeparator",
@@ -4061,9 +4124,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": null,
+              "image": "assets/widgets/layout/VBoxLayout.png",
               "expectedImage": "assets/widgets/layout/VBoxLayout.png",
               "previewFactory": "vbox_layout",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/VBoxLayout.png",
+                  "alt": "VBoxLayout 控件截图",
+                  "caption": "VBoxLayout"
+                }
+              ],
               "summary": "继承 `QVBoxLayout` 的垂直布局辅助类，提供批量添加与安全移除/销毁子控件的便捷方法，默认顶部对齐。",
               "api": {
                 "importPath": "from fluentkit import VBoxLayout",
@@ -4083,12 +4153,12 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/widgets/cards-layout/WaterfallLayout.png",
+              "image": "assets/widgets/layout/WaterfallLayout.png",
               "expectedImage": "assets/widgets/layout/WaterfallLayout.png",
               "previewFactory": "waterfall_layout",
               "images": [
                 {
-                  "src": "assets/widgets/cards-layout/WaterfallLayout.png",
+                  "src": "assets/widgets/layout/WaterfallLayout.png",
                   "alt": "WaterfallLayout 控件截图",
                   "caption": "WaterfallLayout"
                 }
@@ -4114,13 +4184,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/widgets/liber-layout/adaptive-layout.png",
+              "image": "assets/widgets/layout/AdaptiveLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveLayout.png",
               "previewFactory": "adaptive_layout",
               "images": [
                 {
-                  "src": "assets/widgets/liber-layout/adaptive-layout.png",
-                  "alt": "AdaptiveLayout 控件预览",
+                  "src": "assets/widgets/layout/AdaptiveLayout.png",
+                  "alt": "AdaptiveLayout 控件截图",
                   "caption": "AdaptiveLayout"
                 }
               ],
@@ -4146,13 +4216,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": "assets/widgets/liber-layout/adaptive-layout.png",
+              "image": "assets/widgets/layout/AdaptiveGridLayout.png",
               "expectedImage": "assets/widgets/layout/AdaptiveGridLayout.png",
               "previewFactory": "adaptive_grid_layout",
               "images": [
                 {
-                  "src": "assets/widgets/liber-layout/adaptive-layout.png",
-                  "alt": "AdaptiveGridLayout 控件预览",
+                  "src": "assets/widgets/layout/AdaptiveGridLayout.png",
+                  "alt": "AdaptiveGridLayout 控件截图",
                   "caption": "AdaptiveGridLayout"
                 }
               ],
@@ -4178,10 +4248,17 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-containers",
               "subcategoryTitle": "布局容器",
-              "image": null,
+              "image": "assets/widgets/layout/AdaptivePanel.png",
               "expectedImage": "assets/widgets/layout/AdaptivePanel.png",
               "previewFactory": "adaptive_panel",
               "summary": "根据可用宽度自适应排列子项的容器面板。",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/AdaptivePanel.png",
+                  "alt": "AdaptivePanel 控件截图",
+                  "caption": "AdaptivePanel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import AdaptivePanel"
               }
@@ -4203,12 +4280,12 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "分栏与主从",
-              "image": "assets/widgets/splitter/FluentSplitter.png",
+              "image": "assets/widgets/layout/FluentSplitter.png",
               "expectedImage": "assets/widgets/layout/FluentSplitter.png",
               "previewFactory": "fluent_splitter",
               "images": [
                 {
-                  "src": "assets/widgets/splitter/FluentSplitter.png",
+                  "src": "assets/widgets/layout/FluentSplitter.png",
                   "alt": "FluentSplitter 控件截图",
                   "caption": "FluentSplitter"
                 }
@@ -4232,12 +4309,12 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "分栏与主从",
-              "image": "assets/widgets/splitter/DragOnlySplitter.png",
+              "image": "assets/widgets/layout/DragOnlySplitter.png",
               "expectedImage": "assets/widgets/layout/DragOnlySplitter.png",
               "previewFactory": "drag_only_splitter",
               "images": [
                 {
-                  "src": "assets/widgets/splitter/DragOnlySplitter.png",
+                  "src": "assets/widgets/layout/DragOnlySplitter.png",
                   "alt": "DragOnlySplitter 控件截图",
                   "caption": "DragOnlySplitter"
                 }
@@ -4260,14 +4337,14 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-split-master",
               "subcategoryTitle": "分栏与主从",
-              "image": "assets/widgets/liber-layout/list-details-view.png",
+              "image": "assets/widgets/layout/list-details-view.png",
               "expectedImage": "assets/widgets/layout/list-details-view.png",
               "previewFactory": "list_details_view",
               "images": [
                 {
-                  "src": "assets/widgets/liber-layout/list-details-view.png",
-                  "alt": "ListDetailsView 统一桌面 Gallery 预览",
-                  "caption": "ListDetailsView（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/layout/list-details-view.png",
+                  "alt": "ListDetailsView 控件截图",
+                  "caption": "ListDetailsView"
                 }
               ],
               "summary": "经典主从视图：宽屏并排显示列表与详情，窄屏自动切为单页下钻，并保留当前选中项与滚动位置。",
@@ -4299,14 +4376,14 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-dock",
               "subcategoryTitle": "停靠面板",
-              "image": "assets/widgets/liber-layout/fluent-dock-widget.png",
+              "image": "assets/widgets/layout/fluent-dock-widget.png",
               "expectedImage": "assets/widgets/layout/fluent-dock-widget.png",
               "previewFactory": "fluent_dock_widget",
               "images": [
                 {
-                  "src": "assets/widgets/liber-layout/fluent-dock-widget.png",
-                  "alt": "FluentDockWidget 统一桌面 Gallery 预览",
-                  "caption": "FluentDockWidget（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/layout/fluent-dock-widget.png",
+                  "alt": "FluentDockWidget 控件截图",
+                  "caption": "FluentDockWidget"
                 }
               ],
               "summary": "适配 Fluent 主题与设计令牌的 QDockWidget，支持四向停靠、浮动、标签合并与默认布局恢复。",
@@ -4338,13 +4415,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": "assets/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/ScrollArea.png",
               "expectedImage": "assets/widgets/layout/ScrollArea.png",
               "previewFactory": "scroll_area",
               "images": [
                 {
-                  "src": "assets/tabs-scroll-preview.png",
-                  "alt": "ScrollArea 控件预览",
+                  "src": "assets/widgets/layout/ScrollArea.png",
+                  "alt": "ScrollArea 控件截图",
                   "caption": "ScrollArea"
                 }
               ],
@@ -4369,13 +4446,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": "assets/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/SingleDirectionScrollArea.png",
               "expectedImage": "assets/widgets/layout/SingleDirectionScrollArea.png",
               "previewFactory": "single_direction_scroll_area",
               "images": [
                 {
-                  "src": "assets/tabs-scroll-preview.png",
-                  "alt": "SingleDirectionScrollArea 控件预览",
+                  "src": "assets/widgets/layout/SingleDirectionScrollArea.png",
+                  "alt": "SingleDirectionScrollArea 控件截图",
                   "caption": "SingleDirectionScrollArea"
                 }
               ],
@@ -4400,13 +4477,13 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": "assets/tabs-scroll-preview.png",
+              "image": "assets/widgets/layout/SmoothScrollArea.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollArea.png",
               "previewFactory": "smooth_scroll_area",
               "images": [
                 {
-                  "src": "assets/tabs-scroll-preview.png",
-                  "alt": "SmoothScrollArea 控件预览",
+                  "src": "assets/widgets/layout/SmoothScrollArea.png",
+                  "alt": "SmoothScrollArea 控件截图",
                   "caption": "SmoothScrollArea"
                 }
               ],
@@ -4431,9 +4508,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScroll.png",
               "expectedImage": "assets/widgets/layout/SmoothScroll.png",
               "previewFactory": "smooth_scroll",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScroll.png",
+                  "alt": "SmoothScroll 控件截图",
+                  "caption": "SmoothScroll"
+                }
+              ],
               "summary": "作用于 `QScrollArea` 的平滑滚动控制器，通过拦截滚轮事件并按 `SmoothMode` 阻尼插值驱动滚动条，支持开启动态帧率/缓动引擎。",
               "api": {
                 "importPath": "from fluentkit import SmoothScroll, SmoothMode",
@@ -4453,9 +4537,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScrollDelegate.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollDelegate.png",
               "previewFactory": "smooth_scroll_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScrollDelegate.png",
+                  "alt": "SmoothScrollDelegate 控件截图",
+                  "caption": "SmoothScrollDelegate"
+                }
+              ],
               "summary": "面向任意 `QAbstractScrollArea`（如 `QListView`、`QTreeWidget`、`QTextEdit`）的平滑滚动与 Fluent 滚动条挂载代理，可在不更换基类的前提下启用流畅滚动。",
               "api": {
                 "importPath": "from fluentkit import SmoothScrollDelegate",
@@ -4475,9 +4566,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": null,
+              "image": "assets/widgets/layout/ScrollBar.png",
               "expectedImage": "assets/widgets/layout/ScrollBar.png",
               "previewFactory": "scroll_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ScrollBar.png",
+                  "alt": "ScrollBar 控件截图",
+                  "caption": "ScrollBar"
+                }
+              ],
               "summary": "悬浮式 Fluent 滚动条（继承 `QWidget`），默认窄条显示、悬停自动展开，支持自定义滑块/箭头/轨道颜色与显示模式。",
               "api": {
                 "importPath": "from fluentkit import ScrollBar",
@@ -4498,9 +4596,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": null,
+              "image": "assets/widgets/layout/SmoothScrollBar.png",
               "expectedImage": "assets/widgets/layout/SmoothScrollBar.png",
               "previewFactory": "smooth_scroll_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/SmoothScrollBar.png",
+                  "alt": "SmoothScrollBar 控件截图",
+                  "caption": "SmoothScrollBar"
+                }
+              ],
               "summary": "继承 `ScrollBar` 的平滑滚动条，内置属性动画实现 `scrollValue` / `scrollTo` 缓动滚动。",
               "api": {
                 "importPath": "from fluentkit import SmoothScrollBar",
@@ -4521,9 +4626,16 @@ window.DOCS_IA = {
               "categoryTitle": "布局",
               "subcategory": "layout-scroll",
               "subcategoryTitle": "滚动",
-              "image": null,
+              "image": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
               "expectedImage": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
               "previewFactory": "scroll_bar_handle_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ScrollBarHandleDisplayMode.png",
+                  "alt": "ScrollBarHandleDisplayMode 控件截图",
+                  "caption": "ScrollBarHandleDisplayMode"
+                }
+              ],
               "summary": "滚动条手柄显示模式（`ALWAYS` / `ON_HOVER`）与圆点翻页器 `PipsPager` 箭头按钮显示模式枚举（`ALWAYS` / `ON_HOVER` / `NEVER`）。",
               "api": {
                 "importPath": "from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode"
@@ -4570,13 +4682,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/official-cards.png",
+              "image": "assets/widgets/cards/CardWidget.png",
               "expectedImage": "assets/widgets/cards/CardWidget.png",
               "previewFactory": "card_widget",
               "images": [
                 {
-                  "src": "assets/official-cards.png",
-                  "alt": "CardWidget 控件预览",
+                  "src": "assets/widgets/cards/CardWidget.png",
+                  "alt": "CardWidget 控件截图",
                   "caption": "CardWidget"
                 }
               ],
@@ -4605,13 +4717,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/official-cards.png",
+              "image": "assets/widgets/cards/ElevatedCardWidget.png",
               "expectedImage": "assets/widgets/cards/ElevatedCardWidget.png",
               "previewFactory": "elevated_card_widget",
               "images": [
                 {
-                  "src": "assets/official-cards.png",
-                  "alt": "ElevatedCardWidget 控件预览",
+                  "src": "assets/widgets/cards/ElevatedCardWidget.png",
+                  "alt": "ElevatedCardWidget 控件截图",
                   "caption": "ElevatedCardWidget"
                 }
               ],
@@ -4640,13 +4752,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/official-cards.png",
+              "image": "assets/widgets/cards/HeaderCardWidget.png",
               "expectedImage": "assets/widgets/cards/HeaderCardWidget.png",
               "previewFactory": "header_card_widget",
               "images": [
                 {
-                  "src": "assets/official-cards.png",
-                  "alt": "HeaderCardWidget 控件预览",
+                  "src": "assets/widgets/cards/HeaderCardWidget.png",
+                  "alt": "HeaderCardWidget 控件截图",
                   "caption": "HeaderCardWidget"
                 }
               ],
@@ -4675,12 +4787,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/widgets/cards-layout/AccentCardWidget.png",
+              "image": "assets/widgets/cards/AccentCardWidget.png",
               "expectedImage": "assets/widgets/cards/AccentCardWidget.png",
               "previewFactory": "accent_card_widget",
               "images": [
                 {
-                  "src": "assets/widgets/cards-layout/AccentCardWidget.png",
+                  "src": "assets/widgets/cards/AccentCardWidget.png",
                   "alt": "AccentCardWidget 控件截图",
                   "caption": "AccentCardWidget"
                 }
@@ -4706,12 +4818,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/widgets/cards-layout/DashboardCardWidget.png",
+              "image": "assets/widgets/cards/DashboardCardWidget.png",
               "expectedImage": "assets/widgets/cards/DashboardCardWidget.png",
               "previewFactory": "dashboard_card_widget",
               "images": [
                 {
-                  "src": "assets/widgets/cards-layout/DashboardCardWidget.png",
+                  "src": "assets/widgets/cards/DashboardCardWidget.png",
                   "alt": "DashboardCardWidget 控件截图",
                   "caption": "DashboardCardWidget"
                 }
@@ -4737,12 +4849,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-cards",
               "subcategoryTitle": "卡片",
-              "image": "assets/widgets/cards-layout/ContentDashboardCardWidget.png",
+              "image": "assets/widgets/cards/ContentDashboardCardWidget.png",
               "expectedImage": "assets/widgets/cards/ContentDashboardCardWidget.png",
               "previewFactory": "content_dashboard_card_widget",
               "images": [
                 {
-                  "src": "assets/widgets/cards-layout/ContentDashboardCardWidget.png",
+                  "src": "assets/widgets/cards/ContentDashboardCardWidget.png",
                   "alt": "ContentDashboardCardWidget 控件截图",
                   "caption": "ContentDashboardCardWidget"
                 }
@@ -4775,13 +4887,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/SettingCardGroup.png",
               "expectedImage": "assets/widgets/cards/SettingCardGroup.png",
               "previewFactory": "setting_card_group",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "SettingCardGroup 控件预览",
+                  "src": "assets/widgets/cards/SettingCardGroup.png",
+                  "alt": "SettingCardGroup 控件截图",
                   "caption": "SettingCardGroup"
                 }
               ],
@@ -4819,13 +4931,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/SettingCard.png",
               "expectedImage": "assets/widgets/cards/SettingCard.png",
               "previewFactory": "setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "SettingCard 控件预览",
+                  "src": "assets/widgets/cards/SettingCard.png",
+                  "alt": "SettingCard 控件截图",
                   "caption": "SettingCard"
                 }
               ],
@@ -4863,13 +4975,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/SwitchSettingCard.png",
               "expectedImage": "assets/widgets/cards/SwitchSettingCard.png",
               "previewFactory": "switch_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "SwitchSettingCard 控件预览",
+                  "src": "assets/widgets/cards/SwitchSettingCard.png",
+                  "alt": "SwitchSettingCard 控件截图",
                   "caption": "SwitchSettingCard"
                 }
               ],
@@ -4907,13 +5019,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/ComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/cards/ComboBoxSettingCard.png",
               "previewFactory": "combo_box_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "ComboBoxSettingCard 控件预览",
+                  "src": "assets/widgets/cards/ComboBoxSettingCard.png",
+                  "alt": "ComboBoxSettingCard 控件截图",
                   "caption": "ComboBoxSettingCard"
                 }
               ],
@@ -4951,13 +5063,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/RangeSettingCard.png",
               "expectedImage": "assets/widgets/cards/RangeSettingCard.png",
               "previewFactory": "range_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "RangeSettingCard 控件预览",
+                  "src": "assets/widgets/cards/RangeSettingCard.png",
+                  "alt": "RangeSettingCard 控件截图",
                   "caption": "RangeSettingCard"
                 }
               ],
@@ -4995,13 +5107,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/ColorSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorSettingCard.png",
               "previewFactory": "color_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "ColorSettingCard 控件预览",
+                  "src": "assets/widgets/cards/ColorSettingCard.png",
+                  "alt": "ColorSettingCard 控件截图",
                   "caption": "ColorSettingCard"
                 }
               ],
@@ -5039,13 +5151,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/PushSettingCard.png",
               "expectedImage": "assets/widgets/cards/PushSettingCard.png",
               "previewFactory": "push_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "PushSettingCard 控件预览",
+                  "src": "assets/widgets/cards/PushSettingCard.png",
+                  "alt": "PushSettingCard 控件截图",
                   "caption": "PushSettingCard"
                 }
               ],
@@ -5083,13 +5195,13 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/official-settings.png",
+              "image": "assets/widgets/cards/OptionsSettingCard.png",
               "expectedImage": "assets/widgets/cards/OptionsSettingCard.png",
               "previewFactory": "options_setting_card",
               "images": [
                 {
-                  "src": "assets/official-settings.png",
-                  "alt": "OptionsSettingCard 控件预览",
+                  "src": "assets/widgets/cards/OptionsSettingCard.png",
+                  "alt": "OptionsSettingCard 控件截图",
                   "caption": "OptionsSettingCard"
                 }
               ],
@@ -5127,12 +5239,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/widgets/settings/MultiSelectionComboBoxSettingCard.png",
+              "image": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
               "previewFactory": "multi_selection_combo_box_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/MultiSelectionComboBoxSettingCard.png",
+                  "src": "assets/widgets/cards/MultiSelectionComboBoxSettingCard.png",
                   "alt": "MultiSelectionComboBoxSettingCard 控件截图",
                   "caption": "MultiSelectionComboBoxSettingCard"
                 }
@@ -5158,12 +5270,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-setting",
               "subcategoryTitle": "设置卡片",
-              "image": "assets/widgets/settings/ShortcutSettingCard.png",
+              "image": "assets/widgets/cards/ShortcutSettingCard.png",
               "expectedImage": "assets/widgets/cards/ShortcutSettingCard.png",
               "previewFactory": "shortcut_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/ShortcutSettingCard.png",
+                  "src": "assets/widgets/cards/ShortcutSettingCard.png",
                   "alt": "ShortcutSettingCard 控件截图",
                   "caption": "ShortcutSettingCard"
                 }
@@ -5196,12 +5308,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "颜色设置卡片",
-              "image": "assets/widgets/settings/ColorPaletteSettingCard.png",
+              "image": "assets/widgets/cards/ColorPaletteSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorPaletteSettingCard.png",
               "previewFactory": "color_palette_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/ColorPaletteSettingCard.png",
+                  "src": "assets/widgets/cards/ColorPaletteSettingCard.png",
                   "alt": "ColorPaletteSettingCard 控件截图",
                   "caption": "ColorPaletteSettingCard"
                 }
@@ -5227,12 +5339,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "颜色设置卡片",
-              "image": "assets/widgets/settings/CustomColorPaletteSettingCard.png",
+              "image": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
               "expectedImage": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
               "previewFactory": "custom_color_palette_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/CustomColorPaletteSettingCard.png",
+                  "src": "assets/widgets/cards/CustomColorPaletteSettingCard.png",
                   "alt": "CustomColorPaletteSettingCard 控件截图",
                   "caption": "CustomColorPaletteSettingCard"
                 }
@@ -5258,12 +5370,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "颜色设置卡片",
-              "image": "assets/widgets/settings/ColorPickerSettingCard.png",
+              "image": "assets/widgets/cards/ColorPickerSettingCard.png",
               "expectedImage": "assets/widgets/cards/ColorPickerSettingCard.png",
               "previewFactory": "color_picker_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/ColorPickerSettingCard.png",
+                  "src": "assets/widgets/cards/ColorPickerSettingCard.png",
                   "alt": "ColorPickerSettingCard 控件截图",
                   "caption": "ColorPickerSettingCard"
                 }
@@ -5289,12 +5401,12 @@ window.DOCS_IA = {
               "categoryTitle": "卡片与设置",
               "subcategory": "cards-color-setting",
               "subcategoryTitle": "颜色设置卡片",
-              "image": "assets/widgets/settings/CustomColorPickerSettingCard.png",
+              "image": "assets/widgets/cards/CustomColorPickerSettingCard.png",
               "expectedImage": "assets/widgets/cards/CustomColorPickerSettingCard.png",
               "previewFactory": "custom_color_picker_setting_card",
               "images": [
                 {
-                  "src": "assets/widgets/settings/CustomColorPickerSettingCard.png",
+                  "src": "assets/widgets/cards/CustomColorPickerSettingCard.png",
                   "alt": "CustomColorPickerSettingCard 控件截图",
                   "caption": "CustomColorPickerSettingCard"
                 }
@@ -5345,13 +5457,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/ListWidget.png",
               "expectedImage": "assets/widgets/data/ListWidget.png",
               "previewFactory": "list_widget",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "ListWidget 控件预览",
+                  "src": "assets/widgets/data/ListWidget.png",
+                  "alt": "ListWidget 控件截图",
                   "caption": "ListWidget"
                 }
               ],
@@ -5379,13 +5491,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/ListView.png",
               "expectedImage": "assets/widgets/data/ListView.png",
               "previewFactory": "list_view",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "ListView 控件预览",
+                  "src": "assets/widgets/data/ListView.png",
+                  "alt": "ListView 控件截图",
                   "caption": "ListView"
                 }
               ],
@@ -5413,13 +5525,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/TreeWidget.png",
               "expectedImage": "assets/widgets/data/TreeWidget.png",
               "previewFactory": "tree_widget",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "TreeWidget 控件预览",
+                  "src": "assets/widgets/data/TreeWidget.png",
+                  "alt": "TreeWidget 控件截图",
                   "caption": "TreeWidget"
                 }
               ],
@@ -5447,13 +5559,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/TreeView.png",
               "expectedImage": "assets/widgets/data/TreeView.png",
               "previewFactory": "tree_view",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "TreeView 控件预览",
+                  "src": "assets/widgets/data/TreeView.png",
+                  "alt": "TreeView 控件截图",
                   "caption": "TreeView"
                 }
               ],
@@ -5481,12 +5593,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/RoundListWidget.png",
+              "image": "assets/widgets/data/RoundListWidget.png",
               "expectedImage": "assets/widgets/data/RoundListWidget.png",
               "previewFactory": "round_list_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/RoundListWidget.png",
+                  "src": "assets/widgets/data/RoundListWidget.png",
                   "alt": "RoundListWidget 控件截图",
                   "caption": "RoundListWidget"
                 }
@@ -5512,12 +5624,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/RoundListView.png",
+              "image": "assets/widgets/data/RoundListView.png",
               "expectedImage": "assets/widgets/data/RoundListView.png",
               "previewFactory": "round_list_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/RoundListView.png",
+                  "src": "assets/widgets/data/RoundListView.png",
                   "alt": "RoundListView 控件截图",
                   "caption": "RoundListView"
                 }
@@ -5543,12 +5655,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/TransparentRoundListWidget.png",
+              "image": "assets/widgets/data/TransparentRoundListWidget.png",
               "expectedImage": "assets/widgets/data/TransparentRoundListWidget.png",
               "previewFactory": "transparent_round_list_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/TransparentRoundListWidget.png",
+                  "src": "assets/widgets/data/TransparentRoundListWidget.png",
                   "alt": "TransparentRoundListWidget 控件截图",
                   "caption": "TransparentRoundListWidget"
                 }
@@ -5574,12 +5686,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/TransparentRoundListView.png",
+              "image": "assets/widgets/data/TransparentRoundListView.png",
               "expectedImage": "assets/widgets/data/TransparentRoundListView.png",
               "previewFactory": "transparent_round_list_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/TransparentRoundListView.png",
+                  "src": "assets/widgets/data/TransparentRoundListView.png",
                   "alt": "TransparentRoundListView 控件截图",
                   "caption": "TransparentRoundListView"
                 }
@@ -5605,12 +5717,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/CategoryCardListWidget.png",
+              "image": "assets/widgets/data/CategoryCardListWidget.png",
               "expectedImage": "assets/widgets/data/CategoryCardListWidget.png",
               "previewFactory": "category_card_list_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/CategoryCardListWidget.png",
+                  "src": "assets/widgets/data/CategoryCardListWidget.png",
                   "alt": "CategoryCardListWidget 控件截图",
                   "caption": "CategoryCardListWidget"
                 }
@@ -5636,12 +5748,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": "assets/widgets/data-views/CategoryCardListView.png",
+              "image": "assets/widgets/data/CategoryCardListView.png",
               "expectedImage": "assets/widgets/data/CategoryCardListView.png",
               "previewFactory": "category_card_list_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/CategoryCardListView.png",
+                  "src": "assets/widgets/data/CategoryCardListView.png",
                   "alt": "CategoryCardListView 控件截图",
                   "caption": "CategoryCardListView"
                 }
@@ -5667,9 +5779,16 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": null,
+              "image": "assets/widgets/data/ListItemDelegate.png",
               "expectedImage": "assets/widgets/data/ListItemDelegate.png",
               "previewFactory": "list_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/ListItemDelegate.png",
+                  "alt": "ListItemDelegate 控件截图",
+                  "caption": "ListItemDelegate"
+                }
+              ],
               "summary": "`ListView`/`ListWidget`、`TableView`/`TableWidget`、`TreeView`/`TreeWidget` 配套的 Fluent 绘制委托基类，支持主题化悬停、选中指示条与材质表面缓存。",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -5692,9 +5811,16 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-list-tree",
               "subcategoryTitle": "列表与树",
-              "image": null,
+              "image": "assets/widgets/data/TreeItemDelegate.png",
               "expectedImage": "assets/widgets/data/TreeItemDelegate.png",
               "previewFactory": "tree_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/TreeItemDelegate.png",
+                  "alt": "TreeItemDelegate 控件截图",
+                  "caption": "TreeItemDelegate"
+                }
+              ],
               "summary": "`ListView`/`ListWidget`、`TableView`/`TableWidget`、`TreeView`/`TreeWidget` 配套的 Fluent 绘制委托基类，支持主题化悬停、选中指示条与材质表面缓存。",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -5724,13 +5850,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/TableWidget.png",
               "expectedImage": "assets/widgets/data/TableWidget.png",
               "previewFactory": "table_widget",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "TableWidget 控件预览",
+                  "src": "assets/widgets/data/TableWidget.png",
+                  "alt": "TableWidget 控件截图",
                   "caption": "TableWidget"
                 }
               ],
@@ -5754,13 +5880,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/official-data-views.png",
+              "image": "assets/widgets/data/TableView.png",
               "expectedImage": "assets/widgets/data/TableView.png",
               "previewFactory": "table_view",
               "images": [
                 {
-                  "src": "assets/official-data-views.png",
-                  "alt": "TableView 控件预览",
+                  "src": "assets/widgets/data/TableView.png",
+                  "alt": "TableView 控件截图",
                   "caption": "TableView"
                 }
               ],
@@ -5784,13 +5910,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/SortableTableWidget.png",
+              "image": "assets/widgets/data/SortableTableWidget.png",
               "expectedImage": "assets/widgets/data/SortableTableWidget.png",
               "previewFactory": "sortable_table",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/SortableTableWidget.png",
-                  "alt": "SortableTableWidget 控件预览",
+                  "src": "assets/widgets/data/SortableTableWidget.png",
+                  "alt": "SortableTableWidget 控件截图",
                   "caption": "SortableTableWidget"
                 }
               ],
@@ -5817,13 +5943,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/SortableTableWidget.png",
+              "image": "assets/widgets/data/SortableTableView.png",
               "expectedImage": "assets/widgets/data/SortableTableView.png",
               "previewFactory": "sortable_table_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/SortableTableWidget.png",
-                  "alt": "SortableTableView 控件预览",
+                  "src": "assets/widgets/data/SortableTableView.png",
+                  "alt": "SortableTableView 控件截图",
                   "caption": "SortableTableView"
                 }
               ],
@@ -5850,12 +5976,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/RoundTableWidget.png",
+              "image": "assets/widgets/data/RoundTableWidget.png",
               "expectedImage": "assets/widgets/data/RoundTableWidget.png",
               "previewFactory": "round_table_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/RoundTableWidget.png",
+                  "src": "assets/widgets/data/RoundTableWidget.png",
                   "alt": "RoundTableWidget 控件截图",
                   "caption": "RoundTableWidget"
                 }
@@ -5881,12 +6007,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/RoundTableView.png",
+              "image": "assets/widgets/data/RoundTableView.png",
               "expectedImage": "assets/widgets/data/RoundTableView.png",
               "previewFactory": "round_table_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/RoundTableView.png",
+                  "src": "assets/widgets/data/RoundTableView.png",
                   "alt": "RoundTableView 控件截图",
                   "caption": "RoundTableView"
                 }
@@ -5912,12 +6038,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/LineTableWidget.png",
+              "image": "assets/widgets/data/LineTableWidget.png",
               "expectedImage": "assets/widgets/data/LineTableWidget.png",
               "previewFactory": "line_table_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/LineTableWidget.png",
+                  "src": "assets/widgets/data/LineTableWidget.png",
                   "alt": "LineTableWidget 控件截图",
                   "caption": "LineTableWidget"
                 }
@@ -5943,12 +6069,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/LineTableView.png",
+              "image": "assets/widgets/data/LineTableView.png",
               "expectedImage": "assets/widgets/data/LineTableView.png",
               "previewFactory": "line_table_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/LineTableView.png",
+                  "src": "assets/widgets/data/LineTableView.png",
                   "alt": "LineTableView 控件截图",
                   "caption": "LineTableView"
                 }
@@ -5974,12 +6100,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/GridTableWidget.png",
+              "image": "assets/widgets/data/GridTableWidget.png",
               "expectedImage": "assets/widgets/data/GridTableWidget.png",
               "previewFactory": "grid_table_widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/GridTableWidget.png",
+                  "src": "assets/widgets/data/GridTableWidget.png",
                   "alt": "GridTableWidget 控件截图",
                   "caption": "GridTableWidget"
                 }
@@ -6005,12 +6131,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-views/GridTableView.png",
+              "image": "assets/widgets/data/GridTableView.png",
               "expectedImage": "assets/widgets/data/GridTableView.png",
               "previewFactory": "grid_table_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-views/GridTableView.png",
+                  "src": "assets/widgets/data/GridTableView.png",
                   "alt": "GridTableView 控件截图",
                   "caption": "GridTableView"
                 }
@@ -6036,9 +6162,16 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": null,
+              "image": "assets/widgets/data/TableItemDelegate.png",
               "expectedImage": "assets/widgets/data/TableItemDelegate.png",
               "previewFactory": "table_item_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/data/TableItemDelegate.png",
+                  "alt": "TableItemDelegate 控件截图",
+                  "caption": "TableItemDelegate"
+                }
+              ],
               "summary": "`ListView`/`ListWidget`、`TableView`/`TableWidget`、`TreeView`/`TreeWidget` 配套的 Fluent 绘制委托基类，支持主题化悬停、选中指示条与材质表面缓存。",
               "api": {
                 "importPath": "from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
@@ -6061,13 +6194,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/data/FluentTreeGrid.png",
               "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
               "previewFactory": "fluent_tree_grid",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "FluentTreeGrid 控件预览",
+                  "src": "assets/widgets/data/FluentTreeGrid.png",
+                  "alt": "FluentTreeGrid 控件截图",
                   "caption": "FluentTreeGrid"
                 }
               ],
@@ -6104,13 +6237,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/data/FrozenColumnTableView.png",
               "expectedImage": "assets/widgets/data/FrozenColumnTableView.png",
               "previewFactory": "frozen_column_table_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "FrozenColumnTableView 控件预览",
+                  "src": "assets/widgets/data/FrozenColumnTableView.png",
+                  "alt": "FrozenColumnTableView 控件截图",
                   "caption": "FrozenColumnTableView"
                 }
               ],
@@ -6147,14 +6280,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-table",
               "subcategoryTitle": "表格",
-              "image": "assets/widgets/liber-data/fluent-data-grid.png",
+              "image": "assets/widgets/data/fluent-data-grid.png",
               "expectedImage": "assets/widgets/data/fluent-data-grid.png",
               "previewFactory": "fluent_data_grid",
               "images": [
                 {
-                  "src": "assets/widgets/liber-data/fluent-data-grid.png",
-                  "alt": "FluentDataGrid 统一桌面 Gallery 预览",
-                  "caption": "FluentDataGrid（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/data/fluent-data-grid.png",
+                  "alt": "FluentDataGrid 控件截图",
+                  "caption": "FluentDataGrid"
                 }
               ],
               "summary": "基于 Qt 模型/代理模型的数据网格，支持类型化排序筛选、列显隐配置、批量勾选、就地编辑、自定义委托、可配置行高/交替背景/分隔线以及加载空态。",
@@ -6186,14 +6319,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-property-form",
               "subcategoryTitle": "属性与表单",
-              "image": "assets/widgets/liber-data/property-grid.png",
+              "image": "assets/widgets/data/property-grid.png",
               "expectedImage": "assets/widgets/data/property-grid.png",
               "previewFactory": "property_grid",
               "images": [
                 {
-                  "src": "assets/widgets/liber-data/property-grid.png",
-                  "alt": "PropertyGrid 统一桌面 Gallery 预览",
-                  "caption": "PropertyGrid（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/data/property-grid.png",
+                  "alt": "PropertyGrid 控件截图",
+                  "caption": "PropertyGrid"
                 }
               ],
               "summary": "分组可折叠、可搜索的属性编辑器，支持文本/整数/浮点/单位/布尔/枚举/路径/自定义编辑器、默认值与修改计数标识。",
@@ -6218,14 +6351,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-property-form",
               "subcategoryTitle": "属性与表单",
-              "image": "assets/widgets/liber-data/fluent-form.png",
+              "image": "assets/widgets/data/fluent-form.png",
               "expectedImage": "assets/widgets/data/fluent-form.png",
               "previewFactory": "fluent_form",
               "images": [
                 {
-                  "src": "assets/widgets/liber-data/fluent-form.png",
-                  "alt": "FluentForm 统一桌面 Gallery 预览",
-                  "caption": "FluentForm（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/data/fluent-form.png",
+                  "alt": "FluentForm 控件截图",
+                  "caption": "FluentForm"
                 }
               ],
               "summary": "声明式表单容器，支持必填校验、就地错误提示、首个错误自动定位、条件显隐/必填联动以及一键重置。",
@@ -6257,12 +6390,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据与表单",
               "subcategory": "data-pager",
               "subcategoryTitle": "分页与翻页",
-              "image": "assets/widgets/tabs-scroll/Pager.png",
+              "image": "assets/widgets/data/Pager.png",
               "expectedImage": "assets/widgets/data/Pager.png",
               "previewFactory": "pager",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/Pager.png",
+                  "src": "assets/widgets/data/Pager.png",
                   "alt": "Pager 控件截图",
                   "caption": "Pager"
                 }
@@ -6313,13 +6446,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": "assets/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationInterface.png",
               "expectedImage": "assets/widgets/navigation/NavigationInterface.png",
               "previewFactory": "navigation_interface",
               "images": [
                 {
-                  "src": "assets/windows-nav-preview.png",
-                  "alt": "NavigationInterface 控件预览",
+                  "src": "assets/widgets/navigation/NavigationInterface.png",
+                  "alt": "NavigationInterface 控件截图",
                   "caption": "NavigationInterface"
                 }
               ],
@@ -6344,13 +6477,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": "assets/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationBar.png",
               "expectedImage": "assets/widgets/navigation/NavigationBar.png",
               "previewFactory": "navigation_bar",
               "images": [
                 {
-                  "src": "assets/windows-nav-preview.png",
-                  "alt": "NavigationBar 控件预览",
+                  "src": "assets/widgets/navigation/NavigationBar.png",
+                  "alt": "NavigationBar 控件截图",
                   "caption": "NavigationBar"
                 }
               ],
@@ -6375,13 +6508,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": "assets/windows-nav-preview.png",
+              "image": "assets/widgets/navigation/NavigationPanel.png",
               "expectedImage": "assets/widgets/navigation/NavigationPanel.png",
               "previewFactory": "navigation_panel",
               "images": [
                 {
-                  "src": "assets/windows-nav-preview.png",
-                  "alt": "NavigationPanel 控件预览",
+                  "src": "assets/widgets/navigation/NavigationPanel.png",
+                  "alt": "NavigationPanel 控件截图",
                   "caption": "NavigationPanel"
                 }
               ],
@@ -6406,9 +6539,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationAvatarWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationAvatarWidget.png",
               "previewFactory": "navigation_avatar_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationAvatarWidget.png",
+                  "alt": "NavigationAvatarWidget 控件截图",
+                  "caption": "NavigationAvatarWidget"
+                }
+              ],
               "summary": "侧边导航栏头像组件（继承 `NavigationWidget`），常放置在导航栏底部用于展示当前用户头像与名称并响应点击打开账户菜单或个人页。",
               "api": {
                 "importPath": "from fluentkit import NavigationAvatarWidget, NavigationItemPosition",
@@ -6429,9 +6569,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationTreeWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationTreeWidget.png",
               "previewFactory": "navigation_tree_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationTreeWidget.png",
+                  "alt": "NavigationTreeWidget 控件截图",
+                  "caption": "NavigationTreeWidget"
+                }
+              ],
               "summary": "支持多级折叠展开的侧边导航树状节点（继承 `NavigationTreeWidgetBase`），可嵌套子节点并记忆展开状态。",
               "api": {
                 "importPath": "from fluentkit import NavigationTreeWidget, FluentIcon",
@@ -6452,9 +6599,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationWidget.png",
               "expectedImage": "assets/widgets/navigation/NavigationWidget.png",
               "previewFactory": "navigation_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationWidget.png",
+                  "alt": "NavigationWidget 控件截图",
+                  "caption": "NavigationWidget"
+                }
+              ],
               "summary": "所有侧边导航项的抽象基类（继承 `QWidget`），定义折叠态、选中态、文本颜色与指示条颜色协议，自定义导航项时继承此类。",
               "api": {
                 "importPath": "from fluentkit import NavigationWidget",
@@ -6475,9 +6629,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationPushButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationPushButton.png",
               "previewFactory": "navigation_push_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationPushButton.png",
+                  "alt": "NavigationPushButton 控件截图",
+                  "caption": "NavigationPushButton"
+                }
+              ],
               "summary": "标准侧边导航按钮（继承 `NavigationWidget`），用于 `NavigationInterface` / `NavigationPanel` 显示图标与文本。",
               "api": {
                 "importPath": "from fluentkit import NavigationPushButton, FluentIcon",
@@ -6497,9 +6658,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationToolButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationToolButton.png",
               "previewFactory": "navigation_tool_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationToolButton.png",
+                  "alt": "NavigationToolButton 控件截图",
+                  "caption": "NavigationToolButton"
+                }
+              ],
               "summary": "侧边导航栏紧凑图标工具按钮（继承 `NavigationPushButton`），用于顶部菜单按钮、返回按钮等纯图标操作。",
               "api": {
                 "importPath": "from fluentkit import NavigationToolButton, FluentIcon",
@@ -6519,9 +6687,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationBarPushButton.png",
               "expectedImage": "assets/widgets/navigation/NavigationBarPushButton.png",
               "previewFactory": "navigation_bar_push_button",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationBarPushButton.png",
+                  "alt": "NavigationBarPushButton 控件截图",
+                  "caption": "NavigationBarPushButton"
+                }
+              ],
               "summary": "`NavigationBar` 内部使用的竖向图标+文字导航按钮（继承 `NavigationPushButton`），支持单独指定选中态图标与颜色。",
               "api": {
                 "importPath": "from fluentkit import NavigationBarPushButton, FluentIcon",
@@ -6541,9 +6716,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationSeparator.png",
               "expectedImage": "assets/widgets/navigation/NavigationSeparator.png",
               "previewFactory": "navigation_separator",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationSeparator.png",
+                  "alt": "NavigationSeparator 控件截图",
+                  "caption": "NavigationSeparator"
+                }
+              ],
               "summary": "侧边导航栏水平分隔线（继承 `NavigationWidget`），用于区分导航分组。",
               "api": {
                 "importPath": "from fluentkit import NavigationSeparator",
@@ -6563,9 +6745,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationItemHeader.png",
               "expectedImage": "assets/widgets/navigation/NavigationItemHeader.png",
               "previewFactory": "navigation_item_header",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationItemHeader.png",
+                  "alt": "NavigationItemHeader 控件截图",
+                  "caption": "NavigationItemHeader"
+                }
+              ],
               "summary": "侧边导航分组标题 `NavigationItemHeader`、底部用户卡片 `NavigationUserCard`（v1.10.0 新增）以及导航展开模式枚举 `NavigationDisplayMode`（`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`）。",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6589,9 +6778,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationUserCard.png",
               "expectedImage": "assets/widgets/navigation/NavigationUserCard.png",
               "previewFactory": "navigation_user_card",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationUserCard.png",
+                  "alt": "NavigationUserCard 控件截图",
+                  "caption": "NavigationUserCard"
+                }
+              ],
               "summary": "侧边导航分组标题 `NavigationItemHeader`、底部用户卡片 `NavigationUserCard`（v1.10.0 新增）以及导航展开模式枚举 `NavigationDisplayMode`（`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`）。",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6615,9 +6811,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": null,
+              "image": "assets/widgets/navigation/NavigationDisplayMode.png",
               "expectedImage": "assets/widgets/navigation/NavigationDisplayMode.png",
               "previewFactory": "navigation_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/NavigationDisplayMode.png",
+                  "alt": "NavigationDisplayMode 控件截图",
+                  "caption": "NavigationDisplayMode"
+                }
+              ],
               "summary": "侧边导航分组标题 `NavigationItemHeader`、底部用户卡片 `NavigationUserCard`（v1.10.0 新增）以及导航展开模式枚举 `NavigationDisplayMode`（`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`）。",
               "api": {
                 "importPath": "from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
@@ -6641,12 +6844,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": "assets/widgets/navigation-widgets/FilledNavigationBar.png",
+              "image": "assets/widgets/navigation/FilledNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/FilledNavigationBar.png",
               "previewFactory": "filled_navigation_bar",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/FilledNavigationBar.png",
+                  "src": "assets/widgets/navigation/FilledNavigationBar.png",
                   "alt": "FilledNavigationBar 控件截图",
                   "caption": "FilledNavigationBar"
                 }
@@ -6672,12 +6875,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-sidebar",
               "subcategoryTitle": "侧栏导航",
-              "image": "assets/widgets/navigation-widgets/FilledMSNavigationBar.png",
+              "image": "assets/widgets/navigation/FilledMSNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/FilledMSNavigationBar.png",
               "previewFactory": "filled_msnavigation_bar",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/FilledMSNavigationBar.png",
+                  "src": "assets/widgets/navigation/FilledMSNavigationBar.png",
                   "alt": "FilledMSNavigationBar 控件截图",
                   "caption": "FilledMSNavigationBar"
                 }
@@ -6710,13 +6913,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": "assets/official-navigation.png",
+              "image": "assets/widgets/navigation/Pivot.png",
               "expectedImage": "assets/widgets/navigation/Pivot.png",
               "previewFactory": "pivot",
               "images": [
                 {
-                  "src": "assets/official-navigation.png",
-                  "alt": "Pivot 控件预览",
+                  "src": "assets/widgets/navigation/Pivot.png",
+                  "alt": "Pivot 控件截图",
                   "caption": "Pivot"
                 }
               ],
@@ -6744,13 +6947,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": "assets/official-navigation.png",
+              "image": "assets/widgets/navigation/SegmentedWidget.png",
               "expectedImage": "assets/widgets/navigation/SegmentedWidget.png",
               "previewFactory": "segmented_widget",
               "images": [
                 {
-                  "src": "assets/official-navigation.png",
-                  "alt": "SegmentedWidget 控件预览",
+                  "src": "assets/widgets/navigation/SegmentedWidget.png",
+                  "alt": "SegmentedWidget 控件截图",
                   "caption": "SegmentedWidget"
                 }
               ],
@@ -6778,14 +6981,14 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": "assets/breadcrumb-preview.png",
+              "image": "assets/widgets/navigation/BreadcrumbBar.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbBar.png",
               "previewFactory": "breadcrumb_bar",
               "images": [
                 {
-                  "src": "assets/breadcrumb-preview.png",
-                  "alt": "BreadcrumbBar 真实面包屑预览",
-                  "caption": "BreadcrumbBar：Workspace > Docs > Widgets > BreadcrumbBar"
+                  "src": "assets/widgets/navigation/BreadcrumbBar.png",
+                  "alt": "BreadcrumbBar 控件截图",
+                  "caption": "BreadcrumbBar"
                 }
               ],
               "summary": "层级路径面包屑，空间不足时自动折叠前置节点。",
@@ -6807,9 +7010,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/BreadcrumbWidget.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbWidget.png",
               "previewFactory": "breadcrumb_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/BreadcrumbWidget.png",
+                  "alt": "BreadcrumbWidget 控件截图",
+                  "caption": "BreadcrumbWidget"
+                }
+              ],
               "summary": "面包屑按钮与省略按钮的共同基类（继承 `QWidget`），仅暴露 `clicked` 信号。",
               "api": {
                 "importPath": "from fluentkit.components.navigation.breadcrumb import BreadcrumbWidget",
@@ -6830,9 +7040,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/BreadcrumbItem.png",
               "expectedImage": "assets/widgets/navigation/BreadcrumbItem.png",
               "previewFactory": "breadcrumb_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/BreadcrumbItem.png",
+                  "alt": "BreadcrumbItem 控件截图",
+                  "caption": "BreadcrumbItem"
+                }
+              ],
               "summary": "`BreadcrumbBar` 的单个路径节点（继承 `BreadcrumbWidget`），管理 `routeKey`、文本、根节点与选中态。",
               "api": {
                 "importPath": "from fluentkit import BreadcrumbItem",
@@ -6853,9 +7070,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/PivotItem.png",
               "expectedImage": "assets/widgets/navigation/PivotItem.png",
               "previewFactory": "pivot_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/PivotItem.png",
+                  "alt": "PivotItem 控件截图",
+                  "caption": "PivotItem"
+                }
+              ],
               "summary": "`Pivot` 导航栏中的单项标签按钮（继承 `PushButton`），支持 `isSelected` 状态切换与 `itemClicked` 信号。",
               "api": {
                 "importPath": "from fluentkit import PivotItem",
@@ -6876,9 +7100,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedItem.png",
               "previewFactory": "segmented_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedItem.png",
+                  "alt": "SegmentedItem 控件截图",
+                  "caption": "SegmentedItem"
+                }
+              ],
               "summary": "`SegmentedWidget` 的胶囊分段项（继承 `PivotItem`），复用 `setSelected` 与 `itemClicked` 信号并采用分段样式。",
               "api": {
                 "importPath": "from fluentkit import SegmentedItem",
@@ -6899,9 +7130,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToolItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToolItem.png",
               "previewFactory": "segmented_tool_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToolItem.png",
+                  "alt": "SegmentedToolItem 控件截图",
+                  "caption": "SegmentedToolItem"
+                }
+              ],
               "summary": "`SegmentedToolWidget` 与 `SegmentedToggleToolWidget` 的内部按钮项实现，支持选中态切换与图标展示。",
               "api": {
                 "importPath": "from fluentkit import SegmentedToolItem, SegmentedToggleToolItem",
@@ -6925,9 +7163,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToggleToolItem.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToggleToolItem.png",
               "previewFactory": "segmented_toggle_tool_item",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToggleToolItem.png",
+                  "alt": "SegmentedToggleToolItem 控件截图",
+                  "caption": "SegmentedToggleToolItem"
+                }
+              ],
               "summary": "`SegmentedToolWidget` 与 `SegmentedToggleToolWidget` 的内部按钮项实现，支持选中态切换与图标展示。",
               "api": {
                 "importPath": "from fluentkit import SegmentedToolItem, SegmentedToggleToolItem",
@@ -6951,12 +7196,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": "assets/widgets/top-navigation/TopNavigationBar.png",
+              "image": "assets/widgets/navigation/TopNavigationBar.png",
               "expectedImage": "assets/widgets/navigation/TopNavigationBar.png",
               "previewFactory": "top_navigation_bar",
               "images": [
                 {
-                  "src": "assets/widgets/top-navigation/TopNavigationBar.png",
+                  "src": "assets/widgets/navigation/TopNavigationBar.png",
                   "alt": "TopNavigationBar 控件截图",
                   "caption": "TopNavigationBar"
                 }
@@ -6983,10 +7228,17 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-top-segment",
               "subcategoryTitle": "顶部与分段导航",
-              "image": null,
+              "image": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
               "expectedImage": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
               "previewFactory": "segmented_toggle_tool_widget",
               "summary": "带图标的可切换分段工具条组件。",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/SegmentedToggleToolWidget.png",
+                  "alt": "SegmentedToggleToolWidget 控件截图",
+                  "caption": "SegmentedToggleToolWidget"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import SegmentedToggleToolWidget"
               }
@@ -7008,13 +7260,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/tabs-scroll-preview.png",
+              "image": "assets/widgets/navigation/TabBar.png",
               "expectedImage": "assets/widgets/navigation/TabBar.png",
               "previewFactory": "tab_bar",
               "images": [
                 {
-                  "src": "assets/tabs-scroll-preview.png",
-                  "alt": "TabBar 控件预览",
+                  "src": "assets/widgets/navigation/TabBar.png",
+                  "alt": "TabBar 控件截图",
                   "caption": "TabBar"
                 }
               ],
@@ -7038,13 +7290,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/tabs-scroll-preview.png",
+              "image": "assets/widgets/navigation/TabWidget.png",
               "expectedImage": "assets/widgets/navigation/TabWidget.png",
               "previewFactory": "tab_widget",
               "images": [
                 {
-                  "src": "assets/tabs-scroll-preview.png",
-                  "alt": "TabWidget 控件预览",
+                  "src": "assets/widgets/navigation/TabWidget.png",
+                  "alt": "TabWidget 控件截图",
                   "caption": "TabWidget"
                 }
               ],
@@ -7068,13 +7320,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/FlipView.png",
               "expectedImage": "assets/widgets/navigation/FlipView.png",
               "previewFactory": "flip_view",
               "images": [
                 {
-                  "src": "assets/flip-pager-preview.png",
-                  "alt": "FlipView 控件预览",
+                  "src": "assets/widgets/navigation/FlipView.png",
+                  "alt": "FlipView 控件截图",
                   "caption": "FlipView"
                 }
               ],
@@ -7108,13 +7360,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/PipsPager.png",
               "expectedImage": "assets/widgets/navigation/PipsPager.png",
               "previewFactory": "pips_pager",
               "images": [
                 {
-                  "src": "assets/flip-pager-preview.png",
-                  "alt": "PipsPager 控件预览",
+                  "src": "assets/widgets/navigation/PipsPager.png",
+                  "alt": "PipsPager 控件截图",
                   "caption": "PipsPager"
                 }
               ],
@@ -7148,13 +7400,13 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/flip-pager-preview.png",
+              "image": "assets/widgets/navigation/TransitionStackedWidget.png",
               "expectedImage": "assets/widgets/navigation/TransitionStackedWidget.png",
               "previewFactory": "transition_stacked_widget",
               "images": [
                 {
-                  "src": "assets/flip-pager-preview.png",
-                  "alt": "TransitionStackedWidget 控件预览",
+                  "src": "assets/widgets/navigation/TransitionStackedWidget.png",
+                  "alt": "TransitionStackedWidget 控件截图",
                   "caption": "TransitionStackedWidget"
                 }
               ],
@@ -7188,9 +7440,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": null,
+              "image": "assets/widgets/navigation/FlipImageDelegate.png",
               "expectedImage": "assets/widgets/navigation/FlipImageDelegate.png",
               "previewFactory": "flip_image_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/FlipImageDelegate.png",
+                  "alt": "FlipImageDelegate 控件截图",
+                  "caption": "FlipImageDelegate"
+                }
+              ],
               "summary": "`FlipView` 的默认图片绘制代理（继承 `QStyledItemDelegate`），负责圆角裁切与按比例渲染轮播图片。可通过 `setBorderRadius` 调整圆角或继承自定义绘制逻辑。",
               "api": {
                 "importPath": "from fluentkit import FlipImageDelegate",
@@ -7210,9 +7469,16 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": null,
+              "image": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
               "expectedImage": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
               "previewFactory": "pips_scroll_button_display_mode",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/PipsScrollButtonDisplayMode.png",
+                  "alt": "PipsScrollButtonDisplayMode 控件截图",
+                  "caption": "PipsScrollButtonDisplayMode"
+                }
+              ],
               "summary": "滚动条手柄显示模式（`ALWAYS` / `ON_HOVER`）与圆点翻页器 `PipsPager` 箭头按钮显示模式枚举（`ALWAYS` / `ON_HOVER` / `NEVER`）。",
               "api": {
                 "importPath": "from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode"
@@ -7234,12 +7500,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/widgets/tabs-scroll/RoundTabBar.png",
+              "image": "assets/widgets/navigation/RoundTabBar.png",
               "expectedImage": "assets/widgets/navigation/RoundTabBar.png",
               "previewFactory": "round_tab_bar",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/RoundTabBar.png",
+                  "src": "assets/widgets/navigation/RoundTabBar.png",
                   "alt": "RoundTabBar 控件截图",
                   "caption": "RoundTabBar"
                 }
@@ -7265,12 +7531,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": "assets/widgets/tabs-scroll/RoundTabWidget.png",
+              "image": "assets/widgets/navigation/RoundTabWidget.png",
               "expectedImage": "assets/widgets/navigation/RoundTabWidget.png",
               "previewFactory": "round_tab_widget",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/RoundTabWidget.png",
+                  "src": "assets/widgets/navigation/RoundTabWidget.png",
                   "alt": "RoundTabWidget 控件截图",
                   "caption": "RoundTabWidget"
                 }
@@ -7296,10 +7562,17 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": null,
+              "image": "assets/widgets/navigation/HorizontalPipsPager.png",
               "expectedImage": "assets/widgets/navigation/HorizontalPipsPager.png",
               "previewFactory": "horizontal_pips_pager",
               "summary": "水平排列的圆点翻页指示器。",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/HorizontalPipsPager.png",
+                  "alt": "HorizontalPipsPager 控件截图",
+                  "caption": "HorizontalPipsPager"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import HorizontalPipsPager"
               }
@@ -7314,10 +7587,17 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": null,
+              "image": "assets/widgets/navigation/HorizontalFlipView.png",
               "expectedImage": "assets/widgets/navigation/HorizontalFlipView.png",
               "previewFactory": "horizontal_flip_view",
               "summary": "水平方向轮播视图。",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/HorizontalFlipView.png",
+                  "alt": "HorizontalFlipView 控件截图",
+                  "caption": "HorizontalFlipView"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import HorizontalFlipView"
               }
@@ -7332,10 +7612,17 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-tabs-pager",
               "subcategoryTitle": "标签页与翻页",
-              "image": null,
+              "image": "assets/widgets/navigation/VerticalFlipView.png",
               "expectedImage": "assets/widgets/navigation/VerticalFlipView.png",
               "previewFactory": "vertical_flip_view",
               "summary": "垂直方向轮播视图。",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/VerticalFlipView.png",
+                  "alt": "VerticalFlipView 控件截图",
+                  "caption": "VerticalFlipView"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import VerticalFlipView"
               }
@@ -7357,12 +7644,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "轻量筛选",
-              "image": "assets/widgets/navigation-widgets/ExclusiveLiteFilter.png",
+              "image": "assets/widgets/navigation/ExclusiveLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/ExclusiveLiteFilter.png",
               "previewFactory": "exclusive_lite_filter",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/ExclusiveLiteFilter.png",
+                  "src": "assets/widgets/navigation/ExclusiveLiteFilter.png",
                   "alt": "ExclusiveLiteFilter 控件截图",
                   "caption": "ExclusiveLiteFilter"
                 }
@@ -7388,12 +7675,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "轻量筛选",
-              "image": "assets/widgets/navigation-widgets/MultiSelectionLiteFilter.png",
+              "image": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
               "previewFactory": "multi_selection_lite_filter",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/MultiSelectionLiteFilter.png",
+                  "src": "assets/widgets/navigation/MultiSelectionLiteFilter.png",
                   "alt": "MultiSelectionLiteFilter 控件截图",
                   "caption": "MultiSelectionLiteFilter"
                 }
@@ -7419,12 +7706,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "轻量筛选",
-              "image": "assets/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png",
+              "image": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
               "previewFactory": "outlined_exclusive_lite_filter",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png",
+                  "src": "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png",
                   "alt": "OutlinedExclusiveLiteFilter 控件截图",
                   "caption": "OutlinedExclusiveLiteFilter"
                 }
@@ -7450,12 +7737,12 @@ window.DOCS_IA = {
               "categoryTitle": "导航",
               "subcategory": "nav-lite-filter",
               "subcategoryTitle": "轻量筛选",
-              "image": "assets/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png",
+              "image": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
               "expectedImage": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
               "previewFactory": "outlined_multi_selection_lite_filter",
               "images": [
                 {
-                  "src": "assets/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png",
+                  "src": "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png",
                   "alt": "OutlinedMultiSelectionLiteFilter 控件截图",
                   "caption": "OutlinedMultiSelectionLiteFilter"
                 }
@@ -7506,13 +7793,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": "assets/round-menu-preview.png",
+              "image": "assets/widgets/menu/RoundMenu.png",
               "expectedImage": "assets/widgets/menu/RoundMenu.png",
               "previewFactory": "round_menu",
               "images": [
                 {
-                  "src": "assets/round-menu-preview.png",
-                  "alt": "RoundMenu 控件预览",
+                  "src": "assets/widgets/menu/RoundMenu.png",
+                  "alt": "RoundMenu 控件截图",
                   "caption": "RoundMenu"
                 }
               ],
@@ -7539,13 +7826,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": "assets/round-menu-preview.png",
+              "image": "assets/widgets/menu/CheckableMenu.png",
               "expectedImage": "assets/widgets/menu/CheckableMenu.png",
               "previewFactory": "checkable_menu",
               "images": [
                 {
-                  "src": "assets/round-menu-preview.png",
-                  "alt": "CheckableMenu 控件预览",
+                  "src": "assets/widgets/menu/CheckableMenu.png",
+                  "alt": "CheckableMenu 控件截图",
                   "caption": "CheckableMenu"
                 }
               ],
@@ -7572,13 +7859,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": "assets/round-menu-preview.png",
+              "image": "assets/widgets/menu/SystemTrayMenu.png",
               "expectedImage": "assets/widgets/menu/SystemTrayMenu.png",
               "previewFactory": "system_tray_menu",
               "images": [
                 {
-                  "src": "assets/round-menu-preview.png",
-                  "alt": "SystemTrayMenu 控件预览",
+                  "src": "assets/widgets/menu/SystemTrayMenu.png",
+                  "alt": "SystemTrayMenu 控件截图",
                   "caption": "SystemTrayMenu"
                 }
               ],
@@ -7605,9 +7892,16 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": null,
+              "image": "assets/widgets/menu/CompleterMenu.png",
               "expectedImage": "assets/widgets/menu/CompleterMenu.png",
               "previewFactory": "completer_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/menu/CompleterMenu.png",
+                  "alt": "CompleterMenu 控件截图",
+                  "caption": "CompleterMenu"
+                }
+              ],
               "summary": "`LineEdit` 自动补全弹出菜单（继承 `RoundMenu`），支持绑定 `QAbstractItemModel` 或字符串列表并响应候选激活。",
               "api": {
                 "importPath": "from fluentkit.components.widgets.line_edit import CompleterMenu",
@@ -7629,9 +7923,16 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": null,
+              "image": "assets/widgets/menu/TextEditMenu.png",
               "expectedImage": "assets/widgets/menu/TextEditMenu.png",
               "previewFactory": "text_edit_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/menu/TextEditMenu.png",
+                  "alt": "TextEditMenu 控件截图",
+                  "caption": "TextEditMenu"
+                }
+              ],
               "summary": "多行文本编辑框 `QTextEdit` 专用的 Fluent 右键菜单（继承 `EditMenu`），内置撤销/剪切/复制/粘贴/全选等动作。",
               "api": {
                 "importPath": "from fluentkit.components.widgets.menu import TextEditMenu",
@@ -7652,13 +7953,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": "assets/widgets/menu-bar/MenuBar.png",
+              "image": "assets/widgets/menu/MenuBar.png",
               "expectedImage": "assets/widgets/menu/MenuBar.png",
               "previewFactory": "menu_bar",
               "images": [
                 {
-                  "src": "assets/widgets/menu-bar/MenuBar.png",
-                  "alt": "MenuBar 控件预览",
+                  "src": "assets/widgets/menu/MenuBar.png",
+                  "alt": "MenuBar 控件截图",
                   "caption": "MenuBar"
                 }
               ],
@@ -7684,13 +7985,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-menu",
               "subcategoryTitle": "菜单",
-              "image": "assets/widgets/menu-bar/MenuBar.png",
+              "image": "assets/widgets/menu/MenuBarItem.png",
               "expectedImage": "assets/widgets/menu/MenuBarItem.png",
               "previewFactory": "menu_bar_item",
               "images": [
                 {
-                  "src": "assets/widgets/menu-bar/MenuBar.png",
-                  "alt": "MenuBarItem 控件预览",
+                  "src": "assets/widgets/menu/MenuBarItem.png",
+                  "alt": "MenuBarItem 控件截图",
                   "caption": "MenuBarItem"
                 }
               ],
@@ -7723,13 +8024,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/command-bar.png",
+              "image": "assets/widgets/menu/CommandBar.png",
               "expectedImage": "assets/widgets/menu/CommandBar.png",
               "previewFactory": "command_bar",
               "images": [
                 {
-                  "src": "assets/command-bar.png",
-                  "alt": "CommandBar 控件预览",
+                  "src": "assets/widgets/menu/CommandBar.png",
+                  "alt": "CommandBar 控件截图",
                   "caption": "CommandBar"
                 }
               ],
@@ -7755,13 +8056,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/command-bar.png",
+              "image": "assets/widgets/menu/CommandBarView.png",
               "expectedImage": "assets/widgets/menu/CommandBarView.png",
               "previewFactory": "command_bar_view",
               "images": [
                 {
-                  "src": "assets/command-bar.png",
-                  "alt": "CommandBarView 控件预览",
+                  "src": "assets/widgets/menu/CommandBarView.png",
+                  "alt": "CommandBarView 控件截图",
                   "caption": "CommandBarView"
                 }
               ],
@@ -7787,13 +8088,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/VerticalCommandBar.png",
               "expectedImage": "assets/widgets/menu/VerticalCommandBar.png",
               "previewFactory": "vertical_command_bar",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "VerticalCommandBar 控件预览",
+                  "src": "assets/widgets/menu/VerticalCommandBar.png",
+                  "alt": "VerticalCommandBar 控件截图",
                   "caption": "VerticalCommandBar"
                 }
               ],
@@ -7823,13 +8124,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/ResponsiveCommandBar.png",
               "expectedImage": "assets/widgets/menu/ResponsiveCommandBar.png",
               "previewFactory": "responsive_command_bar",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "ResponsiveCommandBar 控件预览",
+                  "src": "assets/widgets/menu/ResponsiveCommandBar.png",
+                  "alt": "ResponsiveCommandBar 控件截图",
                   "caption": "ResponsiveCommandBar"
                 }
               ],
@@ -7859,13 +8160,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBar.png",
+              "image": "assets/widgets/menu/MovableCommandBar.png",
               "expectedImage": "assets/widgets/menu/MovableCommandBar.png",
               "previewFactory": "movable_command_bar",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBar.png",
-                  "alt": "MovableCommandBar 控件预览",
+                  "src": "assets/widgets/menu/MovableCommandBar.png",
+                  "alt": "MovableCommandBar 控件截图",
                   "caption": "MovableCommandBar"
                 }
               ],
@@ -7895,13 +8196,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/VerticalCommandBarView.png",
               "expectedImage": "assets/widgets/menu/VerticalCommandBarView.png",
               "previewFactory": "vertical_command_bar_view",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "VerticalCommandBarView 控件预览",
+                  "src": "assets/widgets/menu/VerticalCommandBarView.png",
+                  "alt": "VerticalCommandBarView 控件截图",
                   "caption": "VerticalCommandBarView"
                 }
               ],
@@ -7929,13 +8230,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/ResponsiveCommandBarView.png",
               "expectedImage": "assets/widgets/menu/ResponsiveCommandBarView.png",
               "previewFactory": "responsive_command_bar_view",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "ResponsiveCommandBarView 控件预览",
+                  "src": "assets/widgets/menu/ResponsiveCommandBarView.png",
+                  "alt": "ResponsiveCommandBarView 控件截图",
                   "caption": "ResponsiveCommandBarView"
                 }
               ],
@@ -7963,13 +8264,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/command-bar/VerticalCommandBarView.png",
+              "image": "assets/widgets/menu/MovableCommandBarView.png",
               "expectedImage": "assets/widgets/menu/MovableCommandBarView.png",
               "previewFactory": "movable_command_bar_view",
               "images": [
                 {
-                  "src": "assets/widgets/command-bar/VerticalCommandBarView.png",
-                  "alt": "MovableCommandBarView 控件预览",
+                  "src": "assets/widgets/menu/MovableCommandBarView.png",
+                  "alt": "MovableCommandBarView 控件截图",
                   "caption": "MovableCommandBarView"
                 }
               ],
@@ -7997,13 +8298,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/liber-command/command-palette.png",
+              "image": "assets/widgets/menu/CommandManager.png",
               "expectedImage": "assets/widgets/menu/CommandManager.png",
               "previewFactory": "command_manager",
               "images": [
                 {
-                  "src": "assets/widgets/liber-command/command-palette.png",
-                  "alt": "CommandManager 控件预览",
+                  "src": "assets/widgets/menu/CommandManager.png",
+                  "alt": "CommandManager 控件截图",
                   "caption": "CommandManager"
                 }
               ],
@@ -8029,13 +8330,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-command-bar",
               "subcategoryTitle": "命令栏",
-              "image": "assets/widgets/liber-command/command-palette.png",
+              "image": "assets/widgets/menu/CommandPalette.png",
               "expectedImage": "assets/widgets/menu/CommandPalette.png",
               "previewFactory": "command_palette",
               "images": [
                 {
-                  "src": "assets/widgets/liber-command/command-palette.png",
-                  "alt": "CommandPalette 控件预览",
+                  "src": "assets/widgets/menu/CommandPalette.png",
+                  "alt": "CommandPalette 控件截图",
                   "caption": "CommandPalette"
                 }
               ],
@@ -8068,12 +8369,12 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "工具面板",
-              "image": "assets/widgets/tool-panel/VerticalToolPanel.png",
+              "image": "assets/widgets/menu/VerticalToolPanel.png",
               "expectedImage": "assets/widgets/menu/VerticalToolPanel.png",
               "previewFactory": "vertical_tool_panel",
               "images": [
                 {
-                  "src": "assets/widgets/tool-panel/VerticalToolPanel.png",
+                  "src": "assets/widgets/menu/VerticalToolPanel.png",
                   "alt": "VerticalToolPanel 控件截图",
                   "caption": "VerticalToolPanel"
                 }
@@ -8098,13 +8399,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "工具面板",
-              "image": "assets/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/VerticalToolPanelView.png",
               "expectedImage": "assets/widgets/menu/VerticalToolPanelView.png",
               "previewFactory": "vertical_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "VerticalToolPanelView 控件预览",
+                  "src": "assets/widgets/menu/VerticalToolPanelView.png",
+                  "alt": "VerticalToolPanelView 控件截图",
                   "caption": "VerticalToolPanelView"
                 }
               ],
@@ -8132,13 +8433,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "工具面板",
-              "image": "assets/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/HorizontalToolPanelView.png",
               "expectedImage": "assets/widgets/menu/HorizontalToolPanelView.png",
               "previewFactory": "horizontal_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "HorizontalToolPanelView 控件预览",
+                  "src": "assets/widgets/menu/HorizontalToolPanelView.png",
+                  "alt": "HorizontalToolPanelView 控件截图",
                   "caption": "HorizontalToolPanelView"
                 }
               ],
@@ -8166,13 +8467,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "工具面板",
-              "image": "assets/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/ScrollableToolPanelView.png",
               "expectedImage": "assets/widgets/menu/ScrollableToolPanelView.png",
               "previewFactory": "scrollable_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "ScrollableToolPanelView 控件预览",
+                  "src": "assets/widgets/menu/ScrollableToolPanelView.png",
+                  "alt": "ScrollableToolPanelView 控件截图",
                   "caption": "ScrollableToolPanelView"
                 }
               ],
@@ -8200,13 +8501,13 @@ window.DOCS_IA = {
               "categoryTitle": "菜单与命令",
               "subcategory": "menu-tool-panel",
               "subcategoryTitle": "工具面板",
-              "image": "assets/widgets/tool-panel/VerticalToolPanelView.png",
+              "image": "assets/widgets/menu/ResponsiveToolPanelView.png",
               "expectedImage": "assets/widgets/menu/ResponsiveToolPanelView.png",
               "previewFactory": "responsive_tool_panel_view",
               "images": [
                 {
-                  "src": "assets/widgets/tool-panel/VerticalToolPanelView.png",
-                  "alt": "ResponsiveToolPanelView 控件预览",
+                  "src": "assets/widgets/menu/ResponsiveToolPanelView.png",
+                  "alt": "ResponsiveToolPanelView 控件截图",
                   "caption": "ResponsiveToolPanelView"
                 }
               ],
@@ -8259,13 +8560,13 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": "assets/acrylic-nav.png",
+              "image": "assets/widgets/windows/FluentWindow.png",
               "expectedImage": "assets/widgets/windows/FluentWindow.png",
               "previewFactory": "fluent_window",
               "images": [
                 {
-                  "src": "assets/acrylic-nav.png",
-                  "alt": "FluentWindow 控件预览",
+                  "src": "assets/widgets/windows/FluentWindow.png",
+                  "alt": "FluentWindow 控件截图",
                   "caption": "FluentWindow"
                 }
               ],
@@ -8292,13 +8593,13 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": "assets/acrylic-nav.png",
+              "image": "assets/widgets/windows/MSFluentWindow.png",
               "expectedImage": "assets/widgets/windows/MSFluentWindow.png",
               "previewFactory": "msfluent_window",
               "images": [
                 {
-                  "src": "assets/acrylic-nav.png",
-                  "alt": "MSFluentWindow 控件预览",
+                  "src": "assets/widgets/windows/MSFluentWindow.png",
+                  "alt": "MSFluentWindow 控件截图",
                   "caption": "MSFluentWindow"
                 }
               ],
@@ -8325,13 +8626,13 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": "assets/acrylic-nav.png",
+              "image": "assets/widgets/windows/SplitFluentWindow.png",
               "expectedImage": "assets/widgets/windows/SplitFluentWindow.png",
               "previewFactory": "split_fluent_window",
               "images": [
                 {
-                  "src": "assets/acrylic-nav.png",
-                  "alt": "SplitFluentWindow 控件预览",
+                  "src": "assets/widgets/windows/SplitFluentWindow.png",
+                  "alt": "SplitFluentWindow 控件截图",
                   "caption": "SplitFluentWindow"
                 }
               ],
@@ -8358,14 +8659,14 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": "assets/splash-screen-preview.png",
+              "image": "assets/widgets/windows/SplashScreen.png",
               "expectedImage": "assets/widgets/windows/SplashScreen.png",
               "previewFactory": "splash_screen",
               "images": [
                 {
-                  "src": "assets/splash-screen-preview.png",
-                  "alt": "SplashScreen 启动页真实渲染预览",
-                  "caption": "SplashScreen 宿主窗口启动过渡页"
+                  "src": "assets/widgets/windows/SplashScreen.png",
+                  "alt": "SplashScreen 控件截图",
+                  "caption": "SplashScreen"
                 }
               ],
               "summary": "应用冷启动过渡页，初始化完成后调用 `finish` 淡出。QML 动效启动页见 `HybridSplashScreen`。",
@@ -8387,9 +8688,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/FluentWidget.png",
               "expectedImage": "assets/widgets/windows/FluentWidget.png",
               "previewFactory": "fluent_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentWidget.png",
+                  "alt": "FluentWidget 控件截图",
+                  "caption": "FluentWidget"
+                }
+              ],
               "summary": "无内置导航栏的流畅无边框窗口基类（继承 `BackgroundAnimationWidget` 与 `FramelessWindow`），支持 Mica/Acrylic 背景材质、圆角偏好与自定义标题栏配色。适合登录页、向导、独立工具窗或自行搭建布局的主窗体。",
               "api": {
                 "importPath": "from fluentkit import FluentWidget",
@@ -8409,9 +8717,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/FluentTitleBar.png",
               "expectedImage": "assets/widgets/windows/FluentTitleBar.png",
               "previewFactory": "fluent_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentTitleBar.png",
+                  "alt": "FluentTitleBar 控件截图",
+                  "caption": "FluentTitleBar"
+                }
+              ],
               "summary": "`FluentWindow` 默认使用的标准流畅标题栏（继承 `TitleBar`），内含应用图标、标题文本，并在二开版中支持可选返回按钮与内嵌 `MenuBar`。",
               "api": {
                 "importPath": "from fluentkit import FluentTitleBar",
@@ -8431,9 +8746,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/MSFluentTitleBar.png",
               "expectedImage": "assets/widgets/windows/MSFluentTitleBar.png",
               "previewFactory": "msfluent_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/MSFluentTitleBar.png",
+                  "alt": "MSFluentTitleBar 控件截图",
+                  "caption": "MSFluentTitleBar"
+                }
+              ],
               "summary": "继承 `FluentTitleBar` 的微软商店（Microsoft Store）风格标题栏，配合 `MSFluentWindow` 布局调整图标与标题间距。",
               "api": {
                 "importPath": "from fluentkit import MSFluentTitleBar",
@@ -8453,9 +8775,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/SplitTitleBar.png",
               "expectedImage": "assets/widgets/windows/SplitTitleBar.png",
               "previewFactory": "split_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/SplitTitleBar.png",
+                  "alt": "SplitTitleBar 控件截图",
+                  "caption": "SplitTitleBar"
+                }
+              ],
               "summary": "配合 `SplitFluentWindow` 使用的拆分样式标题栏（继承 `TitleBar`），为左侧延伸到顶部的导航栏预留空间。",
               "api": {
                 "importPath": "from fluentkit import SplitTitleBar",
@@ -8599,9 +8928,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/FluentWidgetTitleBar.png",
               "expectedImage": "assets/widgets/windows/FluentWidgetTitleBar.png",
               "previewFactory": "fluent_widget_title_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentWidgetTitleBar.png",
+                  "alt": "FluentWidgetTitleBar 控件截图",
+                  "caption": "FluentWidgetTitleBar"
+                }
+              ],
               "summary": "独立无边框控件窗口 `FluentWidget` 配套的标题栏 `FluentWidgetTitleBar`、标题栏图标按钮 `FluentTitleBarButton`（v1.11.0 新增）以及背景主题配色表 `FluentBackgroundTheme`。",
               "api": {
                 "importPath": "from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme",
@@ -8625,9 +8961,16 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-fluent",
               "subcategoryTitle": "Fluent 窗口家族",
-              "image": null,
+              "image": "assets/widgets/windows/FluentTitleBarButton.png",
               "expectedImage": "assets/widgets/windows/FluentTitleBarButton.png",
               "previewFactory": "fluent_title_bar_button",
+              "images": [
+                {
+                  "src": "assets/widgets/windows/FluentTitleBarButton.png",
+                  "alt": "FluentTitleBarButton 控件截图",
+                  "caption": "FluentTitleBarButton"
+                }
+              ],
               "summary": "独立无边框控件窗口 `FluentWidget` 配套的标题栏 `FluentWidgetTitleBar`、标题栏图标按钮 `FluentTitleBarButton`（v1.11.0 新增）以及背景主题配色表 `FluentBackgroundTheme`。",
               "api": {
                 "importPath": "from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme",
@@ -8658,12 +9001,12 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-top-nav",
               "subcategoryTitle": "顶部导航窗口",
-              "image": "assets/widgets/top-navigation/TopNavigationFluentWindow.png",
+              "image": "assets/widgets/windows/TopNavigationFluentWindow.png",
               "expectedImage": "assets/widgets/windows/TopNavigationFluentWindow.png",
               "previewFactory": "top_navigation_window",
               "images": [
                 {
-                  "src": "assets/widgets/top-navigation/TopNavigationFluentWindow.png",
+                  "src": "assets/widgets/windows/TopNavigationFluentWindow.png",
                   "alt": "TopNavigationFluentWindow 控件截图",
                   "caption": "TopNavigationFluentWindow"
                 }
@@ -8695,13 +9038,13 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-drawer",
               "subcategoryTitle": "抽屉窗口",
-              "image": "assets/widgets/drawer-window/DrawerWindow.png",
+              "image": "assets/widgets/windows/DrawerWindow.png",
               "expectedImage": "assets/widgets/windows/DrawerWindow.png",
               "previewFactory": "drawer_window",
               "images": [
                 {
-                  "src": "assets/widgets/drawer-window/DrawerWindow.png",
-                  "alt": "DrawerWindow 控件预览",
+                  "src": "assets/widgets/windows/DrawerWindow.png",
+                  "alt": "DrawerWindow 控件截图",
                   "caption": "DrawerWindow"
                 }
               ],
@@ -8731,13 +9074,13 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-drawer",
               "subcategoryTitle": "抽屉窗口",
-              "image": "assets/widgets/drawer-window/DrawerWindow.png",
+              "image": "assets/widgets/windows/Drawer.png",
               "expectedImage": "assets/widgets/windows/Drawer.png",
               "previewFactory": "drawer",
               "images": [
                 {
-                  "src": "assets/widgets/drawer-window/DrawerWindow.png",
-                  "alt": "Drawer 控件预览",
+                  "src": "assets/widgets/windows/Drawer.png",
+                  "alt": "Drawer 控件截图",
                   "caption": "Drawer"
                 }
               ],
@@ -8774,12 +9117,12 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-hybrid",
               "subcategoryTitle": "混合窗口",
-              "image": "assets/widgets/hybrid-window/FluentHybridWindow.png",
+              "image": "assets/widgets/windows/FluentHybridWindow.png",
               "expectedImage": "assets/widgets/windows/FluentHybridWindow.png",
               "previewFactory": "fluent_hybrid_window",
               "images": [
                 {
-                  "src": "assets/widgets/hybrid-window/FluentHybridWindow.png",
+                  "src": "assets/widgets/windows/FluentHybridWindow.png",
                   "alt": "FluentHybridWindow 控件截图",
                   "caption": "FluentHybridWindow"
                 }
@@ -8803,14 +9146,14 @@ window.DOCS_IA = {
               "categoryTitle": "窗口",
               "subcategory": "windows-hybrid",
               "subcategoryTitle": "混合窗口",
-              "image": "assets/widgets/hybrid-window/HybridSplashScreen.png",
+              "image": "assets/widgets/windows/HybridSplashScreen.png",
               "expectedImage": "assets/widgets/windows/HybridSplashScreen.png",
               "previewFactory": "hybrid_splash_screen",
               "images": [
                 {
-                  "src": "assets/widgets/hybrid-window/HybridSplashScreen.png",
-                  "alt": "HybridSplashScreen (别名 QmlSplashScreen) 控件截图",
-                  "caption": "HybridSplashScreen (别名 QmlSplashScreen)"
+                  "src": "assets/widgets/windows/HybridSplashScreen.png",
+                  "alt": "HybridSplashScreen 控件截图",
+                  "caption": "HybridSplashScreen"
                 }
               ],
               "summary": "QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。",
@@ -8898,14 +9241,14 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": "assets/official-feedback.png",
+              "image": "assets/widgets/feedback/InfoBar.png",
               "expectedImage": "assets/widgets/feedback/InfoBar.png",
               "previewFactory": "info_bar",
               "images": [
                 {
-                  "src": "assets/official-feedback.png",
-                  "alt": "InfoBar 消息条与徽标预览",
-                  "caption": "上方两条为 InfoBar（Success / Warning），左下为 InfoBadge / DotInfoBadge"
+                  "src": "assets/widgets/feedback/InfoBar.png",
+                  "alt": "InfoBar 控件截图",
+                  "caption": "InfoBar"
                 }
               ],
               "summary": "提供 `info`、`success`、`warning`、`error` 四个便捷类方法，支持自动消失、手动关闭与 6 个停靠方位（`InfoBarPosition`）。嵌入普通布局时使用 `position=InfoBarPosition.NONE`。",
@@ -8925,13 +9268,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": "assets/official-feedback.png",
+              "image": "assets/widgets/feedback/InfoBadge.png",
               "expectedImage": "assets/widgets/feedback/InfoBadge.png",
               "previewFactory": "info_badge",
               "images": [
                 {
-                  "src": "assets/official-feedback.png",
-                  "alt": "InfoBadge 控件预览",
+                  "src": "assets/widgets/feedback/InfoBadge.png",
+                  "alt": "InfoBadge 控件截图",
                   "caption": "InfoBadge"
                 }
               ],
@@ -8956,13 +9299,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": "assets/official-feedback.png",
+              "image": "assets/widgets/feedback/DotInfoBadge.png",
               "expectedImage": "assets/widgets/feedback/DotInfoBadge.png",
               "previewFactory": "dot_info_badge",
               "images": [
                 {
-                  "src": "assets/official-feedback.png",
-                  "alt": "DotInfoBadge 控件预览",
+                  "src": "assets/widgets/feedback/DotInfoBadge.png",
+                  "alt": "DotInfoBadge 控件截图",
                   "caption": "DotInfoBadge"
                 }
               ],
@@ -8987,13 +9330,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": "assets/official-feedback.png",
+              "image": "assets/widgets/feedback/IconInfoBadge.png",
               "expectedImage": "assets/widgets/feedback/IconInfoBadge.png",
               "previewFactory": "icon_info_badge",
               "images": [
                 {
-                  "src": "assets/official-feedback.png",
-                  "alt": "IconInfoBadge 控件预览",
+                  "src": "assets/widgets/feedback/IconInfoBadge.png",
+                  "alt": "IconInfoBadge 控件截图",
                   "caption": "IconInfoBadge"
                 }
               ],
@@ -9018,14 +9361,14 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": "assets/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/StateToolTip.png",
               "expectedImage": "assets/widgets/feedback/StateToolTip.png",
               "previewFactory": "state_tool_tip",
               "images": [
                 {
-                  "src": "assets/flyout-menu-preview.png",
-                  "alt": "StateToolTip 实拍预览",
-                  "caption": "右侧为 StateToolTip 正在导出状态浮窗"
+                  "src": "assets/widgets/feedback/StateToolTip.png",
+                  "alt": "StateToolTip 控件截图",
+                  "caption": "StateToolTip"
                 }
               ],
               "summary": "悬浮在窗口角落展示耗时后台任务状态，完成后调用 `setState(True)` 自动切换勾选并退出。",
@@ -9233,9 +9576,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoLevel.png",
               "expectedImage": "assets/widgets/feedback/InfoLevel.png",
               "previewFactory": "info_level",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoLevel.png",
+                  "alt": "InfoLevel 控件截图",
+                  "caption": "InfoLevel"
+                }
+              ],
               "summary": "信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 `InfoBadge` 或堆叠 `InfoBar`）。",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9260,9 +9610,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBadgePosition.png",
               "expectedImage": "assets/widgets/feedback/InfoBadgePosition.png",
               "previewFactory": "info_badge_position",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBadgePosition.png",
+                  "alt": "InfoBadgePosition 控件截图",
+                  "caption": "InfoBadgePosition"
+                }
+              ],
               "summary": "信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 `InfoBadge` 或堆叠 `InfoBar`）。",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9287,9 +9644,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBadgeManager.png",
               "expectedImage": "assets/widgets/feedback/InfoBadgeManager.png",
               "previewFactory": "info_badge_manager",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBadgeManager.png",
+                  "alt": "InfoBadgeManager 控件截图",
+                  "caption": "InfoBadgeManager"
+                }
+              ],
               "summary": "信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 `InfoBadge` 或堆叠 `InfoBar`）。",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9314,9 +9678,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-info",
               "subcategoryTitle": "提示与通知",
-              "image": null,
+              "image": "assets/widgets/feedback/InfoBarManager.png",
               "expectedImage": "assets/widgets/feedback/InfoBarManager.png",
               "previewFactory": "info_bar_manager",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/InfoBarManager.png",
+                  "alt": "InfoBarManager 控件截图",
+                  "caption": "InfoBarManager"
+                }
+              ],
               "summary": "信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 `InfoBadge` 或堆叠 `InfoBar`）。",
               "api": {
                 "importPath": "from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
@@ -9472,13 +9843,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-state",
               "subcategoryTitle": "状态与骨架屏",
-              "image": "assets/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/StateView.png",
               "expectedImage": "assets/widgets/feedback/StateView.png",
               "previewFactory": "state_view",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/state-feedback.png",
-                  "alt": "StateView 控件预览",
+                  "src": "assets/widgets/feedback/StateView.png",
+                  "alt": "StateView 控件截图",
                   "caption": "StateView"
                 }
               ],
@@ -9504,13 +9875,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-state",
               "subcategoryTitle": "状态与骨架屏",
-              "image": "assets/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/EmptyState.png",
               "expectedImage": "assets/widgets/feedback/EmptyState.png",
               "previewFactory": "empty_state",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/state-feedback.png",
-                  "alt": "EmptyState 控件预览",
+                  "src": "assets/widgets/feedback/EmptyState.png",
+                  "alt": "EmptyState 控件截图",
                   "caption": "EmptyState"
                 }
               ],
@@ -9536,13 +9907,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-state",
               "subcategoryTitle": "状态与骨架屏",
-              "image": "assets/widgets/liber-feedback/state-feedback.png",
+              "image": "assets/widgets/feedback/Skeleton.png",
               "expectedImage": "assets/widgets/feedback/Skeleton.png",
               "previewFactory": "skeleton",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/state-feedback.png",
-                  "alt": "Skeleton 控件预览",
+                  "src": "assets/widgets/feedback/Skeleton.png",
+                  "alt": "Skeleton 控件截图",
                   "caption": "Skeleton"
                 }
               ],
@@ -9575,13 +9946,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-status",
               "subcategoryTitle": "状态标签",
-              "image": "assets/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/StatusBadge.png",
               "expectedImage": "assets/widgets/feedback/StatusBadge.png",
               "previewFactory": "status_badge",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/status-indicators.png",
-                  "alt": "StatusBadge 控件预览",
+                  "src": "assets/widgets/feedback/StatusBadge.png",
+                  "alt": "StatusBadge 控件截图",
                   "caption": "StatusBadge"
                 }
               ],
@@ -9607,13 +9978,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-status",
               "subcategoryTitle": "状态标签",
-              "image": "assets/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/Tag.png",
               "expectedImage": "assets/widgets/feedback/Tag.png",
               "previewFactory": "tag",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/status-indicators.png",
-                  "alt": "Tag 控件预览",
+                  "src": "assets/widgets/feedback/Tag.png",
+                  "alt": "Tag 控件截图",
                   "caption": "Tag"
                 }
               ],
@@ -9639,13 +10010,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-status",
               "subcategoryTitle": "状态标签",
-              "image": "assets/widgets/liber-feedback/status-indicators.png",
+              "image": "assets/widgets/feedback/StatusBar.png",
               "expectedImage": "assets/widgets/feedback/StatusBar.png",
               "previewFactory": "status_bar",
               "images": [
                 {
-                  "src": "assets/widgets/liber-feedback/status-indicators.png",
-                  "alt": "StatusBar 控件预览",
+                  "src": "assets/widgets/feedback/StatusBar.png",
+                  "alt": "StatusBar 控件截图",
                   "caption": "StatusBar"
                 }
               ],
@@ -9771,13 +10142,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/progress-preview.png",
+              "image": "assets/widgets/feedback/ProgressBar.png",
               "expectedImage": "assets/widgets/feedback/ProgressBar.png",
               "previewFactory": "progress_bar",
               "images": [
                 {
-                  "src": "assets/progress-preview.png",
-                  "alt": "ProgressBar 控件预览",
+                  "src": "assets/widgets/feedback/ProgressBar.png",
+                  "alt": "ProgressBar 控件截图",
                   "caption": "ProgressBar"
                 }
               ],
@@ -9801,13 +10172,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/progress-preview.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressBar.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressBar.png",
               "previewFactory": "indeterminate_progress_bar",
               "images": [
                 {
-                  "src": "assets/progress-preview.png",
-                  "alt": "IndeterminateProgressBar 控件预览",
+                  "src": "assets/widgets/feedback/IndeterminateProgressBar.png",
+                  "alt": "IndeterminateProgressBar 控件截图",
                   "caption": "IndeterminateProgressBar"
                 }
               ],
@@ -9831,13 +10202,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/progress-preview.png",
+              "image": "assets/widgets/feedback/ProgressRing.png",
               "expectedImage": "assets/widgets/feedback/ProgressRing.png",
               "previewFactory": "progress_ring",
               "images": [
                 {
-                  "src": "assets/progress-preview.png",
-                  "alt": "ProgressRing 控件预览",
+                  "src": "assets/widgets/feedback/ProgressRing.png",
+                  "alt": "ProgressRing 控件截图",
                   "caption": "ProgressRing"
                 }
               ],
@@ -9861,13 +10232,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/progress-preview.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressRing.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressRing.png",
               "previewFactory": "indeterminate_progress_ring",
               "images": [
                 {
-                  "src": "assets/progress-preview.png",
-                  "alt": "IndeterminateProgressRing 控件预览",
+                  "src": "assets/widgets/feedback/IndeterminateProgressRing.png",
+                  "alt": "IndeterminateProgressRing 控件截图",
                   "caption": "IndeterminateProgressRing"
                 }
               ],
@@ -9891,12 +10262,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/FilledProgressBar.png",
+              "image": "assets/widgets/feedback/FilledProgressBar.png",
               "expectedImage": "assets/widgets/feedback/FilledProgressBar.png",
               "previewFactory": "filled_progress_bar",
               "images": [
                 {
-                  "src": "assets/widgets/progress/FilledProgressBar.png",
+                  "src": "assets/widgets/feedback/FilledProgressBar.png",
                   "alt": "FilledProgressBar 控件截图",
                   "caption": "FilledProgressBar"
                 }
@@ -9922,12 +10293,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/ProgressPushButton.png",
+              "image": "assets/widgets/feedback/ProgressPushButton.png",
               "expectedImage": "assets/widgets/feedback/ProgressPushButton.png",
               "previewFactory": "progress_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/progress/ProgressPushButton.png",
+                  "src": "assets/widgets/feedback/ProgressPushButton.png",
                   "alt": "ProgressPushButton 控件截图",
                   "caption": "ProgressPushButton"
                 }
@@ -9953,12 +10324,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/IndeterminateProgressPushButton.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
               "previewFactory": "indeterminate_progress_push_button",
               "images": [
                 {
-                  "src": "assets/widgets/progress/IndeterminateProgressPushButton.png",
+                  "src": "assets/widgets/feedback/IndeterminateProgressPushButton.png",
                   "alt": "IndeterminateProgressPushButton 控件截图",
                   "caption": "IndeterminateProgressPushButton"
                 }
@@ -9984,12 +10355,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/StepProgressBar.png",
+              "image": "assets/widgets/feedback/StepProgressBar.png",
               "expectedImage": "assets/widgets/feedback/StepProgressBar.png",
               "previewFactory": "step_progress_bar",
               "images": [
                 {
-                  "src": "assets/widgets/progress/StepProgressBar.png",
+                  "src": "assets/widgets/feedback/StepProgressBar.png",
                   "alt": "StepProgressBar 控件截图",
                   "caption": "StepProgressBar"
                 }
@@ -10015,12 +10386,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/MultiSegmentProgressRing.png",
+              "image": "assets/widgets/feedback/MultiSegmentProgressRing.png",
               "expectedImage": "assets/widgets/feedback/MultiSegmentProgressRing.png",
               "previewFactory": "multi_segment_progress_ring",
               "images": [
                 {
-                  "src": "assets/widgets/progress/MultiSegmentProgressRing.png",
+                  "src": "assets/widgets/feedback/MultiSegmentProgressRing.png",
                   "alt": "MultiSegmentProgressRing 控件截图",
                   "caption": "MultiSegmentProgressRing"
                 }
@@ -10046,12 +10417,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-progress",
               "subcategoryTitle": "进度与仪表",
-              "image": "assets/widgets/progress/RadialGauge.png",
+              "image": "assets/widgets/feedback/RadialGauge.png",
               "expectedImage": "assets/widgets/feedback/RadialGauge.png",
               "previewFactory": "radial_gauge",
               "images": [
                 {
-                  "src": "assets/widgets/progress/RadialGauge.png",
+                  "src": "assets/widgets/feedback/RadialGauge.png",
                   "alt": "RadialGauge 控件截图",
                   "caption": "RadialGauge"
                 }
@@ -10084,13 +10455,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageBox.png",
               "expectedImage": "assets/widgets/feedback/MessageBox.png",
               "previewFactory": "message_box",
               "images": [
                 {
-                  "src": "assets/dialogs-preview.png",
-                  "alt": "MessageBox 控件预览",
+                  "src": "assets/widgets/feedback/MessageBox.png",
+                  "alt": "MessageBox 控件截图",
                   "caption": "MessageBox"
                 }
               ],
@@ -10117,13 +10488,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/dialogs-preview.png",
+              "image": "assets/widgets/feedback/Dialog.png",
               "expectedImage": "assets/widgets/feedback/Dialog.png",
               "previewFactory": "dialog",
               "images": [
                 {
-                  "src": "assets/dialogs-preview.png",
-                  "alt": "Dialog 控件预览",
+                  "src": "assets/widgets/feedback/Dialog.png",
+                  "alt": "Dialog 控件截图",
                   "caption": "Dialog"
                 }
               ],
@@ -10150,13 +10521,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageDialog.png",
               "expectedImage": "assets/widgets/feedback/MessageDialog.png",
               "previewFactory": "message_dialog",
               "images": [
                 {
-                  "src": "assets/dialogs-preview.png",
-                  "alt": "MessageDialog 控件预览",
+                  "src": "assets/widgets/feedback/MessageDialog.png",
+                  "alt": "MessageDialog 控件截图",
                   "caption": "MessageDialog"
                 }
               ],
@@ -10183,13 +10554,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/dialogs-preview.png",
+              "image": "assets/widgets/feedback/MessageBoxBase.png",
               "expectedImage": "assets/widgets/feedback/MessageBoxBase.png",
               "previewFactory": "message_box_base",
               "images": [
                 {
-                  "src": "assets/dialogs-preview.png",
-                  "alt": "MessageBoxBase 控件预览",
+                  "src": "assets/widgets/feedback/MessageBoxBase.png",
+                  "alt": "MessageBoxBase 控件截图",
                   "caption": "MessageBoxBase"
                 }
               ],
@@ -10216,13 +10587,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/folder-list-dialog-preview.png",
+              "image": "assets/widgets/feedback/FolderListDialog.png",
               "expectedImage": "assets/widgets/feedback/FolderListDialog.png",
               "previewFactory": "folder_list_dialog",
               "images": [
                 {
-                  "src": "assets/folder-list-dialog-preview.png",
-                  "alt": "FolderListDialog 控件预览",
+                  "src": "assets/widgets/feedback/FolderListDialog.png",
+                  "alt": "FolderListDialog 控件截图",
                   "caption": "FolderListDialog"
                 }
               ],
@@ -10247,13 +10618,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/folder-color-dialog-preview.png",
+              "image": "assets/widgets/feedback/ColorDialog.png",
               "expectedImage": "assets/widgets/feedback/ColorDialog.png",
               "previewFactory": "color_dialog",
               "images": [
                 {
-                  "src": "assets/folder-color-dialog-preview.png",
-                  "alt": "ColorDialog 控件预览",
+                  "src": "assets/widgets/feedback/ColorDialog.png",
+                  "alt": "ColorDialog 控件截图",
                   "caption": "ColorDialog"
                 }
               ],
@@ -10278,9 +10649,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": null,
+              "image": "assets/widgets/feedback/MaskDialogBase.png",
               "expectedImage": "assets/widgets/feedback/MaskDialogBase.png",
               "previewFactory": "mask_dialog_base",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/MaskDialogBase.png",
+                  "alt": "MaskDialogBase 控件截图",
+                  "caption": "MaskDialogBase"
+                }
+              ],
               "summary": "带半透明遮罩层与柔和阴影的对话框基类（继承 `QDialog`），`MessageBoxBase`、`ColorDialog`、`FolderListDialog` 均基于此类构建。支持拖拽移动与点击遮罩关闭。",
               "api": {
                 "importPath": "from fluentkit import MaskDialogBase",
@@ -10300,12 +10678,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/widgets/dialogs/FlyoutDialog.png",
+              "image": "assets/widgets/feedback/FlyoutDialog.png",
               "expectedImage": "assets/widgets/feedback/FlyoutDialog.png",
               "previewFactory": "flyout_dialog",
               "images": [
                 {
-                  "src": "assets/widgets/dialogs/FlyoutDialog.png",
+                  "src": "assets/widgets/feedback/FlyoutDialog.png",
                   "alt": "FlyoutDialog 控件截图",
                   "caption": "FlyoutDialog"
                 }
@@ -10331,12 +10709,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/widgets/dialogs/TopNavigationDialog.png",
+              "image": "assets/widgets/feedback/TopNavigationDialog.png",
               "expectedImage": "assets/widgets/feedback/TopNavigationDialog.png",
               "previewFactory": "top_navigation_dialog",
               "images": [
                 {
-                  "src": "assets/widgets/dialogs/TopNavigationDialog.png",
+                  "src": "assets/widgets/feedback/TopNavigationDialog.png",
                   "alt": "TopNavigationDialog 控件截图",
                   "caption": "TopNavigationDialog"
                 }
@@ -10362,12 +10740,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/widgets/dialogs/IndeterminateProgressRingDialog.png",
+              "image": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
               "expectedImage": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
               "previewFactory": "indeterminate_progress_ring_dialog",
               "images": [
                 {
-                  "src": "assets/widgets/dialogs/IndeterminateProgressRingDialog.png",
+                  "src": "assets/widgets/feedback/IndeterminateProgressRingDialog.png",
                   "alt": "IndeterminateProgressRingDialog 控件截图",
                   "caption": "IndeterminateProgressRingDialog"
                 }
@@ -10393,12 +10771,12 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-dialog",
               "subcategoryTitle": "对话框",
-              "image": "assets/widgets/dialogs/ShortcutDialog.png",
+              "image": "assets/widgets/feedback/ShortcutDialog.png",
               "expectedImage": "assets/widgets/feedback/ShortcutDialog.png",
               "previewFactory": "shortcut_dialog",
               "images": [
                 {
-                  "src": "assets/widgets/dialogs/ShortcutDialog.png",
+                  "src": "assets/widgets/feedback/ShortcutDialog.png",
                   "alt": "ShortcutDialog 控件截图",
                   "caption": "ShortcutDialog"
                 }
@@ -10431,13 +10809,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": "assets/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/ToolTipFilter.png",
               "expectedImage": "assets/widgets/feedback/ToolTipFilter.png",
               "previewFactory": "tool_tip_filter",
               "images": [
                 {
-                  "src": "assets/flyout-menu-preview.png",
-                  "alt": "ToolTipFilter 控件预览",
+                  "src": "assets/widgets/feedback/ToolTipFilter.png",
+                  "alt": "ToolTipFilter 控件截图",
                   "caption": "ToolTipFilter"
                 }
               ],
@@ -10465,13 +10843,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": "assets/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/TeachingTip.png",
               "expectedImage": "assets/widgets/feedback/TeachingTip.png",
               "previewFactory": "teaching_tip",
               "images": [
                 {
-                  "src": "assets/flyout-menu-preview.png",
-                  "alt": "TeachingTip 控件预览",
+                  "src": "assets/widgets/feedback/TeachingTip.png",
+                  "alt": "TeachingTip 控件截图",
                   "caption": "TeachingTip"
                 }
               ],
@@ -10499,13 +10877,13 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": "assets/flyout-menu-preview.png",
+              "image": "assets/widgets/feedback/Flyout.png",
               "expectedImage": "assets/widgets/feedback/Flyout.png",
               "previewFactory": "flyout",
               "images": [
                 {
-                  "src": "assets/flyout-menu-preview.png",
-                  "alt": "Flyout 控件预览",
+                  "src": "assets/widgets/feedback/Flyout.png",
+                  "alt": "Flyout 控件截图",
                   "caption": "Flyout"
                 }
               ],
@@ -10533,9 +10911,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": null,
+              "image": "assets/widgets/feedback/ToolTip.png",
               "expectedImage": "assets/widgets/feedback/ToolTip.png",
               "previewFactory": "tool_tip",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/ToolTip.png",
+                  "alt": "ToolTip 控件截图",
+                  "caption": "ToolTip"
+                }
+              ],
               "summary": "Fluent 风格悬浮提示气泡本体（继承 `QFrame`），可单独创建并在指定目标控件旁定位显示；通常配合 `ToolTipFilter` 按延迟自动弹出与隐藏。",
               "api": {
                 "importPath": "from fluentkit import ToolTip, ToolTipPosition",
@@ -10555,9 +10940,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": null,
+              "image": "assets/widgets/feedback/TeachingTipTailPosition.png",
               "expectedImage": "assets/widgets/feedback/TeachingTipTailPosition.png",
               "previewFactory": "teaching_tip_tail_position",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/TeachingTipTailPosition.png",
+                  "alt": "TeachingTipTailPosition 控件截图",
+                  "caption": "TeachingTipTailPosition"
+                }
+              ],
               "summary": "提示气泡尾巴方向、浮出与菜单动画策略以及 `RoundMenu` 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10584,9 +10976,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": null,
+              "image": "assets/widgets/feedback/FlyoutAnimation.png",
               "expectedImage": "assets/widgets/feedback/FlyoutAnimation.png",
               "previewFactory": "flyout_animation",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/FlyoutAnimation.png",
+                  "alt": "FlyoutAnimation* 控件截图",
+                  "caption": "FlyoutAnimation*"
+                }
+              ],
               "summary": "提示气泡尾巴方向、浮出与菜单动画策略以及 `RoundMenu` 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10613,9 +11012,16 @@ window.DOCS_IA = {
               "categoryTitle": "反馈与弹窗",
               "subcategory": "feedback-flyout",
               "subcategoryTitle": "浮出与提示",
-              "image": null,
+              "image": "assets/widgets/feedback/MenuDelegate.png",
               "expectedImage": "assets/widgets/feedback/MenuDelegate.png",
               "previewFactory": "menu_delegate",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/MenuDelegate.png",
+                  "alt": "Menu*Delegate 控件截图",
+                  "caption": "Menu*Delegate"
+                }
+              ],
               "summary": "提示气泡尾巴方向、浮出与菜单动画策略以及 `RoundMenu` 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。",
               "api": {
                 "importPath": "from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
@@ -10667,13 +11073,13 @@ window.DOCS_IA = {
               "categoryTitle": "图标",
               "subcategory": "icons-library",
               "subcategoryTitle": "图标库",
-              "image": "assets/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/AntDesignIcon.png",
               "expectedImage": "assets/widgets/icons/AntDesignIcon.png",
               "previewFactory": "ant_design_icon",
               "images": [
                 {
-                  "src": "assets/widgets/liber-icons/extra-icons.png",
-                  "alt": "AntDesignIcon 控件预览",
+                  "src": "assets/widgets/icons/AntDesignIcon.png",
+                  "alt": "AntDesignIcon 控件截图",
                   "caption": "AntDesignIcon"
                 }
               ],
@@ -10699,13 +11105,13 @@ window.DOCS_IA = {
               "categoryTitle": "图标",
               "subcategory": "icons-library",
               "subcategoryTitle": "图标库",
-              "image": "assets/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/DrawIcon.png",
               "expectedImage": "assets/widgets/icons/DrawIcon.png",
               "previewFactory": "draw_icon",
               "images": [
                 {
-                  "src": "assets/widgets/liber-icons/extra-icons.png",
-                  "alt": "DrawIcon 控件预览",
+                  "src": "assets/widgets/icons/DrawIcon.png",
+                  "alt": "DrawIcon 控件截图",
                   "caption": "DrawIcon"
                 }
               ],
@@ -10731,13 +11137,13 @@ window.DOCS_IA = {
               "categoryTitle": "图标",
               "subcategory": "icons-library",
               "subcategoryTitle": "图标库",
-              "image": "assets/widgets/liber-icons/extra-icons.png",
+              "image": "assets/widgets/icons/FluentIcon.png",
               "expectedImage": "assets/widgets/icons/FluentIcon.png",
               "previewFactory": "fluent_icon",
               "images": [
                 {
-                  "src": "assets/widgets/liber-icons/extra-icons.png",
-                  "alt": "FluentIcon 控件预览",
+                  "src": "assets/widgets/icons/FluentIcon.png",
+                  "alt": "FluentIcon 控件截图",
                   "caption": "FluentIcon"
                 }
               ],
@@ -10770,10 +11176,17 @@ window.DOCS_IA = {
               "categoryTitle": "图标",
               "subcategory": "icons-browser",
               "subcategoryTitle": "图标浏览与指南",
-              "image": null,
+              "image": "assets/widgets/icons/icon-browser.png",
               "expectedImage": "assets/widgets/icons/icon-browser.png",
               "previewFactory": "icon_library_browser",
-              "summary": "在统一桌面 Gallery 中检索并预览 FluentIcon、AntDesignIcon 与 DrawIcon 图标。"
+              "summary": "在统一桌面 Gallery 中检索并预览 FluentIcon、AntDesignIcon 与 DrawIcon 图标。",
+              "images": [
+                {
+                  "src": "assets/widgets/icons/icon-browser.png",
+                  "alt": "图标库浏览器 控件截图",
+                  "caption": "图标库浏览器"
+                }
+              ]
             },
             {
               "id": "icon-guide",
@@ -10785,10 +11198,17 @@ window.DOCS_IA = {
               "categoryTitle": "图标",
               "subcategory": "icons-browser",
               "subcategoryTitle": "图标浏览与指南",
-              "image": null,
+              "image": "assets/widgets/icons/icon-guide.png",
               "expectedImage": "assets/widgets/icons/icon-guide.png",
               "previewFactory": "icon_guide",
-              "summary": "图标命名规则、尺寸与在按钮、导航、菜单中的使用方式。"
+              "summary": "图标命名规则、尺寸与在按钮、导航、菜单中的使用方式。",
+              "images": [
+                {
+                  "src": "assets/widgets/icons/icon-guide.png",
+                  "alt": "图标指南 控件截图",
+                  "caption": "图标指南"
+                }
+              ]
             }
           ]
         }
@@ -10825,13 +11245,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": "assets/official-labels-icons.png",
+              "image": "assets/widgets/appearance/DisplayLabel.png",
               "expectedImage": "assets/widgets/appearance/DisplayLabel.png",
               "previewFactory": "display_label",
               "images": [
                 {
-                  "src": "assets/official-labels-icons.png",
-                  "alt": "DisplayLabel 控件预览",
+                  "src": "assets/widgets/appearance/DisplayLabel.png",
+                  "alt": "DisplayLabel 控件截图",
                   "caption": "DisplayLabel"
                 }
               ],
@@ -10862,13 +11282,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": "assets/official-labels-icons.png",
+              "image": "assets/widgets/appearance/TitleLabel.png",
               "expectedImage": "assets/widgets/appearance/TitleLabel.png",
               "previewFactory": "title_label",
               "images": [
                 {
-                  "src": "assets/official-labels-icons.png",
-                  "alt": "TitleLabel 控件预览",
+                  "src": "assets/widgets/appearance/TitleLabel.png",
+                  "alt": "TitleLabel 控件截图",
                   "caption": "TitleLabel"
                 }
               ],
@@ -10899,13 +11319,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": "assets/official-labels-icons.png",
+              "image": "assets/widgets/appearance/BodyLabel.png",
               "expectedImage": "assets/widgets/appearance/BodyLabel.png",
               "previewFactory": "body_label",
               "images": [
                 {
-                  "src": "assets/official-labels-icons.png",
-                  "alt": "BodyLabel 控件预览",
+                  "src": "assets/widgets/appearance/BodyLabel.png",
+                  "alt": "BodyLabel 控件截图",
                   "caption": "BodyLabel"
                 }
               ],
@@ -10936,13 +11356,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": "assets/official-labels-icons.png",
+              "image": "assets/widgets/appearance/HyperlinkLabel.png",
               "expectedImage": "assets/widgets/appearance/HyperlinkLabel.png",
               "previewFactory": "hyperlink_label",
               "images": [
                 {
-                  "src": "assets/official-labels-icons.png",
-                  "alt": "HyperlinkLabel 控件预览",
+                  "src": "assets/widgets/appearance/HyperlinkLabel.png",
+                  "alt": "HyperlinkLabel 控件截图",
                   "caption": "HyperlinkLabel"
                 }
               ],
@@ -10973,10 +11393,17 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": null,
+              "image": "assets/widgets/appearance/SubtitleLabel.png",
               "expectedImage": "assets/widgets/appearance/SubtitleLabel.png",
               "previewFactory": "subtitle_label",
               "summary": "副标题样式的 Fluent 文本标签。",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/SubtitleLabel.png",
+                  "alt": "SubtitleLabel 控件截图",
+                  "caption": "SubtitleLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import SubtitleLabel"
               }
@@ -10991,10 +11418,17 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": null,
+              "image": "assets/widgets/appearance/StrongBodyLabel.png",
               "expectedImage": "assets/widgets/appearance/StrongBodyLabel.png",
               "previewFactory": "strong_body_label",
               "summary": "加粗正文样式的 Fluent 文本标签。",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/StrongBodyLabel.png",
+                  "alt": "StrongBodyLabel 控件截图",
+                  "caption": "StrongBodyLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import StrongBodyLabel"
               }
@@ -11009,10 +11443,17 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-text",
               "subcategoryTitle": "文本标签",
-              "image": null,
+              "image": "assets/widgets/appearance/CaptionLabel.png",
               "expectedImage": "assets/widgets/appearance/CaptionLabel.png",
               "previewFactory": "caption_label",
               "summary": "说明文字样式的 Fluent 文本标签。",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/CaptionLabel.png",
+                  "alt": "CaptionLabel 控件截图",
+                  "caption": "CaptionLabel"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import CaptionLabel"
               }
@@ -11034,13 +11475,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "图标、头像、图片",
-              "image": "assets/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/IconWidget.png",
               "expectedImage": "assets/widgets/appearance/IconWidget.png",
               "previewFactory": "icon_widget",
               "images": [
                 {
-                  "src": "assets/avatar-image-preview.png",
-                  "alt": "IconWidget 控件预览",
+                  "src": "assets/widgets/appearance/IconWidget.png",
+                  "alt": "IconWidget 控件截图",
                   "caption": "IconWidget"
                 }
               ],
@@ -11066,13 +11507,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "图标、头像、图片",
-              "image": "assets/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/AvatarWidget.png",
               "expectedImage": "assets/widgets/appearance/AvatarWidget.png",
               "previewFactory": "avatar_widget",
               "images": [
                 {
-                  "src": "assets/avatar-image-preview.png",
-                  "alt": "AvatarWidget 控件预览",
+                  "src": "assets/widgets/appearance/AvatarWidget.png",
+                  "alt": "AvatarWidget 控件截图",
                   "caption": "AvatarWidget"
                 }
               ],
@@ -11098,13 +11539,13 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "图标、头像、图片",
-              "image": "assets/avatar-image-preview.png",
+              "image": "assets/widgets/appearance/ImageLabel.png",
               "expectedImage": "assets/widgets/appearance/ImageLabel.png",
               "previewFactory": "image_label",
               "images": [
                 {
-                  "src": "assets/avatar-image-preview.png",
-                  "alt": "ImageLabel 控件预览",
+                  "src": "assets/widgets/appearance/ImageLabel.png",
+                  "alt": "ImageLabel 控件截图",
                   "caption": "ImageLabel"
                 }
               ],
@@ -11130,9 +11571,16 @@ window.DOCS_IA = {
               "categoryTitle": "外观与标签",
               "subcategory": "appearance-icon",
               "subcategoryTitle": "图标、头像、图片",
-              "image": null,
+              "image": "assets/widgets/appearance/PixmapLabel.png",
               "expectedImage": "assets/widgets/appearance/PixmapLabel.png",
               "previewFactory": "pixmap_label",
+              "images": [
+                {
+                  "src": "assets/widgets/appearance/PixmapLabel.png",
+                  "alt": "PixmapLabel 控件截图",
+                  "caption": "PixmapLabel"
+                }
+              ],
               "summary": "高 DPI 位图显示标签（`QLabel` 子类），适合在固定或自适应区域清晰渲染 `QPixmap`。",
               "api": {
                 "importPath": "from fluentkit import PixmapLabel",
@@ -11177,13 +11625,13 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/multimedia/MediaPlayer.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayer.png",
               "previewFactory": "media_player",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "MediaPlayer 控件预览",
+                  "src": "assets/widgets/multimedia/MediaPlayer.png",
+                  "alt": "MediaPlayer 控件截图",
                   "caption": "MediaPlayer"
                 }
               ],
@@ -11210,13 +11658,13 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/multimedia/StandardMediaPlayBar.png",
               "expectedImage": "assets/widgets/multimedia/StandardMediaPlayBar.png",
               "previewFactory": "standard_media_play_bar",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "StandardMediaPlayBar 控件预览",
+                  "src": "assets/widgets/multimedia/StandardMediaPlayBar.png",
+                  "alt": "StandardMediaPlayBar 控件截图",
                   "caption": "StandardMediaPlayBar"
                 }
               ],
@@ -11243,13 +11691,13 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
               "expectedImage": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
               "previewFactory": "simple_media_play_bar",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "SimpleMediaPlayBar 控件预览",
+                  "src": "assets/widgets/multimedia/SimpleMediaPlayBar.png",
+                  "alt": "SimpleMediaPlayBar 控件截图",
                   "caption": "SimpleMediaPlayBar"
                 }
               ],
@@ -11276,13 +11724,13 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/multimedia/VideoWidget.png",
               "expectedImage": "assets/widgets/multimedia/VideoWidget.png",
               "previewFactory": "video_widget",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "VideoWidget 控件预览",
+                  "src": "assets/widgets/multimedia/VideoWidget.png",
+                  "alt": "VideoWidget 控件截图",
                   "caption": "VideoWidget"
                 }
               ],
@@ -11309,9 +11757,16 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayerBase.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayerBase.png",
               "previewFactory": "media_player_base",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayerBase.png",
+                  "alt": "MediaPlayerBase 控件截图",
+                  "caption": "MediaPlayerBase"
+                }
+              ],
               "summary": "媒体播放器抽象基类（继承 `QObject`），统一封装播放状态、进度、倍速、音量与视频输出信号与方法。",
               "api": {
                 "importPath": "from fluentkit.multimedia import MediaPlayerBase",
@@ -11333,9 +11788,16 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayBarBase.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayBarBase.png",
               "previewFactory": "media_play_bar_base",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayBarBase.png",
+                  "alt": "MediaPlayBarBase 控件截图",
+                  "caption": "MediaPlayBarBase"
+                }
+              ],
               "summary": "媒体播放控制栏基类（继承 `QWidget`），`SimpleMediaPlayBar` 与 `StandardMediaPlayBar` 均继承此类并绑定 `MediaPlayerBase`。",
               "api": {
                 "importPath": "from fluentkit.multimedia.media_play_bar import MediaPlayBarBase",
@@ -11356,9 +11818,16 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": null,
+              "image": "assets/widgets/multimedia/MediaPlayBarButton.png",
               "expectedImage": "assets/widgets/multimedia/MediaPlayBarButton.png",
               "previewFactory": "media_play_bar_button",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/MediaPlayBarButton.png",
+                  "alt": "MediaPlayBarButton 控件截图",
+                  "caption": "MediaPlayBarButton"
+                }
+              ],
               "summary": "播放栏内使用的透明工具按钮（继承 `TransparentToolButton`），统一播放/暂停/音量等图标按钮外观。",
               "api": {
                 "importPath": "from fluentkit.multimedia import MediaPlayBarButton",
@@ -11379,9 +11848,16 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": null,
+              "image": "assets/widgets/multimedia/VolumeView.png",
               "expectedImage": "assets/widgets/multimedia/VolumeView.png",
               "previewFactory": "volume_view",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/VolumeView.png",
+                  "alt": "VolumeView 控件截图",
+                  "caption": "VolumeView"
+                }
+              ],
               "summary": "音量调节弹出视图（继承 `FlyoutViewBase`），内置静音按钮与音量滑动条，配合播放栏 `Flyout` 使用。",
               "api": {
                 "importPath": "from fluentkit.multimedia.media_play_bar import VolumeView",
@@ -11402,9 +11878,16 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-player",
               "subcategoryTitle": "播放器",
-              "image": null,
+              "image": "assets/widgets/multimedia/GraphicsVideoItem.png",
               "expectedImage": "assets/widgets/multimedia/GraphicsVideoItem.png",
               "previewFactory": "graphics_video_item",
+              "images": [
+                {
+                  "src": "assets/widgets/multimedia/GraphicsVideoItem.png",
+                  "alt": "GraphicsVideoItem 控件截图",
+                  "caption": "GraphicsVideoItem"
+                }
+              ],
               "summary": "`VideoWidget` 内部使用的视频图元（继承 `QGraphicsVideoItem`），重写 `paint` 以配合流畅圆角与渲染控制。",
               "api": {
                 "importPath": "from fluentkit.multimedia.video_widget import GraphicsVideoItem",
@@ -11432,12 +11915,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/AvatarPicker.png",
+              "image": "assets/widgets/multimedia/AvatarPicker.png",
               "expectedImage": "assets/widgets/multimedia/AvatarPicker.png",
               "previewFactory": "avatar_picker",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/AvatarPicker.png",
+                  "src": "assets/widgets/multimedia/AvatarPicker.png",
                   "alt": "AvatarPicker 控件截图",
                   "caption": "AvatarPicker"
                 }
@@ -11463,12 +11946,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/ImageCropper.png",
+              "image": "assets/widgets/multimedia/ImageCropper.png",
               "expectedImage": "assets/widgets/multimedia/ImageCropper.png",
               "previewFactory": "image_cropper",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/ImageCropper.png",
+                  "src": "assets/widgets/multimedia/ImageCropper.png",
                   "alt": "ImageCropper 控件截图",
                   "caption": "ImageCropper"
                 }
@@ -11494,12 +11977,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/ImageComparisonSlider.png",
+              "image": "assets/widgets/multimedia/ImageComparisonSlider.png",
               "expectedImage": "assets/widgets/multimedia/ImageComparisonSlider.png",
               "previewFactory": "image_comparison_slider",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/ImageComparisonSlider.png",
+                  "src": "assets/widgets/multimedia/ImageComparisonSlider.png",
                   "alt": "ImageComparisonSlider 控件截图",
                   "caption": "ImageComparisonSlider"
                 }
@@ -11525,12 +12008,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/ImageMagnifierWidget.png",
+              "image": "assets/widgets/multimedia/ImageMagnifierWidget.png",
               "expectedImage": "assets/widgets/multimedia/ImageMagnifierWidget.png",
               "previewFactory": "image_magnifier_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/ImageMagnifierWidget.png",
+                  "src": "assets/widgets/multimedia/ImageMagnifierWidget.png",
                   "alt": "ImageMagnifierWidget 控件截图",
                   "caption": "ImageMagnifierWidget"
                 }
@@ -11556,12 +12039,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/TextWatermarkWidget.png",
+              "image": "assets/widgets/multimedia/TextWatermarkWidget.png",
               "expectedImage": "assets/widgets/multimedia/TextWatermarkWidget.png",
               "previewFactory": "text_watermark_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/TextWatermarkWidget.png",
+                  "src": "assets/widgets/multimedia/TextWatermarkWidget.png",
                   "alt": "TextWatermarkWidget 控件截图",
                   "caption": "TextWatermarkWidget"
                 }
@@ -11587,12 +12070,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-image-tools",
               "subcategoryTitle": "图片工具",
-              "image": "assets/widgets/material-media/ImageWatermarkWidget.png",
+              "image": "assets/widgets/multimedia/ImageWatermarkWidget.png",
               "expectedImage": "assets/widgets/multimedia/ImageWatermarkWidget.png",
               "previewFactory": "image_watermark_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/ImageWatermarkWidget.png",
+                  "src": "assets/widgets/multimedia/ImageWatermarkWidget.png",
                   "alt": "ImageWatermarkWidget 控件截图",
                   "caption": "ImageWatermarkWidget"
                 }
@@ -11625,12 +12108,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "音频与文件拖放",
-              "image": "assets/widgets/material-media/AudiowaveformWidget.png",
+              "image": "assets/widgets/multimedia/AudiowaveformWidget.png",
               "expectedImage": "assets/widgets/multimedia/AudiowaveformWidget.png",
               "previewFactory": "audiowaveform_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/AudiowaveformWidget.png",
+                  "src": "assets/widgets/multimedia/AudiowaveformWidget.png",
                   "alt": "AudiowaveformWidget 控件截图",
                   "caption": "AudiowaveformWidget"
                 }
@@ -11656,12 +12139,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "音频与文件拖放",
-              "image": "assets/widgets/material-media/DropSingleFileWidget.png",
+              "image": "assets/widgets/multimedia/DropSingleFileWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropSingleFileWidget.png",
               "previewFactory": "drop_single_file_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/DropSingleFileWidget.png",
+                  "src": "assets/widgets/multimedia/DropSingleFileWidget.png",
                   "alt": "DropSingleFileWidget 控件截图",
                   "caption": "DropSingleFileWidget"
                 }
@@ -11687,12 +12170,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "音频与文件拖放",
-              "image": "assets/widgets/material-media/DropMultiFilesWidget.png",
+              "image": "assets/widgets/multimedia/DropMultiFilesWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropMultiFilesWidget.png",
               "previewFactory": "drop_multi_files_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/DropMultiFilesWidget.png",
+                  "src": "assets/widgets/multimedia/DropMultiFilesWidget.png",
                   "alt": "DropMultiFilesWidget 控件截图",
                   "caption": "DropMultiFilesWidget"
                 }
@@ -11718,12 +12201,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "音频与文件拖放",
-              "image": "assets/widgets/material-media/DropSingleFolderWidget.png",
+              "image": "assets/widgets/multimedia/DropSingleFolderWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropSingleFolderWidget.png",
               "previewFactory": "drop_single_folder_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/DropSingleFolderWidget.png",
+                  "src": "assets/widgets/multimedia/DropSingleFolderWidget.png",
                   "alt": "DropSingleFolderWidget 控件截图",
                   "caption": "DropSingleFolderWidget"
                 }
@@ -11749,12 +12232,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-audio-drop",
               "subcategoryTitle": "音频与文件拖放",
-              "image": "assets/widgets/material-media/DropMultiFoldersWidget.png",
+              "image": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
               "expectedImage": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
               "previewFactory": "drop_multi_folders_widget",
               "images": [
                 {
-                  "src": "assets/widgets/material-media/DropMultiFoldersWidget.png",
+                  "src": "assets/widgets/multimedia/DropMultiFoldersWidget.png",
                   "alt": "DropMultiFoldersWidget 控件截图",
                   "caption": "DropMultiFoldersWidget"
                 }
@@ -11787,12 +12270,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "轮播与时间线",
-              "image": "assets/widgets/tabs-scroll/HorizontalCarousel.png",
+              "image": "assets/widgets/multimedia/HorizontalCarousel.png",
               "expectedImage": "assets/widgets/multimedia/HorizontalCarousel.png",
               "previewFactory": "horizontal_carousel",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/HorizontalCarousel.png",
+                  "src": "assets/widgets/multimedia/HorizontalCarousel.png",
                   "alt": "HorizontalCarousel 控件截图",
                   "caption": "HorizontalCarousel"
                 }
@@ -11818,12 +12301,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "轮播与时间线",
-              "image": "assets/widgets/tabs-scroll/VerticalCarousel.png",
+              "image": "assets/widgets/multimedia/VerticalCarousel.png",
               "expectedImage": "assets/widgets/multimedia/VerticalCarousel.png",
               "previewFactory": "vertical_carousel",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/VerticalCarousel.png",
+                  "src": "assets/widgets/multimedia/VerticalCarousel.png",
                   "alt": "VerticalCarousel 控件截图",
                   "caption": "VerticalCarousel"
                 }
@@ -11849,12 +12332,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "轮播与时间线",
-              "image": "assets/widgets/tabs-scroll/SqueezeCarousel.png",
+              "image": "assets/widgets/multimedia/SqueezeCarousel.png",
               "expectedImage": "assets/widgets/multimedia/SqueezeCarousel.png",
               "previewFactory": "squeeze_carousel",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/SqueezeCarousel.png",
+                  "src": "assets/widgets/multimedia/SqueezeCarousel.png",
                   "alt": "SqueezeCarousel 控件截图",
                   "caption": "SqueezeCarousel"
                 }
@@ -11880,12 +12363,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "轮播与时间线",
-              "image": "assets/widgets/tabs-scroll/TimeLineWidget.png",
+              "image": "assets/widgets/multimedia/TimeLineWidget.png",
               "expectedImage": "assets/widgets/multimedia/TimeLineWidget.png",
               "previewFactory": "time_line_widget",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/TimeLineWidget.png",
+                  "src": "assets/widgets/multimedia/TimeLineWidget.png",
                   "alt": "TimeLineWidget 控件截图",
                   "caption": "TimeLineWidget"
                 }
@@ -11911,12 +12394,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-carousel-timeline",
               "subcategoryTitle": "轮播与时间线",
-              "image": "assets/widgets/tabs-scroll/TimeLineCard.png",
+              "image": "assets/widgets/multimedia/TimeLineCard.png",
               "expectedImage": "assets/widgets/multimedia/TimeLineCard.png",
               "previewFactory": "time_line_card",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/TimeLineCard.png",
+                  "src": "assets/widgets/multimedia/TimeLineCard.png",
                   "alt": "TimeLineCard 控件截图",
                   "caption": "TimeLineCard"
                 }
@@ -11949,12 +12432,12 @@ window.DOCS_IA = {
               "categoryTitle": "多媒体",
               "subcategory": "multimedia-other",
               "subcategoryTitle": "其他",
-              "image": "assets/widgets/tabs-scroll/ToolBox.png",
+              "image": "assets/widgets/multimedia/ToolBox.png",
               "expectedImage": "assets/widgets/multimedia/ToolBox.png",
               "previewFactory": "tool_box",
               "images": [
                 {
-                  "src": "assets/widgets/tabs-scroll/ToolBox.png",
+                  "src": "assets/widgets/multimedia/ToolBox.png",
                   "alt": "ToolBox 控件截图",
                   "caption": "ToolBox"
                 }
@@ -12005,12 +12488,12 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-window",
               "subcategoryTitle": "窗口材质",
-              "image": "assets/widgets/common-utils/WindowMaterialAPIs.png",
+              "image": "assets/widgets/material/WindowMaterialAPIs.png",
               "expectedImage": "assets/widgets/material/WindowMaterialAPIs.png",
               "previewFactory": "fluent_api",
               "images": [
                 {
-                  "src": "assets/widgets/common-utils/WindowMaterialAPIs.png",
+                  "src": "assets/widgets/material/WindowMaterialAPIs.png",
                   "alt": "Fluent 窗口材质与表面解析 API 控件截图",
                   "caption": "Fluent 窗口材质与表面解析 API"
                 }
@@ -12076,10 +12559,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-window",
               "subcategoryTitle": "窗口材质",
-              "image": null,
+              "image": "assets/widgets/material/WindowMaterialController.png",
               "expectedImage": "assets/widgets/material/WindowMaterialController.png",
               "previewFactory": "window_material_controller",
               "summary": "窗口材质控制器，统一设置 Solid、Mica、Mica Alt 与 Acrylic 材质。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/WindowMaterialController.png",
+                  "alt": "WindowMaterialController 控件截图",
+                  "caption": "WindowMaterialController"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import WindowMaterialController"
               }
@@ -12094,10 +12584,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-window",
               "subcategoryTitle": "窗口材质",
-              "image": null,
+              "image": "assets/widgets/material/material_surface.png",
               "expectedImage": "assets/widgets/material/material_surface.png",
               "previewFactory": "material_surface",
               "summary": "材质表面解析辅助函数，用于判断控件所在窗口的材质表面类型。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/material_surface.png",
+                  "alt": "material_surface 控件截图",
+                  "caption": "material_surface"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import material_surface"
               }
@@ -12112,10 +12609,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-window",
               "subcategoryTitle": "窗口材质",
-              "image": null,
+              "image": "assets/widgets/material/WindowMaterial.png",
               "expectedImage": "assets/widgets/material/WindowMaterial.png",
               "previewFactory": "window_material",
               "summary": "窗口材质枚举，可选 Solid、Mica、Mica Alt、Acrylic 与高对比度模式。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/WindowMaterial.png",
+                  "alt": "WindowMaterial 控件截图",
+                  "caption": "WindowMaterial"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import WindowMaterial"
               }
@@ -12130,10 +12634,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-window",
               "subcategoryTitle": "窗口材质",
-              "image": null,
+              "image": "assets/widgets/material/window-material-acceptance.png",
               "expectedImage": "assets/widgets/material/window-material-acceptance.png",
               "previewFactory": "window_material_acceptance_page",
-              "summary": "窗口材质与透明背景的验收演示页。"
+              "summary": "窗口材质与透明背景的验收演示页。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/window-material-acceptance.png",
+                  "alt": "窗口材质验收页 控件截图",
+                  "caption": "窗口材质验收页"
+                }
+              ]
             }
           ]
         },
@@ -12152,9 +12663,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
               "expectedImage": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
               "previewFactory": "acrylic_combo_box_setting_card",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicComboBoxSettingCard.png",
+                  "alt": "AcrylicComboBoxSettingCard 控件截图",
+                  "caption": "AcrylicComboBoxSettingCard"
+                }
+              ],
               "summary": "使用 `AcrylicComboBox` 弹出亚克力下拉菜单的设置卡片（继承 `SettingCard`），直接绑定 `OptionsConfigItem` 实现配置读写。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicComboBoxSettingCard",
@@ -12175,13 +12693,13 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicMenu.png",
               "previewFactory": "acrylic_menu",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "AcrylicMenu 控件预览",
+                  "src": "assets/widgets/material/AcrylicMenu.png",
+                  "alt": "AcrylicMenu 控件截图",
                   "caption": "AcrylicMenu"
                 }
               ],
@@ -12213,13 +12731,13 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicLineEdit.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEdit.png",
               "previewFactory": "acrylic_line_edit",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "AcrylicLineEdit 控件预览",
+                  "src": "assets/widgets/material/AcrylicLineEdit.png",
+                  "alt": "AcrylicLineEdit 控件截图",
                   "caption": "AcrylicLineEdit"
                 }
               ],
@@ -12251,13 +12769,13 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicComboBox.png",
               "expectedImage": "assets/widgets/material/AcrylicComboBox.png",
               "previewFactory": "acrylic_combo_box",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "AcrylicComboBox 控件预览",
+                  "src": "assets/widgets/material/AcrylicComboBox.png",
+                  "alt": "AcrylicComboBox 控件截图",
                   "caption": "AcrylicComboBox"
                 }
               ],
@@ -12289,13 +12807,13 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": "assets/material-media-preview.png",
+              "image": "assets/widgets/material/AcrylicLabel.png",
               "expectedImage": "assets/widgets/material/AcrylicLabel.png",
               "previewFactory": "acrylic_label",
               "images": [
                 {
-                  "src": "assets/material-media-preview.png",
-                  "alt": "AcrylicLabel 控件预览",
+                  "src": "assets/widgets/material/AcrylicLabel.png",
+                  "alt": "AcrylicLabel 控件截图",
                   "caption": "AcrylicLabel"
                 }
               ],
@@ -12327,9 +12845,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicBrush.png",
               "expectedImage": "assets/widgets/material/AcrylicBrush.png",
               "previewFactory": "acrylic_brush",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicBrush.png",
+                  "alt": "AcrylicBrush 控件截图",
+                  "caption": "AcrylicBrush"
+                }
+              ],
               "summary": "亚克力效果核心画刷（支持 DPR 裁剪、异步模糊与有界缓存），可在任意 `QWidget.paintEvent` 中抓取背景并绘制半透明毛玻璃纹理与噪点叠加。",
               "api": {
                 "importPath": "from fluentkit.components.widgets.acrylic_label import AcrylicBrush",
@@ -12354,9 +12879,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicWidget.png",
               "expectedImage": "assets/widgets/material/AcrylicWidget.png",
               "previewFactory": "acrylic_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicWidget.png",
+                  "alt": "AcrylicWidget 控件截图",
+                  "caption": "AcrylicWidget"
+                }
+              ],
               "summary": "亚克力混入基类，内置 `self.acrylicBrush = AcrylicBrush(self, 30)` 并在 `paintEvent` 中自动适配亮/暗主题与弹窗材质策略。重写 `acrylicClipPath` 可定制圆角裁剪区域。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicWidget",
@@ -12377,9 +12909,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCheckableMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCheckableMenu.png",
               "previewFactory": "acrylic_checkable_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCheckableMenu.png",
+                  "alt": "AcrylicCheckableMenu 控件截图",
+                  "caption": "AcrylicCheckableMenu"
+                }
+              ],
               "summary": "亚克力可选中菜单（多继承 `AcrylicMenuBase` 与 `CheckableMenu`），支持勾选或单选指示器。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicCheckableMenu",
@@ -12400,9 +12939,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicSystemTrayMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicSystemTrayMenu.png",
               "previewFactory": "acrylic_system_tray_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicSystemTrayMenu.png",
+                  "alt": "AcrylicSystemTrayMenu 控件截图",
+                  "caption": "AcrylicSystemTrayMenu"
+                }
+              ],
               "summary": "面向系统托盘的亚克力圆角菜单（继承 `AcrylicMenu`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicSystemTrayMenu",
@@ -12423,9 +12969,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
               "previewFactory": "acrylic_checkable_system_tray_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCheckableSystemTrayMenu.png",
+                  "alt": "AcrylicCheckableSystemTrayMenu 控件截图",
+                  "caption": "AcrylicCheckableSystemTrayMenu"
+                }
+              ],
               "summary": "支持选中态指示的系统托盘亚克力菜单（继承 `AcrylicCheckableMenu`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicCheckableSystemTrayMenu",
@@ -12446,9 +12999,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicCompleterMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicCompleterMenu.png",
               "previewFactory": "acrylic_completer_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicCompleterMenu.png",
+                  "alt": "AcrylicCompleterMenu 控件截图",
+                  "caption": "AcrylicCompleterMenu"
+                }
+              ],
               "summary": "用于 `AcrylicLineEdit` 的亚克力自动补全菜单（多继承 `AcrylicMenuBase` 与 `CompleterMenu`）。",
               "api": {
                 "importPath": "from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu",
@@ -12469,9 +13029,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicLineEditMenu.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEditMenu.png",
               "previewFactory": "acrylic_line_edit_menu",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicLineEditMenu.png",
+                  "alt": "AcrylicLineEditMenu 控件截图",
+                  "caption": "AcrylicLineEditMenu"
+                }
+              ],
               "summary": "单行输入框的亚克力右键菜单（多继承 `AcrylicMenuBase` 与 `LineEditMenu`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicLineEditMenu",
@@ -12492,9 +13059,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicFlyoutView.png",
               "expectedImage": "assets/widgets/material/AcrylicFlyoutView.png",
               "previewFactory": "acrylic_flyout_view",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicFlyoutView.png",
+                  "alt": "AcrylicFlyoutView 控件截图",
+                  "caption": "AcrylicFlyoutView"
+                }
+              ],
               "summary": "亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 `fluentkit.components.material`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12520,9 +13094,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicFlyoutViewBase.png",
               "expectedImage": "assets/widgets/material/AcrylicFlyoutViewBase.png",
               "previewFactory": "acrylic_flyout_view_base",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicFlyoutViewBase.png",
+                  "alt": "AcrylicFlyoutViewBase 控件截图",
+                  "caption": "AcrylicFlyoutViewBase"
+                }
+              ],
               "summary": "亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 `fluentkit.components.material`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12548,9 +13129,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicLineEditBase.png",
               "expectedImage": "assets/widgets/material/AcrylicLineEditBase.png",
               "previewFactory": "acrylic_line_edit_base",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicLineEditBase.png",
+                  "alt": "AcrylicLineEditBase 控件截图",
+                  "caption": "AcrylicLineEditBase"
+                }
+              ],
               "summary": "亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 `fluentkit.components.material`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12576,9 +13164,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-adapted",
               "subcategoryTitle": "材质适配控件",
-              "image": null,
+              "image": "assets/widgets/material/AcrylicToolTipFilter.png",
               "expectedImage": "assets/widgets/material/AcrylicToolTipFilter.png",
               "previewFactory": "acrylic_tool_tip_filter",
+              "images": [
+                {
+                  "src": "assets/widgets/material/AcrylicToolTipFilter.png",
+                  "alt": "AcrylicToolTipFilter 控件截图",
+                  "caption": "AcrylicToolTipFilter"
+                }
+              ],
               "summary": "亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 `fluentkit.components.material`）。",
               "api": {
                 "importPath": "from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
@@ -12611,9 +13206,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/setTheme.png",
               "expectedImage": "assets/widgets/material/setTheme.png",
               "previewFactory": "set_theme",
+              "images": [
+                {
+                  "src": "assets/widgets/material/setTheme.png",
+                  "alt": "setTheme 控件截图",
+                  "caption": "setTheme"
+                }
+              ],
               "summary": "全局控制主题与主强调色，配合 `SystemThemeListener` 实现跟随系统动态切换；`qconfig` 提供 JSON 配置读写与校验器（`BoolValidator`、`OptionsValidator`、`RangeValidator`）。",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12631,9 +13233,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/setThemeColor.png",
               "expectedImage": "assets/widgets/material/setThemeColor.png",
               "previewFactory": "set_theme_color",
+              "images": [
+                {
+                  "src": "assets/widgets/material/setThemeColor.png",
+                  "alt": "setThemeColor 控件截图",
+                  "caption": "setThemeColor"
+                }
+              ],
               "summary": "全局控制主题与主强调色，配合 `SystemThemeListener` 实现跟随系统动态切换；`qconfig` 提供 JSON 配置读写与校验器（`BoolValidator`、`OptionsValidator`、`RangeValidator`）。",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12642,7 +13251,7 @@ window.DOCS_IA = {
               "codeKind": "snippet"
             },
             {
-              "id": "qconfig",
+              "id": "qconfig-singleton",
               "name": "qconfig",
               "origin": "official",
               "tag": "官方",
@@ -12651,9 +13260,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
-              "expectedImage": "assets/widgets/material/qconfig.png",
+              "image": "assets/widgets/material/qconfig-singleton.png",
+              "expectedImage": "assets/widgets/material/qconfig-singleton.png",
               "previewFactory": "qconfig",
+              "images": [
+                {
+                  "src": "assets/widgets/material/qconfig-singleton.png",
+                  "alt": "qconfig 控件截图",
+                  "caption": "qconfig"
+                }
+              ],
               "summary": "全局控制主题与主强调色，配合 `SystemThemeListener` 实现跟随系统动态切换；`qconfig` 提供 JSON 配置读写与校验器（`BoolValidator`、`OptionsValidator`、`RangeValidator`）。",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12671,9 +13287,16 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/FluentTranslator.png",
               "expectedImage": "assets/widgets/material/FluentTranslator.png",
               "previewFactory": "fluent_translator",
+              "images": [
+                {
+                  "src": "assets/widgets/material/FluentTranslator.png",
+                  "alt": "FluentTranslator 控件截图",
+                  "caption": "FluentTranslator"
+                }
+              ],
               "summary": "全局控制主题与主强调色，配合 `SystemThemeListener` 实现跟随系统动态切换；`qconfig` 提供 JSON 配置读写与校验器（`BoolValidator`、`OptionsValidator`、`RangeValidator`）。",
               "api": {
                 "importPath": "from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter"
@@ -12691,12 +13314,12 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": "assets/widgets/common-utils/DesignTokensAndStyleHelpers.png",
+              "image": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
               "expectedImage": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
               "previewFactory": "api",
               "images": [
                 {
-                  "src": "assets/widgets/common-utils/DesignTokensAndStyleHelpers.png",
+                  "src": "assets/widgets/material/DesignTokensAndStyleHelpers.png",
                   "alt": "设计令牌、样式表与辅助工具全量 API 控件截图",
                   "caption": "设计令牌、样式表与辅助工具全量 API"
                 }
@@ -12762,10 +13385,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/theme-designer.png",
               "expectedImage": "assets/widgets/material/theme-designer.png",
               "previewFactory": "theme_designer",
-              "summary": "可视化主题设计器，用于调整主题色、亮暗模式与三档密度。"
+              "summary": "可视化主题设计器，用于调整主题色、亮暗模式与三档密度。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/theme-designer.png",
+                  "alt": "Theme Designer 控件截图",
+                  "caption": "Theme Designer"
+                }
+              ]
             },
             {
               "id": "QConfig",
@@ -12777,10 +13407,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/QConfig.png",
               "expectedImage": "assets/widgets/material/QConfig.png",
               "previewFactory": "qconfig",
               "summary": "全局配置单例，管理主题模式、主题色、字体、语言与动画开关。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/QConfig.png",
+                  "alt": "QConfig 控件截图",
+                  "caption": "QConfig"
+                }
+              ],
               "api": {
                 "importPath": "from fluentkit import QConfig"
               }
@@ -12795,10 +13432,17 @@ window.DOCS_IA = {
               "categoryTitle": "材质与主题",
               "subcategory": "material-theme",
               "subcategoryTitle": "主题与样式",
-              "image": null,
+              "image": "assets/widgets/material/theme-style-guide.png",
               "expectedImage": "assets/widgets/material/theme-style-guide.png",
               "previewFactory": "theme_styling_guide",
-              "summary": "主题令牌、样式表与自定义样式的使用指南。"
+              "summary": "主题令牌、样式表与自定义样式的使用指南。",
+              "images": [
+                {
+                  "src": "assets/widgets/material/theme-style-guide.png",
+                  "alt": "主题与样式指南 控件截图",
+                  "caption": "主题与样式指南"
+                }
+              ]
             }
           ]
         }
@@ -12835,13 +13479,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteSearchSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteSearchSelector.png",
               "previewFactory": "remote_search_selector",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteSearchSelector 控件预览",
+                  "src": "assets/widgets/eng-data/RemoteSearchSelector.png",
+                  "alt": "RemoteSearchSelector 控件截图",
                   "caption": "RemoteSearchSelector"
                 }
               ],
@@ -12878,13 +13522,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteSingleSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteSingleSelector.png",
               "previewFactory": "remote_single_selector",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteSingleSelector 控件预览",
+                  "src": "assets/widgets/eng-data/RemoteSingleSelector.png",
+                  "alt": "RemoteSingleSelector 控件截图",
                   "caption": "RemoteSingleSelector"
                 }
               ],
@@ -12921,13 +13565,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a1-remote",
               "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/data-workspace/RemoteSearchSelector.png",
+              "image": "assets/widgets/eng-data/RemoteMultiSelector.png",
               "expectedImage": "assets/widgets/eng-data/RemoteMultiSelector.png",
               "previewFactory": "remote_multi_selector",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RemoteSearchSelector.png",
-                  "alt": "RemoteMultiSelector 控件预览",
+                  "src": "assets/widgets/eng-data/RemoteMultiSelector.png",
+                  "alt": "RemoteMultiSelector 控件截图",
                   "caption": "RemoteMultiSelector"
                 }
               ],
@@ -12971,12 +13615,12 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a2-wizard",
               "subcategoryTitle": "A2 异步表单向导",
-              "image": "assets/widgets/data-workspace/AsyncFormWizard.png",
+              "image": "assets/widgets/eng-data/AsyncFormWizard.png",
               "expectedImage": "assets/widgets/eng-data/AsyncFormWizard.png",
               "previewFactory": "async_form_wizard",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/AsyncFormWizard.png",
+                  "src": "assets/widgets/eng-data/AsyncFormWizard.png",
                   "alt": "AsyncFormWizard 控件截图",
                   "caption": "AsyncFormWizard"
                 }
@@ -13018,13 +13662,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/eng-data/LazyTreeGridModel.png",
               "expectedImage": "assets/widgets/eng-data/LazyTreeGridModel.png",
               "previewFactory": "lazy_tree_grid_model",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "LazyTreeGridModel 控件预览",
+                  "src": "assets/widgets/eng-data/LazyTreeGridModel.png",
+                  "alt": "LazyTreeGridModel 控件截图",
                   "caption": "LazyTreeGridModel"
                 }
               ],
@@ -13061,13 +13705,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/data-workspace/FluentTreeGrid.png",
+              "image": "assets/widgets/eng-data/GroupedDataModel.png",
               "expectedImage": "assets/widgets/eng-data/GroupedDataModel.png",
               "previewFactory": "grouped_data_model",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/FluentTreeGrid.png",
-                  "alt": "GroupedDataModel 控件预览",
+                  "src": "assets/widgets/eng-data/GroupedDataModel.png",
+                  "alt": "GroupedDataModel 控件截图",
                   "caption": "GroupedDataModel"
                 }
               ],
@@ -13104,13 +13748,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/VirtualListView.png",
               "expectedImage": "assets/widgets/eng-data/VirtualListView.png",
               "previewFactory": "virtual_list_view",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/VirtualListView.png",
-                  "alt": "VirtualListView 控件预览",
+                  "src": "assets/widgets/eng-data/VirtualListView.png",
+                  "alt": "VirtualListView 控件截图",
                   "caption": "VirtualListView"
                 }
               ],
@@ -13144,13 +13788,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/PagedDataGridModel.png",
               "expectedImage": "assets/widgets/eng-data/PagedDataGridModel.png",
               "previewFactory": "paged_data_grid_model",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/VirtualListView.png",
-                  "alt": "PagedDataGridModel 控件预览",
+                  "src": "assets/widgets/eng-data/PagedDataGridModel.png",
+                  "alt": "PagedDataGridModel 控件截图",
                   "caption": "PagedDataGridModel"
                 }
               ],
@@ -13184,13 +13828,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a3-grid",
               "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/data-workspace/VirtualListView.png",
+              "image": "assets/widgets/eng-data/PagedDataSourceController.png",
               "expectedImage": "assets/widgets/eng-data/PagedDataSourceController.png",
               "previewFactory": "paged_data_source_controller",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/VirtualListView.png",
-                  "alt": "PagedDataSourceController 控件预览",
+                  "src": "assets/widgets/eng-data/PagedDataSourceController.png",
+                  "alt": "PagedDataSourceController 控件截图",
                   "caption": "PagedDataSourceController"
                 }
               ],
@@ -13231,14 +13875,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/data-workspace/FilterBuilder.png",
+              "image": "assets/widgets/eng-data/FilterBuilder.png",
               "expectedImage": "assets/widgets/eng-data/FilterBuilder.png",
               "previewFactory": "filter_builder",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/FilterBuilder.png",
-                  "alt": "FilterBuilder 与安全过滤 AST 控件截图",
-                  "caption": "FilterBuilder 与安全过滤 AST"
+                  "src": "assets/widgets/eng-data/FilterBuilder.png",
+                  "alt": "FilterBuilder 控件截图",
+                  "caption": "FilterBuilder"
                 }
               ],
               "summary": "可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。",
@@ -13275,13 +13919,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/PropertyInspector.png",
               "expectedImage": "assets/widgets/eng-data/PropertyInspector.png",
               "previewFactory": "property_inspector",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "PropertyInspector 控件预览",
+                  "src": "assets/widgets/eng-data/PropertyInspector.png",
+                  "alt": "PropertyInspector 控件截图",
                   "caption": "PropertyInspector"
                 }
               ],
@@ -13318,13 +13962,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/DataFormBinder.png",
               "expectedImage": "assets/widgets/eng-data/DataFormBinder.png",
               "previewFactory": "data_form_binder",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "DataFormBinder 控件预览",
+                  "src": "assets/widgets/eng-data/DataFormBinder.png",
+                  "alt": "DataFormBinder 控件截图",
                   "caption": "DataFormBinder"
                 }
               ],
@@ -13361,13 +14005,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a4-filter-bind",
               "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/data-workspace/PropertyInspector.png",
+              "image": "assets/widgets/eng-data/DataEditHistory.png",
               "expectedImage": "assets/widgets/eng-data/DataEditHistory.png",
               "previewFactory": "data_edit_history",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/PropertyInspector.png",
-                  "alt": "DataEditHistory 控件预览",
+                  "src": "assets/widgets/eng-data/DataEditHistory.png",
+                  "alt": "DataEditHistory 控件截图",
                   "caption": "DataEditHistory"
                 }
               ],
@@ -13411,13 +14055,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 异步请求治理",
-              "image": "assets/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/RequestEpochGuard.png",
               "expectedImage": "assets/widgets/eng-data/RequestEpochGuard.png",
               "previewFactory": "request_epoch_guard",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "RequestEpochGuard 控件预览",
+                  "src": "assets/widgets/eng-data/RequestEpochGuard.png",
+                  "alt": "RequestEpochGuard 控件截图",
                   "caption": "RequestEpochGuard"
                 }
               ],
@@ -13445,13 +14089,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 异步请求治理",
-              "image": "assets/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/RequestToken.png",
               "expectedImage": "assets/widgets/eng-data/RequestToken.png",
               "previewFactory": "request_token",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "RequestToken 控件预览",
+                  "src": "assets/widgets/eng-data/RequestToken.png",
+                  "alt": "RequestToken 控件截图",
                   "caption": "RequestToken"
                 }
               ],
@@ -13479,13 +14123,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 异步请求治理",
-              "image": "assets/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/SubmissionLock.png",
               "expectedImage": "assets/widgets/eng-data/SubmissionLock.png",
               "previewFactory": "submission_lock",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "SubmissionLock 控件预览",
+                  "src": "assets/widgets/eng-data/SubmissionLock.png",
+                  "alt": "SubmissionLock 控件截图",
                   "caption": "SubmissionLock"
                 }
               ],
@@ -13513,13 +14157,13 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
               "subcategoryTitle": "A5 异步请求治理",
-              "image": "assets/widgets/data-workspace/RequestEpochGuard.png",
+              "image": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "expectedImage": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "previewFactory": "async_paged_window_cache",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/RequestEpochGuard.png",
-                  "alt": "AsyncPagedWindowCache 控件预览",
+                  "src": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
+                  "alt": "AsyncPagedWindowCache 控件截图",
                   "caption": "AsyncPagedWindowCache"
                 }
               ],
@@ -13554,14 +14198,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 业务组合页",
-              "image": "assets/widgets/data-workspace/AppWorkflows.png",
+              "image": "assets/widgets/eng-data/AppWorkflows.png",
               "expectedImage": "assets/widgets/eng-data/AppWorkflows.png",
               "previewFactory": "widget",
               "images": [
                 {
-                  "src": "assets/widgets/data-workspace/AppWorkflows.png",
-                  "alt": "完整业务工作流示例 (examples.app_workflows) 控件截图",
-                  "caption": "完整业务工作流示例 (examples.app_workflows)"
+                  "src": "assets/widgets/eng-data/AppWorkflows.png",
+                  "alt": "完整业务工作流示例 控件截图",
+                  "caption": "完整业务工作流示例"
                 }
               ],
               "summary": "聚合 **4 个**独立可运行的端到端业务工作流示例（`examples.app_workflows` 共 10 项导出：4 对 Page/Window、`Deterministic100kPagedDataSource` 模拟源与 `measure_100k_performance` 性能函数）：10 万行筛选分页批量编辑与冲突恢复（`filter_batch_edit_app.py`）、拖拽预检导入与失败重试流水线（`drop_import_pipeline_app.py`）、远程搜索选择器对照（`remote_selector_app.py`）与异步表单步骤向导（`async_form_wizard_app.py`）。",
@@ -13599,14 +14243,14 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 业务组合页",
-              "image": "assets/widgets/liber-data/file-manager-page.png",
+              "image": "assets/widgets/eng-data/file-manager-page.png",
               "expectedImage": "assets/widgets/eng-data/file-manager-page.png",
               "previewFactory": "file_manager_page",
               "images": [
                 {
-                  "src": "assets/widgets/liber-data/file-manager-page.png",
-                  "alt": "数据管理页（文件管理组合） 统一桌面 Gallery 预览",
-                  "caption": "数据管理页（文件管理组合）（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/eng-data/file-manager-page.png",
+                  "alt": "数据管理页（文件管理组合） 控件截图",
+                  "caption": "数据管理页（文件管理组合）"
                 }
               ],
               "summary": "按规划 3.1 验证的组合工作页：标题与总项数 + 主操作「新建」+ CommandBar 辅助命令 + FluentDataGrid 行高/斑马纹/分隔线/筛选/排序/多选 + 底部已选数与分页 + StateView 四态切换。",
@@ -13631,10 +14275,17 @@ window.DOCS_IA = {
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
               "subcategoryTitle": "A6 业务组合页",
-              "image": null,
+              "image": "assets/widgets/eng-data/paged-data-workspace.png",
               "expectedImage": "assets/widgets/eng-data/paged-data-workspace.png",
               "previewFactory": "paged_data_workspace",
-              "summary": "结合分页模型、过滤、选择与异步请求治理的分页数据工作区组合示例。"
+              "summary": "结合分页模型、过滤、选择与异步请求治理的分页数据工作区组合示例。",
+              "images": [
+                {
+                  "src": "assets/widgets/eng-data/paged-data-workspace.png",
+                  "alt": "分页数据工作区 控件截图",
+                  "caption": "分页数据工作区"
+                }
+              ]
             }
           ]
         }
@@ -13671,13 +14322,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 文档标签",
-              "image": "assets/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/DocumentTabView.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentTabView.png",
               "previewFactory": "document_tab_view",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "DocumentTabView 控件预览",
+                  "src": "assets/widgets/eng-workspace/DocumentTabView.png",
+                  "alt": "DocumentTabView 控件截图",
                   "caption": "DocumentTabView"
                 }
               ],
@@ -13710,13 +14361,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 文档标签",
-              "image": "assets/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/DocumentRecord.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentRecord.png",
               "previewFactory": "document_record",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "DocumentRecord 控件预览",
+                  "src": "assets/widgets/eng-workspace/DocumentRecord.png",
+                  "alt": "DocumentRecord 控件截图",
                   "caption": "DocumentRecord"
                 }
               ],
@@ -13749,13 +14400,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b1-doc-tabs",
               "subcategoryTitle": "B1 文档标签",
-              "image": "assets/widgets/workspace-tools/DocumentTabView.png",
+              "image": "assets/widgets/eng-workspace/CloseDecision.png",
               "expectedImage": "assets/widgets/eng-workspace/CloseDecision.png",
               "previewFactory": "close_decision",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/DocumentTabView.png",
-                  "alt": "CloseDecision 控件预览",
+                  "src": "assets/widgets/eng-workspace/CloseDecision.png",
+                  "alt": "CloseDecision 控件截图",
                   "caption": "CloseDecision"
                 }
               ],
@@ -13795,13 +14446,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "previewFactory": "workspace_manager",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "WorkspaceManager 控件预览",
+                  "src": "assets/widgets/eng-workspace/WorkspaceManager.png",
+                  "alt": "WorkspaceManager 控件截图",
                   "caption": "WorkspaceManager"
                 }
               ],
@@ -13835,13 +14486,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "previewFactory": "workspace_snapshot",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "WorkspaceSnapshot 控件预览",
+                  "src": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
+                  "alt": "WorkspaceSnapshot 控件截图",
                   "caption": "WorkspaceSnapshot"
                 }
               ],
@@ -13875,13 +14526,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/workspace-tools/WorkspaceManager.png",
+              "image": "assets/widgets/eng-workspace/PresetStore.png",
               "expectedImage": "assets/widgets/eng-workspace/PresetStore.png",
               "previewFactory": "preset_store",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/WorkspaceManager.png",
-                  "alt": "PresetStore 控件预览",
+                  "src": "assets/widgets/eng-workspace/PresetStore.png",
+                  "alt": "PresetStore 控件截图",
                   "caption": "PresetStore"
                 }
               ],
@@ -13915,13 +14566,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/workspace-tools/ResponsiveWorkspace.png",
+              "image": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
               "expectedImage": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
               "previewFactory": "responsive_workspace",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/ResponsiveWorkspace.png",
-                  "alt": "ResponsiveWorkspace 控件预览",
+                  "src": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
+                  "alt": "ResponsiveWorkspace 控件截图",
                   "caption": "ResponsiveWorkspace"
                 }
               ],
@@ -13948,13 +14599,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
               "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/workspace-tools/ResponsiveWorkspace.png",
+              "image": "assets/widgets/eng-workspace/CompactPane.png",
               "expectedImage": "assets/widgets/eng-workspace/CompactPane.png",
               "previewFactory": "compact_pane",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/ResponsiveWorkspace.png",
-                  "alt": "CompactPane 控件预览",
+                  "src": "assets/widgets/eng-workspace/CompactPane.png",
+                  "alt": "CompactPane 控件截图",
                   "caption": "CompactPane"
                 }
               ],
@@ -13988,13 +14639,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 停靠与自动隐藏",
-              "image": "assets/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "expectedImage": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "previewFactory": "auto_hide_dock_manager",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "AutoHideDockManager 控件预览",
+                  "src": "assets/widgets/eng-workspace/AutoHideDockManager.png",
+                  "alt": "AutoHideDockManager 控件截图",
                   "caption": "AutoHideDockManager"
                 }
               ],
@@ -14031,13 +14682,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 停靠与自动隐藏",
-              "image": "assets/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/FluentDockHost.png",
               "expectedImage": "assets/widgets/eng-workspace/FluentDockHost.png",
               "previewFactory": "fluent_dock_host",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "FluentDockHost 控件预览",
+                  "src": "assets/widgets/eng-workspace/FluentDockHost.png",
+                  "alt": "FluentDockHost 控件截图",
                   "caption": "FluentDockHost"
                 }
               ],
@@ -14074,13 +14725,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 停靠与自动隐藏",
-              "image": "assets/widgets/workspace-tools/AutoHideDockManager.png",
+              "image": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "expectedImage": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "previewFactory": "widget",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/AutoHideDockManager.png",
-                  "alt": "布局辅助枚举 控件预览",
+                  "src": "assets/widgets/eng-workspace/layout-helper-enums.png",
+                  "alt": "布局辅助枚举 控件截图",
                   "caption": "布局辅助枚举"
                 }
               ],
@@ -14117,10 +14768,17 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
               "subcategoryTitle": "B3 停靠与自动隐藏",
-              "image": null,
+              "image": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "expectedImage": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "previewFactory": "multi_document_workspace",
-              "summary": "结合文档标签、工作区管理与停靠外壳的多文档工作区组合。"
+              "summary": "结合文档标签、工作区管理与停靠外壳的多文档工作区组合。",
+              "images": [
+                {
+                  "src": "assets/widgets/eng-workspace/multi-document-workspace.png",
+                  "alt": "多文档工作区 控件截图",
+                  "caption": "多文档工作区"
+                }
+              ]
             }
           ]
         },
@@ -14139,13 +14797,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 撤销重做",
-              "image": "assets/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "previewFactory": "undo_redo_manager",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoRedoManager 控件预览",
+                  "src": "assets/widgets/eng-workspace/UndoRedoManager.png",
+                  "alt": "UndoRedoManager 控件截图",
                   "caption": "UndoRedoManager"
                 }
               ],
@@ -14173,13 +14831,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 撤销重做",
-              "image": "assets/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoCommand.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoCommand.png",
               "previewFactory": "undo_command",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoCommand 控件预览",
+                  "src": "assets/widgets/eng-workspace/UndoCommand.png",
+                  "alt": "UndoCommand 控件截图",
                   "caption": "UndoCommand"
                 }
               ],
@@ -14207,13 +14865,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
               "subcategoryTitle": "B4 撤销重做",
-              "image": "assets/widgets/workspace-tools/UndoRedoManager.png",
+              "image": "assets/widgets/eng-workspace/UndoStack.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoStack.png",
               "previewFactory": "undo_stack",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/UndoRedoManager.png",
-                  "alt": "UndoStack 控件预览",
+                  "src": "assets/widgets/eng-workspace/UndoStack.png",
+                  "alt": "UndoStack 控件截图",
                   "caption": "UndoStack"
                 }
               ],
@@ -14248,13 +14906,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/TaskCenter.png",
               "expectedImage": "assets/widgets/eng-workspace/TaskCenter.png",
               "previewFactory": "task_center",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "TaskCenter 控件预览",
+                  "src": "assets/widgets/eng-workspace/TaskCenter.png",
+                  "alt": "TaskCenter 控件截图",
                   "caption": "TaskCenter"
                 }
               ],
@@ -14288,13 +14946,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/LogConsole.png",
               "expectedImage": "assets/widgets/eng-workspace/LogConsole.png",
               "previewFactory": "log_console",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "LogConsole 控件预览",
+                  "src": "assets/widgets/eng-workspace/LogConsole.png",
+                  "alt": "LogConsole 控件截图",
                   "caption": "LogConsole"
                 }
               ],
@@ -14328,13 +14986,13 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/workspace-tools/TaskCenter.png",
+              "image": "assets/widgets/eng-workspace/NotificationCenter.png",
               "expectedImage": "assets/widgets/eng-workspace/NotificationCenter.png",
               "previewFactory": "notification_center",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/TaskCenter.png",
-                  "alt": "NotificationCenter 控件预览",
+                  "src": "assets/widgets/eng-workspace/NotificationCenter.png",
+                  "alt": "NotificationCenter 控件截图",
                   "caption": "NotificationCenter"
                 }
               ],
@@ -14368,12 +15026,12 @@ window.DOCS_IA = {
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b5-task",
               "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/workspace-tools/WorkspaceUtils.png",
+              "image": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "previewFactory": "widget",
               "images": [
                 {
-                  "src": "assets/widgets/workspace-tools/WorkspaceUtils.png",
+                  "src": "assets/widgets/eng-workspace/WorkspaceUtils.png",
                   "alt": "原子文件写入与多屏几何辅助函数 控件截图",
                   "caption": "原子文件写入与多屏几何辅助函数"
                 }
@@ -14427,12 +15085,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/vispy/VispyWidget2D.png",
+              "image": "assets/widgets/eng-drawing/VispyWidget2D.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyWidget2D.png",
               "previewFactory": "vispy_widget2_d",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyWidget2D.png",
+                  "src": "assets/widgets/eng-drawing/VispyWidget2D.png",
                   "alt": "VispyWidget2D 控件截图",
                   "caption": "VispyWidget2D"
                 }
@@ -14458,12 +15116,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/vispy/VispyWidget3D.png",
+              "image": "assets/widgets/eng-drawing/VispyWidget3D.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyWidget3D.png",
               "previewFactory": "vispy_widget3_d",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyWidget3D.png",
+                  "src": "assets/widgets/eng-drawing/VispyWidget3D.png",
                   "alt": "VispyWidget3D 控件截图",
                   "caption": "VispyWidget3D"
                 }
@@ -14489,13 +15147,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/vispy/InteractiveDrawingWidget.png",
+              "image": "assets/widgets/eng-drawing/DrawingView.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingView.png",
               "previewFactory": "drawing_view",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/InteractiveDrawingWidget.png",
-                  "alt": "DrawingView 控件预览",
+                  "src": "assets/widgets/eng-drawing/DrawingView.png",
+                  "alt": "DrawingView 控件截图",
                   "caption": "DrawingView"
                 }
               ],
@@ -14523,13 +15181,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c1-canvas",
               "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/vispy/InteractiveDrawingWidget.png",
+              "image": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
               "expectedImage": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
               "previewFactory": "interactive_drawing_widget",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/InteractiveDrawingWidget.png",
-                  "alt": "InteractiveDrawingWidget 控件预览",
+                  "src": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
+                  "alt": "InteractiveDrawingWidget 控件截图",
                   "caption": "InteractiveDrawingWidget"
                 }
               ],
@@ -14564,12 +15222,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c2-workbench",
               "subcategoryTitle": "C2 工作台",
-              "image": "assets/widgets/vispy/DrawingViewWorkbench.png",
+              "image": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "previewFactory": "drawing_view_workbench",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/DrawingViewWorkbench.png",
+                  "src": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
                   "alt": "DrawingViewWorkbench 控件截图",
                   "caption": "DrawingViewWorkbench"
                 }
@@ -14605,12 +15263,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c2-workbench",
               "subcategoryTitle": "C2 工作台",
-              "image": "assets/widgets/vispy/DrawingViewWorkbenchBlank.png",
+              "image": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "previewFactory": "drawing_view_workbench",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/DrawingViewWorkbenchBlank.png",
+                  "src": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
                   "alt": "DrawingViewWorkbench (空白画布) 控件截图",
                   "caption": "DrawingViewWorkbench (空白画布)"
                 }
@@ -14652,14 +15310,14 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c3-scene",
               "subcategoryTitle": "C3 三维场景",
-              "image": "assets/widgets/liber-drawing/scene-viewer-page.png",
+              "image": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "expectedImage": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "previewFactory": "scene_viewer_page",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-viewer-page.png",
-                  "alt": "三维文件查看器（组合页） 统一桌面 Gallery 预览",
-                  "caption": "三维文件查看器（组合页）（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/eng-drawing/scene-viewer-page.png",
+                  "alt": "三维文件查看器（组合页） 控件截图",
+                  "caption": "三维文件查看器（组合页）"
                 }
               ],
               "summary": "完整的工程工作区组合：CommandBar + LayerPanel + VispySceneView（无 vispy 自动降级）+ AxisIndicator / ViewCube / ScaleBar + MeasureTool + ScenePropertyPanel 三栏联动。",
@@ -14692,13 +15350,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-property-panel.png",
+              "image": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
               "expectedImage": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
               "previewFactory": "scene_property_panel",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-property-panel.png",
-                  "alt": "ScenePropertyPanel 控件预览",
+                  "src": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
+                  "alt": "ScenePropertyPanel 控件截图",
                   "caption": "ScenePropertyPanel"
                 }
               ],
@@ -14725,13 +15383,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-property-panel.png",
+              "image": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
               "expectedImage": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
               "previewFactory": "scene_property_binder",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-property-panel.png",
-                  "alt": "ScenePropertyBinder 控件预览",
+                  "src": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
+                  "alt": "ScenePropertyBinder 控件截图",
                   "caption": "ScenePropertyBinder"
                 }
               ],
@@ -14758,13 +15416,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/LayerPanel.png",
               "expectedImage": "assets/widgets/eng-drawing/LayerPanel.png",
               "previewFactory": "layer_panel",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "LayerPanel 控件预览",
+                  "src": "assets/widgets/eng-drawing/LayerPanel.png",
+                  "alt": "LayerPanel 控件截图",
                   "caption": "LayerPanel"
                 }
               ],
@@ -14791,13 +15449,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/AxisIndicator.png",
               "expectedImage": "assets/widgets/eng-drawing/AxisIndicator.png",
               "previewFactory": "axis_indicator",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "AxisIndicator 控件预览",
+                  "src": "assets/widgets/eng-drawing/AxisIndicator.png",
+                  "alt": "AxisIndicator 控件截图",
                   "caption": "AxisIndicator"
                 }
               ],
@@ -14824,13 +15482,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/ViewCube.png",
               "expectedImage": "assets/widgets/eng-drawing/ViewCube.png",
               "previewFactory": "view_cube",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "ViewCube 控件预览",
+                  "src": "assets/widgets/eng-drawing/ViewCube.png",
+                  "alt": "ViewCube 控件截图",
                   "caption": "ViewCube"
                 }
               ],
@@ -14857,13 +15515,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/ScaleBar.png",
               "expectedImage": "assets/widgets/eng-drawing/ScaleBar.png",
               "previewFactory": "scale_bar",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "ScaleBar 控件预览",
+                  "src": "assets/widgets/eng-drawing/ScaleBar.png",
+                  "alt": "ScaleBar 控件截图",
                   "caption": "ScaleBar"
                 }
               ],
@@ -14890,13 +15548,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c4-scene-panel",
               "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/liber-drawing/scene-overlays-measure.png",
+              "image": "assets/widgets/eng-drawing/MeasureTool.png",
               "expectedImage": "assets/widgets/eng-drawing/MeasureTool.png",
               "previewFactory": "measure_tool",
               "images": [
                 {
-                  "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
-                  "alt": "MeasureTool 控件预览",
+                  "src": "assets/widgets/eng-drawing/MeasureTool.png",
+                  "alt": "MeasureTool 控件截图",
                   "caption": "MeasureTool"
                 }
               ],
@@ -14930,12 +15588,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/VispyCoreModels.png",
+              "image": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "previewFactory": "vispy",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyCoreModels.png",
+                  "src": "assets/widgets/eng-drawing/VispyCoreModels.png",
                   "alt": "Vispy 画布、图层数据模型与场景元数据 控件截图",
                   "caption": "Vispy 画布、图层数据模型与场景元数据"
                 }
@@ -14984,12 +15642,12 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/DrawingWorkbenchAPI.png",
+              "image": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "previewFactory": "drawing_view",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/DrawingWorkbenchAPI.png",
+                  "src": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
                   "alt": "DrawingView 数据模型、颜色浮层与扩展协议 控件截图",
                   "caption": "DrawingView 数据模型、颜色浮层与扩展协议"
                 }
@@ -15087,13 +15745,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "expectedImage": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "previewFactory": "streaming_scene_view",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "StreamingSceneView 控件预览",
+                  "src": "assets/widgets/eng-drawing/StreamingSceneView.png",
+                  "alt": "StreamingSceneView 控件截图",
                   "caption": "StreamingSceneView"
                 }
               ],
@@ -15147,13 +15805,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/SurfacePicker.png",
               "expectedImage": "assets/widgets/eng-drawing/SurfacePicker.png",
               "previewFactory": "surface_picker",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "SurfacePicker 控件预览",
+                  "src": "assets/widgets/eng-drawing/SurfacePicker.png",
+                  "alt": "SurfacePicker 控件截图",
                   "caption": "SurfacePicker"
                 }
               ],
@@ -15207,13 +15865,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/SceneProject.png",
               "expectedImage": "assets/widgets/eng-drawing/SceneProject.png",
               "previewFactory": "scene_project",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "SceneProject 控件预览",
+                  "src": "assets/widgets/eng-drawing/SceneProject.png",
+                  "alt": "SceneProject 控件截图",
                   "caption": "SceneProject"
                 }
               ],
@@ -15267,13 +15925,13 @@ window.DOCS_IA = {
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
               "subcategoryTitle": "C5 数据模型与扩展协议",
-              "image": "assets/widgets/vispy/VispyM15Extensions.png",
+              "image": "assets/widgets/eng-drawing/io_ext.png",
               "expectedImage": "assets/widgets/eng-drawing/io_ext.png",
               "previewFactory": "io_ext",
               "images": [
                 {
-                  "src": "assets/widgets/vispy/VispyM15Extensions.png",
-                  "alt": "io_ext 控件预览",
+                  "src": "assets/widgets/eng-drawing/io_ext.png",
+                  "alt": "io_ext 控件截图",
                   "caption": "io_ext"
                 }
               ],
@@ -15352,12 +16010,12 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d1-assistant",
               "subcategoryTitle": "D1 助手与流式对话",
-              "image": "assets/widgets/chat-streaming/StreamingChatView.png",
+              "image": "assets/widgets/eng-ai/StreamingChatView.png",
               "expectedImage": "assets/widgets/eng-ai/StreamingChatView.png",
               "previewFactory": "streaming_chat_view",
               "images": [
                 {
-                  "src": "assets/widgets/chat-streaming/StreamingChatView.png",
+                  "src": "assets/widgets/eng-ai/StreamingChatView.png",
                   "alt": "StreamingChatView 控件截图",
                   "caption": "StreamingChatView"
                 }
@@ -15384,14 +16042,14 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d1-assistant",
               "subcategoryTitle": "D1 助手与流式对话",
-              "image": "assets/widgets/liber-ai/assistant-panel.png",
+              "image": "assets/widgets/eng-ai/assistant-panel.png",
               "expectedImage": "assets/widgets/eng-ai/assistant-panel.png",
               "previewFactory": "assistant_panel",
               "images": [
                 {
-                  "src": "assets/widgets/liber-ai/assistant-panel.png",
-                  "alt": "AssistantPanel（模拟流式） 统一桌面 Gallery 预览",
-                  "caption": "AssistantPanel（模拟流式）（统一桌面 Gallery 渲染）"
+                  "src": "assets/widgets/eng-ai/assistant-panel.png",
+                  "alt": "AssistantPanel（模拟流式） 控件截图",
+                  "caption": "AssistantPanel（模拟流式）"
                 }
               ],
               "summary": "无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。",
@@ -15423,12 +16081,12 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/chat-native/ChatConversationView.png",
+              "image": "assets/widgets/eng-ai/ChatConversationView.png",
               "expectedImage": "assets/widgets/eng-ai/ChatConversationView.png",
               "previewFactory": "chat_conversation_view",
               "images": [
                 {
-                  "src": "assets/widgets/chat-native/ChatConversationView.png",
+                  "src": "assets/widgets/eng-ai/ChatConversationView.png",
                   "alt": "ChatConversationView 控件截图",
                   "caption": "ChatConversationView"
                 }
@@ -15454,13 +16112,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/ChatMessageWidget.png",
               "expectedImage": "assets/widgets/eng-ai/ChatMessageWidget.png",
               "previewFactory": "chat_message_widget",
               "images": [
                 {
-                  "src": "assets/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "ChatMessageWidget 控件预览",
+                  "src": "assets/widgets/eng-ai/ChatMessageWidget.png",
+                  "alt": "ChatMessageWidget 控件截图",
                   "caption": "ChatMessageWidget"
                 }
               ],
@@ -15494,13 +16152,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/CodeBlockWidget.png",
               "expectedImage": "assets/widgets/eng-ai/CodeBlockWidget.png",
               "previewFactory": "code_block_widget",
               "images": [
                 {
-                  "src": "assets/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "CodeBlockWidget 控件预览",
+                  "src": "assets/widgets/eng-ai/CodeBlockWidget.png",
+                  "alt": "CodeBlockWidget 控件截图",
                   "caption": "CodeBlockWidget"
                 }
               ],
@@ -15534,13 +16192,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/chat-native/ChatMessageWidget.png",
+              "image": "assets/widgets/eng-ai/ChatBubble.png",
               "expectedImage": "assets/widgets/eng-ai/ChatBubble.png",
               "previewFactory": "chat_bubble",
               "images": [
                 {
-                  "src": "assets/widgets/chat-native/ChatMessageWidget.png",
-                  "alt": "ChatBubble 控件预览",
+                  "src": "assets/widgets/eng-ai/ChatBubble.png",
+                  "alt": "ChatBubble 控件截图",
                   "caption": "ChatBubble"
                 }
               ],
@@ -15574,14 +16232,14 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d2-conversation",
               "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/ai-conversations/StreamingMarkdownParser.png",
+              "image": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
               "expectedImage": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
               "previewFactory": "streaming_markdown_parser",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/StreamingMarkdownParser.png",
-                  "alt": "StreamingMarkdownParser 与行内渲染 控件截图",
-                  "caption": "StreamingMarkdownParser 与行内渲染"
+                  "src": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
+                  "alt": "StreamingMarkdownParser 控件截图",
+                  "caption": "StreamingMarkdownParser"
                 }
               ],
               "summary": "面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。",
@@ -15616,13 +16274,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/ai-conversations/ExtendedToolCallCard.png",
+              "image": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
               "expectedImage": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
               "previewFactory": "extended_tool_call_card",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ExtendedToolCallCard.png",
-                  "alt": "ExtendedToolCallCard 控件预览",
+                  "src": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
+                  "alt": "ExtendedToolCallCard 控件截图",
                   "caption": "ExtendedToolCallCard"
                 }
               ],
@@ -15652,13 +16310,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/ai-conversations/ExtendedToolCallCard.png",
+              "image": "assets/widgets/eng-ai/EditableApprovalCard.png",
               "expectedImage": "assets/widgets/eng-ai/EditableApprovalCard.png",
               "previewFactory": "editable_approval_card",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ExtendedToolCallCard.png",
-                  "alt": "EditableApprovalCard 控件预览",
+                  "src": "assets/widgets/eng-ai/EditableApprovalCard.png",
+                  "alt": "EditableApprovalCard 控件截图",
                   "caption": "EditableApprovalCard"
                 }
               ],
@@ -15688,13 +16346,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/SuggestionCardGroup.png",
               "expectedImage": "assets/widgets/eng-ai/SuggestionCardGroup.png",
               "previewFactory": "suggestion_card_group",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "SuggestionCardGroup 控件预览",
+                  "src": "assets/widgets/eng-ai/SuggestionCardGroup.png",
+                  "alt": "SuggestionCardGroup 控件截图",
                   "caption": "SuggestionCardGroup"
                 }
               ],
@@ -15731,13 +16389,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/SuggestionCard.png",
               "expectedImage": "assets/widgets/eng-ai/SuggestionCard.png",
               "previewFactory": "suggestion_card",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "SuggestionCard 控件预览",
+                  "src": "assets/widgets/eng-ai/SuggestionCard.png",
+                  "alt": "SuggestionCard 控件截图",
                   "caption": "SuggestionCard"
                 }
               ],
@@ -15774,13 +16432,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
+              "image": "assets/widgets/eng-ai/diff-parsing-models.png",
               "expectedImage": "assets/widgets/eng-ai/diff-parsing-models.png",
               "previewFactory": "diff",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
-                  "alt": "Diff 解析模型 控件预览",
+                  "src": "assets/widgets/eng-ai/diff-parsing-models.png",
+                  "alt": "Diff 解析模型 控件截图",
                   "caption": "Diff 解析模型"
                 }
               ],
@@ -15817,13 +16475,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/ToolCallCard.png",
               "expectedImage": "assets/widgets/eng-ai/ToolCallCard.png",
               "previewFactory": "tool_call_card",
               "images": [
                 {
-                  "src": "assets/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "ToolCallCard 控件预览",
+                  "src": "assets/widgets/eng-ai/ToolCallCard.png",
+                  "alt": "ToolCallCard 控件截图",
                   "caption": "ToolCallCard"
                 }
               ],
@@ -15849,13 +16507,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/DiffView.png",
               "expectedImage": "assets/widgets/eng-ai/DiffView.png",
               "previewFactory": "diff_view",
               "images": [
                 {
-                  "src": "assets/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "DiffView 控件预览",
+                  "src": "assets/widgets/eng-ai/DiffView.png",
+                  "alt": "DiffView 控件截图",
                   "caption": "DiffView"
                 }
               ],
@@ -15881,13 +16539,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/ApprovalCard.png",
               "expectedImage": "assets/widgets/eng-ai/ApprovalCard.png",
               "previewFactory": "approval_card",
               "images": [
                 {
-                  "src": "assets/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "ApprovalCard 控件预览",
+                  "src": "assets/widgets/eng-ai/ApprovalCard.png",
+                  "alt": "ApprovalCard 控件截图",
                   "caption": "ApprovalCard"
                 }
               ],
@@ -15913,13 +16571,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d3-cards",
               "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/liber-ai/ai-cards-diff.png",
+              "image": "assets/widgets/eng-ai/CitationView.png",
               "expectedImage": "assets/widgets/eng-ai/CitationView.png",
               "previewFactory": "citation_view",
               "images": [
                 {
-                  "src": "assets/widgets/liber-ai/ai-cards-diff.png",
-                  "alt": "CitationView 控件预览",
+                  "src": "assets/widgets/eng-ai/CitationView.png",
+                  "alt": "CitationView 控件截图",
                   "caption": "CitationView"
                 }
               ],
@@ -15952,12 +16610,12 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/ConversationWorkspace.png",
+              "image": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "previewFactory": "conversation_workspace",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ConversationWorkspace.png",
+                  "src": "assets/widgets/eng-ai/ConversationWorkspace.png",
                   "alt": "ConversationWorkspace 控件截图",
                   "caption": "ConversationWorkspace"
                 }
@@ -15989,13 +16647,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/VirtualMessageList.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageList.png",
               "previewFactory": "virtual_message_list",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "VirtualMessageList 控件预览",
+                  "src": "assets/widgets/eng-ai/VirtualMessageList.png",
+                  "alt": "VirtualMessageList 控件截图",
                   "caption": "VirtualMessageList"
                 }
               ],
@@ -16023,13 +16681,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "previewFactory": "virtual_message_row_widget",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "VirtualMessageRowWidget 控件预览",
+                  "src": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
+                  "alt": "VirtualMessageRowWidget 控件截图",
                   "caption": "VirtualMessageRowWidget"
                 }
               ],
@@ -16057,13 +16715,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/VirtualMessageList.png",
+              "image": "assets/widgets/eng-ai/ScrollAnchor.png",
               "expectedImage": "assets/widgets/eng-ai/ScrollAnchor.png",
               "previewFactory": "scroll_anchor",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/VirtualMessageList.png",
-                  "alt": "ScrollAnchor 控件预览",
+                  "src": "assets/widgets/eng-ai/ScrollAnchor.png",
+                  "alt": "ScrollAnchor 控件截图",
                   "caption": "ScrollAnchor"
                 }
               ],
@@ -16091,13 +16749,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/AttachmentChip.png",
               "expectedImage": "assets/widgets/eng-ai/AttachmentChip.png",
               "previewFactory": "attachment_chip",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "AttachmentChip 控件预览",
+                  "src": "assets/widgets/eng-ai/AttachmentChip.png",
+                  "alt": "AttachmentChip 控件截图",
                   "caption": "AttachmentChip"
                 }
               ],
@@ -16130,13 +16788,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/AttachmentStrip.png",
               "expectedImage": "assets/widgets/eng-ai/AttachmentStrip.png",
               "previewFactory": "attachment_strip",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "AttachmentStrip 控件预览",
+                  "src": "assets/widgets/eng-ai/AttachmentStrip.png",
+                  "alt": "AttachmentStrip 控件截图",
                   "caption": "AttachmentStrip"
                 }
               ],
@@ -16169,13 +16827,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/SceneCitationCard.png",
               "expectedImage": "assets/widgets/eng-ai/SceneCitationCard.png",
               "previewFactory": "scene_citation_card",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "SceneCitationCard 控件预览",
+                  "src": "assets/widgets/eng-ai/SceneCitationCard.png",
+                  "alt": "SceneCitationCard 控件截图",
                   "caption": "SceneCitationCard"
                 }
               ],
@@ -16208,13 +16866,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/AttachmentChip.png",
+              "image": "assets/widgets/eng-ai/SceneCitationList.png",
               "expectedImage": "assets/widgets/eng-ai/SceneCitationList.png",
               "previewFactory": "scene_citation_list",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/AttachmentChip.png",
-                  "alt": "SceneCitationList 控件预览",
+                  "src": "assets/widgets/eng-ai/SceneCitationList.png",
+                  "alt": "SceneCitationList 控件截图",
                   "caption": "SceneCitationList"
                 }
               ],
@@ -16247,13 +16905,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "previewFactory": "conversation_coordinator",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "ConversationCoordinator 控件预览",
+                  "src": "assets/widgets/eng-ai/ConversationCoordinator.png",
+                  "alt": "ConversationCoordinator 控件截图",
                   "caption": "ConversationCoordinator"
                 }
               ],
@@ -16302,13 +16960,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/ConversationRepository.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationRepository.png",
               "previewFactory": "conversation_repository",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "ConversationRepository 控件预览",
+                  "src": "assets/widgets/eng-ai/ConversationRepository.png",
+                  "alt": "ConversationRepository 控件截图",
                   "caption": "ConversationRepository"
                 }
               ],
@@ -16357,13 +17015,13 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
               "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/ai-conversations/ConversationCoordinator.png",
+              "image": "assets/widgets/eng-ai/MockEventReplayer.png",
               "expectedImage": "assets/widgets/eng-ai/MockEventReplayer.png",
               "previewFactory": "mock_event_replayer",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ConversationCoordinator.png",
-                  "alt": "MockEventReplayer 控件预览",
+                  "src": "assets/widgets/eng-ai/MockEventReplayer.png",
+                  "alt": "MockEventReplayer 控件截图",
                   "caption": "MockEventReplayer"
                 }
               ],
@@ -16419,12 +17077,12 @@ window.DOCS_IA = {
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d5-adapters",
               "subcategoryTitle": "D5 宿主适配",
-              "image": "assets/widgets/ai-conversations/ConversationAdapters.png",
+              "image": "assets/widgets/eng-ai/ConversationAdapters.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationAdapters.png",
               "previewFactory": "widget",
               "images": [
                 {
-                  "src": "assets/widgets/ai-conversations/ConversationAdapters.png",
+                  "src": "assets/widgets/eng-ai/ConversationAdapters.png",
                   "alt": "视图、持久化、任务中心与宿主适配器 控件截图",
                   "caption": "视图、持久化、任务中心与宿主适配器"
                 }
@@ -16484,13 +17142,13 @@ window.DOCS_IA = {
               "categoryTitle": "图表管理",
               "subcategory": "eng-charts-e1-widget",
               "subcategoryTitle": "E1 图表控件",
-              "image": "assets/widgets/echarts/EChartsWidget.png",
+              "image": "assets/widgets/eng-charts/EChartsWidget.png",
               "expectedImage": "assets/widgets/eng-charts/EChartsWidget.png",
               "previewFactory": "echarts_widget",
               "images": [
                 {
-                  "src": "assets/widgets/echarts/EChartsWidget.png",
-                  "alt": "EChartsWidget 控件预览",
+                  "src": "assets/widgets/eng-charts/EChartsWidget.png",
+                  "alt": "EChartsWidget 控件截图",
                   "caption": "EChartsWidget"
                 }
               ],
@@ -16518,13 +17176,13 @@ window.DOCS_IA = {
               "categoryTitle": "图表管理",
               "subcategory": "eng-charts-e1-widget",
               "subcategoryTitle": "E1 图表控件",
-              "image": "assets/widgets/echarts/EChartsWidget.png",
+              "image": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
               "expectedImage": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
               "previewFactory": "echarts_widget_strict",
               "images": [
                 {
-                  "src": "assets/widgets/echarts/EChartsWidget.png",
-                  "alt": "EChartsWidgetStrict 控件预览",
+                  "src": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
+                  "alt": "EChartsWidgetStrict 控件截图",
                   "caption": "EChartsWidgetStrict"
                 }
               ],
@@ -16559,14 +17217,14 @@ window.DOCS_IA = {
               "categoryTitle": "图表管理",
               "subcategory": "eng-charts-e2-manager",
               "subcategoryTitle": "E2 图表管理与降级",
-              "image": "assets/widgets/echarts/ChartManager.png",
+              "image": "assets/widgets/eng-charts/ChartManager.png",
               "expectedImage": "assets/widgets/eng-charts/ChartManager.png",
               "previewFactory": "chart_manager",
               "images": [
                 {
-                  "src": "assets/widgets/echarts/ChartManager.png",
-                  "alt": "ChartManager 与 presets 预设库 控件截图",
-                  "caption": "ChartManager 与 presets 预设库"
+                  "src": "assets/widgets/eng-charts/ChartManager.png",
+                  "alt": "ChartManager 控件截图",
+                  "caption": "ChartManager"
                 }
               ],
               "summary": "集中管理多个 `EChartsWidget` 的配置注册、热更新、重载与注销；`presets` 子模块内置折线、柱状、环形/饼图、散点、地图、K 线、雷达、树状、仪表盘、3D 与 `managed_*` 预设。",

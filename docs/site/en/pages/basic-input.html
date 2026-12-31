@@ -21,13 +21,13 @@
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/btn-push.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/input/PushButton.png">
   <meta property="og:image:alt" content="Input — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Input | PySide6-Fluent-Kit Docs">
   <meta name="twitter:description" content="Input controls: buttons, selection, combo boxes, text input, numeric and sliders, date and time, color pickers, and paths and shortcuts.">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/btn-push.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Input | PySide6-Fluent-Kit Docs","description":"Input controls: buttons, selection, combo boxes, text input, numeric and sliders, date and time, color pickers, and paths and shortcuts.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/btn-push.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Input, Basic Controls, PushButton, ToolButton, PrimaryPushButton, PrimaryToolButton, TransparentPushButton, TransparentToolButton, HyperlinkButton, TogglePushButton, ToggleToolButton, TransparentTogglePushButton, TransparentToggleToolButton, PillPushButton, PillToolButton, DropDownPushButton, DropDownToolButton","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Input","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/input/PushButton.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Input | PySide6-Fluent-Kit Docs","description":"Input controls: buttons, selection, combo boxes, text input, numeric and sliders, date and time, color pickers, and paths and shortcuts.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/input/PushButton.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Input, Basic Controls, PushButton, ToolButton, PrimaryPushButton, PrimaryToolButton, TransparentPushButton, TransparentToolButton, HyperlinkButton, TogglePushButton, ToggleToolButton, TransparentTogglePushButton, TransparentToggleToolButton, PillPushButton, PillToolButton, DropDownPushButton, DropDownToolButton","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Input","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../styles.css">
   <style>
@@ -114,8 +114,8 @@
 <p>A standard Fluent button that displays text (with an optional leading icon); API-compatible with <code>QPushButton</code>.</p>
 <p class="seo-muted">Has lower visual weight than <code>PrimaryPushButton</code>, suited to secondary actions; for icon-only cases use <code>ToolButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-push.png" alt="PushButton text and icon styles" loading="lazy">
-<figcaption>PushButton: without icon / with icon</figcaption>
+<figure><img src="../../assets/en/widgets/input/PushButton.png" alt="PushButton widget screenshot" loading="lazy">
+<figcaption>PushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PushButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>PushButton(icon, text, parent=None) | PushButton(text, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setIcon(icon)</code>, <code>setText(text)</code>, <code>setIconSize(size)</code></td></tr><tr><th>Common signals</th><td>Inherits <code>QPushButton.clicked</code></td></tr></tbody></table></div>
@@ -127,8 +127,8 @@ btn_icon = PushButton(FluentIcon.FOLDER, &quot;With icon&quot;)</code></pre>
 <p>A compact icon-only button, suited to toolbars, card top-right corners, or table action columns.</p>
 <p class="seo-muted">Displays no text by default and is smaller in both width and height; use <code>PrimaryToolButton</code> to emphasize a primary action.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-tool.png" alt="ToolButton icon-only button" loading="lazy">
-<figcaption>ToolButton: compact icon-only button</figcaption>
+<figure><img src="../../assets/en/widgets/input/ToolButton.png" alt="ToolButton widget screenshot" loading="lazy">
+<figcaption>ToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>ToolButton(icon, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setIcon(icon)</code>, <code>setIconSize(QSize)</code></td></tr></tbody></table></div>
@@ -139,8 +139,8 @@ btn_icon = PushButton(FluentIcon.FOLDER, &quot;With icon&quot;)</code></pre>
 <p>A primary action button filled with the theme accent color, automatically following <code>setThemeColor</code>.</p>
 <p class="seo-muted">Usually place only one primary button per action area to guide the core action (submit, save, run).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-primary-push.png" alt="PrimaryPushButton theme accent button" loading="lazy">
-<figcaption>PrimaryPushButton: accent-color primary action button</figcaption>
+<figure><img src="../../assets/en/widgets/input/PrimaryPushButton.png" alt="PrimaryPushButton widget screenshot" loading="lazy">
+<figcaption>PrimaryPushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PrimaryPushButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>PrimaryPushButton(icon, text, parent=None) | PrimaryPushButton(text, parent=None)</code></td></tr></tbody></table></div>
@@ -150,8 +150,8 @@ btn_icon = PushButton(FluentIcon.FOLDER, &quot;With icon&quot;)</code></pre>
 <h3>PrimaryToolButton <span class="seo-tag">Official</span></h3>
 <p>An accent-colored icon-only button used the same way as <code>QToolButton</code>; use it when you want to highlight an icon action.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-primary-tool.png" alt="PrimaryToolButton accent-colored icon-only button" loading="lazy">
-<figcaption>PrimaryToolButton: accent-colored icon-only button</figcaption>
+<figure><img src="../../assets/en/widgets/input/PrimaryToolButton.png" alt="PrimaryToolButton widget screenshot" loading="lazy">
+<figcaption>PrimaryToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PrimaryToolButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>PrimaryToolButton(icon, parent=None)</code></td></tr></tbody></table></div>
@@ -163,8 +163,8 @@ b2 = PrimaryToolButton(QIcon(&quot;/path/to/icon.png&quot;))</code></pre>
 <h3>TransparentPushButton <span class="seo-tag">Official</span></h3>
 <p>A text/icon button with no border or background by default, showing a soft background on hover; used the same way as <code>QPushButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-transparent-push.png" alt="TransparentPushButton transparent button" loading="lazy">
-<figcaption>TransparentPushButton: borderless transparent button</figcaption>
+<figure><img src="../../assets/en/widgets/input/TransparentPushButton.png" alt="TransparentPushButton widget screenshot" loading="lazy">
+<figcaption>TransparentPushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentPushButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>TransparentPushButton(icon, text, parent=None) | TransparentPushButton(text, parent=None)</code></td></tr></tbody></table></div>
@@ -175,8 +175,8 @@ b2 = TransparentPushButton(FluentIcon.BOOK_SHELF, &quot;Transparent with icon&qu
 <h3>TransparentToolButton <span class="seo-tag">Official</span></h3>
 <p>A transparent-background icon-only button widely used in title bars, message action bars, and lightweight toolbars.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-transparent-tool.png" alt="TransparentToolButton transparent icon-only button" loading="lazy">
-<figcaption>TransparentToolButton: commonly used in title bars and action bars</figcaption>
+<figure><img src="../../assets/en/widgets/input/TransparentToolButton.png" alt="TransparentToolButton widget screenshot" loading="lazy">
+<figcaption>TransparentToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentToolButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>TransparentToolButton(icon, parent=None)</code></td></tr></tbody></table></div>
@@ -187,8 +187,8 @@ b2 = TransparentPushButton(FluentIcon.BOOK_SHELF, &quot;Transparent with icon&qu
 <p>An accent-colored text hyperlink button; clicking opens the target URL in the system browser by default.</p>
 <p class="seo-muted">Use <code>HyperlinkLabel</code> when embedding inline in body text; use <code>HyperlinkButton</code> for a standalone action area.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-hyperlink.png" alt="HyperlinkButton hyperlink button" loading="lazy">
-<figcaption>HyperlinkButton: text / icon hyperlink button</figcaption>
+<figure><img src="../../assets/en/widgets/input/HyperlinkButton.png" alt="HyperlinkButton widget screenshot" loading="lazy">
+<figcaption>HyperlinkButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import HyperlinkButton, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>HyperlinkButton(url: str, text: str, parent=None, icon=None)</code></td></tr><tr><th>Common methods</th><td><code>setUrl(url)</code>, <code>getUrl</code></td></tr></tbody></table></div>
@@ -199,8 +199,8 @@ b2 = TransparentPushButton(FluentIcon.BOOK_SHELF, &quot;Transparent with icon&qu
 <h3>TogglePushButton <span class="seo-tag">Official</span></h3>
 <p>A toggle button that can stay pressed/selected, with the selected state shown in the theme accent color.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-toggle.png" alt="Toggle button series" loading="lazy">
-<figcaption>Includes TogglePushButton / ToggleToolButton / TransparentToggle variants</figcaption>
+<figure><img src="../../assets/en/widgets/input/TogglePushButton.png" alt="TogglePushButton widget screenshot" loading="lazy">
+<figcaption>TogglePushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TogglePushButton, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setChecked(bool)</code>, <code>isChecked</code></td></tr><tr><th>Common signals</th><td><code>toggled(bool)</code>, <code>clicked(bool)</code></td></tr></tbody></table></div>
@@ -212,8 +212,8 @@ pin.setChecked(True)</code></pre>
 <h3>ToggleToolButton <span class="seo-tag">Official</span></h3>
 <p>An icon-only toggle button suited to boolean tool states such as favorites, mute, or lock.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-toggle.png" alt="ToggleToolButton selected-state preview" loading="lazy">
-<figcaption>Shared Toggle series image: the three hearts on the left are ToggleToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/ToggleToolButton.png" alt="ToggleToolButton widget screenshot" loading="lazy">
+<figcaption>ToggleToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToggleToolButton, FluentIcon</code></td></tr><tr><th>Common signals</th><td><code>toggled(bool)</code></td></tr></tbody></table></div>
@@ -224,8 +224,8 @@ fav.setChecked(True)</code></pre>
 <h3>TransparentTogglePushButton <span class="seo-tag">Official</span></h3>
 <p>A text/icon toggle button that is fully transparent when unchecked and highlighted when checked.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-toggle.png" alt="TransparentTogglePushButton transparent toggle button" loading="lazy">
-<figcaption>Shared Toggle series image: the four Pins on the left are TransparentTogglePushButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/TransparentTogglePushButton.png" alt="TransparentTogglePushButton widget screenshot" loading="lazy">
+<figcaption>TransparentTogglePushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentTogglePushButton, FluentIcon</code></td></tr></tbody></table></div>
@@ -236,8 +236,8 @@ btn.setChecked(True)</code></pre>
 <h3>TransparentToggleToolButton <span class="seo-tag">Official</span></h3>
 <p>A transparent-background icon-only toggle button, suited to lightweight toolbars in editors or canvases.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-toggle.png" alt="TransparentToggleToolButton preview" loading="lazy">
-<figcaption>Shared Toggle series image: the rightmost Flag is TransparentToggleToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/TransparentToggleToolButton.png" alt="TransparentToggleToolButton widget screenshot" loading="lazy">
+<figcaption>TransparentToggleToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentToggleToolButton, FluentIcon</code></td></tr></tbody></table></div>
@@ -248,8 +248,8 @@ flag.setChecked(True)</code></pre>
 <h3>PillPushButton <span class="seo-tag">Official</span></h3>
 <p>A fully rounded (pill-shaped) toggle button suited to filter tags and Chip groups.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-pill.png" alt="PillPushButton and PillToolButton pill buttons" loading="lazy">
-<figcaption>PillPushButton (selected / unselected) and PillToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/PillPushButton.png" alt="PillPushButton widget screenshot" loading="lazy">
+<figcaption>PillPushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PillPushButton, FluentIcon</code></td></tr></tbody></table></div>
@@ -260,8 +260,8 @@ tag.setChecked(True)</code></pre>
 <h3>PillToolButton <span class="seo-tag">Official</span></h3>
 <p>A circular pill icon toggle button.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-pill.png" alt="PillToolButton pill icon button" loading="lazy">
-<figcaption>Shared Pill series image: the filter icon on the right is PillToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/PillToolButton.png" alt="PillToolButton widget screenshot" loading="lazy">
+<figcaption>PillToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PillToolButton, FluentIcon</code></td></tr></tbody></table></div>
@@ -272,8 +272,8 @@ filt.setChecked(True)</code></pre>
 <h3>DropDownPushButton <span class="seo-tag">Official</span></h3>
 <p>Clicking anywhere on the button pops up the associated <code>RoundMenu</code>. The family also provides <code>PrimaryDropDownPushButton</code> and <code>TransparentDropDownPushButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-dropdown.png" alt="Preview of all DropDown button variants" loading="lazy">
-<figcaption>From left to right: DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/DropDownPushButton.png" alt="DropDownPushButton widget screenshot" loading="lazy">
+<figcaption>DropDownPushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DropDownPushButton, PrimaryDropDownPushButton, TransparentDropDownPushButton, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setMenu(menu)</code>, <code>menu</code></td></tr></tbody></table></div>
@@ -286,8 +286,8 @@ dd.setMenu(menu)</code></pre>
 <h3>DropDownToolButton <span class="seo-tag">Official</span></h3>
 <p>An icon-only drop-down button. The family also provides <code>PrimaryDropDownToolButton</code> and <code>TransparentDropDownToolButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-dropdown.png" alt="DropDownToolButton icon drop-down button" loading="lazy">
-<figcaption>Shared DropDown image: the second-from-right and rightmost are the ToolButton variants</figcaption>
+<figure><img src="../../assets/en/widgets/input/DropDownToolButton.png" alt="DropDownToolButton widget screenshot" loading="lazy">
+<figcaption>DropDownToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DropDownToolButton, PrimaryDropDownToolButton, TransparentDropDownToolButton, RoundMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
@@ -300,8 +300,8 @@ btn.setMenu(menu)</code></pre>
 <h3>SplitPushButton <span class="seo-tag">Official</span></h3>
 <p>The left main area performs the default action directly, while the right arrow opens a flyout or menu (<code>setFlyout</code>). A primary-color variant <code>PrimarySplitPushButton</code> is also available.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-split.png" alt="Preview of all Split button variants" loading="lazy">
-<figcaption>From left to right: SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/SplitPushButton.png" alt="SplitPushButton widget screenshot" loading="lazy">
+<figcaption>SplitPushButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SplitPushButton, PrimarySplitPushButton, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setFlyout(flyout_or_menu)</code></td></tr><tr><th>Common signals</th><td><code>clicked</code> (left main area)</td></tr></tbody></table></div>
@@ -313,8 +313,8 @@ split.setFlyout(menu)</code></pre>
 <h3>SplitToolButton <span class="seo-tag">Official</span></h3>
 <p>An icon-only split button; a primary-color emphasis variant <code>PrimarySplitToolButton</code> is also available.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-split.png" alt="SplitToolButton icon split button" loading="lazy">
-<figcaption>Shared Split image: the two on the right are SplitToolButton / PrimarySplitToolButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/SplitToolButton.png" alt="SplitToolButton widget screenshot" loading="lazy">
+<figcaption>SplitToolButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SplitToolButton, PrimarySplitToolButton</code></td></tr></tbody></table></div>
@@ -327,8 +327,8 @@ sp.setFlyout(menu)</code></pre>
 <h3>RadioButton <span class="seo-tag">Official</span></h3>
 <p>A mutually exclusive radio button; only one item can be selected within the same parent container (or the same <code>QButtonGroup</code>).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/btn-radio.png" alt="RadioButton mutually exclusive radio button preview" loading="lazy">
-<figcaption>RadioButton: mutually exclusive selection within the same container</figcaption>
+<figure><img src="../../assets/en/widgets/input/RadioButton.png" alt="RadioButton widget screenshot" loading="lazy">
+<figcaption>RadioButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RadioButton</code></td></tr><tr><th>Signature</th><td><code>RadioButton(text: str=&quot;&quot;, parent=None)</code></td></tr><tr><th>Common signals</th><td><code>toggled(bool)</code></td></tr></tbody></table></div>
@@ -340,7 +340,7 @@ r1.setChecked(True)</code></pre>
 <h3>FilledPushButton <span class="seo-tag">PRO</span></h3>
 <p>A filled button. Can be imported directly via <code>from fluentkit import FilledPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/FilledPushButton.png" alt="FilledPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/FilledPushButton.png" alt="FilledPushButton widget screenshot" loading="lazy">
 <figcaption>FilledPushButton</figcaption>
 </figure>
 </div>
@@ -351,7 +351,7 @@ r1.setChecked(True)</code></pre>
 <h3>FilledToolButton <span class="seo-tag">PRO</span></h3>
 <p>A filled tool button. Can be imported directly via <code>from fluentkit import FilledToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/FilledToolButton.png" alt="FilledToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/FilledToolButton.png" alt="FilledToolButton widget screenshot" loading="lazy">
 <figcaption>FilledToolButton</figcaption>
 </figure>
 </div>
@@ -362,7 +362,7 @@ r1.setChecked(True)</code></pre>
 <h3>OutlinedPushButton <span class="seo-tag">PRO</span></h3>
 <p>An outlined button. Can be imported directly via <code>from fluentkit import OutlinedPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/OutlinedPushButton.png" alt="OutlinedPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/OutlinedPushButton.png" alt="OutlinedPushButton widget screenshot" loading="lazy">
 <figcaption>OutlinedPushButton</figcaption>
 </figure>
 </div>
@@ -373,7 +373,7 @@ r1.setChecked(True)</code></pre>
 <h3>OutlinedToolButton <span class="seo-tag">PRO</span></h3>
 <p>An outlined tool button. Can be imported directly via <code>from fluentkit import OutlinedToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/OutlinedToolButton.png" alt="OutlinedToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/OutlinedToolButton.png" alt="OutlinedToolButton widget screenshot" loading="lazy">
 <figcaption>OutlinedToolButton</figcaption>
 </figure>
 </div>
@@ -384,7 +384,7 @@ r1.setChecked(True)</code></pre>
 <h3>TextPushButton <span class="seo-tag">PRO</span></h3>
 <p>A text button. Can be imported directly via <code>from fluentkit import TextPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/TextPushButton.png" alt="TextPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TextPushButton.png" alt="TextPushButton widget screenshot" loading="lazy">
 <figcaption>TextPushButton</figcaption>
 </figure>
 </div>
@@ -395,7 +395,7 @@ r1.setChecked(True)</code></pre>
 <h3>TextToolButton <span class="seo-tag">PRO</span></h3>
 <p>A text tool button. Can be imported directly via <code>from fluentkit import TextToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/TextToolButton.png" alt="TextToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TextToolButton.png" alt="TextToolButton widget screenshot" loading="lazy">
 <figcaption>TextToolButton</figcaption>
 </figure>
 </div>
@@ -406,7 +406,7 @@ r1.setChecked(True)</code></pre>
 <h3>RoundPushButton <span class="seo-tag">PRO</span></h3>
 <p>A rounded button. Can be imported directly via <code>from fluentkit import RoundPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/RoundPushButton.png" alt="RoundPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/RoundPushButton.png" alt="RoundPushButton widget screenshot" loading="lazy">
 <figcaption>RoundPushButton</figcaption>
 </figure>
 </div>
@@ -417,7 +417,7 @@ r1.setChecked(True)</code></pre>
 <h3>RoundToolButton <span class="seo-tag">PRO</span></h3>
 <p>A rounded tool button. Can be imported directly via <code>from fluentkit import RoundToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/RoundToolButton.png" alt="RoundToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/RoundToolButton.png" alt="RoundToolButton widget screenshot" loading="lazy">
 <figcaption>RoundToolButton</figcaption>
 </figure>
 </div>
@@ -428,7 +428,7 @@ r1.setChecked(True)</code></pre>
 <h3>HyperlinkToolButton <span class="seo-tag">PRO</span></h3>
 <p>A hyperlink tool button. Can be imported directly via <code>from fluentkit import HyperlinkToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/HyperlinkToolButton.png" alt="HyperlinkToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/HyperlinkToolButton.png" alt="HyperlinkToolButton widget screenshot" loading="lazy">
 <figcaption>HyperlinkToolButton</figcaption>
 </figure>
 </div>
@@ -439,7 +439,7 @@ r1.setChecked(True)</code></pre>
 <h3>GlassPushButton <span class="seo-tag">PRO</span></h3>
 <p>A glass-textured button. Can be imported directly via <code>from fluentkit import GlassPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/GlassPushButton.png" alt="GlassPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/GlassPushButton.png" alt="GlassPushButton widget screenshot" loading="lazy">
 <figcaption>GlassPushButton</figcaption>
 </figure>
 </div>
@@ -450,7 +450,7 @@ r1.setChecked(True)</code></pre>
 <h3>LuminaPushButton <span class="seo-tag">PRO</span></h3>
 <p>A glow button. Can be imported directly via <code>from fluentkit import LuminaPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/LuminaPushButton.png" alt="LuminaPushButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/LuminaPushButton.png" alt="LuminaPushButton widget screenshot" loading="lazy">
 <figcaption>LuminaPushButton</figcaption>
 </figure>
 </div>
@@ -461,7 +461,7 @@ r1.setChecked(True)</code></pre>
 <h3>TransparentCircleToolButton <span class="seo-tag">PRO</span></h3>
 <p>A transparent circular tool button. Can be imported directly via <code>from fluentkit import TransparentCircleToolButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/TransparentCircleToolButton.png" alt="TransparentCircleToolButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TransparentCircleToolButton.png" alt="TransparentCircleToolButton widget screenshot" loading="lazy">
 <figcaption>TransparentCircleToolButton</figcaption>
 </figure>
 </div>
@@ -472,7 +472,7 @@ r1.setChecked(True)</code></pre>
 <h3>Chip <span class="seo-tag">PRO</span></h3>
 <p>A chip widget. Can be imported directly via <code>from fluentkit import Chip</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/buttons/Chip.png" alt="Chip screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/Chip.png" alt="Chip widget screenshot" loading="lazy">
 <figcaption>Chip</figcaption>
 </figure>
 </div>
@@ -485,8 +485,8 @@ r1.setChecked(True)</code></pre>
 <h3>CheckBox <span class="seo-tag">Official</span></h3>
 <p>A Fluent-style checkbox supporting two and three states (<code>Qt.PartiallyChecked</code>).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-inputs-basic.png" alt="Combined preview of CheckBox and SwitchButton" loading="lazy">
-<figcaption>The left two are CheckBox (Checked / Tristate), immediately followed by SwitchButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/CheckBox.png" alt="CheckBox widget screenshot" loading="lazy">
+<figcaption>CheckBox</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CheckBox</code></td></tr><tr><th>Signature</th><td><code>CheckBox(text: str=&quot;&quot;, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setTristate(bool)</code>, <code>setCheckState(Qt.CheckState)</code>, <code>isChecked</code></td></tr><tr><th>Common signals</th><td><code>stateChanged(int)</code></td></tr></tbody></table></div>
@@ -500,8 +500,8 @@ cb.setCheckState(Qt.PartiallyChecked)</code></pre>
 <p>A boolean toggle suited to changes that take effect immediately; use <code>IndicatorPosition.LEFT/RIGHT</code> to adjust the knob position.</p>
 <p class="seo-muted">Compared with <code>CheckBox</code>, <code>SwitchButton</code> means enabling or disabling a feature immediately; use <code>CheckBox</code> for selections confirmed on form submit.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-inputs-basic.png" alt="SwitchButton toggle preview" loading="lazy">
-<figcaption>Shared input composite image: the middle switch is SwitchButton</figcaption>
+<figure><img src="../../assets/en/widgets/input/SwitchButton.png" alt="SwitchButton widget screenshot" loading="lazy">
+<figcaption>SwitchButton</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SwitchButton, IndicatorPosition</code></td></tr><tr><th>Signature</th><td><code>SwitchButton(text=&quot;Off&quot;, parent=None, indicatorPos=IndicatorPosition.LEFT)</code></td></tr><tr><th>Common methods</th><td><code>setChecked(bool)</code>, <code>setOnText(str)</code>, <code>setOffText(str)</code></td></tr><tr><th>Common signals</th><td><code>checkedChanged(bool)</code></td></tr></tbody></table></div>
@@ -514,7 +514,7 @@ sw.setChecked(True)</code></pre>
 <h3>SubtitleCheckBox <span class="seo-tag">Custom</span></h3>
 <p>A checkbox with a subtitle. Can be imported directly via <code>from fluentkit import SubtitleCheckBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/selection/SubtitleCheckBox.png" alt="SubtitleCheckBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/SubtitleCheckBox.png" alt="SubtitleCheckBox widget screenshot" loading="lazy">
 <figcaption>SubtitleCheckBox</figcaption>
 </figure>
 </div>
@@ -525,7 +525,7 @@ sw.setChecked(True)</code></pre>
 <h3>SubtitleRadioButton <span class="seo-tag">Custom</span></h3>
 <p>A radio button with a subtitle. Can be imported directly via <code>from fluentkit import SubtitleRadioButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/selection/SubtitleRadioButton.png" alt="SubtitleRadioButton screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/SubtitleRadioButton.png" alt="SubtitleRadioButton widget screenshot" loading="lazy">
 <figcaption>SubtitleRadioButton</figcaption>
 </figure>
 </div>
@@ -538,8 +538,8 @@ sw.setChecked(True)</code></pre>
 <h3>ComboBox <span class="seo-tag">Official</span></h3>
 <p>A rounded drop-down selection box supporting icon items and <code>userData</code> binding.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/combos-preview.png" alt="Side-by-side preview of three combo box variants" loading="lazy">
-<figcaption>Left: ComboBox / Center: EditableComboBox / Right: ModelComboBox</figcaption>
+<figure><img src="../../assets/en/widgets/input/ComboBox.png" alt="ComboBox widget screenshot" loading="lazy">
+<figcaption>ComboBox</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ComboBox</code></td></tr><tr><th>Common methods</th><td><code>addItem(text, icon=None, userData=None)</code>, <code>addItems(list)</code>, <code>setCurrentIndex(i)</code>, <code>currentData</code></td></tr><tr><th>Common signals</th><td><code>currentIndexChanged(int)</code>, <code>currentTextChanged(str)</code></td></tr></tbody></table></div>
@@ -550,8 +550,8 @@ combo.addItems([&quot;Light&quot;, &quot;Dark&quot;, &quot;Auto&quot;])</code></
 <h3>EditableComboBox <span class="seo-tag">Official</span></h3>
 <p>Lets users type a custom value directly in the combo box or filter existing items.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/combos-preview.png" alt="EditableComboBox preview" loading="lazy">
-<figcaption>Shared combo box image: the middle one is EditableComboBox</figcaption>
+<figure><img src="../../assets/en/widgets/input/EditableComboBox.png" alt="EditableComboBox widget screenshot" loading="lazy">
+<figcaption>EditableComboBox</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import EditableComboBox</code></td></tr></tbody></table></div>
@@ -563,8 +563,8 @@ edit_combo.setPlaceholderText(&quot;Select or type&quot;)</code></pre>
 <h3>ModelComboBox <span class="seo-tag">Official</span></h3>
 <p>A combo box bound to a <code>QAbstractItemModel</code> (an editable variant, <code>EditableModelComboBox</code>, is also available), suited to dynamic model data sources.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/combos-preview.png" alt="ModelComboBox preview" loading="lazy">
-<figcaption>Shared combo box image: the right one is ModelComboBox</figcaption>
+<figure><img src="../../assets/en/widgets/input/ModelComboBox.png" alt="ModelComboBox widget screenshot" loading="lazy">
+<figcaption>ModelComboBox</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ModelComboBox, EditableModelComboBox</code></td></tr><tr><th>Common methods</th><td><code>setModel(model)</code>, <code>setCurrentIndex(int)</code></td></tr></tbody></table></div>
@@ -577,6 +577,11 @@ combo.setModel(model)</code></pre>
 <h3>ComboBoxMenu <span class="seo-tag">Official</span></h3>
 <p>The rounded drop-down menu class used by <code>ComboBox</code> / <code>EditableComboBox</code> / <code>ModelComboBox</code>; inherits <code>RoundMenu</code>.</p>
 <p class="seo-muted">The original site&#39;s component list once wrote <code>ComboMenu</code> (an old name or typo); the actual class name in this repository is <code>ComboBoxMenu</code>, located in <code>fluentkit.components.widgets.combo_box</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/ComboBoxMenu.png" alt="ComboBoxMenu widget screenshot" loading="lazy">
+<figcaption>ComboBoxMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.combo_box import ComboBoxMenu</code></td></tr><tr><th>Signature</th><td><code>ComboBoxMenu(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code> (all other methods inherited from <code>RoundMenu</code>)</td></tr><tr><th>Common signals</th><td>Inherits the signals of <code>RoundMenu</code> and <code>QMenu</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import QPoint
 from fluentkit import Action, FluentIcon
@@ -590,7 +595,7 @@ menu.addAction(Action(FluentIcon.CLOSE, &quot;Dark&quot;))
 <h3>FontComboBox <span class="seo-tag">Custom</span></h3>
 <p>A font combo box. Can be imported directly via <code>from fluentkit import FontComboBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/combos/FontComboBox.png" alt="FontComboBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/FontComboBox.png" alt="FontComboBox widget screenshot" loading="lazy">
 <figcaption>FontComboBox</figcaption>
 </figure>
 </div>
@@ -601,7 +606,7 @@ menu.addAction(Action(FluentIcon.CLOSE, &quot;Dark&quot;))
 <h3>MultiSelectionComboBox <span class="seo-tag">Enhanced</span></h3>
 <p>A multi-select combo box. Can be imported directly via <code>from fluentkit import MultiSelectionComboBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/combos/MultiSelectionComboBox.png" alt="MultiSelectionComboBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/MultiSelectionComboBox.png" alt="MultiSelectionComboBox widget screenshot" loading="lazy">
 <figcaption>MultiSelectionComboBox</figcaption>
 </figure>
 </div>
@@ -613,7 +618,7 @@ widget.addItems([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>TransparentComboBox <span class="seo-tag">Custom</span></h3>
 <p>A transparent combo box. Can be imported directly via <code>from fluentkit import TransparentComboBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/combos/TransparentComboBox.png" alt="TransparentComboBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TransparentComboBox.png" alt="TransparentComboBox widget screenshot" loading="lazy">
 <figcaption>TransparentComboBox</figcaption>
 </figure>
 </div>
@@ -624,7 +629,7 @@ widget.addItems([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>TreeComboBox <span class="seo-tag">Custom</span></h3>
 <p>A tree combo box. Can be imported directly via <code>from fluentkit import TreeComboBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/combos/TreeComboBox.png" alt="TreeComboBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TreeComboBox.png" alt="TreeComboBox widget screenshot" loading="lazy">
 <figcaption>TreeComboBox</figcaption>
 </figure>
 </div>
@@ -635,7 +640,7 @@ widget.addItems([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>MultiSelectionTreeComboBox <span class="seo-tag">Enhanced</span></h3>
 <p>A multi-select tree combo box. Can be imported directly via <code>from fluentkit import MultiSelectionTreeComboBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/combos/MultiSelectionTreeComboBox.png" alt="MultiSelectionTreeComboBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/MultiSelectionTreeComboBox.png" alt="MultiSelectionTreeComboBox widget screenshot" loading="lazy">
 <figcaption>MultiSelectionTreeComboBox</figcaption>
 </figure>
 </div>
@@ -648,7 +653,7 @@ widget.addItems([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>LineEdit <span class="seo-tag">Official</span></h3>
 <p><code>LineEdit</code> has a bottom themed focus bar and a clear button; <code>SearchLineEdit</code> has a built-in search icon and <code>searchSignal(str)</code>; <code>PasswordLineEdit</code> has a built-in show/hide password toggle.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-inputs-text.png" alt="LineEdit widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/LineEdit.png" alt="LineEdit widget screenshot" loading="lazy">
 <figcaption>LineEdit</figcaption>
 </figure>
 </div>
@@ -662,7 +667,7 @@ search.searchSignal.connect(lambda q: print(&quot;search:&quot;, q)) pwd = Passw
 <h3>SearchLineEdit <span class="seo-tag">Official</span></h3>
 <p><code>LineEdit</code> has a bottom themed focus bar and a clear button; <code>SearchLineEdit</code> has a built-in search icon and <code>searchSignal(str)</code>; <code>PasswordLineEdit</code> has a built-in show/hide password toggle.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-inputs-text.png" alt="SearchLineEdit widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/SearchLineEdit.png" alt="SearchLineEdit widget screenshot" loading="lazy">
 <figcaption>SearchLineEdit</figcaption>
 </figure>
 </div>
@@ -676,7 +681,7 @@ search.searchSignal.connect(lambda q: print(&quot;search:&quot;, q)) pwd = Passw
 <h3>PasswordLineEdit <span class="seo-tag">Official</span></h3>
 <p><code>LineEdit</code> has a bottom themed focus bar and a clear button; <code>SearchLineEdit</code> has a built-in search icon and <code>searchSignal(str)</code>; <code>PasswordLineEdit</code> has a built-in show/hide password toggle.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-inputs-text.png" alt="PasswordLineEdit widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/PasswordLineEdit.png" alt="PasswordLineEdit widget screenshot" loading="lazy">
 <figcaption>PasswordLineEdit</figcaption>
 </figure>
 </div>
@@ -690,7 +695,7 @@ search.searchSignal.connect(lambda q: print(&quot;search:&quot;, q)) pwd = Passw
 <h3>TextEdit <span class="seo-tag">Official</span></h3>
 <p>Multi-line rich text, plain text, and read-only browser views with unified Fluent borders, focus highlighting, and smooth scrollbars.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/text-edit-preview.png" alt="TextEdit widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TextEdit.png" alt="TextEdit widget screenshot" loading="lazy">
 <figcaption>TextEdit</figcaption>
 </figure>
 </div>
@@ -704,7 +709,7 @@ browser = TextBrowser</code></pre>
 <h3>PlainTextEdit <span class="seo-tag">Official</span></h3>
 <p>Multi-line rich text, plain text, and read-only browser views with unified Fluent borders, focus highlighting, and smooth scrollbars.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/text-edit-preview.png" alt="PlainTextEdit widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/PlainTextEdit.png" alt="PlainTextEdit widget screenshot" loading="lazy">
 <figcaption>PlainTextEdit</figcaption>
 </figure>
 </div>
@@ -718,7 +723,7 @@ browser = TextBrowser</code></pre>
 <h3>TextBrowser <span class="seo-tag">Official</span></h3>
 <p>Multi-line rich text, plain text, and read-only browser views with unified Fluent borders, focus highlighting, and smooth scrollbars.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/text-edit-preview.png" alt="TextBrowser widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TextBrowser.png" alt="TextBrowser widget screenshot" loading="lazy">
 <figcaption>TextBrowser</figcaption>
 </figure>
 </div>
@@ -732,7 +737,7 @@ browser = TextBrowser</code></pre>
 <h3>LabelLineEdit <span class="seo-tag">Enhanced</span></h3>
 <p>An inline prefix/suffix label input added in the extended edition (inherits <code>LineEdit</code>), so no outer layout needs to be hand-written.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/LabelLineEdit.png" alt="LabelLineEdit screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/LabelLineEdit.png" alt="LabelLineEdit widget screenshot" loading="lazy">
 <figcaption>LabelLineEdit</figcaption>
 </figure>
 </div>
@@ -744,7 +749,7 @@ dist.setText(&quot;2.40&quot;)</code></pre>
 <h3>CodeEdit <span class="seo-tag">Custom</span></h3>
 <p>A code editor box. Can be imported directly via <code>from fluentkit import CodeEdit</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/CodeEdit.png" alt="CodeEdit screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CodeEdit.png" alt="CodeEdit widget screenshot" loading="lazy">
 <figcaption>CodeEdit</figcaption>
 </figure>
 </div>
@@ -755,7 +760,7 @@ dist.setText(&quot;2.40&quot;)</code></pre>
 <h3>PinBox <span class="seo-tag">Custom</span></h3>
 <p>A PIN code input box. Can be imported directly via <code>from fluentkit import PinBox</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/PinBox.png" alt="PinBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/PinBox.png" alt="PinBox widget screenshot" loading="lazy">
 <figcaption>PinBox</figcaption>
 </figure>
 </div>
@@ -766,7 +771,7 @@ dist.setText(&quot;2.40&quot;)</code></pre>
 <h3>TokenLineEdit <span class="seo-tag">Custom</span></h3>
 <p>A token input box. Can be imported directly via <code>from fluentkit import TokenLineEdit</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/TokenLineEdit.png" alt="TokenLineEdit screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TokenLineEdit.png" alt="TokenLineEdit widget screenshot" loading="lazy">
 <figcaption>TokenLineEdit</figcaption>
 </figure>
 </div>
@@ -778,7 +783,7 @@ widget.setTokens([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>OutlinedTextEdit <span class="seo-tag">Custom</span></h3>
 <p>An outlined rich text edit box. Can be imported directly via <code>from fluentkit import OutlinedTextEdit</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/OutlinedTextEdit.png" alt="OutlinedTextEdit screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/OutlinedTextEdit.png" alt="OutlinedTextEdit widget screenshot" loading="lazy">
 <figcaption>OutlinedTextEdit</figcaption>
 </figure>
 </div>
@@ -789,7 +794,7 @@ widget.setTokens([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>OutlinedPlainTextEdit <span class="seo-tag">Custom</span></h3>
 <p>An outlined plain text edit box. Can be imported directly via <code>from fluentkit import OutlinedPlainTextEdit</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/OutlinedPlainTextEdit.png" alt="OutlinedPlainTextEdit screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/OutlinedPlainTextEdit.png" alt="OutlinedPlainTextEdit widget screenshot" loading="lazy">
 <figcaption>OutlinedPlainTextEdit</figcaption>
 </figure>
 </div>
@@ -800,7 +805,7 @@ widget.setTokens([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>OutlinedTextBrowser <span class="seo-tag">Custom</span></h3>
 <p>An outlined rich text browser. Can be imported directly via <code>from fluentkit import OutlinedTextBrowser</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/text-inputs/OutlinedTextBrowser.png" alt="OutlinedTextBrowser screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/OutlinedTextBrowser.png" alt="OutlinedTextBrowser widget screenshot" loading="lazy">
 <figcaption>OutlinedTextBrowser</figcaption>
 </figure>
 </div>
@@ -811,7 +816,7 @@ widget.setTokens([&quot;Design&quot;, &quot;Development&quot;])</code></pre>
 <h3>ChatInput <span class="seo-tag">Custom</span></h3>
 <p>Multi-line AI chat input widget supporting Enter/Ctrl+Enter send mode switching, character limits, a streaming stop button, and auto-growing height.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/liber-input/chat-input.png" alt="ChatInput screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/chat-input.png" alt="ChatInput widget screenshot" loading="lazy">
 <figcaption>ChatInput</figcaption>
 </figure>
 </div>
@@ -826,8 +831,8 @@ inp.sendRequested.connect(lambda text: print(&quot;send:&quot;, text))</code></p
 <h3>Slider <span class="seo-tag">Official</span></h3>
 <p>A Fluent-style horizontal/vertical slider that supports customizing the progress color with <code>setThemeColor</code> and provides a built-in <code>clicked(int)</code> signal.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/sliders-preview.png" alt="Slider / ClickableSlider / SpinBox preview" loading="lazy">
-<figcaption>Top row: Slider, ClickableSlider; bottom row: SpinBox, DoubleSpinBox, CompactSpinBox</figcaption>
+<figure><img src="../../assets/en/widgets/input/Slider.png" alt="Slider widget screenshot" loading="lazy">
+<figcaption>Slider</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import Slider</code></td></tr><tr><th>Signature</th><td><code>Slider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setRange(min, max)</code>, <code>setValue(val)</code>, <code>setThemeColor(color)</code></td></tr><tr><th>Common signals</th><td><code>valueChanged(int)</code>, <code>clicked(int)</code></td></tr></tbody></table></div>
@@ -840,7 +845,7 @@ s.setValue(60)</code></pre>
 <h3>ClickableSlider <span class="seo-tag">Enhanced</span></h3>
 <p>Inherits the native <code>QSlider</code>; clicking anywhere on the track jumps straight to that value and also emits <code>clicked(int)</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/sliders/ClickableSlider.png" alt="ClickableSlider screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ClickableSlider.png" alt="ClickableSlider widget screenshot" loading="lazy">
 <figcaption>ClickableSlider</figcaption>
 </figure>
 </div>
@@ -854,7 +859,7 @@ cs.setValue(45)</code></pre>
 <h3>ToolTipSlider <span class="seo-tag">Enhanced</span></h3>
 <p>Inherits the Fluent <code>Slider</code> and automatically shows a formatted value tooltip while pressed or dragged.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/sliders/ToolTipSlider.png" alt="ToolTipSlider screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ToolTipSlider.png" alt="ToolTipSlider widget screenshot" loading="lazy">
 <figcaption>ToolTipSlider</figcaption>
 </figure>
 </div>
@@ -870,7 +875,7 @@ slider.setToolTipDelay(80)</code></pre>
 <p>Includes <code>SpinBox</code>, <code>DoubleSpinBox</code>, <code>DateEdit</code>, <code>TimeEdit</code>, <code>DateTimeEdit</code> and their compact variants <code>CompactSpinBox</code>, <code>CompactDoubleSpinBox</code>, <code>CompactDateEdit</code>, <code>CompactTimeEdit</code>, <code>CompactDateTimeEdit</code>.</p>
 <p class="seo-muted">The compact variants narrow and stack the up/down arrows, suited to property tables and narrow toolbar columns.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/sliders-preview.png" alt="SpinBox widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/SpinBox.png" alt="SpinBox widget screenshot" loading="lazy">
 <figcaption>SpinBox</figcaption>
 </figure>
 </div>
@@ -886,7 +891,7 @@ compact = CompactSpinBox</code></pre>
 <p>Includes <code>SpinBox</code>, <code>DoubleSpinBox</code>, <code>DateEdit</code>, <code>TimeEdit</code>, <code>DateTimeEdit</code> and their compact variants <code>CompactSpinBox</code>, <code>CompactDoubleSpinBox</code>, <code>CompactDateEdit</code>, <code>CompactTimeEdit</code>, <code>CompactDateTimeEdit</code>.</p>
 <p class="seo-muted">The compact variants narrow and stack the up/down arrows, suited to property tables and narrow toolbar columns.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/sliders-preview.png" alt="DoubleSpinBox widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/DoubleSpinBox.png" alt="DoubleSpinBox widget screenshot" loading="lazy">
 <figcaption>DoubleSpinBox</figcaption>
 </figure>
 </div>
@@ -902,7 +907,7 @@ compact = CompactSpinBox</code></pre>
 <p>Includes <code>SpinBox</code>, <code>DoubleSpinBox</code>, <code>DateEdit</code>, <code>TimeEdit</code>, <code>DateTimeEdit</code> and their compact variants <code>CompactSpinBox</code>, <code>CompactDoubleSpinBox</code>, <code>CompactDateEdit</code>, <code>CompactTimeEdit</code>, <code>CompactDateTimeEdit</code>.</p>
 <p class="seo-muted">The compact variants narrow and stack the up/down arrows, suited to property tables and narrow toolbar columns.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/sliders-preview.png" alt="CompactSpinBox widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CompactSpinBox.png" alt="CompactSpinBox widget screenshot" loading="lazy">
 <figcaption>CompactSpinBox</figcaption>
 </figure>
 </div>
@@ -918,7 +923,7 @@ compact = CompactSpinBox</code></pre>
 <p>Includes <code>SpinBox</code>, <code>DoubleSpinBox</code>, <code>DateEdit</code>, <code>TimeEdit</code>, <code>DateTimeEdit</code> and their compact variants <code>CompactSpinBox</code>, <code>CompactDoubleSpinBox</code>, <code>CompactDateEdit</code>, <code>CompactTimeEdit</code>, <code>CompactDateTimeEdit</code>.</p>
 <p class="seo-muted">The compact variants narrow and stack the up/down arrows, suited to property tables and narrow toolbar columns.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/sliders-preview.png" alt="CompactDoubleSpinBox widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CompactDoubleSpinBox.png" alt="CompactDoubleSpinBox widget screenshot" loading="lazy">
 <figcaption>CompactDoubleSpinBox</figcaption>
 </figure>
 </div>
@@ -932,6 +937,11 @@ compact = CompactSpinBox</code></pre>
       <section id="HollowHandleStyle" class="seo-widget" data-origin="official" data-subcategory="input-numeric">
 <h3>HollowHandleStyle <span class="seo-tag">Official</span></h3>
 <p>A hollow-ring slider handle style proxy inheriting <code>QProxyStyle</code>, usable for customizing the track and handle drawing of a native <code>QSlider</code> (<code>Slider</code> uses this style internally by default).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/HollowHandleStyle.png" alt="HollowHandleStyle widget screenshot" loading="lazy">
+<figcaption>HollowHandleStyle</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import HollowHandleStyle</code></td></tr><tr><th>Signature</th><td><code>HollowHandleStyle(config: dict = None)</code></td></tr><tr><th>Common methods</th><td><code>subControlRect(cc, opt, sc, widget)</code>, <code>drawComplexControl(cc, opt, painter, widget)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -944,7 +954,7 @@ slider.setStyle(HollowHandleStyle({ &quot;groove.height&quot;: 4, &quot;handle.c
 <h3>RangeSlider <span class="seo-tag">Custom</span></h3>
 <p>A range slider with two handles. Can be imported directly via <code>from fluentkit import RangeSlider</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/sliders/RangeSlider.png" alt="RangeSlider screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/RangeSlider.png" alt="RangeSlider widget screenshot" loading="lazy">
 <figcaption>RangeSlider</figcaption>
 </figure>
 </div>
@@ -956,7 +966,7 @@ widget.setValues(20, 80)</code></pre>
 <h3>NumberBox <span class="seo-tag">Custom</span></h3>
 <p>A general-purpose numeric input box following Fluent design, supporting min/max bounds, stepping, decimal places, out-of-range clamping, and keyboard stepping.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/liber-input/number-box.png" alt="NumberBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/number-box.png" alt="NumberBox widget screenshot" loading="lazy">
 <figcaption>NumberBox</figcaption>
 </figure>
 </div>
@@ -968,7 +978,7 @@ box.valueChanged.connect(lambda v: print(&quot;value:&quot;, v))</code></pre>
 <h3>UnitSpinBox <span class="seo-tag">Custom</span></h3>
 <p>Numeric input widget with unit switching and factor conversion that automatically maintains the base value <code>baseValue</code>, suited to engineering parameter entry.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/liber-input/unit-spin-box.png" alt="UnitSpinBox screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/unit-spin-box.png" alt="UnitSpinBox widget screenshot" loading="lazy">
 <figcaption>UnitSpinBox</figcaption>
 </figure>
 </div>
@@ -983,7 +993,7 @@ spin.unitChanged.connect(lambda u: print(&quot;unit:&quot;, u, &quot;base:&quot;
 <h3>CalendarPicker <span class="seo-tag">Official</span></h3>
 <p>Click to open a monthly calendar view; <code>FastCalendarPicker</code> optimizes quick jumps across wide year ranges.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="CalendarPicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CalendarPicker.png" alt="CalendarPicker widget screenshot" loading="lazy">
 <figcaption>CalendarPicker</figcaption>
 </figure>
 </div>
@@ -996,7 +1006,7 @@ cp.setDate(QDate(2026, 12, 23))</code></pre>
 <h3>FastCalendarPicker <span class="seo-tag">Official</span></h3>
 <p>Click to open a monthly calendar view; <code>FastCalendarPicker</code> optimizes quick jumps across wide year ranges.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="FastCalendarPicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/FastCalendarPicker.png" alt="FastCalendarPicker widget screenshot" loading="lazy">
 <figcaption>FastCalendarPicker</figcaption>
 </figure>
 </div>
@@ -1009,7 +1019,7 @@ cp.setDate(QDate(2026, 12, 23))</code></pre>
 <h3>DatePicker <span class="seo-tag">Official</span></h3>
 <p>Wheel-style date/time pickers; <code>ZhDatePicker</code> uses the Chinese year-month-day column order, and <code>AMTimePicker</code> provides 12-hour selection.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="DatePicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/DatePicker.png" alt="DatePicker widget screenshot" loading="lazy">
 <figcaption>DatePicker</figcaption>
 </figure>
 </div>
@@ -1024,7 +1034,7 @@ tp.setTime(QTime(14, 30))</code></pre>
 <h3>ZhDatePicker <span class="seo-tag">Official</span></h3>
 <p>Wheel-style date/time pickers; <code>ZhDatePicker</code> uses the Chinese year-month-day column order, and <code>AMTimePicker</code> provides 12-hour selection.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="ZhDatePicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ZhDatePicker.png" alt="ZhDatePicker widget screenshot" loading="lazy">
 <figcaption>ZhDatePicker</figcaption>
 </figure>
 </div>
@@ -1039,7 +1049,7 @@ tp.setTime(QTime(14, 30))</code></pre>
 <h3>TimePicker <span class="seo-tag">Official</span></h3>
 <p>Wheel-style date/time pickers; <code>ZhDatePicker</code> uses the Chinese year-month-day column order, and <code>AMTimePicker</code> provides 12-hour selection.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="TimePicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/TimePicker.png" alt="TimePicker widget screenshot" loading="lazy">
 <figcaption>TimePicker</figcaption>
 </figure>
 </div>
@@ -1054,7 +1064,7 @@ tp.setTime(QTime(14, 30))</code></pre>
 <h3>AMTimePicker <span class="seo-tag">Official</span></h3>
 <p>Wheel-style date/time pickers; <code>ZhDatePicker</code> uses the Chinese year-month-day column order, and <code>AMTimePicker</code> provides 12-hour selection.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/official-datetime.png" alt="AMTimePicker widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/AMTimePicker.png" alt="AMTimePicker widget screenshot" loading="lazy">
 <figcaption>AMTimePicker</figcaption>
 </figure>
 </div>
@@ -1068,12 +1078,22 @@ tp.setTime(QTime(14, 30))</code></pre>
       <section id="DatePickerBase" class="seo-widget" data-origin="official" data-subcategory="input-datetime">
 <h3>DatePickerBase <span class="seo-tag">Official</span></h3>
 <p>The common base class for <code>DatePicker</code> and <code>ZhDatePicker</code> (inherits <code>PickerBase</code>); encapsulates date read/write and the year/month/day column formatter (<code>PickerColumnFormatter</code>) interfaces.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/DatePickerBase.png" alt="DatePickerBase widget screenshot" loading="lazy">
+<figcaption>DatePickerBase</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DatePickerBase</code></td></tr><tr><th>Signature</th><td><code>DatePickerBase(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>getDate</code>, <code>setDate(date: QDate)</code>, <code>setYearFormatter(formatter)</code>, <code>setMonthFormatter(formatter)</code>, <code>setDayFormatter(formatter)</code>, <code>yearFormatter</code>, <code>monthFormatter</code>, <code>dayFormatter</code></td></tr><tr><th>Common signals</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DatePickerBase class CustomDatePicker(DatePickerBase): def __init__(self, parent=None): super.__init__(parent)</code></pre>
 </section>
       <section id="TimePickerBase" class="seo-widget" data-origin="official" data-subcategory="input-datetime">
 <h3>TimePickerBase <span class="seo-tag">Official</span></h3>
 <p>The common base class for <code>TimePicker</code> and <code>AMTimePicker</code> (inherits <code>PickerBase</code>); manages <code>QTime</code> read/write and the seconds-column visibility toggle.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/TimePickerBase.png" alt="TimePickerBase widget screenshot" loading="lazy">
+<figcaption>TimePickerBase</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.date_time.time_picker import TimePickerBase</code></td></tr><tr><th>Signature</th><td><code>TimePickerBase(parent=None, showSeconds=False)</code></td></tr><tr><th>Common methods</th><td><code>getTime</code>, <code>setTime(time: QTime)</code>, <code>isSecondVisible</code>, <code>setSecondVisible(isVisible)</code></td></tr><tr><th>Common signals</th><td><code>timeChanged(QTime)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.components.date_time.time_picker import TimePickerBase class CustomTimePicker(TimePickerBase): def __init__(self, parent=None): super.__init__(parent, showSeconds=True)</code></pre>
 </section>
@@ -1081,7 +1101,7 @@ tp.setTime(QTime(14, 30))</code></pre>
 <h3>ProCalendarPicker <span class="seo-tag">PRO</span></h3>
 <p>An advanced calendar picker. Can be imported directly via <code>from fluentkit import ProCalendarPicker</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/date-time/ProCalendarPicker.png" alt="ProCalendarPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ProCalendarPicker.png" alt="ProCalendarPicker widget screenshot" loading="lazy">
 <figcaption>ProCalendarPicker</figcaption>
 </figure>
 </div>
@@ -1093,7 +1113,7 @@ widget.setDisabledWeekdays([6, 7])</code></pre>
 <h3>RangeCalendarPicker <span class="seo-tag">PRO</span></h3>
 <p>A calendar range picker. Can be imported directly via <code>from fluentkit import RangeCalendarPicker</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/date-time/RangeCalendarPicker.png" alt="RangeCalendarPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/RangeCalendarPicker.png" alt="RangeCalendarPicker widget screenshot" loading="lazy">
 <figcaption>RangeCalendarPicker</figcaption>
 </figure>
 </div>
@@ -1104,7 +1124,7 @@ widget.setDisabledWeekdays([6, 7])</code></pre>
 <h3>CalendarTimePicker <span class="seo-tag">PRO</span></h3>
 <p>A date-time picker. Can be imported directly via <code>from fluentkit import CalendarTimePicker</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/date-time/CalendarTimePicker.png" alt="CalendarTimePicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CalendarTimePicker.png" alt="CalendarTimePicker widget screenshot" loading="lazy">
 <figcaption>CalendarTimePicker</figcaption>
 </figure>
 </div>
@@ -1114,16 +1134,31 @@ widget.setDisabledWeekdays([6, 7])</code></pre>
       <section id="DateEdit" class="seo-widget" data-origin="official" data-subcategory="input-datetime">
 <h3>DateEdit <span class="seo-tag">Official</span></h3>
 <p>Date edit field with a calendar flyout, keyboard input, and formatted display.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/DateEdit.png" alt="DateEdit widget screenshot" loading="lazy">
+<figcaption>DateEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DateEdit</code></td></tr></tbody></table></div>
 </section>
       <section id="TimeEdit" class="seo-widget" data-origin="official" data-subcategory="input-datetime">
 <h3>TimeEdit <span class="seo-tag">Official</span></h3>
 <p>Time edit field with a time spinner flyout.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/TimeEdit.png" alt="TimeEdit widget screenshot" loading="lazy">
+<figcaption>TimeEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TimeEdit</code></td></tr></tbody></table></div>
 </section>
       <section id="DateTimeEdit" class="seo-widget" data-origin="official" data-subcategory="input-datetime">
 <h3>DateTimeEdit <span class="seo-tag">Official</span></h3>
 <p>Combined date and time edit field.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/DateTimeEdit.png" alt="DateTimeEdit widget screenshot" loading="lazy">
+<figcaption>DateTimeEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DateTimeEdit</code></td></tr></tbody></table></div>
 </section>
       </section>
@@ -1131,6 +1166,11 @@ widget.setDisabledWeekdays([6, 7])</code></pre>
       <section id="ColorPickerButton" class="seo-widget" data-origin="official" data-subcategory="input-color">
 <h3>ColorPickerButton <span class="seo-tag">Official</span></h3>
 <p>The built-in color picker button of the <code>ColorSettingCard</code> settings card; clicking it opens a <code>ColorDialog</code> to choose a color (different from the multi-purpose extended <code>ColorButton</code> under <code>dialog_box</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/input/ColorPickerButton.png" alt="ColorPickerButton widget screenshot" loading="lazy">
+<figcaption>ColorPickerButton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ColorPickerButton</code></td></tr><tr><th>Signature</th><td><code>ColorPickerButton(color, title, parent=None, enableAlpha=False)</code></td></tr><tr><th>Common methods</th><td><code>setColor(color)</code></td></tr><tr><th>Common signals</th><td><code>colorChanged(QColor)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtGui import QColor
 from fluentkit import ColorPickerButton btn = ColorPickerButton(QColor(&quot;#009faa&quot;), &quot;Choose theme color&quot;, enableAlpha=True)
@@ -1140,7 +1180,7 @@ btn.colorChanged.connect(lambda c: print(c.name))</code></pre>
 <h3>CircleColorPicker <span class="seo-tag">Custom</span></h3>
 <p>A horizontal row of circular preset color swatches with right-click removal, adding custom colors, and live selection feedback.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/CircleColorPicker.png" alt="CircleColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CircleColorPicker.png" alt="CircleColorPicker widget screenshot" loading="lazy">
 <figcaption>CircleColorPicker</figcaption>
 </figure>
 </div>
@@ -1152,7 +1192,7 @@ picker.colorChanged.connect(lambda c: print(&quot;selected:&quot;, c.name))</cod
 <h3>ScreenColorPicker <span class="seo-tag">Custom</span></h3>
 <p>Includes a color preview, HEX input, and an eyedropper trigger button; call <code>startPicking</code> or click the button to start fullscreen pixel sampling (supports wheel zoom and <code>Esc</code> to cancel).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/ScreenColorPicker.png" alt="ScreenColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ScreenColorPicker.png" alt="ScreenColorPicker widget screenshot" loading="lazy">
 <figcaption>ScreenColorPicker</figcaption>
 </figure>
 </div>
@@ -1165,7 +1205,7 @@ eyedropper.colorChanged.connect(lambda c: print(&quot;picked:&quot;, c.name))
 <h3>ColorButton <span class="seo-tag">Custom</span></h3>
 <p><code>ColorPalette</code> is a floating grid of theme and standard colors; <code>DropDownColorPalette</code> wraps it as a dropdown button; <code>ColorButton</code> integrates every entry point, with single-mode variants <code>ColorDialogButton</code>, <code>CircleColorButton</code>, and <code>ScreenColorButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/ColorButton.png" alt="ColorButton widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ColorButton.png" alt="ColorButton widget screenshot" loading="lazy">
 <figcaption>ColorButton</figcaption>
 </figure>
 </div>
@@ -1179,7 +1219,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>ColorPalette <span class="seo-tag">Custom</span></h3>
 <p><code>ColorPalette</code> is a floating grid of theme and standard colors; <code>DropDownColorPalette</code> wraps it as a dropdown button; <code>ColorButton</code> integrates every entry point, with single-mode variants <code>ColorDialogButton</code>, <code>CircleColorButton</code>, and <code>ScreenColorButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/ColorButton.png" alt="ColorPalette widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ColorPalette.png" alt="ColorPalette widget screenshot" loading="lazy">
 <figcaption>ColorPalette</figcaption>
 </figure>
 </div>
@@ -1193,7 +1233,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>DropDownColorPalette <span class="seo-tag">Custom</span></h3>
 <p><code>ColorPalette</code> is a floating grid of theme and standard colors; <code>DropDownColorPalette</code> wraps it as a dropdown button; <code>ColorButton</code> integrates every entry point, with single-mode variants <code>ColorDialogButton</code>, <code>CircleColorButton</code>, and <code>ScreenColorButton</code>.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/ColorButton.png" alt="DropDownColorPalette widget preview" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/DropDownColorPalette.png" alt="DropDownColorPalette widget screenshot" loading="lazy">
 <figcaption>DropDownColorPalette</figcaption>
 </figure>
 </div>
@@ -1207,7 +1247,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>CustomDropDownColorPalette <span class="seo-tag">Custom</span></h3>
 <p>Custom dropdown color palette. Can be imported directly via <code>from fluentkit import CustomDropDownColorPalette</code> (included in the Liber Gallery interactive preview and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/CustomDropDownColorPalette.png" alt="CustomDropDownColorPalette screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CustomDropDownColorPalette.png" alt="CustomDropDownColorPalette widget screenshot" loading="lazy">
 <figcaption>CustomDropDownColorPalette</figcaption>
 </figure>
 </div>
@@ -1218,7 +1258,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>CustomDropDownColorPicker <span class="seo-tag">Custom</span></h3>
 <p>Custom dropdown color picker. Can be imported directly via <code>from fluentkit import CustomDropDownColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/CustomDropDownColorPicker.png" alt="CustomDropDownColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/CustomDropDownColorPicker.png" alt="CustomDropDownColorPicker widget screenshot" loading="lazy">
 <figcaption>CustomDropDownColorPicker</figcaption>
 </figure>
 </div>
@@ -1229,7 +1269,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>HorizontalCircleColorPicker <span class="seo-tag">Custom</span></h3>
 <p>Horizontal circular color picker. Can be imported directly via <code>from fluentkit import HorizontalCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/HorizontalCircleColorPicker.png" alt="HorizontalCircleColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/HorizontalCircleColorPicker.png" alt="HorizontalCircleColorPicker widget screenshot" loading="lazy">
 <figcaption>HorizontalCircleColorPicker</figcaption>
 </figure>
 </div>
@@ -1240,7 +1280,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>VerticalCircleColorPicker <span class="seo-tag">Custom</span></h3>
 <p>Vertical circular color picker. Can be imported directly via <code>from fluentkit import VerticalCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/VerticalCircleColorPicker.png" alt="VerticalCircleColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/VerticalCircleColorPicker.png" alt="VerticalCircleColorPicker widget screenshot" loading="lazy">
 <figcaption>VerticalCircleColorPicker</figcaption>
 </figure>
 </div>
@@ -1251,7 +1291,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>FlowCircleColorPicker <span class="seo-tag">Custom</span></h3>
 <p>Flow-layout circular color picker. Can be imported directly via <code>from fluentkit import FlowCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/color-pickers/FlowCircleColorPicker.png" alt="FlowCircleColorPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/FlowCircleColorPicker.png" alt="FlowCircleColorPicker widget screenshot" loading="lazy">
 <figcaption>FlowCircleColorPicker</figcaption>
 </figure>
 </div>
@@ -1264,7 +1304,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>ShortcutPicker <span class="seo-tag">PRO</span></h3>
 <p>A shortcut key picker. Can be imported directly via <code>from fluentkit import ShortcutPicker</code> (included in Liber Gallery interactive previews and regression tests).</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/dialogs/ShortcutPicker.png" alt="ShortcutPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/ShortcutPicker.png" alt="ShortcutPicker widget screenshot" loading="lazy">
 <figcaption>ShortcutPicker</figcaption>
 </figure>
 </div>
@@ -1275,7 +1315,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
 <h3>PathPicker <span class="seo-tag">Custom</span></h3>
 <p>Unified file/directory path picker widget supporting file filters, existence validation, a clear button, and an injectable dialog handler.</p>
 <div class="seo-images">
-<figure><img src="../../assets/en/widgets/liber-input/path-picker.png" alt="PathPicker screenshot" loading="lazy">
+<figure><img src="../../assets/en/widgets/input/path-picker.png" alt="PathPicker widget screenshot" loading="lazy">
 <figcaption>PathPicker</figcaption>
 </figure>
 </div>

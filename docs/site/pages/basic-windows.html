@@ -20,13 +20,13 @@
   <meta property="og:description" content="Fluent 窗口家族、顶部导航窗口、抽屉窗口、混合窗口与辅助窗口。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/acrylic-nav.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/windows/FluentWindow.png">
   <meta property="og:image:alt" content="窗口 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="窗口 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="Fluent 窗口家族、顶部导航窗口、抽屉窗口、混合窗口与辅助窗口。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/acrylic-nav.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"窗口 | PySide6-Fluent-Kit 文档","description":"Fluent 窗口家族、顶部导航窗口、抽屉窗口、混合窗口与辅助窗口。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/acrylic-nav.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 窗口, 基础控件, FluentWindow, MSFluentWindow, SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, FluentWidgetTitleBar, FluentTitleBarButton, TopNavigationFluentWindow","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"窗口","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/windows/FluentWindow.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"窗口 | PySide6-Fluent-Kit 文档","description":"Fluent 窗口家族、顶部导航窗口、抽屉窗口、混合窗口与辅助窗口。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/windows/FluentWindow.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 窗口, 基础控件, FluentWindow, MSFluentWindow, SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, FluentWidgetTitleBar, FluentTitleBarButton, TopNavigationFluentWindow","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"窗口","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -112,7 +112,7 @@
 <h3>FluentWindow <span class="seo-tag">官方</span></h3>
 <p><code>FluentWindow</code> 为标准可展开侧栏主窗口；<code>MSFluentWindow</code> 采用 Store 风格紧凑常驻导航栏；<code>SplitFluentWindow</code> 为左右分栏主窗口（侧栏与菜单均位于完整标题栏下方）。二开版增加 <code>showReturnButton=True</code> 与 <code>setMenuBar</code>，并支持可选自适应侧栏导航。</p>
 <div class="seo-images">
-<figure><img src="../assets/acrylic-nav.png" alt="FluentWindow 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/windows/FluentWindow.png" alt="FluentWindow 控件截图" loading="lazy">
 <figcaption>FluentWindow</figcaption>
 </figure>
 </div>
@@ -125,7 +125,7 @@ from fluentkit import FluentWindow, FluentIcon, NavigationItemPosition class Mai
 <h3>MSFluentWindow <span class="seo-tag">官方</span></h3>
 <p><code>FluentWindow</code> 为标准可展开侧栏主窗口；<code>MSFluentWindow</code> 采用 Store 风格紧凑常驻导航栏；<code>SplitFluentWindow</code> 为左右分栏主窗口（侧栏与菜单均位于完整标题栏下方）。二开版增加 <code>showReturnButton=True</code> 与 <code>setMenuBar</code>，并支持可选自适应侧栏导航。</p>
 <div class="seo-images">
-<figure><img src="../assets/acrylic-nav.png" alt="MSFluentWindow 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/windows/MSFluentWindow.png" alt="MSFluentWindow 控件截图" loading="lazy">
 <figcaption>MSFluentWindow</figcaption>
 </figure>
 </div>
@@ -138,7 +138,7 @@ from fluentkit import FluentWindow, FluentIcon, NavigationItemPosition class Mai
 <h3>SplitFluentWindow <span class="seo-tag">官方</span></h3>
 <p><code>FluentWindow</code> 为标准可展开侧栏主窗口；<code>MSFluentWindow</code> 采用 Store 风格紧凑常驻导航栏；<code>SplitFluentWindow</code> 为左右分栏主窗口（侧栏与菜单均位于完整标题栏下方）。二开版增加 <code>showReturnButton=True</code> 与 <code>setMenuBar</code>，并支持可选自适应侧栏导航。</p>
 <div class="seo-images">
-<figure><img src="../assets/acrylic-nav.png" alt="SplitFluentWindow 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/windows/SplitFluentWindow.png" alt="SplitFluentWindow 控件截图" loading="lazy">
 <figcaption>SplitFluentWindow</figcaption>
 </figure>
 </div>
@@ -151,8 +151,8 @@ from fluentkit import FluentWindow, FluentIcon, NavigationItemPosition class Mai
 <h3>SplashScreen <span class="seo-tag">官方</span></h3>
 <p>应用冷启动过渡页，初始化完成后调用 <code>finish</code> 淡出。QML 动效启动页见 <code>HybridSplashScreen</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/splash-screen-preview.png" alt="SplashScreen 启动页真实渲染预览" loading="lazy">
-<figcaption>SplashScreen 宿主窗口启动过渡页</figcaption>
+<figure><img src="../assets/widgets/windows/SplashScreen.png" alt="SplashScreen 控件截图" loading="lazy">
+<figcaption>SplashScreen</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SplashScreen, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>SplashScreen(icon, parent=None, enableShadow=True)</code></td></tr><tr><th>常用方法</th><td><code>setIconSize(QSize)</code>、<code>finish</code></td></tr></tbody></table></div>
@@ -165,6 +165,11 @@ splash.finish</code></pre>
       <section id="FluentWidget" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>FluentWidget <span class="seo-tag">官方</span></h3>
 <p>无内置导航栏的流畅无边框窗口基类（继承 <code>BackgroundAnimationWidget</code> 与 <code>FramelessWindow</code>），支持 Mica/Acrylic 背景材质、圆角偏好与自定义标题栏配色。适合登录页、向导、独立工具窗或自行搭建布局的主窗体。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/FluentWidget.png" alt="FluentWidget 控件截图" loading="lazy">
+<figcaption>FluentWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FluentWidget</code></td></tr><tr><th>构造签名</th><td><code>FluentWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setMaterialMode(mode)</code>、<code>setMicaEffectEnabled(isEnabled, isAlt=False)</code>、<code>setAcrylicEffectEnabled(isEnabled)</code>、<code>setCustomBackgroundColor(light, dark)</code>、<code>setTitleBar(titleBar)</code>、<code>setWindowEffect(effect)</code>、<code>setWindowTitleBarColor(color)</code>、<code>setRoundedCornersEnabled(isEnabled=True)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
 from fluentkit import FluentWidget, TitleLabel class ToolWindow(FluentWidget): def __init__(self): super.__init__ self.setWindowTitle(&quot;独立工具窗口&quot;) self.resize(640, 420) layout = QVBoxLayout(self) layout.setContentsMargins(24, 56, 24, 24) layout.addWidget(TitleLabel(&quot;无导航栏 FluentWidget&quot;, self))</code></pre>
@@ -172,6 +177,11 @@ from fluentkit import FluentWidget, TitleLabel class ToolWindow(FluentWidget): d
       <section id="FluentTitleBar" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>FluentTitleBar <span class="seo-tag">官方</span></h3>
 <p><code>FluentWindow</code> 默认使用的标准流畅标题栏（继承 <code>TitleBar</code>），内含应用图标、标题文本，并在二开版中支持可选返回按钮与内嵌 <code>MenuBar</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/FluentTitleBar.png" alt="FluentTitleBar 控件截图" loading="lazy">
+<figcaption>FluentTitleBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FluentTitleBar</code></td></tr><tr><th>构造签名</th><td><code>FluentTitleBar(parent)</code></td></tr><tr><th>常用方法</th><td><code>setTitle(title)</code>、<code>setIcon(icon)</code>、<code>setMenuBar(menuBar)</code>、<code>setReturnButtonVisible(isVisible)</code>、<code>menuBar</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import FluentWidget, FluentTitleBar win = FluentWidget
 bar = FluentTitleBar(win)
@@ -181,6 +191,11 @@ win.setTitleBar(bar)</code></pre>
       <section id="MSFluentTitleBar" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>MSFluentTitleBar <span class="seo-tag">官方</span></h3>
 <p>继承 <code>FluentTitleBar</code> 的微软商店（Microsoft Store）风格标题栏，配合 <code>MSFluentWindow</code> 布局调整图标与标题间距。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/MSFluentTitleBar.png" alt="MSFluentTitleBar 控件截图" loading="lazy">
+<figcaption>MSFluentTitleBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MSFluentTitleBar</code></td></tr><tr><th>构造签名</th><td><code>MSFluentTitleBar(parent)</code></td></tr><tr><th>常用方法</th><td>继承 <code>FluentTitleBar</code>（<code>setTitle</code>、<code>setIcon</code>、<code>setMenuBar</code>、<code>setReturnButtonVisible</code>）</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import MSFluentWindow, MSFluentTitleBar win = MSFluentWindow
 win.setTitleBar(MSFluentTitleBar(win))
@@ -189,6 +204,11 @@ win.setWindowTitle(&quot;Store 风格窗口&quot;)</code></pre>
       <section id="SplitTitleBar" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>SplitTitleBar <span class="seo-tag">官方</span></h3>
 <p>配合 <code>SplitFluentWindow</code> 使用的拆分样式标题栏（继承 <code>TitleBar</code>），为左侧延伸到顶部的导航栏预留空间。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/SplitTitleBar.png" alt="SplitTitleBar 控件截图" loading="lazy">
+<figcaption>SplitTitleBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SplitTitleBar</code></td></tr><tr><th>构造签名</th><td><code>SplitTitleBar(parent)</code></td></tr><tr><th>常用方法</th><td><code>setTitle(title)</code>、<code>setIcon(icon)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import SplitFluentWindow, SplitTitleBar win = SplitFluentWindow
 win.setTitleBar(SplitTitleBar(win))
@@ -245,6 +265,11 @@ widget.show</code></pre>
       <section id="FluentWidgetTitleBar" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>FluentWidgetTitleBar <span class="seo-tag">官方</span></h3>
 <p>独立无边框控件窗口 <code>FluentWidget</code> 配套的标题栏 <code>FluentWidgetTitleBar</code>、标题栏图标按钮 <code>FluentTitleBarButton</code>（v1.11.0 新增）以及背景主题配色表 <code>FluentBackgroundTheme</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/FluentWidgetTitleBar.png" alt="FluentWidgetTitleBar 控件截图" loading="lazy">
+<figcaption>FluentWidgetTitleBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme</code></td></tr><tr><th>构造签名</th><td><code>FluentWidgetTitleBar(parent) / FluentTitleBarButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>FluentTitleBarButton.setIcon(icon)</code>、<code>icon</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import FluentIcon, FluentTitleBarButton, FluentBackgroundTheme btn = FluentTitleBarButton(FluentIcon.SETTING)
 print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
@@ -252,6 +277,11 @@ print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
       <section id="FluentTitleBarButton" class="seo-widget" data-origin="official" data-subcategory="windows-fluent">
 <h3>FluentTitleBarButton <span class="seo-tag">官方</span></h3>
 <p>独立无边框控件窗口 <code>FluentWidget</code> 配套的标题栏 <code>FluentWidgetTitleBar</code>、标题栏图标按钮 <code>FluentTitleBarButton</code>（v1.11.0 新增）以及背景主题配色表 <code>FluentBackgroundTheme</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/windows/FluentTitleBarButton.png" alt="FluentTitleBarButton 控件截图" loading="lazy">
+<figcaption>FluentTitleBarButton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme</code></td></tr><tr><th>构造签名</th><td><code>FluentWidgetTitleBar(parent) / FluentTitleBarButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>FluentTitleBarButton.setIcon(icon)</code>、<code>icon</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import FluentIcon, FluentTitleBarButton, FluentBackgroundTheme btn = FluentTitleBarButton(FluentIcon.SETTING)
 print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
@@ -263,7 +293,7 @@ print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
 <p>继承 <code>FluentWindowBase</code> 的水平导航主窗口，将导航项置于标题栏下方，适合希望释放横向空间的数据与工具应用。</p>
 <p class="seo-muted">相比左侧竖栏 <code>FluentWindow</code>，横向工作区更宽；注意 <code>setResponsiveWidth(hideWidth, showWidth)</code> 必须传入两个宽度阈值（迟滞防抖）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/top-navigation/TopNavigationFluentWindow.png" alt="TopNavigationFluentWindow 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/windows/TopNavigationFluentWindow.png" alt="TopNavigationFluentWindow 控件截图" loading="lazy">
 <figcaption>TopNavigationFluentWindow</figcaption>
 </figure>
 </div>
@@ -278,7 +308,7 @@ from fluentkit import TopNavigationFluentWindow, FluentIcon class TopWindow(TopN
 <h3>DrawerWindow <span class="seo-tag">二开</span></h3>
 <p><code>DrawerWindow</code> 内置 <code>left_drawer</code>、<code>right_drawer</code>、<code>top_drawer</code>、<code>bottom_drawer</code> 四个 <code>Drawer</code> 实例及点击遮罩自动关闭逻辑。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/drawer-window/DrawerWindow.png" alt="DrawerWindow 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/windows/DrawerWindow.png" alt="DrawerWindow 控件截图" loading="lazy">
 <figcaption>DrawerWindow</figcaption>
 </figure>
 </div>
@@ -299,7 +329,7 @@ sys.exit(app.exec)</code></pre>
 <h3>Drawer <span class="seo-tag">二开</span></h3>
 <p><code>DrawerWindow</code> 内置 <code>left_drawer</code>、<code>right_drawer</code>、<code>top_drawer</code>、<code>bottom_drawer</code> 四个 <code>Drawer</code> 实例及点击遮罩自动关闭逻辑。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/drawer-window/DrawerWindow.png" alt="Drawer 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/windows/Drawer.png" alt="Drawer 控件截图" loading="lazy">
 <figcaption>Drawer</figcaption>
 </figure>
 </div>
@@ -322,7 +352,7 @@ sys.exit(app.exec)</code></pre>
 <h3>FluentHybridWindow <span class="seo-tag">二开</span></h3>
 <p>继承 <code>FluentWindowBase</code>，通过 <code>fluentkit.hybrid</code> 内置 QML 壳层与通信桥渲染导航动效。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/hybrid-window/FluentHybridWindow.png" alt="FluentHybridWindow 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/windows/FluentHybridWindow.png" alt="FluentHybridWindow 控件截图" loading="lazy">
 <figcaption>FluentHybridWindow</figcaption>
 </figure>
 </div>
@@ -343,8 +373,8 @@ sys.exit(app.exec)</code></pre>
 <h3>HybridSplashScreen <span class="seo-tag">二开</span></h3>
 <p>QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/hybrid-window/HybridSplashScreen.png" alt="HybridSplashScreen (别名 QmlSplashScreen) 控件截图" loading="lazy">
-<figcaption>HybridSplashScreen (别名 QmlSplashScreen)</figcaption>
+<figure><img src="../assets/widgets/windows/HybridSplashScreen.png" alt="HybridSplashScreen 控件截图" loading="lazy">
+<figcaption>HybridSplashScreen</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.hybrid import HybridSplashScreen, QmlSplashScreen</code></td></tr><tr><th>构造签名</th><td><code>HybridSplashScreen(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setTitle(text)</code>、<code>setDescription(text)</code>、<code>setIconColor(color)</code>、<code>setDark(bool)</code>、<code>showFor(ms)</code></td></tr></tbody></table></div>

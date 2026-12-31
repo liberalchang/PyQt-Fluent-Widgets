@@ -647,14 +647,15 @@ def _set_if_translated(obj, getter, setter) -> None:
                     pass
 
 
-def _translate_tree_item(item) -> None:
+def _translate_tree_item(item, column: int = 0) -> None:
     if item is None:
         return
-    _set_if_translated(item, item.text, item.setText)
     for i in range(item.columnCount()):
+        _set_if_translated(item, lambda c=i: item.text(c), lambda text, c=i: item.setText(c, text))
+    for i in range(item.childCount()):
         child = item.child(i)
         if child is not None:
-            _translate_tree_item(child)
+            _translate_tree_item(child, column)
 
 
 def localize_widget_tree_en(root) -> None:
@@ -901,8 +902,9 @@ def collect_cjk_texts(root, *, visible_only: bool = True) -> List[str]:
     def walk_item(it) -> None:
         if it is None:
             return
-        add(it.text())
-        for i in range(it.columnCount()):
+        for c in range(it.columnCount()):
+            add(it.text(c))
+        for i in range(it.childCount()):
             walk_item(it.child(i))
 
     widgets = [root] + list(root.findChildren(QWidget))

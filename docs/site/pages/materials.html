@@ -20,13 +20,13 @@
   <meta property="og:description" content="窗口材质、Acrylic 材质适配控件、主题与样式。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/material/WindowMaterialAPIs.png">
   <meta property="og:image:alt" content="材质与主题 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="材质与主题 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="窗口材质、Acrylic 材质适配控件、主题与样式。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"材质与主题 | PySide6-Fluent-Kit 文档","description":"窗口材质、Acrylic 材质适配控件、主题与样式。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 材质与主题, 材质与主题, Fluent 窗口材质与表面解析 API, WindowMaterialController, material_surface, WindowMaterial, 窗口材质验收页, AcrylicComboBoxSettingCard, AcrylicMenu, AcrylicLineEdit, AcrylicComboBox, AcrylicLabel, AcrylicBrush, AcrylicWidget, AcrylicCheckableMenu, AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"材质与主题","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/material/WindowMaterialAPIs.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"材质与主题 | PySide6-Fluent-Kit 文档","description":"窗口材质、Acrylic 材质适配控件、主题与样式。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/material/WindowMaterialAPIs.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 材质与主题, 材质与主题, Fluent 窗口材质与表面解析 API, WindowMaterialController, material_surface, WindowMaterial, 窗口材质验收页, AcrylicComboBoxSettingCard, AcrylicMenu, AcrylicLineEdit, AcrylicComboBox, AcrylicLabel, AcrylicBrush, AcrylicWidget, AcrylicCheckableMenu, AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"材质与主题","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -112,7 +112,7 @@
 <h3>Fluent 窗口材质与表面解析 API <span class="seo-tag">二开</span></h3>
 <p>自 <code>1.11.3.post3</code> 起引入的统一原生窗口材质控制器与控件表面解析系统，支持 <code>solid</code> / <code>mica</code> / <code>mica_alt</code> / <code>acrylic</code> / <code>high_contrast</code> 模式及 <code>BASE</code> / <code>NAV</code> / <code>CONTENT</code> / <code>CARD</code> / <code>INPUT</code> / <code>POPUP</code> / <code>DATA</code> 七类表面角色与 <code>NORMAL</code> / <code>HOVER</code> / <code>PRESSED</code> / <code>FOCUS</code> / <code>SELECTED</code> / <code>DISABLED</code> / <code>ERROR</code> 状态。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/common-utils/WindowMaterialAPIs.png" alt="Fluent 窗口材质与表面解析 API 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/material/WindowMaterialAPIs.png" alt="Fluent 窗口材质与表面解析 API 控件截图" loading="lazy">
 <figcaption>Fluent 窗口材质与表面解析 API</figcaption>
 </figure>
 </div>
@@ -126,27 +126,52 @@ print(mode, is_high_contrast(widget), spec.background.name)</code></pre>
       <section id="WindowMaterialController" class="seo-widget" data-origin="official" data-subcategory="material-window">
 <h3>WindowMaterialController <span class="seo-tag">官方</span></h3>
 <p>窗口材质控制器，统一设置 Solid、Mica、Mica Alt 与 Acrylic 材质。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/WindowMaterialController.png" alt="WindowMaterialController 控件截图" loading="lazy">
+<figcaption>WindowMaterialController</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import WindowMaterialController</code></td></tr></tbody></table></div>
 </section>
       <section id="material_surface" class="seo-widget" data-origin="official" data-subcategory="material-window">
 <h3>material_surface <span class="seo-tag">官方</span></h3>
 <p>材质表面解析辅助函数，用于判断控件所在窗口的材质表面类型。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/material_surface.png" alt="material_surface 控件截图" loading="lazy">
+<figcaption>material_surface</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import material_surface</code></td></tr></tbody></table></div>
 </section>
       <section id="WindowMaterial" class="seo-widget" data-origin="official" data-subcategory="material-window">
 <h3>WindowMaterial <span class="seo-tag">官方</span></h3>
 <p>窗口材质枚举，可选 Solid、Mica、Mica Alt、Acrylic 与高对比度模式。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/WindowMaterial.png" alt="WindowMaterial 控件截图" loading="lazy">
+<figcaption>WindowMaterial</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import WindowMaterial</code></td></tr></tbody></table></div>
 </section>
       <section id="window-material-acceptance" class="seo-widget" data-origin="custom" data-subcategory="material-window">
 <h3>窗口材质验收页 <span class="seo-tag">二开</span></h3>
 <p>窗口材质与透明背景的验收演示页。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/window-material-acceptance.png" alt="窗口材质验收页 控件截图" loading="lazy">
+<figcaption>窗口材质验收页</figcaption>
+</figure>
+</div>
 </section>
       </section>
       <section class="seo-subcategory" id="material-adapted"><h2>材质适配控件</h2>
       <section id="AcrylicComboBoxSettingCard" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicComboBoxSettingCard <span class="seo-tag">官方</span></h3>
 <p>使用 <code>AcrylicComboBox</code> 弹出亚克力下拉菜单的设置卡片（继承 <code>SettingCard</code>），直接绑定 <code>OptionsConfigItem</code> 实现配置读写。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicComboBoxSettingCard.png" alt="AcrylicComboBoxSettingCard 控件截图" loading="lazy">
+<figcaption>AcrylicComboBoxSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicComboBoxSettingCard</code></td></tr><tr><th>构造签名</th><td><code>AcrylicComboBoxSettingCard(configItem: OptionsConfigItem, icon, title, content=None, texts=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import FluentIcon, qconfig
 from fluentkit.components.material import AcrylicComboBoxSettingCard card = AcrylicComboBoxSettingCard( configItem=qconfig.themeMode, icon=FluentIcon.BRUSH, title=&quot;应用主题&quot;, content=&quot;选择浅色、深色或跟随系统&quot;, texts=[&quot;浅色&quot;, &quot;深色&quot;, &quot;跟随系统&quot;],
@@ -156,7 +181,7 @@ from fluentkit.components.material import AcrylicComboBoxSettingCard card = Acry
 <h3>AcrylicMenu <span class="seo-tag">官方</span></h3>
 <p><code>components.material</code> 提供 <code>AcrylicMenu</code>、<code>AcrylicLineEdit</code>、<code>AcrylicSearchLineEdit</code>、<code>AcrylicComboBox</code>、<code>AcrylicEditableComboBox</code>、<code>AcrylicFlyout</code>、<code>AcrylicToolTip</code> 等。<code>AcrylicLabel</code> 位于 <code>fluentkit.components.widgets.acrylic_label</code>，依赖 <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/material-media-preview.png" alt="AcrylicMenu 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/material/AcrylicMenu.png" alt="AcrylicMenu 控件截图" loading="lazy">
 <figcaption>AcrylicMenu</figcaption>
 </figure>
 </div>
@@ -170,7 +195,7 @@ menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
 <h3>AcrylicLineEdit <span class="seo-tag">官方</span></h3>
 <p><code>components.material</code> 提供 <code>AcrylicMenu</code>、<code>AcrylicLineEdit</code>、<code>AcrylicSearchLineEdit</code>、<code>AcrylicComboBox</code>、<code>AcrylicEditableComboBox</code>、<code>AcrylicFlyout</code>、<code>AcrylicToolTip</code> 等。<code>AcrylicLabel</code> 位于 <code>fluentkit.components.widgets.acrylic_label</code>，依赖 <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/material-media-preview.png" alt="AcrylicLineEdit 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/material/AcrylicLineEdit.png" alt="AcrylicLineEdit 控件截图" loading="lazy">
 <figcaption>AcrylicLineEdit</figcaption>
 </figure>
 </div>
@@ -184,7 +209,7 @@ menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
 <h3>AcrylicComboBox <span class="seo-tag">官方</span></h3>
 <p><code>components.material</code> 提供 <code>AcrylicMenu</code>、<code>AcrylicLineEdit</code>、<code>AcrylicSearchLineEdit</code>、<code>AcrylicComboBox</code>、<code>AcrylicEditableComboBox</code>、<code>AcrylicFlyout</code>、<code>AcrylicToolTip</code> 等。<code>AcrylicLabel</code> 位于 <code>fluentkit.components.widgets.acrylic_label</code>，依赖 <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/material-media-preview.png" alt="AcrylicComboBox 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/material/AcrylicComboBox.png" alt="AcrylicComboBox 控件截图" loading="lazy">
 <figcaption>AcrylicComboBox</figcaption>
 </figure>
 </div>
@@ -198,7 +223,7 @@ menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
 <h3>AcrylicLabel <span class="seo-tag">官方</span></h3>
 <p><code>components.material</code> 提供 <code>AcrylicMenu</code>、<code>AcrylicLineEdit</code>、<code>AcrylicSearchLineEdit</code>、<code>AcrylicComboBox</code>、<code>AcrylicEditableComboBox</code>、<code>AcrylicFlyout</code>、<code>AcrylicToolTip</code> 等。<code>AcrylicLabel</code> 位于 <code>fluentkit.components.widgets.acrylic_label</code>，依赖 <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/material-media-preview.png" alt="AcrylicLabel 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/material/AcrylicLabel.png" alt="AcrylicLabel 控件截图" loading="lazy">
 <figcaption>AcrylicLabel</figcaption>
 </figure>
 </div>
@@ -211,6 +236,11 @@ menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
       <section id="AcrylicBrush" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicBrush <span class="seo-tag">官方</span></h3>
 <p>亚克力效果核心画刷（支持 DPR 裁剪、异步模糊与有界缓存），可在任意 <code>QWidget.paintEvent</code> 中抓取背景并绘制半透明毛玻璃纹理与噪点叠加。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicBrush.png" alt="AcrylicBrush 控件截图" loading="lazy">
+<figcaption>AcrylicBrush</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.acrylic_label import AcrylicBrush</code></td></tr><tr><th>构造签名</th><td><code>AcrylicBrush(device: QWidget, blurRadius: int, tintColor=QColor(242, 242, 242, 150), luminosityColor=QColor(255, 255, 255, 10), noiseOpacity=0.03)</code></td></tr><tr><th>常用方法</th><td><code>setBlurRadius(radius)</code>、<code>setTintColor(color)</code>、<code>setLuminosityColor(color)</code>、<code>setClipPath(path)</code>、<code>setImage(image)</code>、<code>grabImage(rect, host=None, asyncBlur=True)</code>、<code>paint(painter=None)</code>、<code>isAvailable</code>、<code>invalidateCache</code>、<code>dispose</code>、<code>waitForBlur(timeoutMs=2000)</code></td></tr></tbody></table></div>
 <ul><li>也可通过 <code>from fluentkit.components.material import AcrylicBrush</code> 导入同一实现。</li><li>当模糊依赖不可用或材质策略禁用弹窗特效时会自动降级为纯色表面，避免绘制崩溃。</li></ul>
 <pre class="seo-code"><code>from PySide6.QtGui import QColor, QPainter
@@ -220,6 +250,11 @@ from fluentkit.components.widgets.acrylic_label import AcrylicBrush class Froste
       <section id="AcrylicWidget" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicWidget <span class="seo-tag">官方</span></h3>
 <p>亚克力混入基类，内置 <code>self.acrylicBrush = AcrylicBrush(self, 30)</code> 并在 <code>paintEvent</code> 中自动适配亮/暗主题与弹窗材质策略。重写 <code>acrylicClipPath</code> 可定制圆角裁剪区域。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicWidget.png" alt="AcrylicWidget 控件截图" loading="lazy">
+<figcaption>AcrylicWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicWidget</code></td></tr><tr><th>构造签名</th><td><code>AcrylicWidget(*args, **kwargs)</code></td></tr><tr><th>常用方法</th><td><code>acrylicClipPath -&gt; QPainterPath</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtGui import QPainterPath
 from PySide6.QtWidgets import QWidget
@@ -228,6 +263,11 @@ from fluentkit.components.material import AcrylicWidget class AcrylicCard(Acryli
       <section id="AcrylicCheckableMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicCheckableMenu <span class="seo-tag">官方</span></h3>
 <p>亚克力可选中菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>CheckableMenu</code>），支持勾选或单选指示器。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicCheckableMenu.png" alt="AcrylicCheckableMenu 控件截图" loading="lazy">
+<figcaption>AcrylicCheckableMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicCheckableMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCheckableMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import Action, MenuIndicatorType
 from fluentkit.components.material import AcrylicCheckableMenu menu = AcrylicCheckableMenu(indicatorType=MenuIndicatorType.CHECK)
@@ -237,6 +277,11 @@ menu.addAction(act)</code></pre>
       <section id="AcrylicSystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicSystemTrayMenu <span class="seo-tag">官方</span></h3>
 <p>面向系统托盘的亚克力圆角菜单（继承 <code>AcrylicMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicSystemTrayMenu.png" alt="AcrylicSystemTrayMenu 控件截图" loading="lazy">
+<figcaption>AcrylicSystemTrayMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicSystemTrayMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicSystemTrayMenu(title=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td>继承 <code>AcrylicMenu</code> 与 <code>RoundMenu</code> 方法</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import Action
 from fluentkit.components.material import AcrylicSystemTrayMenu tray_menu = AcrylicSystemTrayMenu
@@ -245,6 +290,11 @@ tray_menu.addAction(Action(&quot;显示主窗口&quot;))</code></pre>
       <section id="AcrylicCheckableSystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicCheckableSystemTrayMenu <span class="seo-tag">官方</span></h3>
 <p>支持选中态指示的系统托盘亚克力菜单（继承 <code>AcrylicCheckableMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicCheckableSystemTrayMenu.png" alt="AcrylicCheckableSystemTrayMenu 控件截图" loading="lazy">
+<figcaption>AcrylicCheckableSystemTrayMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicCheckableSystemTrayMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCheckableSystemTrayMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>常用方法</th><td>继承 <code>AcrylicCheckableMenu</code> 方法</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import Action
 from fluentkit.components.material import AcrylicCheckableSystemTrayMenu menu = AcrylicCheckableSystemTrayMenu
@@ -253,6 +303,11 @@ menu.addAction(Action(&quot;静音&quot;, checkable=True))</code></pre>
       <section id="AcrylicCompleterMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicCompleterMenu <span class="seo-tag">官方</span></h3>
 <p>用于 <code>AcrylicLineEdit</code> 的亚克力自动补全菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>CompleterMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicCompleterMenu.png" alt="AcrylicCompleterMenu 控件截图" loading="lazy">
+<figcaption>AcrylicCompleterMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>常用方法</th><td><code>setItems(items)</code>、<code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.components.material import AcrylicLineEdit
 from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu edit = AcrylicLineEdit
@@ -262,6 +317,11 @@ completer.setItems([&quot;Mica&quot;, &quot;Acrylic&quot;, &quot;Solid&quot;])</
       <section id="AcrylicLineEditMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicLineEditMenu <span class="seo-tag">官方</span></h3>
 <p>单行输入框的亚克力右键菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>LineEditMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicLineEditMenu.png" alt="AcrylicLineEditMenu 控件截图" loading="lazy">
+<figcaption>AcrylicLineEditMenu</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicLineEditMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicLineEditMenu(parent: QLineEdit)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.components.material import AcrylicLineEdit, AcrylicLineEditMenu edit = AcrylicLineEdit
 menu = AcrylicLineEditMenu(edit)</code></pre>
@@ -269,6 +329,11 @@ menu = AcrylicLineEditMenu(edit)</code></pre>
       <section id="AcrylicFlyoutView" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicFlyoutView <span class="seo-tag">官方</span></h3>
 <p>亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 <code>fluentkit.components.material</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicFlyoutView.png" alt="AcrylicFlyoutView 控件截图" loading="lazy">
+<figcaption>AcrylicFlyoutView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>构造签名</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>常用方法</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>、<code>paintEvent(e)</code>；<code>AcrylicLineEditBase.setCompleter(c)</code>、<code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import PushButton
 from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;悬停提示&quot;)
@@ -278,6 +343,11 @@ view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出
       <section id="AcrylicFlyoutViewBase" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicFlyoutViewBase <span class="seo-tag">官方</span></h3>
 <p>亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 <code>fluentkit.components.material</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicFlyoutViewBase.png" alt="AcrylicFlyoutViewBase 控件截图" loading="lazy">
+<figcaption>AcrylicFlyoutViewBase</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>构造签名</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>常用方法</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>、<code>paintEvent(e)</code>；<code>AcrylicLineEditBase.setCompleter(c)</code>、<code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import PushButton
 from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;悬停提示&quot;)
@@ -287,6 +357,11 @@ view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出
       <section id="AcrylicLineEditBase" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicLineEditBase <span class="seo-tag">官方</span></h3>
 <p>亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 <code>fluentkit.components.material</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicLineEditBase.png" alt="AcrylicLineEditBase 控件截图" loading="lazy">
+<figcaption>AcrylicLineEditBase</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>构造签名</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>常用方法</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>、<code>paintEvent(e)</code>；<code>AcrylicLineEditBase.setCompleter(c)</code>、<code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import PushButton
 from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;悬停提示&quot;)
@@ -296,6 +371,11 @@ view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出
       <section id="AcrylicToolTipFilter" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
 <h3>AcrylicToolTipFilter <span class="seo-tag">官方</span></h3>
 <p>亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 <code>fluentkit.components.material</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/AcrylicToolTipFilter.png" alt="AcrylicToolTipFilter 控件截图" loading="lazy">
+<figcaption>AcrylicToolTipFilter</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>构造签名</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>常用方法</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>、<code>paintEvent(e)</code>；<code>AcrylicLineEditBase.setCompleter(c)</code>、<code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import PushButton
 from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;悬停提示&quot;)
@@ -307,6 +387,11 @@ view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出
       <section id="setTheme" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>setTheme <span class="seo-tag">官方</span></h3>
 <p>全局控制主题与主强调色，配合 <code>SystemThemeListener</code> 实现跟随系统动态切换；<code>qconfig</code> 提供 JSON 配置读写与校验器（<code>BoolValidator</code>、<code>OptionsValidator</code>、<code>RangeValidator</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/setTheme.png" alt="setTheme 控件截图" loading="lazy">
+<figcaption>setTheme</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
 ) # app 为 QApplication，window 为主窗口实例
@@ -319,6 +404,11 @@ listener.start</code></pre>
       <section id="setThemeColor" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>setThemeColor <span class="seo-tag">官方</span></h3>
 <p>全局控制主题与主强调色，配合 <code>SystemThemeListener</code> 实现跟随系统动态切换；<code>qconfig</code> 提供 JSON 配置读写与校验器（<code>BoolValidator</code>、<code>OptionsValidator</code>、<code>RangeValidator</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/setThemeColor.png" alt="setThemeColor 控件截图" loading="lazy">
+<figcaption>setThemeColor</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
 ) # app 为 QApplication，window 为主窗口实例
@@ -328,9 +418,14 @@ translator = FluentTranslator
 app.installTranslator(translator) listener = SystemThemeListener(window)
 listener.start</code></pre>
 </section>
-      <section id="qconfig" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+      <section id="qconfig-singleton" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>qconfig <span class="seo-tag">官方</span></h3>
 <p>全局控制主题与主强调色，配合 <code>SystemThemeListener</code> 实现跟随系统动态切换；<code>qconfig</code> 提供 JSON 配置读写与校验器（<code>BoolValidator</code>、<code>OptionsValidator</code>、<code>RangeValidator</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/qconfig-singleton.png" alt="qconfig 控件截图" loading="lazy">
+<figcaption>qconfig</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
 ) # app 为 QApplication，window 为主窗口实例
@@ -343,6 +438,11 @@ listener.start</code></pre>
       <section id="FluentTranslator" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>FluentTranslator <span class="seo-tag">官方</span></h3>
 <p>全局控制主题与主强调色，配合 <code>SystemThemeListener</code> 实现跟随系统动态切换；<code>qconfig</code> 提供 JSON 配置读写与校验器（<code>BoolValidator</code>、<code>OptionsValidator</code>、<code>RangeValidator</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/FluentTranslator.png" alt="FluentTranslator 控件截图" loading="lazy">
+<figcaption>FluentTranslator</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
 ) # app 为 QApplication，window 为主窗口实例
@@ -356,7 +456,7 @@ listener.start</code></pre>
 <h3>设计令牌、样式表与辅助工具全量 API <span class="seo-tag">增强</span></h3>
 <p>设计令牌管理器（语义色、尺寸、三档密度、动效时长、局部控件覆盖）、主题色枚举、样式表渲染、字体/文本换行、配置校验序列化以及 SVG 绘制辅助 API。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/common-utils/DesignTokensAndStyleHelpers.png" alt="设计令牌、样式表与辅助工具全量 API 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/material/DesignTokensAndStyleHelpers.png" alt="设计令牌、样式表与辅助工具全量 API 控件截图" loading="lazy">
 <figcaption>设计令牌、样式表与辅助工具全量 API</figcaption>
 </figure>
 </div>
@@ -368,15 +468,30 @@ setWidgetDensity(panel, DensityMode.COMPACT)</code></pre>
       <section id="theme-designer" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>Theme Designer <span class="seo-tag">官方</span></h3>
 <p>可视化主题设计器，用于调整主题色、亮暗模式与三档密度。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/theme-designer.png" alt="Theme Designer 控件截图" loading="lazy">
+<figcaption>Theme Designer</figcaption>
+</figure>
+</div>
 </section>
       <section id="QConfig" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>QConfig <span class="seo-tag">官方</span></h3>
 <p>全局配置单例，管理主题模式、主题色、字体、语言与动画开关。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/QConfig.png" alt="QConfig 控件截图" loading="lazy">
+<figcaption>QConfig</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import QConfig</code></td></tr></tbody></table></div>
 </section>
       <section id="theme-style-guide" class="seo-widget" data-origin="official" data-subcategory="material-theme">
 <h3>主题与样式指南 <span class="seo-tag">官方</span></h3>
 <p>主题令牌、样式表与自定义样式的使用指南。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material/theme-style-guide.png" alt="主题与样式指南 控件截图" loading="lazy">
+<figcaption>主题与样式指南</figcaption>
+</figure>
+</div>
 </section>
       </section>
       <nav class="seo-pager" aria-label="页面翻页">
