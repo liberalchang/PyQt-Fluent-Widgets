@@ -358,6 +358,21 @@ def _cleanup_widget(widget) -> None:
             except Exception:
                 pass
     try:
+        from PySide6.QtCore import QThread
+
+        for th in widget.findChildren(QThread):
+            try:
+                if th.isRunning():
+                    th.blockSignals(True)
+                    th.requestInterruption()
+                    if not th.wait(3000):
+                        th.terminate()
+                        th.wait(1000)
+            except Exception:
+                pass
+    except Exception:
+        pass
+    try:
         widget.close()
     except Exception:
         pass
@@ -412,6 +427,15 @@ def _match_curated(widget: Dict[str, Any], nav_index: Dict[str, Dict[str, Any]])
             }
             return item, key in own_keys
     return None, False
+
+
+def _dedicated_shot_factory(widget_id: str):
+    try:
+        from examples.liber_gallery.widget_shot_previews import get_preview_factory
+
+        return get_preview_factory(widget_id)
+    except Exception:
+        return None
 
 
 def _create_curated_preview(item: Dict[str, Any]):
@@ -1280,8 +1304,18 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
 
             viewcube_patch = nullcontext()
         with preview_language_context(lang), viewcube_patch:
+            # 0) Dedicated FluentKit widget preview (visual controls without a curated Gallery entry)
+            shot_factory = _dedicated_shot_factory(wid)
+            if shot_factory is not None:
+                try:
+                    body = shot_factory()
+                    source = f"preview:{wid}"
+                    item = None
+                except Exception as exc:
+                    evidence["previewError"] = f"{type(exc).__name__}: {exc}"
+                    body = None
             # 1) Curated Gallery preview
-            if item is not None:
+            if body is None and item is not None:
                 try:
                     body = _create_curated_preview(item)
                     if _is_fallback_preview(body):

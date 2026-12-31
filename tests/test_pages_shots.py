@@ -19,6 +19,47 @@ MANIFEST_PATH = SITE_DIR / "widget-screenshot-manifest.json"
 REPORT_PATH = SITE_DIR / "widget-screenshots-report.json"
 DIMS_PATH = SITE_DIR / "asset-dims.js"
 
+NON_VISUAL_REPRESENTATIVE_IDS = {
+    "AppWorkflows", "AsyncPagedWindowCache", "CloseDecision", "ConversationAdapters",
+    "ConversationRepository", "DesignTokensAndStyleHelpers", "DocumentRecord",
+    "DrawingWorkbenchAPI", "FluentTranslator", "InfoBadgeManager", "InfoBadgePosition",
+    "InfoBarManager", "InfoLevel", "PresetStore", "QConfig", "RequestEpochGuard",
+    "RequestToken", "StreamingMarkdownParser", "SubmissionLock", "UndoCommand",
+    "UndoRedoManager", "UndoStack", "VispyCoreModels", "WindowMaterial",
+    "WindowMaterialAPIs", "WindowMaterialController", "WorkspaceSnapshot",
+    "WorkspaceUtils", "diff-parsing-models", "io_ext", "layout-helper-enums",
+    "qconfig-singleton", "setTheme", "setThemeColor",
+}
+
+VISUAL_DEDICATED_IDS = {
+    "AsyncFormWizard", "CardWidget", "CardSeparator", "ExpandLayout", "VBoxLayout",
+    "ComboBoxMenu", "CompleterMenu", "CommandPalette", "MenuBar", "MenuDelegate",
+    "MessageDialog", "MaskDialogBase", "ToolTip", "TeachingTipTailPosition",
+    "FlyoutAnimation", "PixmapLabel", "ScrollBar", "SmoothScroll", "SmoothScrollBar",
+    "SmoothScrollDelegate", "ScrollBarHandleDisplayMode", "PipsScrollButtonDisplayMode",
+    "HollowHandleStyle", "FlipImageDelegate", "VerticalFlipView", "FluentTreeGrid",
+    "VirtualListView", "LazyTreeGridModel", "GroupedDataModel", "PagedDataGridModel",
+    "PagedDataSourceController", "DataFormBinder", "DataEditHistory",
+    "RemoteSearchSelector", "RemoteSingleSelector", "RemoteMultiSelector",
+    "ResponsiveWorkspace", "CompactPane", "FluentDockHost", "DrawingViewWorkbench",
+    "DrawingViewWorkbenchBlank", "MediaPlayer", "MediaPlayerBase", "MediaPlayBarBase",
+    "MediaPlayBarButton", "VolumeView", "GraphicsVideoItem", "NavigationWidget",
+    "NavigationBar", "NavigationTreeWidget", "NavigationSeparator",
+    "NavigationDisplayMode", "AcrylicBrush", "AcrylicWidget", "AcrylicLabel",
+    "AcrylicFlyoutView", "AcrylicFlyoutViewBase", "AcrylicLineEditBase",
+    "AcrylicToolTipFilter", "AcrylicMenu", "AcrylicCheckableMenu",
+    "AcrylicSystemTrayMenu", "AcrylicCheckableSystemTrayMenu", "AcrylicCompleterMenu",
+    "AcrylicLineEditMenu", "AcrylicComboBoxSettingCard", "FluentWidget", "FluentTitleBar",
+    "MSFluentTitleBar", "SplitTitleBar", "FluentWidgetTitleBar",
+    "FluentTitleBarButton", "FluentHybridWindow", "HybridSplashScreen",
+    "DatePickerBase", "TimePickerBase", "BreadcrumbWidget", "BreadcrumbItem",
+    "SceneCitationCard", "SceneCitationList", "SuggestionCard", "SuggestionCardGroup",
+    "ExtendedToolCallCard", "EditableApprovalCard", "AttachmentChip", "AttachmentStrip",
+    "VirtualMessageRowWidget", "ScrollAnchor", "material_surface",
+    "window-material-acceptance", "theme-designer", "icon-browser", "icon-guide",
+    "multi-document-workspace", "paged-data-workspace", "theme-style-guide",
+}
+
 STANDARD_WIDTH = 1000
 WIDE_WIDTH = 1200
 MIN_HEIGHT = 260
@@ -101,12 +142,28 @@ class TestPagesShots(unittest.TestCase):
             for lang in ("zh", "en"):
                 rec = self.by_key[(entry["id"], lang)]
                 self.assertEqual(rec["language"], lang)
-                self.assertIn(rec["source"].split(":", 1)[0], ("curated", "class", "representative"))
+                self.assertIn(rec["source"].split(":", 1)[0], ("curated", "class", "preview", "representative"))
                 if lang == "en":
                     self.assertEqual(rec["cjkRemaining"], [], f"English CJK remains for {entry['id']}")
                 if entry["id"] == "scene-viewer-page":
                     self.assertEqual(rec["source"], "curated:scene-viewer-page")
                     self.assertNotIn("prepareError", rec)
+
+    def test_representative_is_restricted_to_non_visual_whitelist(self):
+        representative_ids = {wid for (wid, lang), rec in self.by_key.items() if rec["source"] == "representative" and lang == "zh"}
+        self.assertTrue(
+            representative_ids <= NON_VISUAL_REPRESENTATIVE_IDS,
+            f"Visual widgets fell back to metadata panels: {sorted(representative_ids - NON_VISUAL_REPRESENTATIVE_IDS)}",
+        )
+        self.assertEqual(len(representative_ids), len(NON_VISUAL_REPRESENTATIVE_IDS))
+        for wid in sorted(VISUAL_DEDICATED_IDS):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                self.assertNotEqual(rec["source"], "representative", f"{wid} ({lang}) must be a real Qt preview")
+        for wid in ("AsyncFormWizard", "FluentTreeGrid", "ResponsiveWorkspace", "DrawingViewWorkbench", "theme-designer", "icon-browser", "paged-data-workspace", "multi-document-workspace"):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                self.assertEqual(rec["source"], f"preview:{wid}", f"{wid} ({lang}) dedicated preview expected")
 
     def test_data_ia_references_new_per_widget_screenshots(self):
         for lang, ia in (("zh", self.zh), ("en", self.en)):
