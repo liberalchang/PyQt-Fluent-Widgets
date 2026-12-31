@@ -127,7 +127,12 @@ class DWMMenu(QMenu):
 
     def event(self, e: QEvent):
         if e.type() == QEvent.WinIdChange:
-            self.windowEffect.addMenuShadowEffect(self.winId())
+            try:
+                hwnd = int(self.internalWinId())
+            except Exception:
+                hwnd = 0
+            if hwnd > 0:
+                self.windowEffect.addMenuShadowEffect(hwnd)
         return QMenu.event(self, e)
 
 
