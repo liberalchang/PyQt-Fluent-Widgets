@@ -86,6 +86,20 @@ WIDE_FACTORIES = {
     "ai_cards_diff",
     "fluent_splitter",
 }
+COMPACT_DEDICATED_IDS = {
+    "FluentTitleBar",
+    "MSFluentTitleBar",
+    "SplitTitleBar",
+    "FluentWidgetTitleBar",
+    "FluentTitleBarButton",
+    "FluentWidget",
+    "MediaPlayer",
+    "MediaPlayerBase",
+    "MediaPlayBarBase",
+    "MediaPlayBarButton",
+    "VolumeView",
+    "GraphicsVideoItem",
+}
 
 # Supplemental English translations for common preview chrome strings that are
 # not yet present in preview_i18n.EN_TEXT. Applied to preview_i18n at render time
@@ -1244,6 +1258,24 @@ def _save_png(root, out_path: Path) -> Tuple[int, int, int, str]:
     return width, height, len(data), digest
 
 
+def _collect_shot_audit_texts(*objects) -> List[str]:
+    texts: List[str] = []
+    seen = set()
+    for obj in objects:
+        fn = getattr(obj, "shot_text_inventory", None)
+        if not callable(fn):
+            continue
+        try:
+            for value in fn():
+                text = str(value or "").strip()
+                if text and text not in seen:
+                    seen.add(text)
+                    texts.append(text)
+        except Exception:
+            continue
+    return texts
+
+
 def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, Dict[str, Any]]],
                nav_index: Dict[str, Dict[str, Any]], *, write: bool = True,
                site_dir: Path = SITE_DIR) -> Dict[str, Any]:
@@ -1272,7 +1304,7 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
         item = None
     wide = bool(
         (item and (str(item.get("kind") or "") == "composite" or str(item.get("itemId") or "") in WIDE_ITEM_IDS))
-        or str(widget_rec.get("category")) in ("windows",)
+        or (str(widget_rec.get("category")) in ("windows",) and wid not in COMPACT_DEDICATED_IDS)
         or (item and str(item.get("previewFactory") or "") in WIDE_FACTORIES)
     )
 
@@ -1285,6 +1317,7 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
     body = None
     root = None
     audit_remaining: List[str] = []
+    shot_audit_texts: List[str] = []
     width = height = nbytes = 0
     digest = ""
     try:
@@ -1373,12 +1406,15 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
             root.setFixedHeight(height)
             root.layout().activate()
             _flush(120)
+            shot_audit_texts = _collect_shot_audit_texts(body, root)
             if lang == "en":
                 audit_remaining = collect_cjk_texts(root, visible_only=True)
-                if audit_remaining:
+                residual_extra = [s for s in shot_audit_texts if _has_cjk(s)]
+                if audit_remaining or residual_extra:
                     _scrub_cjk_tree_en(root, name)
                     _flush(50)
-                    audit_remaining = collect_cjk_texts(root, visible_only=True)
+                    shot_audit_texts = _collect_shot_audit_texts(body, root)
+                    audit_remaining = collect_cjk_texts(root, visible_only=True) + [s for s in shot_audit_texts if _has_cjk(s)]
 
             if write:
                 width, height, nbytes, digest = _save_png(root, out_path)
@@ -1402,6 +1438,9 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
         "cjkRemaining": list(audit_remaining),
         "elapsedSec": round(time.monotonic() - t0, 2),
     }
+    if shot_audit_texts:
+        rec["shotAuditCount"] = len(shot_audit_texts)
+        rec["shotAuditTexts"] = shot_audit_texts[:160]
     rec.update(evidence)
     return rec
 

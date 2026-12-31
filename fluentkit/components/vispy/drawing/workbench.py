@@ -115,15 +115,25 @@ from ._workbench_widgets import (
     _make_zone_icon,
     _theme_palette,
     _to_world,
+    overlay_text_inventory,
+    workbench_tables,
 )
 
 
 class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMixin, _WorkbenchExportMixin):
     """Prototype-v1 native Fluent + Vispy DrawingView Workbench ('一号仓库布局')."""
 
-    def __init__(self, parent=None, *, blank: bool = False):
+    def __init__(self, parent=None, *, blank: bool = False, language: str = "zh"):
         super().__init__(parent)
         self.setObjectName("drawingViewWorkbench")
+        self.language: str = "en" if str(language).lower().startswith("en") else "zh"
+        _tables = workbench_tables(self.language)
+        self._layer_specs = _tables["layer"]
+        self._zone_presets = _tables["zone"]
+        self._tool_specs = _tables["tool"]
+        self._tool_hints = _tables["hint"]
+        self._kind_labels = _tables["kind"]
+        self._path_direction_labels = _tables["direction"]
         self.is_dark = isDarkTheme()
         self.display_unit: str = "m"
         self.flag_eng: bool = True
@@ -172,6 +182,63 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         self._apply_theme()
         self.refresh_ui()
 
+    def _t(self, zh: str, en: str) -> str:
+        return en if self.language == "en" else zh
+
+    def shot_text_inventory(self) -> List[str]:
+        """Return accessible widget texts plus painted canvas/scene texts for audit."""
+        from PySide6.QtWidgets import QAbstractButton, QComboBox, QLabel, QLineEdit, QPlainTextEdit, QWidget
+
+        texts: List[str] = []
+
+        def add(value) -> None:
+            if isinstance(value, str) and value.strip():
+                texts.append(value)
+
+        for w in [self] + list(self.findChildren(QWidget)):
+            try:
+                if not w.isVisible():
+                    continue
+                if isinstance(w, QLabel):
+                    add(w.text())
+                elif isinstance(w, QAbstractButton):
+                    add(w.text())
+                elif isinstance(w, QLineEdit):
+                    add(w.placeholderText())
+                    add(w.text())
+                elif isinstance(w, QComboBox):
+                    for i in range(w.count()):
+                        add(w.itemText(i))
+                elif isinstance(w, QPlainTextEdit):
+                    add(w.toPlainText())
+                elif hasattr(w, "text") and callable(getattr(w, "text", None)):
+                    add(w.text())
+                add(w.toolTip())
+            except Exception:
+                continue
+        for btn in getattr(self, "toolButtons", {}).values():
+            add(getattr(btn, "_label", ""))
+            add(btn.toolTip())
+        add(self.docTitleLabel.text() if hasattr(self, "docTitleLabel") else "")
+        add(self.modeStatusLabel.text() if hasattr(self, "modeStatusLabel") else "")
+        add(self.hintStatusLabel.text() if hasattr(self, "hintStatusLabel") else "")
+        texts.extend([str(lbl) for _, lbl, *_ in self._tool_specs if lbl])
+        texts.extend([str(v) for v in self._tool_hints.values()])
+        texts.extend([str(name) for _, name, *_ in self._layer_specs])
+        texts.extend([str(v[0]) for v in self._zone_presets.values()])
+        texts.extend([str(v) for v in self._path_direction_labels.values()])
+        try:
+            texts.extend(overlay_text_inventory(self, self.overlay))
+        except Exception:
+            pass
+        seen = set()
+        out: List[str] = []
+        for item in texts:
+            if item not in seen:
+                seen.add(item)
+                out.append(item)
+        return out
+
     def _build_ui(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -196,40 +263,40 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         brandIcon.setPixmap(_make_brand_icon(22).pixmap(22, 22))
         hl.addWidget(brandIcon)
         self.brandLabel = StrongBodyLabel("DrawingView", self._headerInner)
-        self.docTitleLabel = CaptionLabel("一号仓库布局", self._headerInner)
+        self.docTitleLabel = CaptionLabel(self._t("一号仓库布局", "Warehouse 01 Layout"), self._headerInner)
         hl.addWidget(self.brandLabel)
         hl.addWidget(self._vsep(self._headerInner))
         hl.addWidget(self.docTitleLabel)
         hl.addWidget(self._vsep(self._headerInner))
 
         self.undoBtn = ToolButton(FluentIcon.RETURN, self._headerInner)
-        self.undoBtn.setToolTip("撤销 Ctrl+Z")
+        self.undoBtn.setToolTip(self._t("撤销 Ctrl+Z", "Undo Ctrl+Z"))
         self.redoBtn = ToolButton(FluentIcon.SYNC, self._headerInner)
-        self.redoBtn.setToolTip("重做 Ctrl+Y")
-        self.blankBtn = PushButton(FluentIcon.DOCUMENT, "空白", self._headerInner)
-        self.blankBtn.setToolTip("新建空白画布（清空全部示例对象，保留四语义图层从零绘制）")
+        self.redoBtn.setToolTip(self._t("重做 Ctrl+Y", "Redo Ctrl+Y"))
+        self.blankBtn = PushButton(FluentIcon.DOCUMENT, self._t("空白", "Blank"), self._headerInner)
+        self.blankBtn.setToolTip(self._t("新建空白画布（清空全部示例对象，保留四语义图层从零绘制）", "New blank canvas (clear demo objects, keep 4 semantic layers)"))
         self.resetBtn = ToolButton(FluentIcon.HISTORY, self._headerInner)
-        self.resetBtn.setToolTip("恢复一号仓库示例场景")
+        self.resetBtn.setToolTip(self._t("恢复一号仓库示例场景", "Restore Warehouse 01 demo scene"))
         hl.addWidget(self.undoBtn)
         hl.addWidget(self.redoBtn)
         hl.addWidget(self.blankBtn)
         hl.addWidget(self.resetBtn)
         hl.addStretch(1)
 
-        hl.addWidget(CaptionLabel("单位", self._headerInner))
+        hl.addWidget(CaptionLabel(self._t("单位", "Units"), self._headerInner))
         self.unitCombo = QComboBox(self._headerInner)
         self.unitCombo.addItems(["m", "mm"])
         self.unitCombo.setFixedWidth(66)
         hl.addWidget(self.unitCombo)
 
-        hl.addWidget(CaptionLabel("工程辅助", self._headerInner))
+        hl.addWidget(CaptionLabel(self._t("工程辅助", "Engineering"), self._headerInner))
         self.engSwitch = SwitchButton(self._headerInner)
         self.engSwitch.setChecked(True)
         self.engSwitch.setOnText("")
         self.engSwitch.setOffText("")
         hl.addWidget(self.engSwitch)
 
-        hl.addWidget(CaptionLabel("地图标注", self._headerInner))
+        hl.addWidget(CaptionLabel(self._t("地图标注", "Map"), self._headerInner))
         self.agvSwitch = SwitchButton(self._headerInner)
         self.agvSwitch.setChecked(True)
         self.agvSwitch.setOnText("")
@@ -237,11 +304,11 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         hl.addWidget(self.agvSwitch)
 
         hl.addWidget(self._vsep(self._headerInner))
-        self.logToggleBtn = PushButton("记录", self._headerInner)
+        self.logToggleBtn = PushButton(self._t("记录", "Log"), self._headerInner)
         self.logToggleBtn.setCheckable(True)
-        self.logToggleBtn.setToolTip("显示/隐藏交互记录 (§9.2)")
+        self.logToggleBtn.setToolTip(self._t("显示/隐藏交互记录 (§9.2)", "Show/hide interaction log (§9.2)"))
         hl.addWidget(self.logToggleBtn)
-        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self._headerInner)
+        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, self._t("导出 SVG", "Export"), self._headerInner)
         hl.addWidget(self.exportSvgBtn)
         self.headerScroll.setWidget(self._headerInner)
         hdr_outer.addWidget(self.headerScroll)
@@ -270,7 +337,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         tl.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
         self.toolButtons: Dict[str, _ToolRailButton] = {}
         self.agvToolWidgets: List[QWidget] = []
-        for tid, label, key, _mode, icon in _TOOL_SPECS:
+        for tid, label, key, _mode, icon in self._tool_specs:
             if tid == "---":
                 sep = QFrame(self._toolRailInner)
                 sep.setFrameShape(QFrame.HLine)
@@ -279,13 +346,13 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                 continue
             btn = _ToolRailButton(icon, label, self._toolRailInner)
             if tid == "zone":
-                btn.setToolTip(f"{label} ({key}) — 在「功能区域」图层绘制矩形或多边形区域（功能区、备货区、库位、复核区、充电区）")
+                btn.setToolTip(self._t(f"{label} ({key}) — 在「功能区域」图层绘制矩形或多边形区域（功能区、备货区、库位、复核区、充电区）", f"{label} ({key}) — Draw rectangle/polygon zones on the Functional Zones layer"))
             elif tid in ("point", "line", "bezier", "rect", "ellipse", "poly"):
-                btn.setToolTip(f"{label} ({key}) — 写入「功能区域」图层")
+                btn.setToolTip(self._t(f"{label} ({key}) — 写入「功能区域」图层", f"{label} ({key}) — Write to Functional Zones layer"))
             elif tid == "station":
-                btn.setToolTip(f"{label} ({key}) — 写入「站点」图层")
+                btn.setToolTip(self._t(f"{label} ({key}) — 写入「站点」图层", f"{label} ({key}) — Write to Stations layer"))
             elif tid == "path":
-                btn.setToolTip(f"{label} ({key}) — 写入「路径」图层")
+                btn.setToolTip(self._t(f"{label} ({key}) — 写入「路径」图层", f"{label} ({key}) — Write to Paths layer"))
             else:
                 btn.setToolTip(f"{label} ({key})")
             btn.clicked.connect(lambda t=tid: self.set_tool(t))
@@ -294,15 +361,15 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             if tid in ("station", "path"):
                 self.agvToolWidgets.append(btn)
         tl.addStretch(1)
-        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self._toolRailInner)
-        self.helpBtn.setToolTip("快捷键与操作提示")
-        self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · Z 功能区域 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
+        self.helpBtn = _ToolRailButton(FluentIcon.INFO, self._t("帮助", "Help"), self._toolRailInner)
+        self.helpBtn.setToolTip(self._t("快捷键与操作提示", "Shortcuts and tips"))
+        self.helpBtn.clicked.connect(lambda: self.show_toast(self._t("V 选择 · H 平移 · R 矩形 · Z 功能区域 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销", "V Select · H Pan · R Rect · Z Zones · S Station · A Path · Tab Snap · Ctrl+Z Undo")))
         tl.addWidget(self.helpBtn)
         self.toolRailScroll.setWidget(self._toolRailInner)
         tr_outer.addWidget(self.toolRailScroll, 1)
-        self.toolRailMoreBtn = PushButton("↓ 更多工具", self.toolRail)
+        self.toolRailMoreBtn = PushButton(self._t("↓ 更多工具", "↓ More tools"), self.toolRail)
         self.toolRailMoreBtn.setFixedHeight(22)
-        self.toolRailMoreBtn.setToolTip("向下滚动查看更多绘图工具")
+        self.toolRailMoreBtn.setToolTip(self._t("向下滚动查看更多绘图工具", "Scroll down for more drawing tools"))
         self.toolRailMoreBtn.clicked.connect(self._scroll_tool_rail_more)
         self.toolRailMoreBtn.hide()
         tr_outer.addWidget(self.toolRailMoreBtn)
@@ -321,22 +388,22 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         zbl = QHBoxLayout(self.zoneOptionBar)
         zbl.setContentsMargins(12, 4, 12, 4)
         zbl.setSpacing(6)
-        zbl.addWidget(CaptionLabel("功能区域", self.zoneOptionBar))
-        self.zoneRectBtn = PushButton("矩形区域", self.zoneOptionBar)
+        zbl.addWidget(CaptionLabel(self._t("功能区域", "Functional Zones"), self.zoneOptionBar))
+        self.zoneRectBtn = PushButton(self._t("矩形区域", "Rect zone"), self.zoneOptionBar)
         self.zoneRectBtn.setCheckable(True)
         self.zoneRectBtn.setChecked(True)
-        self.zonePolyBtn = PushButton("多边形区域", self.zoneOptionBar)
+        self.zonePolyBtn = PushButton(self._t("多边形区域", "Polygon zone"), self.zoneOptionBar)
         self.zonePolyBtn.setCheckable(True)
         zbl.addWidget(self.zoneRectBtn)
         zbl.addWidget(self.zonePolyBtn)
         zbl.addWidget(self._vsep(self.zoneOptionBar))
-        zbl.addWidget(CaptionLabel("类型", self.zoneOptionBar))
+        zbl.addWidget(CaptionLabel(self._t("类型", "Type"), self.zoneOptionBar))
         self.zonePresetCombo = QComboBox(self.zoneOptionBar)
-        for pkey, (plabel, _bhex, _fhex, _fa) in _ZONE_PRESETS.items():
+        for pkey, (plabel, _bhex, _fhex, _fa) in self._zone_presets.items():
             self.zonePresetCombo.addItem(plabel, pkey)
         self.zonePresetCombo.setFixedWidth(98)
         zbl.addWidget(self.zonePresetCombo)
-        zbl.addWidget(CaptionLabel("目标图层：功能区域", self.zoneOptionBar))
+        zbl.addWidget(CaptionLabel(self._t("目标图层：功能区域", "Target layer: Functional Zones"), self.zoneOptionBar))
         zbl.addStretch(1)
         self.zoneOptionBar.hide()
         cl.addWidget(self.zoneOptionBar)
@@ -346,13 +413,13 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         el = QHBoxLayout(self.engInputBar)
         el.setContentsMargins(12, 4, 12, 4)
         el.setSpacing(6)
-        self.engInputTitle = CaptionLabel("精确输入", self.engInputBar)
-        self.engEdit1Label = CaptionLabel("宽", self.engInputBar)
+        self.engInputTitle = CaptionLabel(self._t("精确输入", "Precise input"), self.engInputBar)
+        self.engEdit1Label = CaptionLabel(self._t("宽", "W"), self.engInputBar)
         self.engEdit1 = QLineEdit("2400", self.engInputBar); self.engEdit1.setFixedWidth(68)
-        self.engEdit2Label = CaptionLabel("高", self.engInputBar)
+        self.engEdit2Label = CaptionLabel(self._t("高", "H"), self.engInputBar)
         self.engEdit2 = QLineEdit("1200", self.engInputBar); self.engEdit2.setFixedWidth(68)
         self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(68)
-        self.engApplyBtn = PrimaryPushButton("应用", self.engInputBar)
+        self.engApplyBtn = PrimaryPushButton(self._t("应用", "Apply"), self.engInputBar)
         self.conflictOpt1Btn = PushButton("", self.engInputBar); self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn = PushButton("", self.engInputBar); self.conflictOpt2Btn.hide()
         for w in (self.engInputTitle, self.engEdit1Label, self.engEdit1, self.engEdit2Label, self.engEdit2, self.engUnitCombo, self.engApplyBtn, self.conflictOpt1Btn, self.conflictOpt2Btn):
@@ -376,10 +443,10 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         lpl.setContentsMargins(10, 6, 10, 6)
         lpl.setSpacing(4)
         lph = QHBoxLayout()
-        lph.addWidget(StrongBodyLabel("交互记录", self.logPanel))
+        lph.addWidget(StrongBodyLabel(self._t("交互记录", "Interaction log"), self.logPanel))
         self.logStatsLabel = CaptionLabel("", self.logPanel)
         lph.addWidget(self.logStatsLabel, 1)
-        self.copyLogBtn = PushButton(FluentIcon.COPY, "复制", self.logPanel)
+        self.copyLogBtn = PushButton(FluentIcon.COPY, self._t("复制", "Copy"), self.logPanel)
         lph.addWidget(self.copyLogBtn)
         lpl.addLayout(lph)
         self.logText = QPlainTextEdit(self.logPanel)
@@ -434,17 +501,17 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         pl.setContentsMargins(12, 10, 12, 10)
         pl.setSpacing(6)
         ph = QHBoxLayout()
-        ph.addWidget(StrongBodyLabel("属性", self.propsSection))
+        ph.addWidget(StrongBodyLabel(self._t("属性", "Properties"), self.propsSection))
         ph.addStretch(1)
-        self.deleteBtn = ToolButton(FluentIcon.DELETE, self.propsSection); self.deleteBtn.setToolTip("删除 Delete")
-        self.clearSelBtn = ToolButton(FluentIcon.CLOSE, self.propsSection); self.clearSelBtn.setToolTip("取消选择 Esc")
+        self.deleteBtn = ToolButton(FluentIcon.DELETE, self.propsSection); self.deleteBtn.setToolTip(self._t("删除 Delete", "Delete"))
+        self.clearSelBtn = ToolButton(FluentIcon.CLOSE, self.propsSection); self.clearSelBtn.setToolTip(self._t("取消选择 Esc", "Clear selection Esc"))
         ph.addWidget(self.deleteBtn)
         ph.addWidget(self.clearSelBtn)
         pl.addLayout(ph)
 
         id_row = QHBoxLayout()
-        self.identityTitle = StrongBodyLabel("未选择对象", self.propsSection)
-        self.identityBadge = CaptionLabel("画布", self.propsSection)
+        self.identityTitle = StrongBodyLabel(self._t("未选择对象", "No selection"), self.propsSection)
+        self.identityBadge = CaptionLabel(self._t("画布", "Canvas"), self.propsSection)
         id_row.addWidget(self.identityTitle)
         id_row.addStretch(1)
         id_row.addWidget(self.identityBadge)
@@ -454,10 +521,10 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         nr_lay = QHBoxLayout(self.nameRow)
         nr_lay.setContentsMargins(0, 0, 0, 0)
         nr_lay.setSpacing(6)
-        nr_lbl = CaptionLabel("名称", self.nameRow)
-        nr_lbl.setFixedWidth(28)
+        nr_lbl = CaptionLabel(self._t("名称", "Name"), self.nameRow)
+        nr_lbl.setFixedWidth(52)
         self.nameEdit = QLineEdit(self.nameRow)
-        self.nameEdit.setPlaceholderText("对象名称")
+        self.nameEdit.setPlaceholderText(self._t("对象名称", "Object name"))
         self.nameEdit.setMinimumHeight(28)
         nr_lay.addWidget(nr_lbl)
         nr_lay.addWidget(self.nameEdit, 1)
@@ -469,7 +536,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         gl.setContentsMargins(0, 2, 0, 0)
         gl.setSpacing(4)
         r1 = QHBoxLayout(); r1.setSpacing(4); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
-        r2 = QHBoxLayout(); r2.setSpacing(4); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
+        r2 = QHBoxLayout(); r2.setSpacing(4); self.spinW = self._make_num_spin(self._t("宽", "W"), r2); self.spinH = self._make_num_spin(self._t("高", "H"), r2); gl.addLayout(r2)
         pl.addWidget(self.geomGroup)
 
         self.connLabel = CaptionLabel("", self.propsSection)
@@ -480,11 +547,11 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         pd_lay = QHBoxLayout(self.pathDirRow)
         pd_lay.setContentsMargins(0, 0, 0, 0)
         pd_lay.setSpacing(6)
-        pd_lbl = CaptionLabel("方向", self.pathDirRow)
-        pd_lbl.setFixedWidth(28)
+        pd_lbl = CaptionLabel(self._t("方向", "Direction"), self.pathDirRow)
+        pd_lbl.setFixedWidth(52)
         self.pathDirCombo = QComboBox(self.pathDirRow)
         for dkey in PATH_DIRECTIONS:
-            self.pathDirCombo.addItem(PATH_DIRECTION_LABELS[dkey], dkey)
+            self.pathDirCombo.addItem(self._path_direction_labels[dkey], dkey)
         self.pathDirCombo.setMinimumHeight(28)
         pd_lay.addWidget(pd_lbl)
         pd_lay.addWidget(self.pathDirCombo, 1)
@@ -497,8 +564,8 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         stl.setSpacing(6)
         st_row = QHBoxLayout()
         st_row.setSpacing(6)
-        st_lbl = CaptionLabel("描边", self.styleGroup)
-        st_lbl.setFixedWidth(28)
+        st_lbl = CaptionLabel(self._t("描边", "Stroke"), self.styleGroup)
+        st_lbl.setFixedWidth(52)
         st_row.addWidget(st_lbl)
         self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
         self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
@@ -508,8 +575,8 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
 
         self.fillRow = QWidget(self.styleGroup)
         fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0); fl.setSpacing(6)
-        fl_lbl = CaptionLabel("填充", self.fillRow)
-        fl_lbl.setFixedWidth(28)
+        fl_lbl = CaptionLabel(self._t("填充", "Fill"), self.fillRow)
+        fl_lbl.setFixedWidth(52)
         fl.addWidget(fl_lbl)
         self.fillSwatch = _ColorSwatchButton(parent=self.fillRow)
         self.alphaSpin = QDoubleSpinBox(self.fillRow)
@@ -522,7 +589,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
 
         self.opacitySliderRow = QWidget(self.styleGroup)
         ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0); ol.setSpacing(6)
-        ol.addWidget(CaptionLabel("不透明度", self.opacitySliderRow))
+        ol.addWidget(CaptionLabel(self._t("不透明度", "Opacity"), self.opacitySliderRow))
         self.opacitySlider = QSlider(Qt.Horizontal, self.opacitySliderRow)
         self.opacitySlider.setRange(0, 100)
         self.opacitySlider.setMinimumHeight(22)
@@ -537,15 +604,15 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         ll.setContentsMargins(12, 8, 12, 8)
         ll.setSpacing(4)
         lh = QHBoxLayout()
-        lh.addWidget(StrongBodyLabel("图层", self.layersSection))
+        lh.addWidget(StrongBodyLabel(self._t("图层", "Layers"), self.layersSection))
         lh.addStretch(1)
-        self.loadBasemapBtn = PushButton("示例底图", self.layersSection)
-        self.loadBasemapBtn.setToolTip("在空的「仓库底图」层载入一号仓库底图（保留已有区域/站点/路径）")
+        self.loadBasemapBtn = PushButton(self._t("示例底图", "Demo basemap"), self.layersSection)
+        self.loadBasemapBtn.setToolTip(self._t("在空的「仓库底图」层载入一号仓库底图（保留已有区域/站点/路径）", "Load Warehouse 01 basemap into empty basemap layer (keep existing zones/stations/paths)"))
         self.loadBasemapBtn.setFixedHeight(24)
         lh.addWidget(self.loadBasemapBtn)
         ll.addLayout(lh)
         self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
-        for lid, lname, _z, _col, readonly in _LAYER_SPECS:
+        for lid, lname, _z, _col, readonly in self._layer_specs:
             row = QFrame(self.layersSection)
             rl = QHBoxLayout(row); rl.setContentsMargins(4, 2, 4, 2); rl.setSpacing(6)
             nameBtn = PushButton(lname, row)
@@ -556,7 +623,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             eyeBtn = ToolButton(FluentIcon.VIEW, row); eyeBtn.setFixedSize(26, 26)
             eyeBtn.clicked.connect(lambda _=False, l=lid: self.toggle_layer_visible(l))
             lockBtn = ToolButton(row); lockBtn.setFixedSize(26, 26); lockBtn.setEnabled(not readonly)
-            lockBtn.setToolTip("底图只读" if readonly else "锁定 / 解锁")
+            lockBtn.setToolTip(self._t("底图只读", "Basemap read-only") if readonly else self._t("锁定 / 解锁", "Lock / Unlock"))
             if not readonly:
                 lockBtn.clicked.connect(lambda _=False, l=lid: self.toggle_layer_locked(l))
             rl.addWidget(nameBtn, 1); rl.addWidget(cntLbl); rl.addWidget(eyeBtn); rl.addWidget(lockBtn)
@@ -569,7 +636,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         otl = QVBoxLayout(self.objectTreeSection)
         otl.setContentsMargins(12, 8, 12, 10)
         otl.setSpacing(4)
-        otl.addWidget(StrongBodyLabel("对象列表", self.objectTreeSection))
+        otl.addWidget(StrongBodyLabel(self._t("对象列表", "Object list"), self.objectTreeSection))
         self.objectList = QListWidget(self.objectTreeSection)
         self.objectList.setMinimumHeight(140)
         self.objectList.itemClicked.connect(self._on_object_list_clicked)
@@ -584,14 +651,14 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         self.footer = QFrame(self)
         self.footer.setFixedHeight(34)
         ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(12, 0, 12, 0); ftl.setSpacing(6)
-        self.modeStatusLabel = StrongBodyLabel("选择", self.footer)
-        self.hintStatusLabel = CaptionLabel(_TOOL_HINTS["select"], self.footer)
+        self.modeStatusLabel = StrongBodyLabel(self._t("选择", "Select"), self.footer)
+        self.hintStatusLabel = CaptionLabel(self._tool_hints["select"], self.footer)
         self.hintStatusLabel.setMinimumWidth(0)
         self.hintStatusLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.xyLabel = CaptionLabel("X 0.00  Y 0.00 m", self.footer)
-        self.snapBtn = PushButton("吸附", self.footer); self.snapBtn.setCheckable(True); self.snapBtn.setChecked(True)
-        self.gridBtn = PushButton("网格", self.footer); self.gridBtn.setCheckable(True); self.gridBtn.setChecked(True)
-        self.orthoBtn = PushButton("正交", self.footer); self.orthoBtn.setCheckable(True); self.orthoBtn.setChecked(False)
+        self.snapBtn = PushButton(self._t("吸附", "Snap"), self.footer); self.snapBtn.setCheckable(True); self.snapBtn.setChecked(True)
+        self.gridBtn = PushButton(self._t("网格", "Grid"), self.footer); self.gridBtn.setCheckable(True); self.gridBtn.setChecked(True)
+        self.orthoBtn = PushButton(self._t("正交", "Ortho"), self.footer); self.orthoBtn.setCheckable(True); self.orthoBtn.setChecked(False)
         for w in (self.modeStatusLabel, self._vsep(self.footer), self.hintStatusLabel, self.xyLabel, self._vsep(self.footer), self.snapBtn, self.gridBtn, self.orthoBtn):
             ftl.addWidget(w, 1 if w is self.hintStatusLabel else 0)
         root.addWidget(self.footer)
@@ -646,7 +713,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
     def _connect_editor_signals(self):
         dw = self.drawingWidget
         dw.primitiveAdded.connect(self._on_primitive_added)
-        dw.primitiveRemoved.connect(lambda pid: self._record_event("removed", f"移除 {pid[:8]}"))
+        dw.primitiveRemoved.connect(lambda pid: self._record_event("removed", self._t(f"移除 {pid[:8]}", f"Removed {pid[:8]}")))
         dw.selectionChanged.connect(self._on_selection_changed)
         dw.changeSetCommitted.connect(self._on_changeset_committed)
         dw.constraintConflict.connect(self._on_constraint_conflict)
@@ -721,7 +788,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
 
     def _build_zone_style(self, preset_key: Optional[str] = None) -> StyleData:
         key = preset_key or self._zone_preset
-        _label, bhex, fhex, falpha = _ZONE_PRESETS.get(key, _ZONE_PRESETS["zone"])
+        _label, bhex, fhex, falpha = self._zone_presets.get(key, self._zone_presets["zone"])
         return StyleData(
             borderColor=rgba_from_hex(bhex),
             borderWidth=2.0,
@@ -733,7 +800,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
     def _peek_zone_name(self, preset_key: Optional[str] = None) -> Tuple[str, str, int]:
         """Compute next non-colliding zone name WITHOUT advancing counter."""
         key = preset_key or self._zone_preset
-        prefix = _ZONE_PRESETS.get(key, _ZONE_PRESETS["zone"])[0]
+        prefix = self._zone_presets.get(key, self._zone_presets["zone"])[0]
         existing = {ent.data.name for ent in self.document.entities.values()}
         idx = self._zone_counters.get(key, 0) + 1
         while f"{prefix} {idx}" in existing:
@@ -751,7 +818,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             if ent is not None and ent.data.name == p_name and _is_zone_entity(ent):
                 self._commit_zone_counter(p_key, p_idx)
                 self._pending_zone_counter = None
-        self._record_event("added", f"添加 {pid[:8]}")
+        self._record_event("added", self._t(f"添加 {pid[:8]}", f"Added {pid[:8]}"))
 
     def _initialize_created_primitive(self, data) -> None:
         """Stamp semantic zone style/name/metadata BEFORE commit (counter advances only on success)."""
@@ -782,7 +849,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
 
     def set_zone_preset(self, preset_key: str):
         """Select functional zone preset ('zone', 'staging', 'slot', 'review', 'charge')."""
-        if preset_key not in _ZONE_PRESETS:
+        if preset_key not in self._zone_presets:
             raise ValueError(f"Unsupported zone preset: {preset_key}")
         self._zone_preset = preset_key
         idx = self.zonePresetCombo.findData(preset_key)
@@ -809,9 +876,9 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         if lyr is None:
             return
         if not lyr.visible:
-            self.show_toast(f"「{lyr.name}」图层当前已隐藏，请先显示后再绘制{tool_label}")
+            self.show_toast(self._t(f"「{lyr.name}」图层当前已隐藏，请先显示后再绘制{tool_label}", f"Layer {lyr.name} is hidden; show it before drawing {tool_label}"))
         elif lyr.locked:
-            self.show_toast(f"「{lyr.name}」图层当前已锁定，请先解锁后再绘制{tool_label}")
+            self.show_toast(self._t(f"「{lyr.name}」图层当前已锁定，请先解锁后再绘制{tool_label}", f"Layer {lyr.name} is locked; unlock it before drawing {tool_label}"))
 
     def set_tool(self, tool: str):
         if self.color_popover.is_open:
@@ -822,19 +889,19 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             target = InteractionMode.DRAW_RECTANGLE if self._zone_shape == "rect" else InteractionMode.DRAW_POLYGON
             self.drawingWidget.setInteractionMode(target)
             self.drawingWidget.setDefaultStyle(self._build_zone_style())
-            self._warn_if_target_layer_unavailable("zones", "功能区域")
+            self._warn_if_target_layer_unavailable("zones", self._t("功能区域", "Functional Zones"))
         else:
             if self._active_zone_tool:
                 self._active_zone_tool = False
                 self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
-            target = next((m for tid, _, _, m, _ in _TOOL_SPECS if tid == tool), InteractionMode.MOVE)
+            target = next((m for tid, _, _, m, _ in self._tool_specs if tid == tool), InteractionMode.MOVE)
             self.drawingWidget.setInteractionMode(target)
             if tool in ("point", "line", "bezier", "rect", "ellipse", "poly"):
-                self._warn_if_target_layer_unavailable("zones", "图形")
+                self._warn_if_target_layer_unavailable("zones", self._t("图形", "shapes"))
             elif tool == "station":
-                self._warn_if_target_layer_unavailable("stations", "站点")
+                self._warn_if_target_layer_unavailable("stations", self._t("站点", "Stations"))
             elif tool == "path":
-                self._warn_if_target_layer_unavailable("paths", "路径")
+                self._warn_if_target_layer_unavailable("paths", self._t("路径", "Paths"))
         self._pending_conflict = None
         self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn.hide()
@@ -885,7 +952,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             return
         lyr = cv.layer_manager.getLayer(layer_id)
         if lyr is None or not lyr.visible or lyr.locked or layer_id == "basemap":
-            self.show_toast("该层已锁定或隐藏")
+            self.show_toast(self._t("该层已锁定或隐藏", "Layer is locked or hidden"))
             return
         ids = [p.id for p in lyr.getAllPrimitives() if p.data.visible and not p.data.locked]
         self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
@@ -922,7 +989,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         if self._suppress_refresh:
             return
         self._sync_active_handles()
-        self._record_event("selection", f"选中 {len(ids)} 项: {ids}")
+        self._record_event("selection", self._t(f"选中 {len(ids)} 项: {ids}", f"Selected {len(ids)} items: {ids}"))
         self.refresh_ui()
         self.overlay.update()
 
@@ -991,7 +1058,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
 
     def _copy_log(self):
         QApplication.clipboard().setText("\n".join(self._log_lines))
-        self.show_toast("已复制交互记录")
+        self.show_toast(self._t("已复制交互记录", "Interaction log copied"))
 
     def show_toast(self, message: str):
         self.noticeLabel.setText(message)
@@ -1071,23 +1138,23 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         show_input = self.flag_eng and (tool in ("rect", "path") or (tool == "zone" and self._zone_shape == "rect"))
         self.engInputBar.setVisible(show_input)
         if tool == "rect":
-            self.engInputTitle.setText("精确矩形")
-            self.engEdit1Label.setText("宽"); self.engEdit2Label.setText("高")
-            self.engApplyBtn.setText("创建")
+            self.engInputTitle.setText(self._t("精确矩形", "Exact rectangle"))
+            self.engEdit1Label.setText(self._t("宽", "W")); self.engEdit2Label.setText(self._t("高", "H"))
+            self.engApplyBtn.setText(self._t("创建", "Create"))
         elif tool == "zone" and self._zone_shape == "rect":
-            preset_lbl = _ZONE_PRESETS.get(self._zone_preset, _ZONE_PRESETS["zone"])[0]
-            self.engInputTitle.setText(f"精确{preset_lbl}")
-            self.engEdit1Label.setText("宽"); self.engEdit2Label.setText("高")
-            self.engApplyBtn.setText("创建")
+            preset_lbl = self._zone_presets.get(self._zone_preset, self._zone_presets["zone"])[0]
+            self.engInputTitle.setText(self._t(f"精确{preset_lbl}", f"Exact {preset_lbl}"))
+            self.engEdit1Label.setText(self._t("宽", "W")); self.engEdit2Label.setText(self._t("高", "H"))
+            self.engApplyBtn.setText(self._t("创建", "Create"))
         elif tool == "path":
-            self.engInputTitle.setText("路径定长/角")
-            self.engEdit1Label.setText("长"); self.engEdit2Label.setText("角(°)")
-            self.engApplyBtn.setText("确认终点")
+            self.engInputTitle.setText(self._t("路径定长/角", "Path length / angle"))
+            self.engEdit1Label.setText(self._t("长", "Length")); self.engEdit2Label.setText(self._t("角(°)", "Angle (°)"))
+            self.engApplyBtn.setText(self._t("确认终点", "Confirm end"))
 
         self.undoBtn.setEnabled(self.drawingWidget.canUndo())
         self.redoBtn.setEnabled(self.drawingWidget.canRedo())
-        self.modeStatusLabel.setText(next((lbl for tid, lbl, _, _, _ in _TOOL_SPECS if tid == tool), tool))
-        self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
+        self.modeStatusLabel.setText(next((lbl for tid, lbl, _, _, _ in self._tool_specs if tid == tool), tool))
+        self.hintStatusLabel.setText(self._tool_hints.get(tool, ""))
 
         self._update_zoom_label()
 
@@ -1096,8 +1163,8 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         self.deleteBtn.setVisible(bool(sel_ids))
         self.clearSelBtn.setVisible(bool(sel_ids))
         if not sel_ids or cv is None:
-            self.identityTitle.setText("未选择对象")
-            self.identityBadge.setText("画布")
+            self.identityTitle.setText(self._t("未选择对象", "No selection"))
+            self.identityBadge.setText(self._t("画布", "Canvas"))
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
@@ -1106,8 +1173,8 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
         elif len(sel_ids) > 1:
             prims = [cv.getPrimitive(pid) for pid in sel_ids if cv.getPrimitive(pid) is not None]
             summary = summarize_selection_styles(prims)
-            self.identityTitle.setText(f"已选 {len(prims)} 个对象")
-            self.identityBadge.setText("多选")
+            self.identityTitle.setText(self._t(f"已选 {len(prims)} 个对象", f"{len(prims)} objects selected"))
+            self.identityBadge.setText(self._t("多选", "Multi"))
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
@@ -1117,7 +1184,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
             sw = summary.get("strokeWidth")
             if sw is MIXED_VALUE:
-                self.strokeWidthSpin.setToolTip("多种线宽")
+                self.strokeWidthSpin.setToolTip(self._t("多种线宽", "Mixed stroke widths"))
             elif sw is not None:
                 self.strokeWidthSpin.setToolTip("")
                 self.strokeWidthSpin.blockSignals(True)
@@ -1137,14 +1204,14 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                     self.alphaSpin.blockSignals(True); self.alphaSpin.setValue(float(pct)); self.alphaSpin.blockSignals(False)
                     self.opacitySlider.blockSignals(True); self.opacitySlider.setValue(pct); self.opacitySlider.blockSignals(False)
                 else:
-                    self.alphaSpin.setToolTip("多种不透明度")
-                    self.opacitySlider.setToolTip("多种不透明度")
+                    self.alphaSpin.setToolTip(self._t("多种不透明度", "Mixed opacity"))
+                    self.opacitySlider.setToolTip(self._t("多种不透明度", "Mixed opacity"))
         else:
             ent = cv.document.entities.get(sel_ids[0])
             if ent is not None:
                 d = ent.data
                 self.identityTitle.setText(d.name)
-                self.identityBadge.setText(_entity_badge_label(ent))
+                self.identityBadge.setText(_entity_badge_label(ent, self.language))
                 self.nameRow.show()
                 if not self.nameEdit.hasFocus():
                     self.nameEdit.blockSignals(True)
@@ -1179,7 +1246,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                 elif ent.kind == "path":
                     self.geomGroup.hide()
                     pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
-                    dir_lbl = PATH_DIRECTION_LABELS.get(pdir, pdir)
+                    dir_lbl = self._path_direction_labels.get(pdir, pdir)
                     arrow_sym = {"forward": "→", "reverse": "←", "bidirectional": "↔"}.get(pdir, "→")
                     rel = cv.document.relations.get(f"rel:{ent.id}")
                     if rel is not None:
@@ -1187,8 +1254,10 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                         dst = cv.document.entities.get(rel.target_id or "")
                         lm = float(rel.metadata.get("lengthM", 0.0))
                         self.connLabel.setText(
-                            f"起点 {src.data.name if src else rel.source_id} {arrow_sym} 终点 {dst.data.name if dst else rel.target_id}\n"
-                            f"方向 {dir_lbl} · 长度 {format_length(lm, 'm', self.display_unit)}"
+                            self._t(
+                                f"起点 {src.data.name if src else rel.source_id} {arrow_sym} 终点 {dst.data.name if dst else rel.target_id}\n方向 {dir_lbl} · 长度 {format_length(lm, 'm', self.display_unit)}",
+                                f"Start {src.data.name if src else rel.source_id} {arrow_sym} End {dst.data.name if dst else rel.target_id}\nDirection {dir_lbl} · Length {format_length(lm, 'm', self.display_unit)}",
+                            )
                         )
                         self.connLabel.show()
                     else:
@@ -1216,7 +1285,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
             lyr = cv.layer_manager.getLayer(lid) if cv else None
             if lyr is not None:
                 if lid == "basemap":
-                    cntLbl.setText("底" if len(lyr) > 0 else "0")
+                    cntLbl.setText(self._t("底", "BM") if len(lyr) > 0 else "0")
                 else:
                     cntLbl.setText(str(len(lyr)))
                 eyeBtn.setIcon(FluentIcon.VIEW if lyr.visible else FluentIcon.HIDE)
@@ -1232,15 +1301,15 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                 lyr = cv.layer_manager.getLayer(ent.layer_id)
                 flags = []
                 if lyr is None or not lyr.visible or not ent.data.visible:
-                    flags.append("隐藏")
+                    flags.append(self._t("隐藏", "hidden"))
                 if (lyr is not None and lyr.locked) or ent.data.locked:
-                    flags.append("锁定")
+                    flags.append(self._t("锁定", "locked"))
                 suffix = f" ({'/'.join(flags)})" if flags else ""
-                kind_lbl = _entity_badge_label(ent)
+                kind_lbl = _entity_badge_label(ent, self.language)
                 dir_suffix = ""
                 if ent.kind == "path":
                     pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
-                    dir_suffix = f" · {PATH_DIRECTION_LABELS.get(pdir, pdir)}"
+                    dir_suffix = f" · {self._path_direction_labels.get(pdir, pdir)}"
                 it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{dir_suffix}{suffix}")
                 it.setData(Qt.UserRole, ent.id)
                 self.objectList.addItem(it)
@@ -1364,7 +1433,7 @@ class DrawingViewWorkbench(QWidget, _WorkbenchSceneMixin, _WorkbenchInspectorMix
                 return
         if event.modifiers() == Qt.NoModifier:
             key_text = (event.text() or "").upper()
-            for tid, _lbl, shortcut, _mode, _icon in _TOOL_SPECS:
+            for tid, _lbl, shortcut, _mode, _icon in self._tool_specs:
                 if shortcut and key_text == shortcut:
                     if tid in ("station", "path") and not self.flag_agv:
                         return

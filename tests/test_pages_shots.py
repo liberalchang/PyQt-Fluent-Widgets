@@ -165,6 +165,52 @@ class TestPagesShots(unittest.TestCase):
                 rec = self.by_key[(wid, lang)]
                 self.assertEqual(rec["source"], f"preview:{wid}", f"{wid} ({lang}) dedicated preview expected")
 
+    def test_workbench_canvas_audit_is_english_and_recorded(self):
+        expectations = {
+            "DrawingViewWorkbench": (
+                ["Warehouse 01 Layout", "Staging Zone A", "Review Zone", "Charging Zone", "Rack 01", "Stations", "Paths", "Functional Zones", "Select"],
+                ["一号仓库布局", "备货区 A", "货架区 01", "站点", "功能区域", "选择"],
+            ),
+            "DrawingViewWorkbenchBlank": (
+                ["Blank Canvas", "Blank canvas", "Stations", "Paths", "Functional Zones", "Select"],
+                ["空白画布", "站点", "功能区域", "选择"],
+            ),
+        }
+        cjk = re.compile(r"[\u4e00-\u9fff]")
+        for wid, (en_tokens, zh_tokens) in expectations.items():
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                self.assertEqual(rec["source"], f"preview:{wid}")
+                self.assertGreater(rec.get("shotAuditCount", 0), 20, f"{wid} {lang} missing shot audit inventory")
+                texts = rec.get("shotAuditTexts") or []
+                self.assertTrue(texts)
+                joined = "\n".join(texts)
+                if lang == "en":
+                    self.assertEqual([t for t in texts if cjk.search(t)], [], f"CJK in {wid} en inventory")
+                    for token in en_tokens:
+                        self.assertIn(token, joined, f"{wid} en audit missing {token!r}")
+                else:
+                    self.assertTrue(any(cjk.search(t) for t in texts), f"{wid} zh should stay Chinese")
+                    for token in zh_tokens:
+                        self.assertIn(token, joined, f"{wid} zh audit missing {token!r}")
+
+    def test_view_cube_english_labels_and_eng_drawing_audit(self):
+        from fluentkit.components.vispy.scene_overlays import _CUBE_FACES, _CUBE_FACES_EN
+
+        cjk = re.compile(r"[\u4e00-\u9fff]")
+        self.assertEqual([f[1] for f in _CUBE_FACES_EN], ["Top", "Bottom", "Front", "Back", "Right", "Left"])
+        self.assertTrue(all(not cjk.search(f[1]) for f in _CUBE_FACES_EN))
+        self.assertTrue(any(cjk.search(f[1]) for f in _CUBE_FACES))
+        # All eng-drawing English records must be free of residual Chinese (including inventory when present).
+        eng_drawing_ids = [w["id"] for w in self.widgets if w["category"] == "eng-drawing"]
+        self.assertIn("DrawingViewWorkbench", eng_drawing_ids)
+        for wid in eng_drawing_ids:
+            rec = self.by_key[(wid, "en")]
+            self.assertEqual(rec["cjkRemaining"], [], f"CJK remains in {wid}")
+            self.assertEqual([t for t in (rec.get("shotAuditTexts") or []) if cjk.search(t)], [], wid)
+            if wid not in NON_VISUAL_REPRESENTATIVE_IDS:
+                self.assertNotEqual(rec["source"], "representative", wid)
+
     def test_data_ia_references_new_per_widget_screenshots(self):
         for lang, ia in (("zh", self.zh), ("en", self.en)):
             for page in ia["pages"]:

@@ -2349,11 +2349,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/multimedia/MediaPlayer.png": [
     1000,
-    260
+    334
   ],
   "assets/en/widgets/multimedia/MediaPlayerBase.png": [
     1000,
-    260
+    311
   ],
   "assets/en/widgets/multimedia/SimpleMediaPlayBar.png": [
     1000,
@@ -2804,20 +2804,20 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/en/widgets/windows/FluentTitleBar.png": [
-    1200,
-    760
+    1000,
+    296
   ],
   "assets/en/widgets/windows/FluentTitleBarButton.png": [
-    1200,
-    760
+    1000,
+    280
   ],
   "assets/en/widgets/windows/FluentWidget.png": [
-    1200,
-    760
+    1000,
+    291
   ],
   "assets/en/widgets/windows/FluentWidgetTitleBar.png": [
-    1200,
-    760
+    1000,
+    280
   ],
   "assets/en/widgets/windows/FluentWindow.png": [
     1200,
@@ -2832,8 +2832,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/en/widgets/windows/MSFluentTitleBar.png": [
-    1200,
-    760
+    1000,
+    296
   ],
   "assets/en/widgets/windows/MSFluentWindow.png": [
     1200,
@@ -2848,8 +2848,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/en/widgets/windows/SplitTitleBar.png": [
-    1200,
-    760
+    1000,
+    280
   ],
   "assets/en/widgets/windows/TopNavigationFluentWindow.png": [
     1200,
@@ -5317,11 +5317,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/multimedia/MediaPlayer.png": [
     1000,
-    260
+    336
   ],
   "assets/widgets/multimedia/MediaPlayerBase.png": [
     1000,
-    260
+    313
   ],
   "assets/widgets/multimedia/SimpleMediaPlayBar.png": [
     1000,
@@ -5772,20 +5772,20 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/widgets/windows/FluentTitleBar.png": [
-    1200,
-    760
+    1000,
+    297
   ],
   "assets/widgets/windows/FluentTitleBarButton.png": [
-    1200,
-    760
+    1000,
+    281
   ],
   "assets/widgets/windows/FluentWidget.png": [
-    1200,
-    760
+    1000,
+    293
   ],
   "assets/widgets/windows/FluentWidgetTitleBar.png": [
-    1200,
-    760
+    1000,
+    281
   ],
   "assets/widgets/windows/FluentWindow.png": [
     1200,
@@ -5800,8 +5800,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/widgets/windows/MSFluentTitleBar.png": [
-    1200,
-    760
+    1000,
+    297
   ],
   "assets/widgets/windows/MSFluentWindow.png": [
     1200,
@@ -5816,8 +5816,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/widgets/windows/SplitTitleBar.png": [
-    1200,
-    760
+    1000,
+    281
   ],
   "assets/widgets/windows/TopNavigationFluentWindow.png": [
     1200,

@@ -17,14 +17,15 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from fluentkit import CaptionLabel, PushButton
 
+from .preview_i18n import is_english, t
 from .previews import build_dependency_fallback, preview_page
 
 
 def _missing_vispy_fallback(title: str, exc: Exception, parent: Optional[QWidget]) -> QWidget:
     return build_dependency_fallback(
-        title,
-        f"无法加载 Vispy / NumPy 组件：{exc}",
-        '请安装完整依赖：pip install -e ".[full]"',
+        t(title, title) if not title.isascii() else title,
+        t(f"无法加载 Vispy / NumPy 组件：{exc}", f"Failed to load Vispy / NumPy components: {exc}"),
+        t('请安装完整依赖：pip install -e ".[full]"', 'Install full dependencies: pip install -e ".[full]"'),
         parent,
     )
 
@@ -86,7 +87,7 @@ def _target_layer_panel(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import LayerPanel, VispySceneView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少三维可视化依赖", "Missing 3D visualization dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=10, orientation="horizontal")
 
@@ -125,7 +126,7 @@ def _target_axis_indicator(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import AxisIndicator, VispySceneView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少三维可视化依赖", "Missing 3D visualization dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
@@ -138,7 +139,7 @@ def _target_axis_indicator(parent: Optional[QWidget] = None) -> QWidget:
     axis = AxisIndicator(scene, outer)
     hud = QHBoxLayout()
     hud.addWidget(axis)
-    hud.addWidget(CaptionLabel("AxisIndicator：随相机姿态实时旋转的三轴方向指示器。", outer))
+    hud.addWidget(CaptionLabel(t("AxisIndicator：随相机姿态实时旋转的三轴方向指示器。", "AxisIndicator: 3-axis orientation indicator rotating with camera pose."), outer))
     hud.addStretch(1)
     lay.addWidget(scene, 1)
     lay.addLayout(hud)
@@ -155,7 +156,7 @@ def _target_view_cube(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import ViewCube, VispySceneView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少三维可视化依赖", "Missing 3D visualization dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
@@ -165,10 +166,10 @@ def _target_view_cube(parent: Optional[QWidget] = None) -> QWidget:
         _load_sample_scene(scene, Path(tmp.name), ("stl",))
     except Exception:
         pass
-    cube = ViewCube(scene, outer)
+    cube = ViewCube(scene, outer, language="en" if is_english() else "zh")
     hud = QHBoxLayout()
     hud.addWidget(cube)
-    hud.addWidget(CaptionLabel("ViewCube：点击立方体各面切换标准观察视角。", outer))
+    hud.addWidget(CaptionLabel(t("ViewCube：点击立方体各面切换标准观察视角。", "ViewCube: click cube faces to switch standard views."), outer))
     hud.addStretch(1)
     lay.addWidget(scene, 1)
     lay.addLayout(hud)
@@ -185,7 +186,7 @@ def _target_scale_bar(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import ScaleBar, VispySceneView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少三维可视化依赖", "Missing 3D visualization dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
@@ -197,7 +198,7 @@ def _target_scale_bar(parent: Optional[QWidget] = None) -> QWidget:
         pass
     bar = ScaleBar(scene, unit="m", parent=outer)
     hud = QHBoxLayout()
-    hud.addWidget(CaptionLabel("ScaleBar：随相机缩放自动调整长度单位标尺。", outer))
+    hud.addWidget(CaptionLabel(t("ScaleBar：随相机缩放自动调整长度单位标尺。", "ScaleBar: scale ruler that adjusts with camera zoom."), outer))
     hud.addStretch(1)
     hud.addWidget(bar)
     lay.addWidget(scene, 1)
@@ -215,7 +216,7 @@ def _target_measure_tool(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import MeasureTool, VispySceneView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少三维可视化依赖", "Missing 3D visualization dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
@@ -230,14 +231,14 @@ def _target_measure_tool(parent: Optional[QWidget] = None) -> QWidget:
     measure.add_point((0.0, 0.0, 0.0))
     measure.add_point((3.0, 4.0, 0.0))
 
-    summary = CaptionLabel("示例测距：2 点 · 5.000 m", outer)
+    summary = CaptionLabel(t("示例测距：2 点 · 5.000 m", "Example measurement: 2 points · 5.000 m"), outer)
     measure.measurementChanged.connect(
-        lambda data: summary.setText(f"测距：{data['point_count']} 点 · {data['formatted_total']}")
+        lambda data: summary.setText(t(f"测距：{data['point_count']} 点 · {data['formatted_total']}", f"Measurement: {data['point_count']} points · {data['formatted_total']}"))
     )
 
     mbar = QHBoxLayout()
-    add_btn = PushButton("添加测距点", outer)
-    clear_btn = PushButton("清除测距", outer)
+    add_btn = PushButton(t("添加测距点", "Add Point"), outer)
+    clear_btn = PushButton(t("清除测距", "Clear Measurement"), outer)
     add_btn.clicked.connect(lambda: measure.add_point((3.0, 4.0, 2.0)))
     clear_btn.clicked.connect(measure.clear)
     mbar.addWidget(summary, 1)
@@ -278,7 +279,7 @@ def _target_vispy_2d(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import VispyWidget2D
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 Vispy / NumPy 依赖", "Missing Vispy / NumPy dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     w2d = VispyWidget2D(outer)
@@ -296,7 +297,7 @@ def _target_vispy_3d(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import VispyWidget3D
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 Vispy / NumPy 依赖", "Missing Vispy / NumPy dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     w3d = VispyWidget3D(outer)
@@ -326,7 +327,7 @@ def _target_drawing_view(parent: Optional[QWidget] = None) -> QWidget:
         import vispy  # noqa: F401
         from fluentkit import DrawingView
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 Vispy / NumPy 依赖", "Missing Vispy / NumPy dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     dv = DrawingView(outer)
@@ -341,12 +342,13 @@ def _target_drawing_view_workbench(parent: Optional[QWidget] = None) -> QWidget:
         import numpy as np  # noqa: F401
         from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 DrawingView 工作台依赖", "Missing DrawingView Workbench dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(0, 0, 0, 0), spacing=0)
-    wb = DrawingViewWorkbench(outer)
+    wb = DrawingViewWorkbench(outer, language="en" if is_english() else "zh")
     lay.addWidget(wb, 1)
     outer.wb = wb
+    outer.shot_text_inventory = wb.shot_text_inventory
     _attach_simple_vispy_cleanup(outer, wb)
     return outer
 
@@ -356,12 +358,13 @@ def _target_drawing_view_workbench_blank(parent: Optional[QWidget] = None) -> QW
         import numpy as np  # noqa: F401
         from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 DrawingView 工作台依赖", "Missing DrawingView Workbench dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(0, 0, 0, 0), spacing=0)
-    wb = DrawingViewWorkbench(outer, blank=True)
+    wb = DrawingViewWorkbench(outer, blank=True, language="en" if is_english() else "zh")
     lay.addWidget(wb, 1)
     outer.wb = wb
+    outer.shot_text_inventory = wb.shot_text_inventory
     _attach_simple_vispy_cleanup(outer, wb)
     return outer
 
@@ -372,7 +375,7 @@ def _target_interactive_drawing_widget(parent: Optional[QWidget] = None) -> QWid
         import vispy  # noqa: F401
         from fluentkit import InteractiveDrawingWidget
     except Exception as exc:
-        return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
+        return _missing_vispy_fallback(t("缺少 Vispy / NumPy 依赖", "Missing Vispy / NumPy dependencies"), exc, parent)
 
     outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     idw = InteractiveDrawingWidget(outer)

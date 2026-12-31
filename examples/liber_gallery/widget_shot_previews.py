@@ -993,44 +993,62 @@ def _preview_navigation_display_mode(parent=None):
 
 def _preview_media_player(parent=None):
     from fluentkit import CaptionLabel
-    from fluentkit.multimedia import MediaPlayer
+    from fluentkit.multimedia import MediaPlayer, StandardMediaPlayBar
 
-    outer, lay = _page("MediaPlayer 媒体播放器", "MediaPlayer", "基于 QMediaPlayer 的播放器封装，统一音量与信号接口。", "QMediaPlayer wrapper with unified volume and signal API.", parent)
+    outer, lay = _page("MediaPlayer 媒体播放器", "MediaPlayer", "基于 QMediaPlayer 的播放器封装，绑定标准播放控制条。", "QMediaPlayer wrapper bound to a real standard playback control bar.", parent)
     player = MediaPlayer(outer)
+    bar = StandardMediaPlayBar(outer)
     try:
         player.setVolume(60)
+        bar.setMediaPlayer(player)
+        bar.setVolume(60)
     except Exception:
         pass
-    lay.addWidget(CaptionLabel(_L("音量：60% · 就绪", "Volume: 60% · Ready"), outer))
+    bar.setFixedWidth(440)
+    lay.addWidget(bar, 0, Qt.AlignLeft)
+    lay.addWidget(CaptionLabel(_L("真实 StandardMediaPlayBar 控制条 · 音量 60%", "Real StandardMediaPlayBar control · Volume 60%"), outer))
 
     def _cleanup():
-        try:
-            player.stop()
-        except Exception:
-            pass
+        for obj in (bar, player):
+            try:
+                if hasattr(obj, "stop"):
+                    obj.stop()
+            except Exception:
+                pass
 
     outer.cleanup = _cleanup
     outer.player = player
+    outer.playBar = bar
     return outer
 
 
 def _preview_media_player_base(parent=None):
     from fluentkit import BodyLabel, CaptionLabel
-    from fluentkit.multimedia import MediaPlayer
+    from fluentkit.multimedia import MediaPlayer, SimpleMediaPlayBar
 
     outer, lay = _page("MediaPlayerBase 播放器基类", "MediaPlayerBase", "定义 play/pause/stop、音量与状态信号的抽象播放器接口。", "Abstract player interface: play/pause/stop, volume and status signals.", parent)
     player = MediaPlayer(outer)
+    bar = SimpleMediaPlayBar(outer)
+    try:
+        bar.setMediaPlayer(player)
+    except Exception:
+        pass
+    bar.setFixedWidth(420)
+    lay.addWidget(bar, 0, Qt.AlignLeft)
     lay.addWidget(BodyLabel(_L("信号：mediaStatusChanged / positionChanged / volumeChanged", "Signals: mediaStatusChanged / positionChanged / volumeChanged"), outer))
-    lay.addWidget(CaptionLabel(_L("子类 MediaPlayer 实例就绪", "Concrete MediaPlayer instance ready"), outer))
+    lay.addWidget(CaptionLabel(_L("真实 SimpleMediaPlayBar 绑定 MediaPlayerBase 子类", "Real SimpleMediaPlayBar bound to the MediaPlayerBase subclass"), outer))
 
     def _cleanup():
-        try:
-            player.stop()
-        except Exception:
-            pass
+        for obj in (bar, player):
+            try:
+                if hasattr(obj, "stop"):
+                    obj.stop()
+            except Exception:
+                pass
 
     outer.cleanup = _cleanup
     outer.player = player
+    outer.playBar = bar
     return outer
 
 
@@ -1727,6 +1745,14 @@ def _preview_title_bar(kind: str, parent=None):
         "FluentTitleBarButton": ("FluentTitleBarButton 标题栏按钮", "FluentTitleBarButton", "标题栏窗口与导航图标按钮。", "Title bar icon button for window/navigation actions."),
     }[kind]
     outer, lay = _page(titles[0], titles[1], titles[2], titles[3], parent)
+    from fluentkit import CardWidget
+
+    frame = CardWidget(outer)
+    frame.setMinimumWidth(640)
+    frame.setMaximumWidth(660)
+    fl = QVBoxLayout(frame)
+    fl.setContentsMargins(12, 10, 12, 10)
+    fl.setSpacing(8)
 
     class _TitleHost(QWidget):
         def __init__(self, parent=None):
@@ -1736,31 +1762,34 @@ def _preview_title_bar(kind: str, parent=None):
 
     if kind == "FluentTitleBarButton":
         row = QHBoxLayout()
+        row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(8)
         for icon in (FluentIcon.HOME, FluentIcon.SETTING, FluentIcon.MINIMIZE, FluentIcon.CLOSE):
-            btn = FluentTitleBarButton(icon, outer)
+            btn = FluentTitleBarButton(icon, frame)
             btn.setFixedSize(40, 32)
             row.addWidget(btn)
         row.addStretch(1)
-        lay.addLayout(row)
+        fl.addLayout(row)
     else:
-        host = _TitleHost(outer)
+        host = _TitleHost(frame)
         try:
             cls = {"FluentTitleBar": FluentTitleBar, "MSFluentTitleBar": MSFluentTitleBar, "SplitTitleBar": SplitTitleBar, "FluentWidgetTitleBar": FluentWidgetTitleBar}[kind]
             bar = cls(host)
-            bar.setFixedWidth(560)
+            bar.setFixedWidth(620)
             if hasattr(bar, "setTitle"):
                 bar.setTitle(_L("Fluent 示例窗口", "Fluent sample window"))
-            lay.addWidget(bar, 0, Qt.AlignLeft)
+            fl.addWidget(bar, 0, Qt.AlignLeft)
         except Exception:
             row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
             for icon in (FluentIcon.HOME, FluentIcon.SETTING, FluentIcon.MINIMIZE, FluentIcon.CLOSE):
-                btn = FluentTitleBarButton(icon, outer)
+                btn = FluentTitleBarButton(icon, frame)
                 btn.setFixedSize(40, 32)
                 row.addWidget(btn)
             row.addStretch(1)
-            lay.addLayout(row)
-    lay.addWidget(CaptionLabel(kind, outer))
+            fl.addLayout(row)
+    fl.addWidget(CaptionLabel(kind, frame), 0, Qt.AlignLeft)
+    lay.addWidget(frame, 0, Qt.AlignLeft)
     return outer
 
 
