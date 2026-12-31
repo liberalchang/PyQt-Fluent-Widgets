@@ -176,8 +176,8 @@ tbl.setItem(0, 1, QTableWidgetItem(&quot;26&quot;))</code></pre>
 <h3>SortableTableWidget / SortableTableView</h3>
 <p>二开新增的可排序表格组件，配合 <code>SortableHeaderView</code>、<code>make_table_sortable()</code>、<code>get_file_sort_key()</code>、<code>create_file_sort_adapter()</code> 实现升序 → 降序 → 恢复原序的三态表头排序。</p>
 <div class="seo-images">
-<figure><img src="../assets/sortable-table.png" alt="SortableTableWidget 智能排序表格实拍" loading="lazy">
-<figcaption>SortableTableWidget 三态表头排序与文件大小/日期适配</figcaption>
+<figure><img src="../assets/widgets/data-views/SortableTableWidget.png" alt="SortableTableWidget / SortableTableView 控件截图" loading="lazy">
+<figcaption>SortableTableWidget / SortableTableView</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key</code></td></tr><tr><th>常用方法</th><td><code>setSortKeyFunction(fn)</code>、<code>getSortColumn()</code>、<code>getSortOrder()</code>、<code>saveOriginalData()</code></td></tr><tr><th>常用信号</th><td><code>SortableHeaderView.sortRequested(int, object)</code></td></tr></tbody></table></div>
@@ -200,8 +200,8 @@ table.saveOriginalData()</code></pre>
 <h3>RoundListWidget</h3>
 <p>圆角列表组件。可通过 <code>from fluentkit import RoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-data-views.png" alt="圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）" loading="lazy">
-<figcaption>圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/data-views/RoundListWidget.png" alt="RoundListWidget 控件截图" loading="lazy">
+<figcaption>RoundListWidget</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
@@ -212,6 +212,11 @@ widget = RoundListWidget()</code></pre>
       <section id="RoundListView" class="seo-widget">
 <h3>RoundListView</h3>
 <p>圆角列表视图。可通过 <code>from fluentkit import RoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/RoundListView.png" alt="RoundListView 控件截图" loading="lazy">
+<figcaption>RoundListView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundListView</code></td></tr><tr><th>构造签名</th><td><code>RoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundListView
 
@@ -220,6 +225,11 @@ widget = RoundListView()</code></pre>
       <section id="TransparentRoundListWidget" class="seo-widget">
 <h3>TransparentRoundListWidget</h3>
 <p>透明描边圆角列表组件。可通过 <code>from fluentkit import TransparentRoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/TransparentRoundListWidget.png" alt="TransparentRoundListWidget 控件截图" loading="lazy">
+<figcaption>TransparentRoundListWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TransparentRoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>addItem</code>, <code>setCurrentRow</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TransparentRoundListWidget
 
@@ -228,6 +238,11 @@ widget = TransparentRoundListWidget()</code></pre>
       <section id="TransparentRoundListView" class="seo-widget">
 <h3>TransparentRoundListView</h3>
 <p>透明描边圆角列表视图。可通过 <code>from fluentkit import TransparentRoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/TransparentRoundListView.png" alt="TransparentRoundListView 控件截图" loading="lazy">
+<figcaption>TransparentRoundListView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TransparentRoundListView</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TransparentRoundListView
 
@@ -236,6 +251,11 @@ widget = TransparentRoundListView()</code></pre>
       <section id="CategoryCardListWidget" class="seo-widget">
 <h3>CategoryCardListWidget</h3>
 <p>分类卡片列表组件。可通过 <code>from fluentkit import CategoryCardListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/CategoryCardListWidget.png" alt="CategoryCardListWidget 控件截图" loading="lazy">
+<figcaption>CategoryCardListWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CategoryCardListWidget</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addCardItem</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CategoryCardListWidget
 
@@ -244,6 +264,11 @@ widget = CategoryCardListWidget()</code></pre>
       <section id="CategoryCardListView" class="seo-widget">
 <h3>CategoryCardListView</h3>
 <p>分类卡片列表视图。可通过 <code>from fluentkit import CategoryCardListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/CategoryCardListView.png" alt="CategoryCardListView 控件截图" loading="lazy">
+<figcaption>CategoryCardListView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CategoryCardListView</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CategoryCardListView
 
@@ -252,6 +277,11 @@ widget = CategoryCardListView()</code></pre>
       <section id="RoundTableWidget" class="seo-widget">
 <h3>RoundTableWidget</h3>
 <p>圆角表格组件。可通过 <code>from fluentkit import RoundTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/RoundTableWidget.png" alt="RoundTableWidget 控件截图" loading="lazy">
+<figcaption>RoundTableWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTableWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTableWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundTableWidget
 
@@ -260,6 +290,11 @@ widget = RoundTableWidget()</code></pre>
       <section id="RoundTableView" class="seo-widget">
 <h3>RoundTableView</h3>
 <p>圆角表格视图。可通过 <code>from fluentkit import RoundTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/RoundTableView.png" alt="RoundTableView 控件截图" loading="lazy">
+<figcaption>RoundTableView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTableView</code></td></tr><tr><th>构造签名</th><td><code>RoundTableView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundTableView
 
@@ -268,6 +303,11 @@ widget = RoundTableView()</code></pre>
       <section id="LineTableWidget" class="seo-widget">
 <h3>LineTableWidget</h3>
 <p>下边框表格组件。可通过 <code>from fluentkit import LineTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/LineTableWidget.png" alt="LineTableWidget 控件截图" loading="lazy">
+<figcaption>LineTableWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LineTableWidget</code></td></tr><tr><th>构造签名</th><td><code>LineTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import LineTableWidget
 
@@ -276,6 +316,11 @@ widget = LineTableWidget()</code></pre>
       <section id="LineTableView" class="seo-widget">
 <h3>LineTableView</h3>
 <p>下边框表格视图。可通过 <code>from fluentkit import LineTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/LineTableView.png" alt="LineTableView 控件截图" loading="lazy">
+<figcaption>LineTableView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LineTableView</code></td></tr><tr><th>构造签名</th><td><code>LineTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import LineTableView
 
@@ -284,6 +329,11 @@ widget = LineTableView()</code></pre>
       <section id="GridTableWidget" class="seo-widget">
 <h3>GridTableWidget</h3>
 <p>网状表格组件。可通过 <code>from fluentkit import GridTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/GridTableWidget.png" alt="GridTableWidget 控件截图" loading="lazy">
+<figcaption>GridTableWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import GridTableWidget</code></td></tr><tr><th>构造签名</th><td><code>GridTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import GridTableWidget
 
@@ -292,6 +342,11 @@ widget = GridTableWidget()</code></pre>
       <section id="GridTableView" class="seo-widget">
 <h3>GridTableView</h3>
 <p>网状表格视图。可通过 <code>from fluentkit import GridTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/data-views/GridTableView.png" alt="GridTableView 控件截图" loading="lazy">
+<figcaption>GridTableView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import GridTableView</code></td></tr><tr><th>构造签名</th><td><code>GridTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import GridTableView
 

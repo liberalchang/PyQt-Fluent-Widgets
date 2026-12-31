@@ -19,13 +19,13 @@
   <meta property="og:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png">
   <meta property="og:image:alt" content="主题、配置与路由 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="主题、配置与路由 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"主题、配置与路由 | PySide6-Fluent-Kit 文档","description":"提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 主题、配置与路由, 通用与扩展图标, setTheme / setThemeColor / qconfig / FluentTranslator, Fluent 窗口材质与表面解析 API, 设计令牌、样式表与辅助工具全量 API","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"主题、配置与路由","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"主题、配置与路由 | PySide6-Fluent-Kit 文档","description":"提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/common-utils/WindowMaterialAPIs.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 主题、配置与路由, 通用与扩展图标, setTheme / setThemeColor / qconfig / FluentTranslator, Fluent 窗口材质与表面解析 API, 设计令牌、样式表与辅助工具全量 API","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"主题、配置与路由","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -158,6 +158,11 @@ listener.start()</code></pre>
       <section id="WindowMaterialAPIs" class="seo-widget">
 <h3>Fluent 窗口材质与表面解析 API</h3>
 <p>自 <code>1.11.3.post3</code> 起引入的统一原生窗口材质控制器与控件表面解析系统，支持 <code>solid</code> / <code>mica</code> / <code>mica_alt</code> / <code>acrylic</code> / <code>high_contrast</code> 模式及 <code>BASE</code> / <code>NAV</code> / <code>CONTENT</code> / <code>CARD</code> / <code>INPUT</code> / <code>POPUP</code> / <code>DATA</code> 七类表面角色与 <code>NORMAL</code> / <code>HOVER</code> / <code>PRESSED</code> / <code>FOCUS</code> / <code>SELECTED</code> / <code>DISABLED</code> / <code>ERROR</code> 状态。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/common-utils/WindowMaterialAPIs.png" alt="Fluent 窗口材质与表面解析 API 控件截图" loading="lazy">
+<figcaption>Fluent 窗口材质与表面解析 API</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.common.material_policy import MaterialMode, MaterialPolicy, MaterialDecision, MaterialEnvironment, SystemConstraints, WindowEffect, normalize_material_mode, probe_environment, probe_system_constraints from fluentkit.common.material_surface import SurfaceRole, SurfaceState, SurfaceSpec, VALID_MATERIALS, TRANSLUCENT_MATERIALS, effective_material, is_high_contrast, is_translucent_material, effects_allowed, set_surface_material_override, surface_spec, surface_color, surface_border_color, control_state_spec, paint_focus_ring, has_user_custom_qss, subscribe_material_surface, unsubscribe_material_surface, clear_surface_cache, surface_cache_stats from fluentkit.window.material_controller import WindowMaterialController, MaterialCapabilities, WindowMaterialApplyResult, active_controllers, apply_native_backdrop, controller_for, forget_native_hwnd, has_native_backdrop_api</code></td></tr></tbody></table></div>
 <ul><li>Gallery 验收页入口：<code>drawer-window/window-material</code>，对应 <code>examples.liber_gallery.pages.window_material_page.WindowMaterialPage(parent=None, *, controller_factory=None, surface_resolver=None, effects_checker=None)</code>。</li></ul>
 <pre class="seo-code"><code>from fluentkit.common.material_surface import (
@@ -171,6 +176,11 @@ print(mode, is_high_contrast(widget), spec.background.name())</code></pre>
       <section id="DesignTokensAndStyleHelpers" class="seo-widget">
 <h3>设计令牌、样式表与辅助工具全量 API</h3>
 <p>M2/M13 设计令牌管理器（语义色、尺寸、三档密度、动效时长、局部控件覆盖）、主题色枚举、样式表渲染、字体/文本换行、配置校验序列化以及 SVG 绘制辅助 API。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/common-utils/DesignTokensAndStyleHelpers.png" alt="设计令牌、样式表与辅助工具全量 API 控件截图" loading="lazy">
+<figcaption>设计令牌、样式表与辅助工具全量 API</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DesignTokensManager, SemanticColor, MotionToken, MOTION_DURATIONS, DENSITY_METRICS, semanticColor, designMetrics, designMetric, motionDuration, isReducedMotion, colorToQss, setSemanticColorOverride, clearSemanticColorOverride, setMetricOverride, clearMetricOverride, setMotionDurationOverride, clearMotionDurationOverride, setWidgetDensity, setWidgetReducedMotion, setWidgetSemanticColor, setWidgetMetric, setWidgetMotionDuration, clearWidgetDesignOverrides, widgetDensity, widgetReducedMotion from fluentkit import ThemeColor, FluentThemeColor, FluentSystemColor, ConfigSerializer, ConfigValidator, StyleSheetBase, StyleSheetCompose, getStyleSheet, applyThemeColor, renderQss, fontStyleSheet, TextWrap, exceptionHandler, getIconColor, drawSvgIcon, drawIcon, writeSvg</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import SemanticColor, MotionToken, semanticColor, motionDuration, setWidgetDensity, DensityMode
 

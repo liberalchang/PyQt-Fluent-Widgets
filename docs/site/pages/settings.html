@@ -175,8 +175,8 @@ card = AcrylicComboBoxSettingCard(
 <h3>MultiSelectionComboBoxSettingCard</h3>
 <p>多选下拉框设置卡。可通过 <code>from fluentkit import MultiSelectionComboBoxSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-settings.png" alt="扩展设置卡片总览（6 个真实 Qt 渲染）" loading="lazy">
-<figcaption>扩展设置卡片总览（6 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/settings/MultiSelectionComboBoxSettingCard.png" alt="MultiSelectionComboBoxSettingCard 控件截图" loading="lazy">
+<figcaption>MultiSelectionComboBoxSettingCard</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiSelectionComboBoxSettingCard</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionComboBoxSettingCard(configItem, icon, title, content=None, texts=None, options=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>selectionChanged</code></td></tr></tbody></table></div>
@@ -188,6 +188,11 @@ widget = MultiSelectionComboBoxSettingCard(config, FluentIcon.SETTING, &quot;多
       <section id="ShortcutSettingCard" class="seo-widget">
 <h3>ShortcutSettingCard</h3>
 <p>快捷键设置卡。可通过 <code>from fluentkit import ShortcutSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/settings/ShortcutSettingCard.png" alt="ShortcutSettingCard 控件截图" loading="lazy">
+<figcaption>ShortcutSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ShortcutSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ShortcutSettingCard(configItem, icon, title, content=None, defaultShortcut=None, parent=None, *, requireModifier=False)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code>, <code>resetToDefault</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ShortcutSettingCard, ConfigItem, FluentIcon
 
@@ -197,6 +202,11 @@ widget = ShortcutSettingCard(config, FluentIcon.SETTING, &quot;快捷键设置�
       <section id="ColorPaletteSettingCard" class="seo-widget">
 <h3>ColorPaletteSettingCard</h3>
 <p>下拉调色盘设置卡。可通过 <code>from fluentkit import ColorPaletteSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/settings/ColorPaletteSettingCard.png" alt="ColorPaletteSettingCard 控件截图" loading="lazy">
+<figcaption>ColorPaletteSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ColorPaletteSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ColorPaletteSettingCard(configItem, icon, title, content=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ColorPaletteSettingCard, ColorConfigItem, FluentIcon
 
@@ -206,6 +216,11 @@ widget = ColorPaletteSettingCard(config, FluentIcon.SETTING, &quot;下拉调色�
       <section id="CustomColorPaletteSettingCard" class="seo-widget">
 <h3>CustomColorPaletteSettingCard</h3>
 <p>自定义下拉调色盘设置卡。可通过 <code>from fluentkit import CustomColorPaletteSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/settings/CustomColorPaletteSettingCard.png" alt="CustomColorPaletteSettingCard 控件截图" loading="lazy">
+<figcaption>CustomColorPaletteSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CustomColorPaletteSettingCard</code></td></tr><tr><th>构造签名</th><td><code>CustomColorPaletteSettingCard(configItem, icon, title, content=None, paletteColors=None, customColors=None, enableAlpha=False, showResetButton=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setPaletteColors</code>, <code>setCustomColors</code>, <code>resetToDefault</code>, <code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CustomColorPaletteSettingCard, ColorConfigItem, FluentIcon
 
@@ -215,6 +230,11 @@ widget = CustomColorPaletteSettingCard(config, FluentIcon.SETTING, &quot;自定�
       <section id="ColorPickerSettingCard" class="seo-widget">
 <h3>ColorPickerSettingCard</h3>
 <p>下拉拾色器设置卡。可通过 <code>from fluentkit import ColorPickerSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/settings/ColorPickerSettingCard.png" alt="ColorPickerSettingCard 控件截图" loading="lazy">
+<figcaption>ColorPickerSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ColorPickerSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ColorPickerSettingCard(configItem, icon, title, content=None, parent=None, enableAlpha=False)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ColorPickerSettingCard, ColorConfigItem, FluentIcon
 
@@ -224,6 +244,11 @@ widget = ColorPickerSettingCard(config, FluentIcon.SETTING, &quot;下拉拾色�
       <section id="CustomColorPickerSettingCard" class="seo-widget">
 <h3>CustomColorPickerSettingCard</h3>
 <p>自定义下拉拾色器设置卡。可通过 <code>from fluentkit import CustomColorPickerSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/settings/CustomColorPickerSettingCard.png" alt="CustomColorPickerSettingCard 控件截图" loading="lazy">
+<figcaption>CustomColorPickerSettingCard</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CustomColorPickerSettingCard</code></td></tr><tr><th>构造签名</th><td><code>CustomColorPickerSettingCard(configItem, icon, title, content=None, customColors=None, enableAlpha=True, showResetButton=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCustomColors</code>, <code>resetToDefault</code>, <code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CustomColorPickerSettingCard, ColorConfigItem, FluentIcon
 

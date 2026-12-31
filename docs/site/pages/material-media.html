@@ -318,8 +318,8 @@ view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出
 <h3>AvatarPicker</h3>
 <p>头像选择器。可通过 <code>from fluentkit import AvatarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-media-drop.png" alt="图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）" loading="lazy">
-<figcaption>图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/material-media/AvatarPicker.png" alt="AvatarPicker 控件截图" loading="lazy">
+<figcaption>AvatarPicker</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import AvatarPicker</code></td></tr><tr><th>构造签名</th><td><code>AvatarPicker(parent=None, *, size=96, shape=CropShape.CIRCLE, placeholder_text=&#39;&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setShape</code>, <code>setPlaceholderText</code>, <code>setAutoCropOnSelect</code></td></tr><tr><th>常用信号</th><td><code>avatarChanged</code>, <code>fileSelected</code>, <code>cleared</code></td></tr></tbody></table></div>
@@ -330,6 +330,11 @@ widget = AvatarPicker()</code></pre>
       <section id="ImageCropper" class="seo-widget">
 <h3>ImageCropper</h3>
 <p>图像裁剪器。可通过 <code>from fluentkit import ImageCropper</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/ImageCropper.png" alt="ImageCropper 控件截图" loading="lazy">
+<figcaption>ImageCropper</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ImageCropper</code></td></tr><tr><th>构造签名</th><td><code>ImageCropper(parent=None, *, shape=CropShape.RECTANGLE)</code></td></tr><tr><th>常用方法</th><td><code>setImage</code>, <code>cropShape</code>, <code>setCropShape</code>, <code>setCornerRadius</code></td></tr><tr><th>常用信号</th><td><code>cropRectChanged</code>, <code>cropShapeChanged</code>, <code>imageChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ImageCropper
 
@@ -338,6 +343,11 @@ widget = ImageCropper()</code></pre>
       <section id="ImageComparisonSlider" class="seo-widget">
 <h3>ImageComparisonSlider</h3>
 <p>图像对比滑块。可通过 <code>from fluentkit import ImageComparisonSlider</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/ImageComparisonSlider.png" alt="ImageComparisonSlider 控件截图" loading="lazy">
+<figcaption>ImageComparisonSlider</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ImageComparisonSlider</code></td></tr><tr><th>构造签名</th><td><code>ImageComparisonSlider(parent=None, *, orientation=Qt.Horizontal, split_position=0.5)</code></td></tr><tr><th>常用方法</th><td><code>setBeforeImage</code>, <code>setAfterImage</code>, <code>setSplitPosition</code>, <code>setOrientation</code></td></tr><tr><th>常用信号</th><td><code>splitPositionChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ImageComparisonSlider
 
@@ -346,6 +356,11 @@ widget = ImageComparisonSlider()</code></pre>
       <section id="ImageMagnifierWidget" class="seo-widget">
 <h3>ImageMagnifierWidget</h3>
 <p>图像放大镜组件。可通过 <code>from fluentkit import ImageMagnifierWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/ImageMagnifierWidget.png" alt="ImageMagnifierWidget 控件截图" loading="lazy">
+<figcaption>ImageMagnifierWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ImageMagnifierWidget</code></td></tr><tr><th>构造签名</th><td><code>ImageMagnifierWidget(parent=None, *, zoom_factor=2.0, lens_radius=56.0)</code></td></tr><tr><th>常用方法</th><td><code>setImage</code>, <code>setZoomFactor</code>, <code>setLensRadius</code>, <code>setLensShape</code></td></tr><tr><th>常用信号</th><td><code>zoomFactorChanged</code>, <code>lensPositionChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ImageMagnifierWidget
 
@@ -354,6 +369,11 @@ widget = ImageMagnifierWidget()</code></pre>
       <section id="TextWatermarkWidget" class="seo-widget">
 <h3>TextWatermarkWidget</h3>
 <p>文本水印组件。可通过 <code>from fluentkit import TextWatermarkWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/TextWatermarkWidget.png" alt="TextWatermarkWidget 控件截图" loading="lazy">
+<figcaption>TextWatermarkWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TextWatermarkWidget</code></td></tr><tr><th>构造签名</th><td><code>TextWatermarkWidget(text=&#39;WATERMARK&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setWatermarkFont</code>, <code>setColor</code>, <code>setImage</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TextWatermarkWidget
 
@@ -362,6 +382,11 @@ widget = TextWatermarkWidget()</code></pre>
       <section id="ImageWatermarkWidget" class="seo-widget">
 <h3>ImageWatermarkWidget</h3>
 <p>图片水印组件。可通过 <code>from fluentkit import ImageWatermarkWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/ImageWatermarkWidget.png" alt="ImageWatermarkWidget 控件截图" loading="lazy">
+<figcaption>ImageWatermarkWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ImageWatermarkWidget</code></td></tr><tr><th>构造签名</th><td><code>ImageWatermarkWidget(parent=None, *, watermark=None)</code></td></tr><tr><th>常用方法</th><td><code>setWatermarkImage</code>, <code>setWatermarkScale</code>, <code>setImage</code>, <code>setOpacity</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ImageWatermarkWidget
 
@@ -370,6 +395,11 @@ widget = ImageWatermarkWidget()</code></pre>
       <section id="AudiowaveformWidget" class="seo-widget">
 <h3>AudiowaveformWidget</h3>
 <p>音频波形组件。可通过 <code>from fluentkit import AudiowaveformWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/AudiowaveformWidget.png" alt="AudiowaveformWidget 控件截图" loading="lazy">
+<figcaption>AudiowaveformWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import AudiowaveformWidget</code></td></tr><tr><th>构造签名</th><td><code>AudiowaveformWidget(parent=None, *, samples=None, style=&#39;bars&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setSamples</code>, <code>clearSamples</code>, <code>setAutoScale</code>, <code>setSampleRange</code></td></tr><tr><th>常用信号</th><td><code>progressChanged</code>, <code>seekRequested</code>, <code>samplesChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import AudiowaveformWidget
 
@@ -378,6 +408,11 @@ widget = AudiowaveformWidget()</code></pre>
       <section id="DropSingleFileWidget" class="seo-widget">
 <h3>DropSingleFileWidget</h3>
 <p>拖放单文件组件。可通过 <code>from fluentkit import DropSingleFileWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/DropSingleFileWidget.png" alt="DropSingleFileWidget 控件截图" loading="lazy">
+<figcaption>DropSingleFileWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DropSingleFileWidget</code></td></tr><tr><th>构造签名</th><td><code>DropSingleFileWidget(parent=None, *, title=None, description=None, allowed_extensions=None, file_filter=&#39;&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setAllowedExtensions</code>, <code>setFileFilter</code>, <code>setFilePath</code>, <code>setTitle</code></td></tr><tr><th>常用信号</th><td><code>fileSelected</code>, <code>pathChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DropSingleFileWidget
 
@@ -386,6 +421,11 @@ widget = DropSingleFileWidget()</code></pre>
       <section id="DropMultiFilesWidget" class="seo-widget">
 <h3>DropMultiFilesWidget</h3>
 <p>拖放多文件组件。可通过 <code>from fluentkit import DropMultiFilesWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/DropMultiFilesWidget.png" alt="DropMultiFilesWidget 控件截图" loading="lazy">
+<figcaption>DropMultiFilesWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DropMultiFilesWidget</code></td></tr><tr><th>构造签名</th><td><code>DropMultiFilesWidget(parent=None, *, title=None, description=None, allowed_extensions=None, file_filter=&#39;&#39;, max_files=0, append_mode=True)</code></td></tr><tr><th>常用方法</th><td><code>setAllowedExtensions</code>, <code>setFileFilter</code>, <code>setMaxItems</code>, <code>setAppendMode</code></td></tr><tr><th>常用信号</th><td><code>filesSelected</code>, <code>pathsChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DropMultiFilesWidget
 
@@ -394,6 +434,11 @@ widget = DropMultiFilesWidget()</code></pre>
       <section id="DropSingleFolderWidget" class="seo-widget">
 <h3>DropSingleFolderWidget</h3>
 <p>拖放单文件夹组件。可通过 <code>from fluentkit import DropSingleFolderWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/DropSingleFolderWidget.png" alt="DropSingleFolderWidget 控件截图" loading="lazy">
+<figcaption>DropSingleFolderWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DropSingleFolderWidget</code></td></tr><tr><th>构造签名</th><td><code>DropSingleFolderWidget(parent=None, *, title=None, description=None)</code></td></tr><tr><th>常用方法</th><td><code>setFolderPath</code>, <code>setTitle</code>, <code>setDescription</code>, <code>setButtonText</code></td></tr><tr><th>常用信号</th><td><code>folderSelected</code>, <code>pathChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DropSingleFolderWidget
 
@@ -402,6 +447,11 @@ widget = DropSingleFolderWidget()</code></pre>
       <section id="DropMultiFoldersWidget" class="seo-widget">
 <h3>DropMultiFoldersWidget</h3>
 <p>拖放多文件夹组件。可通过 <code>from fluentkit import DropMultiFoldersWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/material-media/DropMultiFoldersWidget.png" alt="DropMultiFoldersWidget 控件截图" loading="lazy">
+<figcaption>DropMultiFoldersWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DropMultiFoldersWidget</code></td></tr><tr><th>构造签名</th><td><code>DropMultiFoldersWidget(parent=None, *, title=None, description=None, max_folders=0, append_mode=True)</code></td></tr><tr><th>常用方法</th><td><code>setMaxItems</code>, <code>setAppendMode</code>, <code>setFolderPaths</code>, <code>addFolderPaths</code></td></tr><tr><th>常用信号</th><td><code>foldersSelected</code>, <code>pathsChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DropMultiFoldersWidget
 
