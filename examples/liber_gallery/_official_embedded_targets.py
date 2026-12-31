@@ -68,7 +68,7 @@ def _build_push_button(item, parent):
     lay = QVBoxLayout(box)
     lay.setContentsMargins(0, 0, 0, 0)
     lay.setSpacing(10)
-    status = CaptionLabel("点击任意按钮查看反馈", box)
+    status = CaptionLabel("按钮状态：已就绪", box)
 
     row = QHBoxLayout()
     row.setSpacing(10)
@@ -113,7 +113,7 @@ def _build_tool_button(item, parent):
     lay = QVBoxLayout(box)
     lay.setContentsMargins(0, 0, 0, 0)
     lay.setSpacing(10)
-    status = CaptionLabel("点击任意工具按钮查看反馈", box)
+    status = CaptionLabel("工具按钮状态：已就绪", box)
 
     row = QHBoxLayout()
     row.setSpacing(12)
@@ -828,7 +828,8 @@ def _build_list_widget(item, parent):
     ):
         lw.addItem(QListWidgetItem(name))
     lw.setFixedSize(320, 300)
-    status = CaptionLabel("点击任意条目查看选中项", box)
+    lw.setCurrentRow(0)
+    status = CaptionLabel("当前选中：Star Platinum", box)
     lw.currentTextChanged.connect(lambda t: status.setText(f"当前选中：{t}"))
     lay.addWidget(lw, 0, Qt.AlignLeft)
     lay.addWidget(status)

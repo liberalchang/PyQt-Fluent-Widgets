@@ -38,7 +38,16 @@ def _sample_image(index):
 
 def _data_view(cls):
     view = cls()
-    rows = [("设计稿", "已确认"), ("交互原型", "审核中"), ("使用指南", "待更新")]
+    rows = [
+        ("设计稿", "已确认"),
+        ("交互原型", "审核中"),
+        ("使用指南", "待更新"),
+        ("接口文档", "已确认"),
+        ("测试报告", "审核中"),
+        ("发布清单", "待更新"),
+        ("组件截图", "已确认"),
+        ("构建产物", "审核中"),
+    ]
     headers = ["名称", "进度"]
     if isinstance(view, QTableWidget):
         view.setColumnCount(2)

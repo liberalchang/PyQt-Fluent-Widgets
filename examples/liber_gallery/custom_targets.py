@@ -606,7 +606,7 @@ def _target_state_view(parent=None) -> QWidget:
     content = CardWidget(outer)
     cl = QVBoxLayout(content)
     cl.addWidget(StrongBodyLabel("正常数据内容已就绪。", content))
-    cl.addWidget(CaptionLabel("点击上方按钮在五种状态间切换。", content))
+    cl.addWidget(CaptionLabel("可在内容、加载、空态、错误与离线状态间切换。", content))
     cl.addStretch(1)
 
     sv = StateView(content=content, state=ViewState.CONTENT, parent=outer)
@@ -633,10 +633,10 @@ def _target_state_view(parent=None) -> QWidget:
 
 def _target_empty_state(parent=None) -> QWidget:
     outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=6)
-    status = CaptionLabel("点击缺省页操作按钮测试重试回调。", outer)
+    status = CaptionLabel("当前为空状态：可配置标题、描述与操作回调。", outer)
     empty = EmptyState(
         title="暂无匹配数据",
-        description="当前筛选条件下没有记录，可点击下方按钮恢复。",
+        description="当前筛选条件下没有记录。",
         icon=FluentIcon.DOCUMENT,
         parent=outer,
     )
@@ -734,7 +734,7 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
     prev_btn = PushButton("上一页", outer)
     page_label = CaptionLabel("", outer)
     next_btn = PushButton("下一页", outer)
-    copied_label = CaptionLabel("点击任意图标可复制枚举名", outer)
+    copied_label = CaptionLabel(f"{len(all_items)} icons", outer)
     bar.addWidget(title_lbl)
     bar.addWidget(search, 1)
     bar.addWidget(prev_btn)
@@ -905,7 +905,7 @@ def _target_citation_view(parent=None) -> QWidget:
     from fluentkit import CitationItem, CitationView
 
     outer, lay = _wrap_card("CitationView 引用来源列表", "展示可点击的回答参考来源。", parent)
-    status = CaptionLabel("点击任意引用条目查看编号。", outer)
+    status = CaptionLabel("当前引用条目：#1", outer)
     view = CitationView(
         [
             CitationItem(1, "项目分析与开发规划", "docs/项目分析与开发规划.md", "3.1 / 4.2 规划说明"),

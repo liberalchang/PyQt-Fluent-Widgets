@@ -301,7 +301,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/appearance/CaptionLabel.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/appearance/DisplayLabel.png": [
     1000,
@@ -325,7 +325,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/appearance/StrongBodyLabel.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/appearance/SubtitleLabel.png": [
     1000,
@@ -469,7 +469,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/cards/SettingCard.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/cards/SettingCardGroup.png": [
     1000,
@@ -648,36 +648,36 @@ window.ASSET_DIMS = {
     1050
   ],
   "assets/en/widgets/data/CategoryCardListView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/CategoryCardListWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/FluentTreeGrid.png": [
     1000,
     504
   ],
   "assets/en/widgets/data/FrozenColumnTableView.png": [
-    1200,
-    900
+    1000,
+    512
   ],
   "assets/en/widgets/data/GridTableView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/GridTableWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/LineTableView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/LineTableWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/ListItemDelegate.png": [
     1000,
@@ -685,35 +685,35 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/data/ListView.png": [
     1000,
-    457
+    433
   ],
   "assets/en/widgets/data/ListWidget.png": [
     1000,
     495
   ],
   "assets/en/widgets/data/Pager.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/en/widgets/data/RoundListView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/RoundListWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/RoundTableView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/RoundTableWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/SortableTableView.png": [
     1000,
-    457
+    433
   ],
   "assets/en/widgets/data/SortableTableWidget.png": [
     1000,
@@ -725,19 +725,19 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/data/TableView.png": [
     1000,
-    457
+    433
   ],
   "assets/en/widgets/data/TableWidget.png": [
     1000,
-    457
+    433
   ],
   "assets/en/widgets/data/TransparentRoundListView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/TransparentRoundListWidget.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/data/TreeItemDelegate.png": [
     1000,
@@ -745,7 +745,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/data/TreeView.png": [
     1000,
-    457
+    433
   ],
   "assets/en/widgets/data/TreeWidget.png": [
     1000,
@@ -808,8 +808,8 @@ window.ASSET_DIMS = {
     930
   ],
   "assets/en/widgets/eng-ai/ApprovalCard.png": [
-    1200,
-    760
+    1000,
+    354
   ],
   "assets/en/widgets/eng-ai/AttachmentChip.png": [
     1000,
@@ -820,24 +820,24 @@ window.ASSET_DIMS = {
     260
   ],
   "assets/en/widgets/eng-ai/ChatBubble.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/en/widgets/eng-ai/ChatConversationView.png": [
-    1200,
-    760
+    1000,
+    490
   ],
   "assets/en/widgets/eng-ai/ChatMessageWidget.png": [
-    1200,
-    760
+    1000,
+    370
   ],
   "assets/en/widgets/eng-ai/CitationView.png": [
-    1200,
-    760
+    1000,
+    412
   ],
   "assets/en/widgets/eng-ai/CodeBlockWidget.png": [
-    1200,
-    760
+    1000,
+    330
   ],
   "assets/en/widgets/eng-ai/ConversationAdapters.png": [
     1000,
@@ -856,8 +856,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/en/widgets/eng-ai/DiffView.png": [
-    1200,
-    760
+    1000,
+    353
   ],
   "assets/en/widgets/eng-ai/EditableApprovalCard.png": [
     1000,
@@ -900,12 +900,12 @@ window.ASSET_DIMS = {
     352
   ],
   "assets/en/widgets/eng-ai/ToolCallCard.png": [
-    1200,
-    760
+    1000,
+    422
   ],
   "assets/en/widgets/eng-ai/VirtualMessageList.png": [
-    1200,
-    760
+    1000,
+    606
   ],
   "assets/en/widgets/eng-ai/VirtualMessageRowWidget.png": [
     1000,
@@ -952,8 +952,8 @@ window.ASSET_DIMS = {
     500
   ],
   "assets/en/widgets/eng-data/FilterBuilder.png": [
-    1200,
-    853
+    1000,
+    432
   ],
   "assets/en/widgets/eng-data/GroupedDataModel.png": [
     1000,
@@ -972,8 +972,8 @@ window.ASSET_DIMS = {
     512
   ],
   "assets/en/widgets/eng-data/PropertyInspector.png": [
-    1200,
-    834
+    1000,
+    608
   ],
   "assets/en/widgets/eng-data/RemoteMultiSelector.png": [
     1000,
@@ -1033,7 +1033,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-drawing/InteractiveDrawingWidget.png": [
     1000,
-    731
+    804
   ],
   "assets/en/widgets/eng-drawing/LayerPanel.png": [
     1000,
@@ -1060,12 +1060,12 @@ window.ASSET_DIMS = {
     735
   ],
   "assets/en/widgets/eng-drawing/StreamingSceneView.png": [
-    1200,
-    760
+    1000,
+    832
   ],
   "assets/en/widgets/eng-drawing/SurfacePicker.png": [
-    1200,
-    760
+    1000,
+    832
   ],
   "assets/en/widgets/eng-drawing/ViewCube.png": [
     1000,
@@ -1092,8 +1092,8 @@ window.ASSET_DIMS = {
     900
   ],
   "assets/en/widgets/eng-workspace/AutoHideDockManager.png": [
-    1200,
-    760
+    1000,
+    532
   ],
   "assets/en/widgets/eng-workspace/CloseDecision.png": [
     1000,
@@ -1108,20 +1108,20 @@ window.ASSET_DIMS = {
     688
   ],
   "assets/en/widgets/eng-workspace/DocumentTabView.png": [
-    1200,
-    760
+    1000,
+    552
   ],
   "assets/en/widgets/eng-workspace/FluentDockHost.png": [
     1000,
     570
   ],
   "assets/en/widgets/eng-workspace/LogConsole.png": [
-    1200,
-    760
+    1000,
+    552
   ],
   "assets/en/widgets/eng-workspace/NotificationCenter.png": [
-    1200,
-    760
+    1000,
+    617
   ],
   "assets/en/widgets/eng-workspace/PresetStore.png": [
     1000,
@@ -1132,8 +1132,8 @@ window.ASSET_DIMS = {
     570
   ],
   "assets/en/widgets/eng-workspace/TaskCenter.png": [
-    1200,
-    760
+    1000,
+    595
   ],
   "assets/en/widgets/eng-workspace/UndoCommand.png": [
     1000,
@@ -1148,8 +1148,8 @@ window.ASSET_DIMS = {
     635
   ],
   "assets/en/widgets/eng-workspace/WorkspaceManager.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/en/widgets/eng-workspace/WorkspaceSnapshot.png": [
     1000,
@@ -1181,11 +1181,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/ColorDialog.png": [
     1000,
-    315
+    760
   ],
   "assets/en/widgets/feedback/Dialog.png": [
     1000,
-    315
+    419
   ],
   "assets/en/widgets/feedback/DotInfoBadge.png": [
     1000,
@@ -1201,19 +1201,19 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/Flyout.png": [
     1000,
-    286
+    326
   ],
   "assets/en/widgets/feedback/FlyoutAnimation.png": [
     1000,
     314
   ],
   "assets/en/widgets/feedback/FlyoutDialog.png": [
-    1200,
-    760
+    1000,
+    524
   ],
   "assets/en/widgets/feedback/FolderListDialog.png": [
     1000,
-    260
+    633
   ],
   "assets/en/widgets/feedback/IconInfoBadge.png": [
     1000,
@@ -1232,12 +1232,12 @@ window.ASSET_DIMS = {
     322
   ],
   "assets/en/widgets/feedback/IndeterminateProgressRingDialog.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/en/widgets/feedback/IndeterminateProgressToast.png": [
     1000,
-    260
+    273
   ],
   "assets/en/widgets/feedback/InfoBadge.png": [
     1000,
@@ -1265,7 +1265,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/MaskDialogBase.png": [
     1000,
-    371
+    564
   ],
   "assets/en/widgets/feedback/MenuDelegate.png": [
     1000,
@@ -1273,15 +1273,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/MessageBox.png": [
     1000,
-    315
+    504
   ],
   "assets/en/widgets/feedback/MessageBoxBase.png": [
     1000,
-    315
+    484
   ],
   "assets/en/widgets/feedback/MessageDialog.png": [
     1000,
-    353
+    464
   ],
   "assets/en/widgets/feedback/MultiScoreWidget.png": [
     1000,
@@ -1313,7 +1313,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/ProgressToast.png": [
     1000,
-    260
+    285
   ],
   "assets/en/widgets/feedback/RadialGauge.png": [
     1000,
@@ -1321,11 +1321,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/RoundProgressInfoBar.png": [
     1000,
-    260
+    276
   ],
   "assets/en/widgets/feedback/ShortcutDialog.png": [
-    1200,
-    760
+    1000,
+    484
   ],
   "assets/en/widgets/feedback/SimpleToastView.png": [
     1000,
@@ -1349,7 +1349,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/StateToolTip.png": [
     1000,
-    315
+    286
   ],
   "assets/en/widgets/feedback/StateView.png": [
     1000,
@@ -1373,7 +1373,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/TeachingTip.png": [
     1000,
-    286
+    334
   ],
   "assets/en/widgets/feedback/TeachingTipTailPosition.png": [
     1000,
@@ -1381,19 +1381,19 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/Toast.png": [
     1000,
-    260
+    263
   ],
   "assets/en/widgets/feedback/ToolTip.png": [
     1000,
-    260
+    287
   ],
   "assets/en/widgets/feedback/ToolTipFilter.png": [
     1000,
-    286
+    326
   ],
   "assets/en/widgets/feedback/TopNavigationDialog.png": [
-    1200,
-    760
+    1000,
+    664
   ],
   "assets/en/widgets/hybrid-window/FluentHybridWindow.png": [
     1560,
@@ -1404,16 +1404,16 @@ window.ASSET_DIMS = {
     630
   ],
   "assets/en/widgets/icons/AntDesignIcon.png": [
-    1200,
-    760
+    1000,
+    584
   ],
   "assets/en/widgets/icons/DrawIcon.png": [
-    1200,
-    760
+    1000,
+    376
   ],
   "assets/en/widgets/icons/FluentIcon.png": [
-    1200,
-    760
+    1000,
+    584
   ],
   "assets/en/widgets/icons/icon-browser.png": [
     1000,
@@ -1421,7 +1421,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/icons/icon-guide.png": [
     1000,
-    352
+    495
   ],
   "assets/en/widgets/input/AMTimePicker.png": [
     1000,
@@ -1465,7 +1465,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/ColorPickerButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/ComboBox.png": [
     1000,
@@ -1477,11 +1477,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/CompactDoubleSpinBox.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/CompactSpinBox.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/CustomDropDownColorPalette.png": [
     1000,
@@ -1521,7 +1521,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/DropDownToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/EditableComboBox.png": [
     1000,
@@ -1592,20 +1592,20 @@ window.ASSET_DIMS = {
     260
   ],
   "assets/en/widgets/input/OutlinedPlainTextEdit.png": [
-    1200,
-    760
+    1000,
+    394
   ],
   "assets/en/widgets/input/OutlinedPushButton.png": [
     1000,
     260
   ],
   "assets/en/widgets/input/OutlinedTextBrowser.png": [
-    1200,
-    760
+    1000,
+    394
   ],
   "assets/en/widgets/input/OutlinedTextEdit.png": [
-    1200,
-    760
+    1000,
+    394
   ],
   "assets/en/widgets/input/OutlinedToolButton.png": [
     1000,
@@ -1617,11 +1617,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/PillPushButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/PillToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/PinBox.png": [
     1000,
@@ -1633,11 +1633,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/PrimaryPushButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/PrimaryToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/ProCalendarPicker.png": [
     1000,
@@ -1693,7 +1693,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/SplitToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/SubtitleCheckBox.png": [
     1000,
@@ -1737,11 +1737,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/TogglePushButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/ToggleToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/TokenLineEdit.png": [
     1000,
@@ -1765,19 +1765,19 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/input/TransparentPushButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/TransparentTogglePushButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/TransparentToggleToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/TransparentToolButton.png": [
     1000,
-    311
+    260
   ],
   "assets/en/widgets/input/TreeComboBox.png": [
     1000,
@@ -1828,8 +1828,8 @@ window.ASSET_DIMS = {
     349
   ],
   "assets/en/widgets/layout/DragOnlySplitter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/en/widgets/layout/ExpandLayout.png": [
     1000,
@@ -1840,8 +1840,8 @@ window.ASSET_DIMS = {
     462
   ],
   "assets/en/widgets/layout/FluentSplitter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/en/widgets/layout/ScrollArea.png": [
     1000,
@@ -2101,7 +2101,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/AcrylicCompleterMenu.png": [
     1000,
-    340
+    469
   ],
   "assets/en/widgets/material/AcrylicFlyoutView.png": [
     1000,
@@ -2121,15 +2121,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/AcrylicLineEditBase.png": [
     1000,
-    283
+    437
   ],
   "assets/en/widgets/material/AcrylicLineEditMenu.png": [
     1000,
-    340
+    465
   ],
   "assets/en/widgets/material/AcrylicMenu.png": [
     1000,
-    260
+    348
   ],
   "assets/en/widgets/material/AcrylicSystemTrayMenu.png": [
     1000,
@@ -2137,7 +2137,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/AcrylicToolTipFilter.png": [
     1000,
-    260
+    344
   ],
   "assets/en/widgets/material/AcrylicWidget.png": [
     1000,
@@ -2157,7 +2157,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/WindowMaterial.png": [
     1000,
-    391
+    382
   ],
   "assets/en/widgets/material/WindowMaterialAPIs.png": [
     1000,
@@ -2165,7 +2165,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/WindowMaterialController.png": [
     1000,
-    391
+    481
   ],
   "assets/en/widgets/material/material_surface.png": [
     1000,
@@ -2185,11 +2185,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/theme-designer.png": [
     1000,
-    322
+    424
   ],
   "assets/en/widgets/material/theme-style-guide.png": [
     1000,
-    327
+    434
   ],
   "assets/en/widgets/material/window-material-acceptance.png": [
     1000,
@@ -2201,139 +2201,139 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/menu/CheckableMenu.png": [
     1000,
-    315
+    403
   ],
   "assets/en/widgets/menu/CommandBar.png": [
     1000,
-    302
+    382
   ],
   "assets/en/widgets/menu/CommandBarView.png": [
     1000,
-    329
+    296
   ],
   "assets/en/widgets/menu/CommandManager.png": [
     1000,
-    282
+    493
   ],
   "assets/en/widgets/menu/CommandPalette.png": [
     1000,
-    260
+    464
   ],
   "assets/en/widgets/menu/CompleterMenu.png": [
     1000,
-    352
+    465
   ],
   "assets/en/widgets/menu/HorizontalToolPanelView.png": [
-    1200,
-    760
+    1000,
+    402
   ],
   "assets/en/widgets/menu/MenuBar.png": [
     1000,
-    260
+    409
   ],
   "assets/en/widgets/menu/MenuBarItem.png": [
     1000,
-    260
+    422
   ],
   "assets/en/widgets/menu/MovableCommandBar.png": [
-    1200,
-    760
+    1000,
+    382
   ],
   "assets/en/widgets/menu/MovableCommandBarView.png": [
-    1200,
-    760
+    1000,
+    382
   ],
   "assets/en/widgets/menu/ResponsiveCommandBar.png": [
-    1200,
-    760
+    1000,
+    382
   ],
   "assets/en/widgets/menu/ResponsiveCommandBarView.png": [
-    1200,
-    760
+    1000,
+    382
   ],
   "assets/en/widgets/menu/ResponsiveToolPanelView.png": [
-    1200,
-    760
+    1000,
+    420
   ],
   "assets/en/widgets/menu/RoundMenu.png": [
     1000,
-    315
+    413
   ],
   "assets/en/widgets/menu/ScrollableToolPanelView.png": [
-    1200,
-    760
+    1000,
+    420
   ],
   "assets/en/widgets/menu/SystemTrayMenu.png": [
     1000,
-    260
+    357
   ],
   "assets/en/widgets/menu/TextEditMenu.png": [
     1000,
-    523
+    636
   ],
   "assets/en/widgets/menu/VerticalCommandBar.png": [
-    1200,
-    760
+    1000,
+    494
   ],
   "assets/en/widgets/menu/VerticalCommandBarView.png": [
-    1200,
-    760
+    1000,
+    538
   ],
   "assets/en/widgets/menu/VerticalToolPanel.png": [
-    1200,
-    760
+    1000,
+    514
   ],
   "assets/en/widgets/menu/VerticalToolPanelView.png": [
-    1200,
-    760
+    1000,
+    516
   ],
   "assets/en/widgets/multimedia/AudiowaveformWidget.png": [
-    1200,
-    760
+    1000,
+    274
   ],
   "assets/en/widgets/multimedia/AvatarPicker.png": [
-    1200,
-    760
+    1000,
+    310
   ],
   "assets/en/widgets/multimedia/DropMultiFilesWidget.png": [
-    1200,
-    760
+    1000,
+    370
   ],
   "assets/en/widgets/multimedia/DropMultiFoldersWidget.png": [
-    1200,
-    760
+    1000,
+    370
   ],
   "assets/en/widgets/multimedia/DropSingleFileWidget.png": [
-    1200,
-    760
+    1000,
+    354
   ],
   "assets/en/widgets/multimedia/DropSingleFolderWidget.png": [
-    1200,
-    760
+    1000,
+    354
   ],
   "assets/en/widgets/multimedia/GraphicsVideoItem.png": [
     1000,
     501
   ],
   "assets/en/widgets/multimedia/HorizontalCarousel.png": [
-    1200,
-    760
+    1000,
+    442
   ],
   "assets/en/widgets/multimedia/ImageComparisonSlider.png": [
-    1200,
-    760
+    1000,
+    462
   ],
   "assets/en/widgets/multimedia/ImageCropper.png": [
-    1200,
-    760
+    1000,
+    482
   ],
   "assets/en/widgets/multimedia/ImageMagnifierWidget.png": [
-    1200,
-    760
+    1000,
+    462
   ],
   "assets/en/widgets/multimedia/ImageWatermarkWidget.png": [
-    1200,
-    760
+    1000,
+    462
   ],
   "assets/en/widgets/multimedia/MediaPlayBarBase.png": [
     1000,
@@ -2356,32 +2356,32 @@ window.ASSET_DIMS = {
     260
   ],
   "assets/en/widgets/multimedia/SqueezeCarousel.png": [
-    1200,
-    760
+    1000,
+    442
   ],
   "assets/en/widgets/multimedia/StandardMediaPlayBar.png": [
     1000,
     300
   ],
   "assets/en/widgets/multimedia/TextWatermarkWidget.png": [
-    1200,
-    760
+    1000,
+    462
   ],
   "assets/en/widgets/multimedia/TimeLineCard.png": [
-    1200,
-    760
+    1000,
+    264
   ],
   "assets/en/widgets/multimedia/TimeLineWidget.png": [
-    1200,
-    760
+    1000,
+    354
   ],
   "assets/en/widgets/multimedia/ToolBox.png": [
-    1200,
-    760
+    1000,
+    335
   ],
   "assets/en/widgets/multimedia/VerticalCarousel.png": [
-    1200,
-    760
+    1000,
+    522
   ],
   "assets/en/widgets/multimedia/VideoWidget.png": [
     1000,
@@ -2428,20 +2428,20 @@ window.ASSET_DIMS = {
     267
   ],
   "assets/en/widgets/navigation/ExclusiveLiteFilter.png": [
-    1200,
-    760
+    1000,
+    274
   ],
   "assets/en/widgets/navigation/FilledMSNavigationBar.png": [
-    1200,
-    760
+    1000,
+    530
   ],
   "assets/en/widgets/navigation/FilledNavigationBar.png": [
-    1200,
-    760
+    1000,
+    530
   ],
   "assets/en/widgets/navigation/FlipImageDelegate.png": [
     1000,
-    444
+    512
   ],
   "assets/en/widgets/navigation/FlipView.png": [
     1000,
@@ -2456,12 +2456,12 @@ window.ASSET_DIMS = {
     375
   ],
   "assets/en/widgets/navigation/MultiSelectionLiteFilter.png": [
-    1200,
-    760
+    1000,
+    274
   ],
   "assets/en/widgets/navigation/NavigationAvatarWidget.png": [
     1000,
-    311
+    394
   ],
   "assets/en/widgets/navigation/NavigationBar.png": [
     1000,
@@ -2469,7 +2469,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/NavigationBarPushButton.png": [
     1000,
-    311
+    482
   ],
   "assets/en/widgets/navigation/NavigationDisplayMode.png": [
     1000,
@@ -2481,7 +2481,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/NavigationItemHeader.png": [
     1000,
-    311
+    464
   ],
   "assets/en/widgets/navigation/NavigationPanel.png": [
     1000,
@@ -2489,7 +2489,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/NavigationPushButton.png": [
     1000,
-    311
+    434
   ],
   "assets/en/widgets/navigation/NavigationSeparator.png": [
     1000,
@@ -2497,7 +2497,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/NavigationToolButton.png": [
     1000,
-    311
+    452
   ],
   "assets/en/widgets/navigation/NavigationTreeWidget.png": [
     1000,
@@ -2505,19 +2505,19 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/NavigationUserCard.png": [
     1000,
-    311
+    374
   ],
   "assets/en/widgets/navigation/NavigationWidget.png": [
     1000,
     260
   ],
   "assets/en/widgets/navigation/OutlinedExclusiveLiteFilter.png": [
-    1200,
-    760
+    1000,
+    274
   ],
   "assets/en/widgets/navigation/OutlinedMultiSelectionLiteFilter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/en/widgets/navigation/PipsPager.png": [
     1000,
@@ -2533,23 +2533,23 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/PivotItem.png": [
     1000,
-    311
+    387
   ],
   "assets/en/widgets/navigation/RoundTabBar.png": [
-    1200,
-    760
+    1000,
+    442
   ],
   "assets/en/widgets/navigation/RoundTabWidget.png": [
-    1200,
-    760
+    1000,
+    532
   ],
   "assets/en/widgets/navigation/SegmentedItem.png": [
     1000,
-    311
+    382
   ],
   "assets/en/widgets/navigation/SegmentedToggleToolItem.png": [
     1000,
-    311
+    385
   ],
   "assets/en/widgets/navigation/SegmentedToggleToolWidget.png": [
     1000,
@@ -2557,7 +2557,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/SegmentedToolItem.png": [
     1000,
-    311
+    386
   ],
   "assets/en/widgets/navigation/SegmentedWidget.png": [
     1000,
@@ -2569,11 +2569,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/TabWidget.png": [
     1000,
-    311
+    532
   ],
   "assets/en/widgets/navigation/TopNavigationBar.png": [
     1000,
-    311
+    454
   ],
   "assets/en/widgets/navigation/TransitionStackedWidget.png": [
     1000,
@@ -2581,7 +2581,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/navigation/VerticalFlipView.png": [
     1000,
-    444
+    550
   ],
   "assets/en/widgets/progress/FilledProgressBar.png": [
     428,
@@ -2793,7 +2793,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/windows/FluentHybridWindow.png": [
     1200,
-    760
+    779
   ],
   "assets/en/widgets/windows/FluentMainWindow.png": [
     1200,
@@ -2809,7 +2809,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/windows/FluentWidget.png": [
     1000,
-    291
+    735
   ],
   "assets/en/widgets/windows/FluentWidgetTitleBar.png": [
     1000,
@@ -3265,7 +3265,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/appearance/CaptionLabel.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/appearance/DisplayLabel.png": [
     1000,
@@ -3289,7 +3289,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/appearance/StrongBodyLabel.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/appearance/SubtitleLabel.png": [
     1000,
@@ -3433,7 +3433,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/cards/SettingCard.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/cards/SettingCardGroup.png": [
     1000,
@@ -3612,36 +3612,36 @@ window.ASSET_DIMS = {
     1050
   ],
   "assets/widgets/data/CategoryCardListView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/CategoryCardListWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/FluentTreeGrid.png": [
     1000,
     505
   ],
   "assets/widgets/data/FrozenColumnTableView.png": [
-    1200,
-    900
+    1000,
+    514
   ],
   "assets/widgets/data/GridTableView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/GridTableWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/LineTableView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/LineTableWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/ListItemDelegate.png": [
     1000,
@@ -3649,35 +3649,35 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/data/ListView.png": [
     1000,
-    459
+    435
   ],
   "assets/widgets/data/ListWidget.png": [
     1000,
     496
   ],
   "assets/widgets/data/Pager.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/data/RoundListView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/RoundListWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/RoundTableView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/RoundTableWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/SortableTableView.png": [
     1000,
-    459
+    435
   ],
   "assets/widgets/data/SortableTableWidget.png": [
     1000,
@@ -3689,19 +3689,19 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/data/TableView.png": [
     1000,
-    459
+    435
   ],
   "assets/widgets/data/TableWidget.png": [
     1000,
-    459
+    435
   ],
   "assets/widgets/data/TransparentRoundListView.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/TransparentRoundListWidget.png": [
-    1200,
-    760
+    1000,
+    414
   ],
   "assets/widgets/data/TreeItemDelegate.png": [
     1000,
@@ -3709,7 +3709,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/data/TreeView.png": [
     1000,
-    459
+    435
   ],
   "assets/widgets/data/TreeWidget.png": [
     1000,
@@ -3772,8 +3772,8 @@ window.ASSET_DIMS = {
     930
   ],
   "assets/widgets/eng-ai/ApprovalCard.png": [
-    1200,
-    760
+    1000,
+    362
   ],
   "assets/widgets/eng-ai/AttachmentChip.png": [
     1000,
@@ -3784,24 +3784,24 @@ window.ASSET_DIMS = {
     260
   ],
   "assets/widgets/eng-ai/ChatBubble.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/eng-ai/ChatConversationView.png": [
-    1200,
-    760
+    1000,
+    491
   ],
   "assets/widgets/eng-ai/ChatMessageWidget.png": [
-    1200,
-    760
+    1000,
+    447
   ],
   "assets/widgets/eng-ai/CitationView.png": [
-    1200,
-    760
+    1000,
+    401
   ],
   "assets/widgets/eng-ai/CodeBlockWidget.png": [
-    1200,
-    760
+    1000,
+    349
   ],
   "assets/widgets/eng-ai/ConversationAdapters.png": [
     1000,
@@ -3820,8 +3820,8 @@ window.ASSET_DIMS = {
     760
   ],
   "assets/widgets/eng-ai/DiffView.png": [
-    1200,
-    760
+    1000,
+    354
   ],
   "assets/widgets/eng-ai/EditableApprovalCard.png": [
     1000,
@@ -3864,12 +3864,12 @@ window.ASSET_DIMS = {
     335
   ],
   "assets/widgets/eng-ai/ToolCallCard.png": [
-    1200,
-    760
+    1000,
+    425
   ],
   "assets/widgets/eng-ai/VirtualMessageList.png": [
-    1200,
-    760
+    1000,
+    607
   ],
   "assets/widgets/eng-ai/VirtualMessageRowWidget.png": [
     1000,
@@ -3916,8 +3916,8 @@ window.ASSET_DIMS = {
     502
   ],
   "assets/widgets/eng-data/FilterBuilder.png": [
-    1200,
-    900
+    1000,
+    434
   ],
   "assets/widgets/eng-data/GroupedDataModel.png": [
     1000,
@@ -3933,11 +3933,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-data/PagedDataSourceController.png": [
     1000,
-    513
+    514
   ],
   "assets/widgets/eng-data/PropertyInspector.png": [
-    1200,
-    900
+    1000,
+    592
   ],
   "assets/widgets/eng-data/RemoteMultiSelector.png": [
     1000,
@@ -3997,7 +3997,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-drawing/InteractiveDrawingWidget.png": [
     1000,
-    732
+    805
   ],
   "assets/widgets/eng-drawing/LayerPanel.png": [
     1000,
@@ -4024,12 +4024,12 @@ window.ASSET_DIMS = {
     736
   ],
   "assets/widgets/eng-drawing/StreamingSceneView.png": [
-    1200,
-    760
+    1000,
+    833
   ],
   "assets/widgets/eng-drawing/SurfacePicker.png": [
-    1200,
-    760
+    1000,
+    833
   ],
   "assets/widgets/eng-drawing/ViewCube.png": [
     1000,
@@ -4056,8 +4056,8 @@ window.ASSET_DIMS = {
     900
   ],
   "assets/widgets/eng-workspace/AutoHideDockManager.png": [
-    1200,
-    760
+    1000,
+    534
   ],
   "assets/widgets/eng-workspace/CloseDecision.png": [
     1000,
@@ -4072,20 +4072,20 @@ window.ASSET_DIMS = {
     765
   ],
   "assets/widgets/eng-workspace/DocumentTabView.png": [
-    1200,
-    760
+    1000,
+    554
   ],
   "assets/widgets/eng-workspace/FluentDockHost.png": [
     1000,
     571
   ],
   "assets/widgets/eng-workspace/LogConsole.png": [
-    1200,
-    760
+    1000,
+    554
   ],
   "assets/widgets/eng-workspace/NotificationCenter.png": [
-    1200,
-    760
+    1000,
+    619
   ],
   "assets/widgets/eng-workspace/PresetStore.png": [
     1000,
@@ -4096,8 +4096,8 @@ window.ASSET_DIMS = {
     553
   ],
   "assets/widgets/eng-workspace/TaskCenter.png": [
-    1200,
-    760
+    1000,
+    597
   ],
   "assets/widgets/eng-workspace/UndoCommand.png": [
     1000,
@@ -4112,8 +4112,8 @@ window.ASSET_DIMS = {
     602
   ],
   "assets/widgets/eng-workspace/WorkspaceManager.png": [
-    1200,
-    760
+    1000,
+    465
   ],
   "assets/widgets/eng-workspace/WorkspaceSnapshot.png": [
     1000,
@@ -4145,11 +4145,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/ColorDialog.png": [
     1000,
-    316
+    761
   ],
   "assets/widgets/feedback/Dialog.png": [
     1000,
-    316
+    421
   ],
   "assets/widgets/feedback/DotInfoBadge.png": [
     1000,
@@ -4157,7 +4157,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/EmptyState.png": [
     1000,
-    373
+    355
   ],
   "assets/widgets/feedback/FilledProgressBar.png": [
     1000,
@@ -4165,19 +4165,19 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/Flyout.png": [
     1000,
-    287
+    328
   ],
   "assets/widgets/feedback/FlyoutAnimation.png": [
     1000,
     315
   ],
   "assets/widgets/feedback/FlyoutDialog.png": [
-    1200,
-    760
+    1000,
+    525
   ],
   "assets/widgets/feedback/FolderListDialog.png": [
     1000,
-    276
+    634
   ],
   "assets/widgets/feedback/IconInfoBadge.png": [
     1000,
@@ -4196,12 +4196,12 @@ window.ASSET_DIMS = {
     323
   ],
   "assets/widgets/feedback/IndeterminateProgressRingDialog.png": [
-    1200,
-    760
+    1000,
+    465
   ],
   "assets/widgets/feedback/IndeterminateProgressToast.png": [
     1000,
-    260
+    275
   ],
   "assets/widgets/feedback/InfoBadge.png": [
     1000,
@@ -4229,7 +4229,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/MaskDialogBase.png": [
     1000,
-    354
+    565
   ],
   "assets/widgets/feedback/MenuDelegate.png": [
     1000,
@@ -4237,15 +4237,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/MessageBox.png": [
     1000,
-    316
+    505
   ],
   "assets/widgets/feedback/MessageBoxBase.png": [
     1000,
-    316
+    485
   ],
   "assets/widgets/feedback/MessageDialog.png": [
     1000,
-    354
+    465
   ],
   "assets/widgets/feedback/MultiScoreWidget.png": [
     1000,
@@ -4277,7 +4277,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/ProgressToast.png": [
     1000,
-    260
+    287
   ],
   "assets/widgets/feedback/RadialGauge.png": [
     1000,
@@ -4285,11 +4285,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/RoundProgressInfoBar.png": [
     1000,
-    260
+    277
   ],
   "assets/widgets/feedback/ShortcutDialog.png": [
-    1200,
-    760
+    1000,
+    485
   ],
   "assets/widgets/feedback/SimpleToastView.png": [
     1000,
@@ -4313,7 +4313,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/StateToolTip.png": [
     1000,
-    316
+    287
   ],
   "assets/widgets/feedback/StateView.png": [
     1000,
@@ -4337,7 +4337,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/TeachingTip.png": [
     1000,
-    287
+    354
   ],
   "assets/widgets/feedback/TeachingTipTailPosition.png": [
     1000,
@@ -4345,19 +4345,19 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/Toast.png": [
     1000,
-    260
+    265
   ],
   "assets/widgets/feedback/ToolTip.png": [
     1000,
-    260
+    290
   ],
   "assets/widgets/feedback/ToolTipFilter.png": [
     1000,
-    287
+    329
   ],
   "assets/widgets/feedback/TopNavigationDialog.png": [
-    1200,
-    760
+    1000,
+    665
   ],
   "assets/widgets/hybrid-window/FluentHybridWindow.png": [
     1560,
@@ -4368,24 +4368,24 @@ window.ASSET_DIMS = {
     630
   ],
   "assets/widgets/icons/AntDesignIcon.png": [
-    1200,
-    760
+    1000,
+    585
   ],
   "assets/widgets/icons/DrawIcon.png": [
-    1200,
-    760
+    1000,
+    377
   ],
   "assets/widgets/icons/FluentIcon.png": [
-    1200,
-    760
+    1000,
+    585
   ],
   "assets/widgets/icons/icon-browser.png": [
     1000,
-    586
+    585
   ],
   "assets/widgets/icons/icon-guide.png": [
     1000,
-    354
+    497
   ],
   "assets/widgets/input/AMTimePicker.png": [
     1000,
@@ -4429,7 +4429,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/ColorPickerButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/ComboBox.png": [
     1000,
@@ -4441,11 +4441,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/CompactDoubleSpinBox.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/CompactSpinBox.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/CustomDropDownColorPalette.png": [
     1000,
@@ -4485,7 +4485,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/DropDownToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/EditableComboBox.png": [
     1000,
@@ -4556,20 +4556,20 @@ window.ASSET_DIMS = {
     260
   ],
   "assets/widgets/input/OutlinedPlainTextEdit.png": [
-    1200,
-    760
+    1000,
+    396
   ],
   "assets/widgets/input/OutlinedPushButton.png": [
     1000,
     260
   ],
   "assets/widgets/input/OutlinedTextBrowser.png": [
-    1200,
-    760
+    1000,
+    396
   ],
   "assets/widgets/input/OutlinedTextEdit.png": [
-    1200,
-    760
+    1000,
+    396
   ],
   "assets/widgets/input/OutlinedToolButton.png": [
     1000,
@@ -4581,11 +4581,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/PillPushButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/PillToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/PinBox.png": [
     1000,
@@ -4597,11 +4597,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/PrimaryPushButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/PrimaryToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/ProCalendarPicker.png": [
     1000,
@@ -4657,7 +4657,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/SplitToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/SubtitleCheckBox.png": [
     1000,
@@ -4701,11 +4701,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/TogglePushButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/ToggleToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/TokenLineEdit.png": [
     1000,
@@ -4729,19 +4729,19 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/input/TransparentPushButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/TransparentTogglePushButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/TransparentToggleToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/TransparentToolButton.png": [
     1000,
-    312
+    260
   ],
   "assets/widgets/input/TreeComboBox.png": [
     1000,
@@ -4792,8 +4792,8 @@ window.ASSET_DIMS = {
     350
   ],
   "assets/widgets/layout/DragOnlySplitter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/layout/ExpandLayout.png": [
     1000,
@@ -4804,8 +4804,8 @@ window.ASSET_DIMS = {
     463
   ],
   "assets/widgets/layout/FluentSplitter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/layout/ScrollArea.png": [
     1000,
@@ -5065,7 +5065,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/AcrylicCompleterMenu.png": [
     1000,
-    341
+    471
   ],
   "assets/widgets/material/AcrylicFlyoutView.png": [
     1000,
@@ -5085,15 +5085,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/AcrylicLineEditBase.png": [
     1000,
-    267
+    438
   ],
   "assets/widgets/material/AcrylicLineEditMenu.png": [
     1000,
-    359
+    449
   ],
   "assets/widgets/material/AcrylicMenu.png": [
     1000,
-    276
+    349
   ],
   "assets/widgets/material/AcrylicSystemTrayMenu.png": [
     1000,
@@ -5101,7 +5101,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/AcrylicToolTipFilter.png": [
     1000,
-    260
+    347
   ],
   "assets/widgets/material/AcrylicWidget.png": [
     1000,
@@ -5121,7 +5121,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/WindowMaterial.png": [
     1000,
-    392
+    384
   ],
   "assets/widgets/material/WindowMaterialAPIs.png": [
     1000,
@@ -5129,7 +5129,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/WindowMaterialController.png": [
     1000,
-    392
+    482
   ],
   "assets/widgets/material/material_surface.png": [
     1000,
@@ -5149,11 +5149,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/theme-designer.png": [
     1000,
-    323
+    425
   ],
   "assets/widgets/material/theme-style-guide.png": [
     1000,
-    329
+    436
   ],
   "assets/widgets/material/window-material-acceptance.png": [
     1000,
@@ -5165,139 +5165,139 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/menu/CheckableMenu.png": [
     1000,
-    316
+    386
   ],
   "assets/widgets/menu/CommandBar.png": [
     1000,
-    304
+    384
   ],
   "assets/widgets/menu/CommandBarView.png": [
     1000,
-    330
+    280
   ],
   "assets/widgets/menu/CommandManager.png": [
     1000,
-    266
+    477
   ],
   "assets/widgets/menu/CommandPalette.png": [
     1000,
-    260
+    465
   ],
   "assets/widgets/menu/CompleterMenu.png": [
     1000,
-    335
+    449
   ],
   "assets/widgets/menu/HorizontalToolPanelView.png": [
-    1200,
-    760
+    1000,
+    404
   ],
   "assets/widgets/menu/MenuBar.png": [
     1000,
-    260
+    392
   ],
   "assets/widgets/menu/MenuBarItem.png": [
     1000,
-    260
+    423
   ],
   "assets/widgets/menu/MovableCommandBar.png": [
-    1200,
-    760
+    1000,
+    384
   ],
   "assets/widgets/menu/MovableCommandBarView.png": [
-    1200,
-    760
+    1000,
+    384
   ],
   "assets/widgets/menu/ResponsiveCommandBar.png": [
-    1200,
-    760
+    1000,
+    384
   ],
   "assets/widgets/menu/ResponsiveCommandBarView.png": [
-    1200,
-    760
+    1000,
+    384
   ],
   "assets/widgets/menu/ResponsiveToolPanelView.png": [
-    1200,
-    760
+    1000,
+    404
   ],
   "assets/widgets/menu/RoundMenu.png": [
     1000,
-    316
+    414
   ],
   "assets/widgets/menu/ScrollableToolPanelView.png": [
-    1200,
-    760
+    1000,
+    404
   ],
   "assets/widgets/menu/SystemTrayMenu.png": [
     1000,
-    276
+    358
   ],
   "assets/widgets/menu/TextEditMenu.png": [
     1000,
-    542
+    638
   ],
   "assets/widgets/menu/VerticalCommandBar.png": [
-    1200,
-    760
+    1000,
+    496
   ],
   "assets/widgets/menu/VerticalCommandBarView.png": [
-    1200,
-    760
+    1000,
+    540
   ],
   "assets/widgets/menu/VerticalToolPanel.png": [
-    1200,
-    760
+    1000,
+    516
   ],
   "assets/widgets/menu/VerticalToolPanelView.png": [
-    1200,
-    760
+    1000,
+    518
   ],
   "assets/widgets/multimedia/AudiowaveformWidget.png": [
-    1200,
-    760
+    1000,
+    276
   ],
   "assets/widgets/multimedia/AvatarPicker.png": [
-    1200,
-    760
+    1000,
+    312
   ],
   "assets/widgets/multimedia/DropMultiFilesWidget.png": [
-    1200,
-    760
+    1000,
+    372
   ],
   "assets/widgets/multimedia/DropMultiFoldersWidget.png": [
-    1200,
-    760
+    1000,
+    372
   ],
   "assets/widgets/multimedia/DropSingleFileWidget.png": [
-    1200,
-    760
+    1000,
+    356
   ],
   "assets/widgets/multimedia/DropSingleFolderWidget.png": [
-    1200,
-    760
+    1000,
+    356
   ],
   "assets/widgets/multimedia/GraphicsVideoItem.png": [
     1000,
     503
   ],
   "assets/widgets/multimedia/HorizontalCarousel.png": [
-    1200,
-    760
+    1000,
+    444
   ],
   "assets/widgets/multimedia/ImageComparisonSlider.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/widgets/multimedia/ImageCropper.png": [
-    1200,
-    760
+    1000,
+    484
   ],
   "assets/widgets/multimedia/ImageMagnifierWidget.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/widgets/multimedia/ImageWatermarkWidget.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/widgets/multimedia/MediaPlayBarBase.png": [
     1000,
@@ -5320,32 +5320,32 @@ window.ASSET_DIMS = {
     265
   ],
   "assets/widgets/multimedia/SqueezeCarousel.png": [
-    1200,
-    760
+    1000,
+    444
   ],
   "assets/widgets/multimedia/StandardMediaPlayBar.png": [
     1000,
     319
   ],
   "assets/widgets/multimedia/TextWatermarkWidget.png": [
-    1200,
-    760
+    1000,
+    464
   ],
   "assets/widgets/multimedia/TimeLineCard.png": [
-    1200,
-    760
+    1000,
+    266
   ],
   "assets/widgets/multimedia/TimeLineWidget.png": [
-    1200,
-    760
+    1000,
+    356
   ],
   "assets/widgets/multimedia/ToolBox.png": [
-    1200,
-    760
+    1000,
+    337
   ],
   "assets/widgets/multimedia/VerticalCarousel.png": [
-    1200,
-    760
+    1000,
+    524
   ],
   "assets/widgets/multimedia/VideoWidget.png": [
     1000,
@@ -5392,20 +5392,20 @@ window.ASSET_DIMS = {
     269
   ],
   "assets/widgets/navigation/ExclusiveLiteFilter.png": [
-    1200,
-    760
+    1000,
+    276
   ],
   "assets/widgets/navigation/FilledMSNavigationBar.png": [
-    1200,
-    760
+    1000,
+    513
   ],
   "assets/widgets/navigation/FilledNavigationBar.png": [
-    1200,
-    760
+    1000,
+    513
   ],
   "assets/widgets/navigation/FlipImageDelegate.png": [
     1000,
-    445
+    513
   ],
   "assets/widgets/navigation/FlipView.png": [
     1000,
@@ -5420,12 +5420,12 @@ window.ASSET_DIMS = {
     376
   ],
   "assets/widgets/navigation/MultiSelectionLiteFilter.png": [
-    1200,
-    760
+    1000,
+    276
   ],
   "assets/widgets/navigation/NavigationAvatarWidget.png": [
     1000,
-    312
+    395
   ],
   "assets/widgets/navigation/NavigationBar.png": [
     1000,
@@ -5433,7 +5433,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/NavigationBarPushButton.png": [
     1000,
-    312
+    483
   ],
   "assets/widgets/navigation/NavigationDisplayMode.png": [
     1000,
@@ -5445,7 +5445,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/NavigationItemHeader.png": [
     1000,
-    312
+    465
   ],
   "assets/widgets/navigation/NavigationPanel.png": [
     1000,
@@ -5453,7 +5453,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/NavigationPushButton.png": [
     1000,
-    312
+    435
   ],
   "assets/widgets/navigation/NavigationSeparator.png": [
     1000,
@@ -5461,7 +5461,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/NavigationToolButton.png": [
     1000,
-    312
+    453
   ],
   "assets/widgets/navigation/NavigationTreeWidget.png": [
     1000,
@@ -5469,19 +5469,19 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/NavigationUserCard.png": [
     1000,
-    312
+    375
   ],
   "assets/widgets/navigation/NavigationWidget.png": [
     1000,
     260
   ],
   "assets/widgets/navigation/OutlinedExclusiveLiteFilter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/navigation/OutlinedMultiSelectionLiteFilter.png": [
-    1200,
-    760
+    1000,
+    260
   ],
   "assets/widgets/navigation/PipsPager.png": [
     1000,
@@ -5497,23 +5497,23 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/PivotItem.png": [
     1000,
-    312
+    389
   ],
   "assets/widgets/navigation/RoundTabBar.png": [
-    1200,
-    760
+    1000,
+    443
   ],
   "assets/widgets/navigation/RoundTabWidget.png": [
-    1200,
-    760
+    1000,
+    533
   ],
   "assets/widgets/navigation/SegmentedItem.png": [
     1000,
-    312
+    383
   ],
   "assets/widgets/navigation/SegmentedToggleToolItem.png": [
     1000,
-    312
+    386
   ],
   "assets/widgets/navigation/SegmentedToggleToolWidget.png": [
     1000,
@@ -5521,7 +5521,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/SegmentedToolItem.png": [
     1000,
-    312
+    387
   ],
   "assets/widgets/navigation/SegmentedWidget.png": [
     1000,
@@ -5533,11 +5533,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/TabWidget.png": [
     1000,
-    312
+    533
   ],
   "assets/widgets/navigation/TopNavigationBar.png": [
     1000,
-    312
+    455
   ],
   "assets/widgets/navigation/TransitionStackedWidget.png": [
     1000,
@@ -5545,7 +5545,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/navigation/VerticalFlipView.png": [
     1000,
-    445
+    551
   ],
   "assets/widgets/progress/FilledProgressBar.png": [
     428,
@@ -5757,7 +5757,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/windows/FluentHybridWindow.png": [
     1200,
-    760
+    780
   ],
   "assets/widgets/windows/FluentMainWindow.png": [
     1200,
@@ -5773,7 +5773,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/windows/FluentWidget.png": [
     1000,
-    293
+    736
   ],
   "assets/widgets/windows/FluentWidgetTitleBar.png": [
     1000,
