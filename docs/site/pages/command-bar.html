@@ -157,11 +157,8 @@ bar.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
 <h3>VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar</h3>
 <p><code>VerticalCommandBar</code> 适合侧边动作列；<code>ResponsiveCommandBar</code> 在宽度不足时自动把溢出动作收纳进「更多」菜单；<code>MovableCommandBar</code> 支持拖拽停靠至父容器四边（配合 <code>DockPosition</code> 枚举）。</p>
 <div class="seo-images">
-<figure><img src="../assets/command-bar.png" alt="水平与垂直命令栏预览" loading="lazy">
-<figcaption>VerticalCommandBar 与 ResponsiveCommandBar</figcaption>
-</figure>
-<figure><img src="../assets/command-bar-movable.png" alt="MovableCommandBar 四边拖拽停靠预览" loading="lazy">
-<figcaption>MovableCommandBar 四边停靠</figcaption>
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBar.png" alt="VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar 控件截图" loading="lazy">
+<figcaption>VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive()</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition()</code></td></tr></tbody></table></div>
@@ -179,8 +176,8 @@ cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
 <h3>VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView</h3>
 <p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>fluentkit</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
 <div class="seo-images">
-<figure><img src="../assets/command-bar-views.png" alt="三种 CommandBarView 真实 Qt 渲染预览" loading="lazy">
-<figcaption>左：VerticalCommandBarView；右上：ResponsiveCommandBarView；右下：MovableCommandBarView</figcaption>
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBarView.png" alt="VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView 控件截图" loading="lazy">
+<figcaption>VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth()</code> / <code>resizeToSuitableHeight()</code></td></tr></tbody></table></div>

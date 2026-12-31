@@ -19,13 +19,13 @@
   <meta property="og:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/hybrid-window.gif">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/hybrid-window/FluentHybridWindow.png">
   <meta property="og:image:alt" content="QML Hybrid 混合窗口 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QML Hybrid 混合窗口 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/hybrid-window.gif">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"QML Hybrid 混合窗口 | PySide6-Fluent-Kit 文档","description":"结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/hybrid-window.gif","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, QML Hybrid 混合窗口, 窗口与导航, FluentHybridWindow, HybridSplashScreen (别名 QmlSplashScreen)","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"QML Hybrid 混合窗口","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/hybrid-window/FluentHybridWindow.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"QML Hybrid 混合窗口 | PySide6-Fluent-Kit 文档","description":"结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/hybrid-window/FluentHybridWindow.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, QML Hybrid 混合窗口, 窗口与导航, FluentHybridWindow, HybridSplashScreen (别名 QmlSplashScreen)","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"QML Hybrid 混合窗口","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -143,8 +143,8 @@
 <h3>FluentHybridWindow</h3>
 <p>继承 <code>FluentWindowBase</code>，通过 <code>fluentkit.hybrid</code> 内置 QML 壳层与通信桥渲染导航动效。</p>
 <div class="seo-images">
-<figure><img src="../assets/hybrid-window.gif" alt="QML Hybrid 窗口动效预览" loading="lazy">
-<figcaption>FluentHybridWindow 动效预览（754 KB 轻量化 GIF）</figcaption>
+<figure><img src="../assets/widgets/hybrid-window/FluentHybridWindow.png" alt="FluentHybridWindow 控件截图" loading="lazy">
+<figcaption>FluentHybridWindow</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.hybrid import FluentHybridWindow</code></td></tr><tr><th>构造签名</th><td><code>FluentHybridWindow(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addSubInterface(...)</code>、<code>toggleSidebar()</code></td></tr></tbody></table></div>
@@ -166,8 +166,8 @@ sys.exit(app.exec())</code></pre>
 <h3>HybridSplashScreen (别名 QmlSplashScreen)</h3>
 <p>QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。</p>
 <div class="seo-images">
-<figure><img src="../assets/hybrid-splash.png" alt="HybridSplashScreen 启动页预览" loading="lazy">
-<figcaption>QML 动态启动页静态预览</figcaption>
+<figure><img src="../assets/widgets/hybrid-window/HybridSplashScreen.png" alt="HybridSplashScreen (别名 QmlSplashScreen) 控件截图" loading="lazy">
+<figcaption>HybridSplashScreen (别名 QmlSplashScreen)</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.hybrid import HybridSplashScreen, QmlSplashScreen</code></td></tr><tr><th>构造签名</th><td><code>HybridSplashScreen(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setTitle(text)</code>、<code>setDescription(text)</code>、<code>setIconColor(color)</code>、<code>setDark(bool)</code>、<code>showFor(ms)</code></td></tr></tbody></table></div>
