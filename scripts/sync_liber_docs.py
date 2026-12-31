@@ -237,12 +237,21 @@ def sync_asset_dims(
         assets_root = liber_assets_dir.parent
         scan_site_dir = assets_root.parent
 
-    # Remove stale liber/widgets/en entries that no longer exist on disk
+    # Remove stale liber/widgets/en entries that no longer exist on disk.
+    # Compare exact POSIX relative paths (rglob) so case-insensitive filesystems
+    # (Windows) and case-sensitive ones (Linux CI) produce identical results.
+    existing_rel: set[str] = set()
+    if liber_assets_dir.exists():
+        existing_rel.update(f"assets/liber/{p.name}" for p in liber_assets_dir.glob("*.png"))
+    if assets_root.is_dir():
+        for sub in ("widgets", "en"):
+            sub_dir = assets_root / sub
+            if sub_dir.is_dir():
+                existing_rel.update(p.relative_to(scan_site_dir).as_posix() for p in sub_dir.rglob("*.png"))
+        existing_rel.update(f"assets/{p.name}" for p in assets_root.glob("*.png"))
     for key in list(dims.keys()):
-        if key.startswith(("assets/liber/", "assets/widgets/", "assets/en/")):
-            target = scan_site_dir / key
-            if not target.exists():
-                dims.pop(key, None)
+        if key.startswith(("assets/liber/", "assets/widgets/", "assets/en/")) and key not in existing_rel:
+            dims.pop(key, None)
 
     if liber_assets_dir.exists():
         for png in sorted(liber_assets_dir.glob("*.png")):

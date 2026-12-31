@@ -2175,10 +2175,6 @@ window.ASSET_DIMS = {
     1000,
     490
   ],
-  "assets/en/widgets/material/qconfig.png": [
-    1000,
-    391
-  ],
   "assets/en/widgets/material/setTheme.png": [
     1000,
     490
@@ -5142,10 +5138,6 @@ window.ASSET_DIMS = {
   "assets/widgets/material/qconfig-singleton.png": [
     1000,
     513
-  ],
-  "assets/widgets/material/qconfig.png": [
-    1000,
-    392
   ],
   "assets/widgets/material/setTheme.png": [
     1000,
