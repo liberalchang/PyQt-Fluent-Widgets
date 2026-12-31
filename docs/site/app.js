@@ -19,15 +19,21 @@
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);
 
+  var IA_DATA = window.DOCS_IA || null;
+
   var PAGES = []
     .concat(window.DOCS_GUIDES || [])
-    .concat(window.DOCS_OFFICIAL || [])
-    .concat(window.DOCS_CUSTOM || [])
-    .concat(window.DOCS_LIBER || []);
+    .concat(IA_DATA ? (IA_DATA.pages || []) : []
+      .concat(window.DOCS_OFFICIAL || [])
+      .concat(window.DOCS_CUSTOM || [])
+      .concat(window.DOCS_LIBER || []));
 
   // Null-prototype maps prevent prototype keys (constructor / __proto__ / toString) from resolving!
   var PAGE_MAP = Object.create(null);
   PAGES.forEach(function (p) { PAGE_MAP[p.id] = p; });
+
+  var LEGACY_ROUTES = (IA_DATA && IA_DATA.legacyRoutes) || Object.create(null);
+  var LEGACY_WIDGET_ROUTES = (IA_DATA && IA_DATA.legacyWidgetRoutes) || Object.create(null);
 
   // Legacy merged anchor aliases -> canonical section/widget anchor on the same page
   var ANCHOR_ALIASES = Object.create(null);
@@ -44,148 +50,26 @@
     (p.widgetGroups || []).forEach(function (g) { scan(g.widgets); });
   });
 
-  var NAV_GROUPS = [
-    {
-      id: 'grp-start',
-      title: '快速入门',
-      topGroup: 'guide',
-      items: [
-        { pageId: 'about', label: '简介' },
-        { pageId: 'quick-start', label: '快速使用' },
-        { pageId: 'source-install', label: '源码安装' },
-        { pageId: 'changelog', label: '更新说明' },
-        { pageId: 'differences', label: '差异与覆盖清单' },
-        { pageId: 'designer', label: 'Qt Designer 提升控件' },
-        { pageId: 'i18n', label: '国际化与翻译' },
-        { pageId: 'faq', label: '常见问题 FAQ' }
-      ]
-    },
-    {
-      id: 'grp-inputs',
-      title: '基本输入',
-      topGroup: 'official',
-      items: [
-        { pageId: 'buttons', label: '按钮' },
-        { pageId: 'selection', label: '复选 / 单选 / 开关' },
-        { pageId: 'combos', label: '下拉框' },
-        { pageId: 'sliders', label: '滑动条与数值', tag: 'enhanced' },
-        { pageId: 'text-inputs', label: '文本与标签输入', tag: 'enhanced' },
-        { pageId: 'liber-input', label: '扩展输入 (M3/M8)', tag: 'custom' },
-        { pageId: 'labels-icons', label: '标签与图标' }
-      ]
-    },
-    {
-      id: 'grp-layout',
-      title: '布局与卡片',
-      topGroup: 'official',
-      items: [
-        { pageId: 'cards-layout', label: '卡片与布局' },
-        { pageId: 'liber-layout', label: '自适应与停靠布局 (M5)', tag: 'custom' },
-        { pageId: 'workspace-tools', label: '工作区与停靠外壳 (M14)', tag: 'custom' },
-        { pageId: 'splitter', label: '分割器', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-nav',
-      title: '窗口与导航',
-      topGroup: 'official',
-      items: [
-        { pageId: 'windows', label: 'Fluent 窗口' },
-        { pageId: 'top-navigation', label: '顶部导航', tag: 'custom' },
-        { pageId: 'liber-navigation', label: '顶部导航轻量模式 (M2)', tag: 'enhanced' },
-        { pageId: 'drawer-window', label: '抽屉窗口', tag: 'custom' },
-        { pageId: 'hybrid-window', label: 'QML Hybrid 混合窗口', tag: 'custom' },
-        { pageId: 'liber-windows', label: '窗口扩展 (Gallery 同步)', tag: 'custom' },
-        { pageId: 'navigation-widgets', label: '导航组件' },
-        { pageId: 'menu-bar', label: '菜单栏', tag: 'custom' },
-        { pageId: 'command-bar', label: '命令栏', tag: 'enhanced' },
-        { pageId: 'liber-command', label: '命令体系 (M6)', tag: 'enhanced' },
-        { pageId: 'tool-panel', label: '工具面板', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-feedback',
-      title: '反馈与浮层',
-      topGroup: 'official',
-      items: [
-        { pageId: 'feedback', label: '消息条与徽标' },
-        { pageId: 'liber-feedback', label: '状态视图与骨架屏 (M3)', tag: 'custom' },
-        { pageId: 'flyout-menu', label: '提示 / 浮出 / 菜单' },
-        { pageId: 'progress', label: '进度指示' }
-      ]
-    },
-    {
-      id: 'grp-data',
-      title: '数据视图、表格与表单',
-      topGroup: 'official',
-      items: [
-        { pageId: 'data-views', label: '列表 / 树 / 表格', tag: 'enhanced' },
-        { pageId: 'liber-data', label: '数据网格 / 属性 / 表单 (M4)', tag: 'enhanced' },
-        { pageId: 'data-workspace', label: '数据工作区与业务组合 (M14/M28)', tag: 'custom' },
-        { pageId: 'tabs-scroll', label: '标签页 / 翻页 / 滚动' }
-      ]
-    },
-    {
-      id: 'grp-dialog',
-      title: '日期与弹窗',
-      topGroup: 'official',
-      items: [
-        { pageId: 'date-time', label: '日期与时间' },
-        { pageId: 'dialogs', label: '弹窗与对话框' },
-        { pageId: 'color-pickers', label: '扩展颜色选择器', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-settings',
-      title: '设置、材质与媒体',
-      topGroup: 'official',
-      items: [
-        { pageId: 'settings', label: '设置卡片' },
-        { pageId: 'material-media', label: '亚克力与多媒体' }
-      ]
-    },
-    {
-      id: 'grp-viz',
-      title: '图表与绘图',
-      topGroup: 'custom',
-      items: [
-        { pageId: 'vispy', label: 'Vispy 2D/3D 与绘图', tag: 'custom' },
-        { pageId: 'liber-drawing', label: '多格式三维场景 (M7/M9)', tag: 'custom' },
-        { pageId: 'echarts', label: 'ECharts 图表', tag: 'custom' },
-        { pageId: 'liber-charts', label: 'ECharts 管理与降级', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-chat',
-      title: '聊天与 AI',
-      topGroup: 'custom',
-      items: [
-        { pageId: 'chat-streaming', label: '流式对话 (WebEngine)', tag: 'custom' },
-        { pageId: 'chat-native', label: '原生对话 (Qt)', tag: 'custom' },
-        { pageId: 'liber-ai', label: 'AI 助手与卡片 (M8)', tag: 'custom' },
-        { pageId: 'ai-conversations', label: '多会话 AI 工作台 (M16)', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-common',
-      title: '通用与扩展图标',
-      topGroup: 'official',
-      items: [
-        { pageId: 'common-utils', label: '主题 / 配置 / 路由' },
-        { pageId: 'icon', label: '图标指南' },
-        { pageId: 'theme', label: '主题与样式' },
-        { pageId: 'config', label: 'QConfig 配置' },
-        { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' },
-        { pageId: 'liber-icons', label: '图标库浏览器 (Gallery 同步)', tag: 'custom' }
-      ]
-    }
-  ];
+  var NAV_GROUPS = (IA_DATA && IA_DATA.nav && IA_DATA.nav.groups) ? IA_DATA.nav.groups : [];
+  var FILTER_LABELS = {
+    all: '全部',
+    official: '官方',
+    pro: 'PRO',
+    enhanced: '增强',
+    custom: '二开'
+  };
 
   var ORDERED_PAGE_IDS = [];
   NAV_GROUPS.forEach(function (g) {
-    g.items.forEach(function (item) {
-      if (PAGE_MAP[item.pageId]) ORDERED_PAGE_IDS.push(item.pageId);
-    });
+    if (g.kind === 'section') {
+      (g.categories || []).forEach(function (cat) {
+        if (PAGE_MAP[cat.pageId]) ORDERED_PAGE_IDS.push(cat.pageId);
+      });
+    } else {
+      (g.items || []).forEach(function (item) {
+        if (PAGE_MAP[item.pageId]) ORDERED_PAGE_IDS.push(item.pageId);
+      });
+    }
   });
 
   // DOM refs
@@ -410,6 +294,7 @@
     if (!type) return '';
     var map = {
       official: ['badge-official', '官方'],
+      pro: ['badge-pro', 'PRO'],
       custom: ['badge-custom', '二开'],
       enhanced: ['badge-enhanced', '增强'],
       optional: ['badge-optional', '可选依赖']
@@ -481,7 +366,7 @@
   }
 
   function renderWidgetEntry(page, w) {
-    var html = '<section class="widget-entry" id="' + escapeHtml(w.id) + '">';
+    var html = '<section class="widget-entry" id="' + escapeHtml(w.id) + '" data-widget-id="' + escapeHtml(w.id) + '" data-origin="' + escapeHtml(w.origin || '') + '" data-subcategory="' + escapeHtml(w.subcategory || '') + '">';
     html += '<div class="section-heading-row">';
     html += '<h2>' + escapeHtml(w.name) + '</h2>';
     html += '<a class="anchor-link" href="#/' + escapeHtml(page.id) + '/' + escapeHtml(w.id) + '" data-copy-anchor aria-label="定位到 ' + escapeHtml(w.name) + '" title="复制此控件链接">' + anchorIconSvg() + '</a>';
@@ -549,7 +434,13 @@
   function renderSidebar() {
     var activeGroupId = '';
     NAV_GROUPS.forEach(function (g) {
-      if (g.items.some(function (it) { return it.pageId === currentPageId; })) activeGroupId = g.id;
+      var hit = false;
+      if (g.kind === 'section') {
+        hit = (g.categories || []).some(function (cat) { return cat.pageId === currentPageId; });
+      } else {
+        hit = (g.items || []).some(function (it) { return it.pageId === currentPageId; });
+      }
+      if (hit) activeGroupId = g.id;
     });
     if (activeGroupId && collapsedGroups[activeGroupId]) collapsedGroups[activeGroupId] = false;
 
@@ -557,19 +448,40 @@
 
     sidebarContent.innerHTML = NAV_GROUPS.map(function (g) {
       var isCollapsed = !!collapsedGroups[g.id];
-      var listHtml = g.items.map(function (item) {
-        var active = item.pageId === currentPageId;
-        var tagHtml = '';
-        if (item.tag === 'custom') tagHtml = '<span class="nav-tag nav-tag-custom">二开</span>';
-        else if (item.tag === 'enhanced') tagHtml = '<span class="nav-tag nav-tag-enhanced">增强</span>';
-        return (
-          '<li>' +
-            '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(item.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
-              '<span>' + escapeHtml(item.label) + '</span>' + tagHtml +
-            '</a>' +
-          '</li>'
-        );
-      }).join('');
+      var listHtml = '';
+      if (g.kind === 'section') {
+        listHtml = (g.categories || []).map(function (cat) {
+          var active = cat.pageId === currentPageId;
+          var subHtml = (cat.subcategories || []).map(function (sub) {
+            return (
+              '<li>' +
+                '<a class="nav-sub-link" href="#/' + escapeHtml(cat.pageId) + '/' + escapeHtml(sub.id) + '">' +
+                  escapeHtml(sub.label) +
+                '</a>' +
+              '</li>'
+            );
+          }).join('');
+          return (
+            '<li class="nav-category-item">' +
+              '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(cat.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+                '<span>' + escapeHtml(cat.label) + '</span>' +
+              '</a>' +
+              (subHtml ? '<ul class="nav-sub-list">' + subHtml + '</ul>' : '') +
+            '</li>'
+          );
+        }).join('');
+      } else {
+        listHtml = (g.items || []).map(function (item) {
+          var active = item.pageId === currentPageId;
+          return (
+            '<li>' +
+              '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(item.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+              '</a>' +
+            '</li>'
+          );
+        }).join('');
+      }
 
       return (
         '<div class="nav-group' + (isCollapsed ? ' is-collapsed' : '') + '" data-group-id="' + escapeHtml(g.id) + '">' +
@@ -583,7 +495,7 @@
 
     var topGroup = 'guide';
     if (currentPageId === 'quick-start' || currentPageId === 'source-install') topGroup = 'install';
-    else if (PAGE_MAP[currentPageId]) topGroup = PAGE_MAP[currentPageId].topGroup || 'guide';
+    else if (PAGE_MAP[currentPageId]) topGroup = PAGE_MAP[currentPageId].section || PAGE_MAP[currentPageId].topGroup || 'guide';
 
     document.querySelectorAll('.top-nav a[data-top-group], .sidebar-mobile-nav a[data-mobile-nav]').forEach(function (a) {
       var g = a.getAttribute('data-top-group') || a.getAttribute('data-mobile-nav');
@@ -607,14 +519,15 @@
     if (page.isHome) {
       html += '<div class="hero-panel">';
       html += '<div class="hero-kicker">' + escapeHtml(META.fullName) + ' · v' + escapeHtml(META.version) + '</div>';
-      html += '<h1 class="hero-title">Fluent Design 桌面组件库<br><span>PySide6 二开文档站</span></h1>';
+      html += '<h1 class="hero-title">Fluent Design 桌面组件库<br><span>PySide6 Fluent 文档站</span></h1>';
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
       html += '<div class="hero-actions">';
       html += '<a class="btn-primary" href="#/quick-start">快速使用</a>';
       html += '<a class="btn-secondary" href="#/quick-start/download-gallery">运行 / 获取 Gallery</a>';
       html += '<a class="btn-secondary" href="' + escapeHtml(META.releasesUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Releases</a>';
-      html += '<a class="btn-secondary" href="#/vispy">浏览二开控件</a>';
-      html += '<a class="btn-secondary" href="#/buttons">浏览官方控件</a>';
+      html += '<a class="btn-secondary" href="#/basic-input">基础控件</a>';
+      html += '<a class="btn-secondary" href="#/materials">材质与主题</a>';
+      html += '<a class="btn-secondary" href="#/engineering-data">工程化组件</a>';
       html += '</div>';
       if (page.stats) {
         html += '<div class="stats-strip">' + page.stats.map(function (s) {
@@ -640,6 +553,14 @@
       html += '<div class="doc-breadcrumb"><span>' + escapeHtml(page.category || '文档') + '</span><span class="sep">/</span><span>' + escapeHtml(page.title) + '</span></div>';
       html += '<h1>' + escapeHtml(page.title) + '</h1>';
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
+      if (page.pageType === 'category') {
+        var filterKeys = page.filters || ['all', 'official', 'pro', 'enhanced', 'custom'];
+        html += '<div class="filter-bar" role="group" aria-label="按来源筛选控件">';
+        filterKeys.forEach(function (key) {
+          html += '<button class="filter-btn' + (key === 'all' ? ' is-active' : '') + '" type="button" data-origin-filter="' + escapeHtml(key) + '" aria-pressed="' + (key === 'all' ? 'true' : 'false') + '">' + escapeHtml(FILTER_LABELS[key] || key) + '</button>';
+        });
+        html += '</div>';
+      }
       if (page.module || page.importHint || page.extraDep) {
         html += '<div class="page-meta-bar">';
         if (page.module) html += '<span>模块 <code>' + escapeHtml(page.module) + '</code></span>';
@@ -661,11 +582,21 @@
 
     if (page.widgetGroups) {
       page.widgetGroups.forEach(function (wg) {
-        if (wg.title) html += '<div class="group-banner">' + escapeHtml(wg.title) + '</div>';
-        wg.widgets.forEach(function (w) {
-          html += renderWidgetEntry(page, w);
-          currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
-        });
+        if (page.pageType === 'category') {
+          html += '<section class="subcategory-block" id="' + escapeHtml(wg.id || '') + '" data-subcategory="' + escapeHtml(wg.id || '') + '">';
+          if (wg.title) html += '<h2 class="subcategory-title">' + escapeHtml(wg.title) + '</h2>';
+          wg.widgets.forEach(function (w) {
+            html += renderWidgetEntry(page, w);
+            currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
+          });
+          html += '</section>';
+        } else {
+          if (wg.title) html += '<div class="group-banner">' + escapeHtml(wg.title) + '</div>';
+          wg.widgets.forEach(function (w) {
+            html += renderWidgetEntry(page, w);
+            currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
+          });
+        }
       });
     }
 
@@ -733,6 +664,28 @@
               code: opt.code
             });
           });
+        });
+      });
+    }
+
+    var filterBar = docArticle.querySelector('.filter-bar');
+    if (filterBar) {
+      filterBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-origin-filter]');
+        if (!btn) return;
+        var origin = btn.getAttribute('data-origin-filter');
+        filterBar.querySelectorAll('[data-origin-filter]').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        docArticle.querySelectorAll('.widget-entry').forEach(function (entry) {
+          var match = origin === 'all' || entry.getAttribute('data-origin') === origin;
+          entry.classList.toggle('is-hidden', !match);
+        });
+        docArticle.querySelectorAll('.subcategory-block').forEach(function (block) {
+          var anyVisible = !!block.querySelector('.widget-entry:not(.is-hidden)');
+          block.classList.toggle('is-filter-empty', !anyVisible);
         });
       });
     }
@@ -901,6 +854,21 @@
     }
 
     var page = PAGE_MAP[route.pageId];
+    var requestedAnchor = route.anchorId;
+    if (!page) {
+      var legacy = null;
+      if (requestedAnchor && LEGACY_WIDGET_ROUTES[route.pageId + '/' + requestedAnchor]) {
+        legacy = LEGACY_WIDGET_ROUTES[route.pageId + '/' + requestedAnchor];
+      } else if (LEGACY_ROUTES[route.pageId]) {
+        legacy = LEGACY_ROUTES[route.pageId];
+      }
+      if (legacy && PAGE_MAP[legacy.pageId]) {
+        page = PAGE_MAP[legacy.pageId];
+        requestedAnchor = legacy.anchor || '';
+        var canonicalHash = '#/' + legacy.pageId + (requestedAnchor ? '/' + requestedAnchor : '');
+        try { window.history.replaceState(null, '', canonicalHash); } catch (e) {}
+      }
+    }
     if (!page) {
       currentPageId = '';
       renderSidebar();
@@ -911,7 +879,6 @@
     }
 
     // Resolve legacy merged anchor aliases transparently
-    var requestedAnchor = route.anchorId;
     var canonicalAnchor = requestedAnchor ? (ANCHOR_ALIASES[page.id + '/' + requestedAnchor] || requestedAnchor) : '';
     currentRouteKey = page.id + '/' + canonicalAnchor;
 

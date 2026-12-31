@@ -271,6 +271,28 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         return json.loads(res.stdout)
 
     @staticmethod
+    def _load_js_window_object(js_path: Path, var_name: str):
+        node = shutil.which("node")
+        if not node:
+            return {}
+        code = (
+            "const fs=require('fs'),vm=require('vm');"
+            "const s={window:{}};vm.createContext(s);"
+            "vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),s,{filename:process.argv[1]});"
+            "process.stdout.write(JSON.stringify(s.window[process.argv[2]]||{}));"
+        )
+        res = subprocess.run(
+            [node, "-e", code, str(js_path), var_name],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
+        assert res.returncode == 0, res.stderr + res.stdout
+        return json.loads(res.stdout)
+
+    @staticmethod
     def _normalize_widget_shape(w):
         api = w.get("api") or {}
         return {
@@ -359,13 +381,18 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         app_en = app_en_path.read_text(encoding="utf-8")
         self.assertIsNone(cjk_re.search(app_en), "app.en.js contains CJK UI text")
         for token in (
-            "DOCS_GUIDES_EN", "DOCS_OFFICIAL_EN", "DOCS_CUSTOM_EN", "DOCS_LIBER_EN",
-            "Getting Started", "Basic Inputs", "Data Views, Tables & Forms",
-            "Windows & Navigation", "Layout & Cards", "Feedback & Overlays",
-            "Charts & Drawing", "Chat & AI", "Common & Extended Icons",
+            "DOCS_GUIDES_EN", "DOCS_IA_EN",
             "updateLangSwitch", "data-lang-switch", "resolveAssetSrc",
+            "LEGACY_ROUTES", "data-origin-filter",
         ):
             self.assertIn(token, app_en)
+        en_ia_src = (site / "data-ia.en.js").read_text(encoding="utf-8")
+        for token in (
+            "Getting Started", "Basic Controls", "Materials & Theme",
+            "Engineering Components", "Menus & Commands", "Feedback & Dialogs",
+            "Data & Forms", "Navigation", "Appearance & Labels", "Multimedia",
+        ):
+            self.assertIn(token, en_ia_src)
 
         en_guides_src = en_guides_path.read_text(encoding="utf-8")
         self.assertIsNone(cjk_re.search(en_guides_src), "data-guides.en.js contains CJK text")
@@ -407,11 +434,14 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                     )
                 en_all_pages.extend(en_pages)
 
-            # Generated EN static pages exist for every EN page available in this branch
+            # Generated EN static pages: canonical IA pages plus legacy redirect pages
             en_pages_dir = site / "en" / "pages"
             self.assertTrue(en_pages_dir.is_dir(), "Missing docs/site/en/pages")
-            en_page_ids = [p["id"] for p in en_all_pages]
-            self.assertGreaterEqual(len(en_page_ids), 11)
+            en_ia = self._load_js_window_object(site / "data-ia.en.js", "DOCS_IA_EN")
+            en_page_ids = [p["id"] for p in en_guides] + [p["id"] for p in en_ia["pages"]]
+            canonical_en_ids = set(en_page_ids)
+            legacy_en_ids = [p["id"] for p in en_all_pages if p["id"] not in canonical_en_ids]
+            self.assertGreaterEqual(len(en_page_ids), 28)
             all_en_data = all((site / f).is_file() for f in ("data-official.en.js", "data-custom.en.js", "data-liber.en.js"))
             assets_en_present = (site / "assets" / "en").is_dir()
             ui_forbidden = ("上一页", "下一页", "交互式文档", "全部文档页面", "快捷导航", "文档静态页面目录")
@@ -444,6 +474,19 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                         if resolved.name.replace(".html", "") not in en_page_ids:
                             continue
                     self.assertTrue(resolved.exists(), f"{en_page.name}: missing link target -> {target}")
+
+            # Legacy pages are retained as static redirect stubs to the new IA pages
+            for page_id in legacy_en_ids:
+                en_page = en_pages_dir / f"{page_id}.html"
+                self.assertTrue(en_page.is_file(), f"Missing English legacy redirect page {en_page.name}")
+                html = en_page.read_text(encoding="utf-8")
+                self.assertIn('<html lang="en"', html)
+                self.assertIn('http-equiv="refresh"', html)
+                self.assertIn('rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/', html)
+                blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                self.assertTrue(blocks, f"missing JSON-LD in legacy {en_page.name}")
+                for block in blocks:
+                    json.loads(block)
 
             # Chinese static pages point to the English counterpart when it exists
             zh_about = (site / "pages" / "about.html").read_text(encoding="utf-8")
@@ -487,9 +530,19 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         pages = json.loads(m.group(1))
         self.assertEqual(len(pages), len(CATEGORIES))
         self.assertEqual({p["id"] for p in pages}, {c["pageId"] for c in CATEGORIES})
+        ia_zh = self._load_js_window_object(DOCS_SITE_DIR / "data-ia.js", "DOCS_IA")
+        self.assertIn("legacyRoutes", ia_zh)
+        nav_page_ids = {
+            cat["pageId"]
+            for grp in ia_zh["nav"]["groups"]
+            for cat in grp.get("categories", [])
+        }
         for p in pages:
             self.assertIn(p["topGroup"], ("official", "custom"))
-            self.assertIn(f"pageId: '{p['id']}'", app_js)
+            self.assertIn(p["id"], ia_zh["legacyRoutes"])
+            self.assertNotIn(p["id"], nav_page_ids, f"{p['id']} must not appear in the new navigation")
+            legacy_html = (DOCS_SITE_DIR / "pages" / f"{p['id']}.html").read_text(encoding="utf-8")
+            self.assertIn('http-equiv="refresh"', legacy_html)
 
         dm = re.search(r"window\.ASSET_DIMS\s*=\s*(\{[\s\S]*\});\s*$", dims_txt)
         self.assertIsNotNone(dm)

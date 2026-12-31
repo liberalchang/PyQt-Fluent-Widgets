@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data &amp; Forms | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Lists and trees, tables, properties and forms, and pagination.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data &amp; Forms, Basic Controls, ListWidget, ListView, TreeWidget, TreeView, RoundListWidget, RoundListView, TransparentRoundListWidget, TransparentRoundListView, CategoryCardListWidget, CategoryCardListView, ListItemDelegate, TreeItemDelegate, TableWidget, TableView, SortableTableWidget">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Data &amp; Forms | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Lists and trees, tables, properties and forms, and pagination.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-data-views.png">
+  <meta property="og:image:alt" content="Data &amp; Forms — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data &amp; Forms | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Lists and trees, tables, properties and forms, and pagination.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-data-views.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Data & Forms | PySide6-Fluent-Kit Docs","description":"Lists and trees, tables, properties and forms, and pagination.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-data-views.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data & Forms, Basic Controls, ListWidget, ListView, TreeWidget, TreeView, RoundListWidget, RoundListView, TransparentRoundListWidget, TransparentRoundListView, CategoryCardListWidget, CategoryCardListView, ListItemDelegate, TreeItemDelegate, TableWidget, TableView, SortableTableWidget","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Data & Forms","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/basic-data">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/basic-data.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html" aria-current="page" class="is-active">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Basic Controls</p>
+      <h1>Data &amp; Forms</h1>
+      <p>Lists and trees, tables, properties and forms, and pagination.</p>
+      <section class="seo-subcategory" id="data-list-tree"><h2>Lists &amp; Trees</h2>
+      <section id="ListWidget" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>ListWidget <span class="seo-tag">Official</span></h3>
+<p>Built-in vertical selection indicator bar, hover background, and rounded row highlight; the time-wheel backing list <code>CycleListWidget</code> can also be reused directly.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="ListWidget widget preview" loading="lazy">
+<figcaption>ListWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidgetItem
+from fluentkit import ListWidget lw = ListWidget
+lw.addItem(QListWidgetItem(&quot;PushButton&quot;))
+lw.addItem(QListWidgetItem(&quot;ComboBox&quot;))</code></pre>
+</section>
+      <section id="ListView" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>ListView <span class="seo-tag">Official</span></h3>
+<p>Built-in vertical selection indicator bar, hover background, and rounded row highlight; the time-wheel backing list <code>CycleListWidget</code> can also be reused directly.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="ListView widget preview" loading="lazy">
+<figcaption>ListView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidgetItem
+from fluentkit import ListWidget lw = ListWidget
+lw.addItem(QListWidgetItem(&quot;PushButton&quot;))
+lw.addItem(QListWidgetItem(&quot;ComboBox&quot;))</code></pre>
+</section>
+      <section id="TreeWidget" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>TreeWidget <span class="seo-tag">Official</span></h3>
+<p>Built-in vertical selection indicator bar, hover background, and rounded row highlight; the time-wheel backing list <code>CycleListWidget</code> can also be reused directly.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="TreeWidget widget preview" loading="lazy">
+<figcaption>TreeWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidgetItem
+from fluentkit import ListWidget lw = ListWidget
+lw.addItem(QListWidgetItem(&quot;PushButton&quot;))
+lw.addItem(QListWidgetItem(&quot;ComboBox&quot;))</code></pre>
+</section>
+      <section id="TreeView" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>TreeView <span class="seo-tag">Official</span></h3>
+<p>Built-in vertical selection indicator bar, hover background, and rounded row highlight; the time-wheel backing list <code>CycleListWidget</code> can also be reused directly.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="TreeView widget preview" loading="lazy">
+<figcaption>TreeView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidgetItem
+from fluentkit import ListWidget lw = ListWidget
+lw.addItem(QListWidgetItem(&quot;PushButton&quot;))
+lw.addItem(QListWidgetItem(&quot;ComboBox&quot;))</code></pre>
+</section>
+      <section id="RoundListWidget" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>RoundListWidget <span class="seo-tag">Custom</span></h3>
+<p>A rounded list widget. Can be imported directly via <code>from fluentkit import RoundListWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/RoundListWidget.png" alt="RoundListWidget screenshot" loading="lazy">
+<figcaption>RoundListWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundListWidget</code></td></tr><tr><th>Signature</th><td><code>RoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>setBorderRadius</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundListWidget widget = RoundListWidget</code></pre>
+</section>
+      <section id="RoundListView" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>RoundListView <span class="seo-tag">Custom</span></h3>
+<p>A rounded list view. Can be imported directly via <code>from fluentkit import RoundListView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/RoundListView.png" alt="RoundListView screenshot" loading="lazy">
+<figcaption>RoundListView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundListView</code></td></tr><tr><th>Signature</th><td><code>RoundListView(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>setBorderRadius</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundListView widget = RoundListView</code></pre>
+</section>
+      <section id="TransparentRoundListWidget" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>TransparentRoundListWidget <span class="seo-tag">Custom</span></h3>
+<p>A transparent outlined rounded list widget. Can be imported directly via <code>from fluentkit import TransparentRoundListWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/TransparentRoundListWidget.png" alt="TransparentRoundListWidget screenshot" loading="lazy">
+<figcaption>TransparentRoundListWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentRoundListWidget</code></td></tr><tr><th>Signature</th><td><code>TransparentRoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>addItem</code>, <code>setCurrentRow</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TransparentRoundListWidget widget = TransparentRoundListWidget</code></pre>
+</section>
+      <section id="TransparentRoundListView" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>TransparentRoundListView <span class="seo-tag">Custom</span></h3>
+<p>A transparent outlined rounded list view. Can be imported directly via <code>from fluentkit import TransparentRoundListView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/TransparentRoundListView.png" alt="TransparentRoundListView screenshot" loading="lazy">
+<figcaption>TransparentRoundListView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TransparentRoundListView</code></td></tr><tr><th>Signature</th><td><code>TransparentRoundListView(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TransparentRoundListView widget = TransparentRoundListView</code></pre>
+</section>
+      <section id="CategoryCardListWidget" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>CategoryCardListWidget <span class="seo-tag">Custom</span></h3>
+<p>A categorized card list widget. Can be imported directly via <code>from fluentkit import CategoryCardListWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/CategoryCardListWidget.png" alt="CategoryCardListWidget screenshot" loading="lazy">
+<figcaption>CategoryCardListWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CategoryCardListWidget</code></td></tr><tr><th>Signature</th><td><code>CategoryCardListWidget(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addCardItem</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CategoryCardListWidget widget = CategoryCardListWidget</code></pre>
+</section>
+      <section id="CategoryCardListView" class="seo-widget" data-origin="custom" data-subcategory="data-list-tree">
+<h3>CategoryCardListView <span class="seo-tag">Custom</span></h3>
+<p>A categorized card list view. Can be imported directly via <code>from fluentkit import CategoryCardListView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/CategoryCardListView.png" alt="CategoryCardListView screenshot" loading="lazy">
+<figcaption>CategoryCardListView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CategoryCardListView</code></td></tr><tr><th>Signature</th><td><code>CategoryCardListView(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CategoryCardListView widget = CategoryCardListView</code></pre>
+</section>
+      <section id="ListItemDelegate" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>ListItemDelegate <span class="seo-tag">Official</span></h3>
+<p>Fluent drawing delegate base classes for <code>ListView</code>/<code>ListWidget</code>, <code>TableView</code>/<code>TableWidget</code>, and <code>TreeView</code>/<code>TreeWidget</code>, supporting themed hover, selection indicator bars, and material surface caching.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ListView, ListItemDelegate view = ListView
+view.setItemDelegate(ListItemDelegate(view))</code></pre>
+</section>
+      <section id="TreeItemDelegate" class="seo-widget" data-origin="official" data-subcategory="data-list-tree">
+<h3>TreeItemDelegate <span class="seo-tag">Official</span></h3>
+<p>Fluent drawing delegate base classes for <code>ListView</code>/<code>ListWidget</code>, <code>TableView</code>/<code>TableWidget</code>, and <code>TreeView</code>/<code>TreeWidget</code>, supporting themed hover, selection indicator bars, and material surface caching.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ListView, ListItemDelegate view = ListView
+view.setItemDelegate(ListItemDelegate(view))</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="data-table"><h2>Tables</h2>
+      <section id="TableWidget" class="seo-widget" data-origin="official" data-subcategory="data-table">
+<h3>TableWidget <span class="seo-tag">Official</span></h3>
+<p>The basic Fluent table. For smart per-column sorting (including file sizes and timestamps), use <code>SortableTableWidget</code> below.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="TableWidget widget preview" loading="lazy">
+<figcaption>TableWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TableWidget, TableView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
+from fluentkit import TableWidget tbl = TableWidget
+tbl.setColumnCount(2)
+tbl.setRowCount(1)
+tbl.setHorizontalHeaderLabels([&quot;Component&quot;, &quot;Count&quot;])
+tbl.setItem(0, 0, QTableWidgetItem(&quot;Button&quot;))
+tbl.setItem(0, 1, QTableWidgetItem(&quot;26&quot;))</code></pre>
+</section>
+      <section id="TableView" class="seo-widget" data-origin="official" data-subcategory="data-table">
+<h3>TableView <span class="seo-tag">Official</span></h3>
+<p>The basic Fluent table. For smart per-column sorting (including file sizes and timestamps), use <code>SortableTableWidget</code> below.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-data-views.png" alt="TableView widget preview" loading="lazy">
+<figcaption>TableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TableWidget, TableView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
+from fluentkit import TableWidget tbl = TableWidget
+tbl.setColumnCount(2)
+tbl.setRowCount(1)
+tbl.setHorizontalHeaderLabels([&quot;Component&quot;, &quot;Count&quot;])
+tbl.setItem(0, 0, QTableWidgetItem(&quot;Button&quot;))
+tbl.setItem(0, 1, QTableWidgetItem(&quot;26&quot;))</code></pre>
+</section>
+      <section id="SortableTableWidget" class="seo-widget" data-origin="enhanced" data-subcategory="data-table">
+<h3>SortableTableWidget <span class="seo-tag">Enhanced</span></h3>
+<p>A sortable table widget added in the extended edition; together with <code>SortableHeaderView</code>, <code>make_table_sortable</code>, <code>get_file_sort_key</code>, and <code>create_file_sort_adapter</code>, it provides tri-state header sorting: ascending → descending → original order.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/SortableTableWidget.png" alt="SortableTableWidget widget preview" loading="lazy">
+<figcaption>SortableTableWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key</code></td></tr><tr><th>Common methods</th><td><code>setSortKeyFunction(fn)</code>, <code>getSortColumn</code>, <code>getSortOrder</code>, <code>saveOriginalData</code></td></tr><tr><th>Common signals</th><td><code>SortableHeaderView.sortRequested(int, object)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
+from fluentkit import SortableTableWidget table = SortableTableWidget
+table.setColumnCount(3)
+table.setHorizontalHeaderLabels([&quot;File name&quot;, &quot;Size&quot;, &quot;Modified&quot;])
+table.setRowCount(2)
+table.setItem(0, 0, QTableWidgetItem(&quot;backup.tar.gz&quot;))
+table.setItem(0, 1, QTableWidgetItem(&quot;45.6 MB&quot;))
+table.setItem(0, 2, QTableWidgetItem(&quot;2024-01-07 07:30:00&quot;))
+table.setItem(1, 0, QTableWidgetItem(&quot;file.txt&quot;))
+table.setItem(1, 1, QTableWidgetItem(&quot;1.2 KB&quot;))
+table.setItem(1, 2, QTableWidgetItem(&quot;2024-01-15 10:30:00&quot;))
+table.saveOriginalData</code></pre>
+</section>
+      <section id="SortableTableView" class="seo-widget" data-origin="enhanced" data-subcategory="data-table">
+<h3>SortableTableView <span class="seo-tag">Enhanced</span></h3>
+<p>A sortable table widget added in the extended edition; together with <code>SortableHeaderView</code>, <code>make_table_sortable</code>, <code>get_file_sort_key</code>, and <code>create_file_sort_adapter</code>, it provides tri-state header sorting: ascending → descending → original order.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/SortableTableWidget.png" alt="SortableTableView widget preview" loading="lazy">
+<figcaption>SortableTableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key</code></td></tr><tr><th>Common methods</th><td><code>setSortKeyFunction(fn)</code>, <code>getSortColumn</code>, <code>getSortOrder</code>, <code>saveOriginalData</code></td></tr><tr><th>Common signals</th><td><code>SortableHeaderView.sortRequested(int, object)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
+from fluentkit import SortableTableWidget table = SortableTableWidget
+table.setColumnCount(3)
+table.setHorizontalHeaderLabels([&quot;File name&quot;, &quot;Size&quot;, &quot;Modified&quot;])
+table.setRowCount(2)
+table.setItem(0, 0, QTableWidgetItem(&quot;backup.tar.gz&quot;))
+table.setItem(0, 1, QTableWidgetItem(&quot;45.6 MB&quot;))
+table.setItem(0, 2, QTableWidgetItem(&quot;2024-01-07 07:30:00&quot;))
+table.setItem(1, 0, QTableWidgetItem(&quot;file.txt&quot;))
+table.setItem(1, 1, QTableWidgetItem(&quot;1.2 KB&quot;))
+table.setItem(1, 2, QTableWidgetItem(&quot;2024-01-15 10:30:00&quot;))
+table.saveOriginalData</code></pre>
+</section>
+      <section id="RoundTableWidget" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>RoundTableWidget <span class="seo-tag">Custom</span></h3>
+<p>A rounded table widget. Can be imported directly via <code>from fluentkit import RoundTableWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/RoundTableWidget.png" alt="RoundTableWidget screenshot" loading="lazy">
+<figcaption>RoundTableWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundTableWidget</code></td></tr><tr><th>Signature</th><td><code>RoundTableWidget(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>setBorderRadius</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTableWidget widget = RoundTableWidget</code></pre>
+</section>
+      <section id="RoundTableView" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>RoundTableView <span class="seo-tag">Custom</span></h3>
+<p>A rounded table view. Can be imported directly via <code>from fluentkit import RoundTableView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/RoundTableView.png" alt="RoundTableView screenshot" loading="lazy">
+<figcaption>RoundTableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundTableView</code></td></tr><tr><th>Signature</th><td><code>RoundTableView(parent=None, radius=10)</code></td></tr><tr><th>Common methods</th><td><code>setBorderRadius</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTableView widget = RoundTableView</code></pre>
+</section>
+      <section id="LineTableWidget" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>LineTableWidget <span class="seo-tag">Custom</span></h3>
+<p>A bottom-bordered table widget. Can be imported directly via <code>from fluentkit import LineTableWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/LineTableWidget.png" alt="LineTableWidget screenshot" loading="lazy">
+<figcaption>LineTableWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import LineTableWidget</code></td></tr><tr><th>Signature</th><td><code>LineTableWidget(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineTableWidget widget = LineTableWidget</code></pre>
+</section>
+      <section id="LineTableView" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>LineTableView <span class="seo-tag">Custom</span></h3>
+<p>A bottom-bordered table view. Can be imported directly via <code>from fluentkit import LineTableView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/LineTableView.png" alt="LineTableView screenshot" loading="lazy">
+<figcaption>LineTableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import LineTableView</code></td></tr><tr><th>Signature</th><td><code>LineTableView(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineTableView widget = LineTableView</code></pre>
+</section>
+      <section id="GridTableWidget" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>GridTableWidget <span class="seo-tag">Custom</span></h3>
+<p>A grid table widget. Can be imported directly via <code>from fluentkit import GridTableWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/GridTableWidget.png" alt="GridTableWidget screenshot" loading="lazy">
+<figcaption>GridTableWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import GridTableWidget</code></td></tr><tr><th>Signature</th><td><code>GridTableWidget(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import GridTableWidget widget = GridTableWidget</code></pre>
+</section>
+      <section id="GridTableView" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>GridTableView <span class="seo-tag">Custom</span></h3>
+<p>A grid table view. Can be imported directly via <code>from fluentkit import GridTableView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-views/GridTableView.png" alt="GridTableView screenshot" loading="lazy">
+<figcaption>GridTableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import GridTableView</code></td></tr><tr><th>Signature</th><td><code>GridTableView(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import GridTableView widget = GridTableView</code></pre>
+</section>
+      <section id="TableItemDelegate" class="seo-widget" data-origin="official" data-subcategory="data-table">
+<h3>TableItemDelegate <span class="seo-tag">Official</span></h3>
+<p>Fluent drawing delegate base classes for <code>ListView</code>/<code>ListWidget</code>, <code>TableView</code>/<code>TableWidget</code>, and <code>TreeView</code>/<code>TreeWidget</code>, supporting themed hover, selection indicator bars, and material surface caching.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ListView, ListItemDelegate view = ListView
+view.setItemDelegate(ListItemDelegate(view))</code></pre>
+</section>
+      <section id="FluentTreeGrid" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>FluentTreeGrid <span class="seo-tag">Custom</span></h3>
+<p>tree grid and frozen-column view (plus the <code>FluentDataGrid</code> underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-workspace/FluentTreeGrid.png" alt="FluentTreeGrid widget preview" loading="lazy">
+<figcaption>FluentTreeGrid</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>Signature</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>FluentTreeGrid.expandNodeById(id)</code>, <code>collapseNodeById(id)</code>, <code>selectNodeById(id)</code>, <code>currentNodeId</code>, <code>dispose</code>; <code>FrozenColumnTableView.setFrozenColumnCount(n)</code>, <code>setModel(m)</code></td></tr><tr><th>Common signals</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>, <code>nodeCollapsed</code>, <code>nodeDoubleClicked</code>, <code>selectionChanged</code>; <code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;Workspace&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
+tree = FluentTreeGrid([(&quot;name&quot;, &quot;Name&quot;), (&quot;size&quot;, &quot;Size&quot;)], roots=roots)</code></pre>
+</section>
+      <section id="FrozenColumnTableView" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>FrozenColumnTableView <span class="seo-tag">Custom</span></h3>
+<p>tree grid and frozen-column view (plus the <code>FluentDataGrid</code> underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/data-workspace/FluentTreeGrid.png" alt="FrozenColumnTableView widget preview" loading="lazy">
+<figcaption>FrozenColumnTableView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>Signature</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>FluentTreeGrid.expandNodeById(id)</code>, <code>collapseNodeById(id)</code>, <code>selectNodeById(id)</code>, <code>currentNodeId</code>, <code>dispose</code>; <code>FrozenColumnTableView.setFrozenColumnCount(n)</code>, <code>setModel(m)</code></td></tr><tr><th>Common signals</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>, <code>nodeCollapsed</code>, <code>nodeDoubleClicked</code>, <code>selectionChanged</code>; <code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;Workspace&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
+tree = FluentTreeGrid([(&quot;name&quot;, &quot;Name&quot;), (&quot;size&quot;, &quot;Size&quot;)], roots=roots)</code></pre>
+</section>
+      <section id="fluent-data-grid" class="seo-widget" data-origin="custom" data-subcategory="data-table">
+<h3>FluentDataGrid <span class="seo-tag">Custom</span></h3>
+<p>A Qt model/proxy-model based data grid supporting typed sorting and filtering, column visibility configuration, batch checkboxes, in-place editing, custom delegates, configurable row height/alternating background/grid lines, and loading/empty states.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-data/fluent-data-grid.png" alt="FluentDataGrid screenshot" loading="lazy">
+<figcaption>FluentDataGrid</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentDataGrid, DataColumn, DataColumnType</code></td></tr><tr><th>Signature</th><td><code>FluentDataGrid(columns=None, records=None, *, checkable=True, editable=True, idField=None, showToolbar=True, showFooter=True)</code></td></tr><tr><th>Common methods</th><td>setRecords(rows), setFilterText(q), setRowHeight(px), setAlternatingRowColors(bool), setShowHorizontalGridLines(bool), setShowVerticalGridLines(bool), showColumnConfigMenu</td></tr><tr><th>Common signals</th><td>currentRecordChanged(object), checkedChanged(list), cellEdited(object, str, object, object)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentDataGrid, DataColumn, DataColumnType columns = [ DataColumn(&quot;name&quot;, &quot;Name&quot;, DataColumnType.TEXT, stretch=True), DataColumn(&quot;size_kb&quot;, &quot;Size&quot;, DataColumnType.NUMBER, unit=&quot;KB&quot;, decimals=1),
+]
+grid = FluentDataGrid(columns=columns, records=[{&quot;id&quot;: 1, &quot;name&quot;: &quot;map.pcd&quot;, &quot;size_kb&quot;: 4280.0}], idField=&quot;id&quot;)
+grid.setRowHeight(40)
+grid.setAlternatingRowColors(True)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="data-property-form"><h2>Properties &amp; Forms</h2>
+      <section id="property-grid" class="seo-widget" data-origin="custom" data-subcategory="data-property-form">
+<h3>PropertyGrid <span class="seo-tag">Custom</span></h3>
+<p>Collapsible grouped, searchable property editor supporting text/integer/float/unit/boolean/enum/path/custom editors, default values, and modified-count indicators.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-data/property-grid.png" alt="PropertyGrid screenshot" loading="lazy">
+<figcaption>PropertyGrid</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import PropertyGrid, PropertySpec, PropertyType</code></td></tr><tr><th>Signature</th><td><code>PropertyGrid(properties=None, *, showSearch=True, searchPlaceholder=&#39;Search property names...&#39;, parent=None)</code></td></tr><tr><th>Common methods</th><td>setProperties(specs), value(k), setValue(k, v), setDefault(k, v), resetProperty(k), resetAll, setSearchText(q)</td></tr><tr><th>Common signals</th><td>valueChanged(str, object), unitChanged(str, str), propertyReset(str, object), modifiedChanged(str, bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PropertyGrid, PropertySpec, PropertyType pg = PropertyGrid(properties=[ PropertySpec(&quot;host&quot;, &quot;Host address&quot;, group=&quot;Connection&quot;, valueType=PropertyType.TEXT, default=&quot;127.0.0.1&quot;), PropertySpec(&quot;timeout&quot;, &quot;Timeout&quot;, group=&quot;Connection&quot;, valueType=PropertyType.FLOAT, default=5.0, unit=&quot;s&quot;),
+])
+pg.valueChanged.connect(lambda k, v: print(k, v))</code></pre>
+</section>
+      <section id="fluent-form" class="seo-widget" data-origin="custom" data-subcategory="data-property-form">
+<h3>FluentForm <span class="seo-tag">Custom</span></h3>
+<p>Declarative form container supporting required validation, inline error messages, auto-focus on the first error, conditional visibility/required linkage, and one-click reset.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-data/fluent-form.png" alt="FluentForm screenshot" loading="lazy">
+<figcaption>FluentForm</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentForm, FormFieldSpec, FormFieldType</code></td></tr><tr><th>Signature</th><td><code>FluentForm(fields=None, *, validateOnChange=False, revalidateInvalidOnChange=True, parent=None)</code></td></tr><tr><th>Common methods</th><td>validate(focusFirstError=True), values, setValues(d), reset</td></tr><tr><th>Common signals</th><td>fieldChanged(str, object), valuesChanged(dict), validationChanged(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentForm, FormFieldSpec, FormFieldType form = FluentForm(fields=[ FormFieldSpec(&quot;name&quot;, &quot;Name&quot;, FormFieldType.TEXT, required=True, placeholder=&quot;Enter a name&quot;), FormFieldSpec(&quot;readonly&quot;, &quot;Read only&quot;, FormFieldType.BOOL, default=False), FormFieldSpec(&quot;reason&quot;, &quot;Reason&quot;, FormFieldType.TEXT, visibleWhen=lambda v: v.get(&quot;readonly&quot;), requiredWhen=lambda v: v.get(&quot;readonly&quot;)),
+])
+ok = form.validate(focusFirstError=True)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="data-pager"><h2>Pagination</h2>
+      <section id="Pager" class="seo-widget" data-origin="pro" data-subcategory="data-pager">
+<h3>Pager <span class="seo-tag">PRO</span></h3>
+<p>A pagination widget. Can be imported directly via <code>from fluentkit import Pager</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tabs-scroll/Pager.png" alt="Pager screenshot" loading="lazy">
+<figcaption>Pager</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import Pager</code></td></tr><tr><th>Signature</th><td><code>Pager(pageCount=1, parent=None, maxVisiblePages=7, showFirstLast=True, showJumpInput=False, showTotalText=False)</code></td></tr><tr><th>Common methods</th><td><code>setPageCount</code>, <code>setTotalItems</code>, <code>setPageSize</code>, <code>setCurrentPage</code></td></tr><tr><th>Common signals</th><td><code>currentPageChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Pager widget = Pager(pageCount=18)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./basic-cards.html">Previous: Cards &amp; Settings</a></div>
+        <div><a href="./basic-navigation.html">Next: Navigation</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

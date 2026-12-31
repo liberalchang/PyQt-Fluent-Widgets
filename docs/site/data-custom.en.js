@@ -1110,7 +1110,7 @@ window.DOCS_CUSTOM_EN = [
   },
   {
     "id": "data-workspace",
-    "title": "Data Workspace and Business Workflows (M14 / M22 / M28)",
+    "title": "Data Workspace and Business Workflows",
     "category": "Data Views, Tables & Forms",
     "topGroup": "custom",
     "module": "fluentkit.components.data_workspace / examples.app_workflows",
@@ -1383,7 +1383,7 @@ window.DOCS_CUSTOM_EN = [
   },
   {
     "id": "workspace-tools",
-    "title": "Workspace and Dock Shell (M5 / M14)",
+    "title": "Workspace and Dock Shell",
     "category": "Layout & Cards",
     "topGroup": "custom",
     "module": "fluentkit.components.workspace",
@@ -1596,7 +1596,7 @@ window.DOCS_CUSTOM_EN = [
   },
   {
     "id": "ai-conversations",
-    "title": "Multi-Conversation AI Workspace (M8 / M16)",
+    "title": "Multi-Conversation AI Workspace",
     "category": "Chat & AI",
     "topGroup": "custom",
     "module": "fluentkit.components.conversations",

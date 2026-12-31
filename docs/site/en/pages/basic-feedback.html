@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback &amp; Dialogs | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Feedback &amp; Dialogs, Basic Controls, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Feedback &amp; Dialogs | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-feedback.png">
+  <meta property="og:image:alt" content="Feedback &amp; Dialogs — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Feedback &amp; Dialogs | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-feedback.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Feedback & Dialogs | PySide6-Fluent-Kit Docs","description":"Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/official-feedback.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Feedback & Dialogs, Basic Controls, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Feedback & Dialogs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/basic-feedback">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/basic-feedback.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html" aria-current="page" class="is-active">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Basic Controls</p>
+      <h1>Feedback &amp; Dialogs</h1>
+      <p>Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.</p>
+      <section class="seo-subcategory" id="feedback-info"><h2>Info &amp; Notifications</h2>
+      <section id="InfoBar" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBar <span class="seo-tag">Official</span></h3>
+<p>Provides four convenience class methods <code>info</code>, <code>success</code>, <code>warning</code>, and <code>error</code>, supporting auto-dismiss, manual close, and 6 docking positions (<code>InfoBarPosition</code>). Use <code>position=InfoBarPosition.NONE</code> when embedding in a normal layout.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-feedback.png" alt="Preview of InfoBar notifications and badges" loading="lazy">
+<figcaption>The top two are InfoBar (Success / Warning); bottom-left is InfoBadge / DotInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoBar, InfoBarPosition</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBar, InfoBarPosition # window is a valid parent QWidget
+InfoBar.success( title=&quot;Saved successfully&quot;, content=&quot;The configuration has been written to a local file&quot;, position=InfoBarPosition.TOP_RIGHT, duration=2500, parent=window
+)</code></pre>
+</section>
+      <section id="InfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadge <span class="seo-tag">Official</span></h3>
+<p>Displays unread counts, status labels, or dot reminders; use <code>InfoBadge.make(...)</code> to attach it to the corner of a target widget.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-feedback.png" alt="InfoBadge widget preview" loading="lazy">
+<figcaption>InfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="DotInfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>DotInfoBadge <span class="seo-tag">Official</span></h3>
+<p>Displays unread counts, status labels, or dot reminders; use <code>InfoBadge.make(...)</code> to attach it to the corner of a target widget.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-feedback.png" alt="DotInfoBadge widget preview" loading="lazy">
+<figcaption>DotInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="IconInfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>IconInfoBadge <span class="seo-tag">Official</span></h3>
+<p>Displays unread counts, status labels, or dot reminders; use <code>InfoBadge.make(...)</code> to attach it to the corner of a target widget.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/official-feedback.png" alt="IconInfoBadge widget preview" loading="lazy">
+<figcaption>IconInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="StateToolTip" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>StateToolTip <span class="seo-tag">Official</span></h3>
+<p>Floats in a window corner to show the status of a long-running background task; call <code>setState(True)</code> when done to switch to a check mark and dismiss automatically.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flyout-menu-preview.png" alt="Live capture preview of StateToolTip" loading="lazy">
+<figcaption>On the right is the StateToolTip showing an exporting status</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StateToolTip</code></td></tr><tr><th>Signature</th><td><code>StateToolTip(title, content, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setTitle(t)</code>, <code>setContent(c)</code>, <code>setState(isDone)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StateToolTip # window is a valid parent QWidget
+tip = StateToolTip(&quot;Exporting&quot;, &quot;Please wait...&quot;, parent=window)
+tip.move(tip.getSuitablePos)
+tip.show</code></pre>
+</section>
+      <section id="Toast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>Toast <span class="seo-tag">Custom</span></h3>
+<p>A toast notification. Can be imported directly via <code>from fluentkit import Toast</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/Toast.png" alt="Toast screenshot" loading="lazy">
+<figcaption>Toast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import Toast</code></td></tr><tr><th>Signature</th><td><code>Toast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=3000, isClosable=True, pauseOnHover=True, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setDuration</code></td></tr><tr><th>Common signals</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Toast widget = Toast(&quot;File validation&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="ProgressToast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>ProgressToast <span class="seo-tag">Custom</span></h3>
+<p>A progress toast notification. Can be imported directly via <code>from fluentkit import ProgressToast</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/ProgressToast.png" alt="ProgressToast screenshot" loading="lazy">
+<figcaption>ProgressToast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressToast</code></td></tr><tr><th>Signature</th><td><code>ProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, minimum=0, maximum=100, duration=-1, isClosable=True, autoCloseOnFinish=False, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setPercentVisible</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code>, <code>finished</code>, <code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressToast widget = ProgressToast(&quot;File validation&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="IndeterminateProgressToast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>IndeterminateProgressToast <span class="seo-tag">Custom</span></h3>
+<p>An indeterminate progress toast notification. Can be imported directly via <code>from fluentkit import IndeterminateProgressToast</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/IndeterminateProgressToast.png" alt="IndeterminateProgressToast screenshot" loading="lazy">
+<figcaption>IndeterminateProgressToast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import IndeterminateProgressToast</code></td></tr><tr><th>Signature</th><td><code>IndeterminateProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=-1, isClosable=True, position=InfoBarPosition.TOP_RIGHT, parent=None, start=True)</code></td></tr><tr><th>Common methods</th><td><code>start</code>, <code>setTitle</code>, <code>setContent</code>, <code>setIcon</code></td></tr><tr><th>Common signals</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressToast widget = IndeterminateProgressToast(&quot;File validation&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="SimpleToastView" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>SimpleToastView <span class="seo-tag">Custom</span></h3>
+<p>A simple toast notification view. Can be imported directly via <code>from fluentkit import SimpleToastView</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/SimpleToastView.png" alt="SimpleToastView screenshot" loading="lazy">
+<figcaption>SimpleToastView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SimpleToastView</code></td></tr><tr><th>Signature</th><td><code>SimpleToastView(text=&#39;&#39;, icon=None, title=&#39;&#39;, isClosable=False, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setText</code>, <code>setTitle</code>, <code>setClosable</code>, <code>setBorderRadius</code></td></tr><tr><th>Common signals</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SimpleToastView widget = SimpleToastView(&quot;Saved&quot;)</code></pre>
+</section>
+      <section id="ProgressInfoBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>ProgressInfoBar <span class="seo-tag">Custom</span></h3>
+<p>A progress info bar. Can be imported directly via <code>from fluentkit import ProgressInfoBar</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/ProgressInfoBar.png" alt="ProgressInfoBar screenshot" loading="lazy">
+<figcaption>ProgressInfoBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressInfoBar</code></td></tr><tr><th>Signature</th><td><code>ProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Vertical, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>Common methods</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setProgressTextVisible</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressInfoBar, InfoBarIcon widget = ProgressInfoBar(InfoBarIcon.INFORMATION, &quot;Progress&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="RoundProgressInfoBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>RoundProgressInfoBar <span class="seo-tag">Custom</span></h3>
+<p>A rounded progress info bar. Can be imported directly via <code>from fluentkit import RoundProgressInfoBar</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/RoundProgressInfoBar.png" alt="RoundProgressInfoBar screenshot" loading="lazy">
+<figcaption>RoundProgressInfoBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundProgressInfoBar</code></td></tr><tr><th>Signature</th><td><code>RoundProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Horizontal, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>Common methods</th><td><code>setRange</code>, <code>setValue</code>, <code>pause</code>, <code>setProgress</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundProgressInfoBar, InfoBarIcon widget = RoundProgressInfoBar(InfoBarIcon.INFORMATION, &quot;Progress&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="InfoLevel" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoLevel <span class="seo-tag">Official</span></h3>
+<p>Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple <code>InfoBadge</code> widgets around a target widget or stack <code>InfoBar</code> notifications).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>Common methods</th><td><code>InfoLevel</code> (<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>); <code>InfoBadgePosition</code> (<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code>, etc.); <code>InfoBadgeManager.make(position, target, badge)</code>; <code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;Messages&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBadgePosition" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadgePosition <span class="seo-tag">Official</span></h3>
+<p>Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple <code>InfoBadge</code> widgets around a target widget or stack <code>InfoBar</code> notifications).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>Common methods</th><td><code>InfoLevel</code> (<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>); <code>InfoBadgePosition</code> (<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code>, etc.); <code>InfoBadgeManager.make(position, target, badge)</code>; <code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;Messages&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBadgeManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadgeManager <span class="seo-tag">Official</span></h3>
+<p>Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple <code>InfoBadge</code> widgets around a target widget or stack <code>InfoBar</code> notifications).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>Common methods</th><td><code>InfoLevel</code> (<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>); <code>InfoBadgePosition</code> (<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code>, etc.); <code>InfoBadgeManager.make(position, target, badge)</code>; <code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;Messages&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBarManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBarManager <span class="seo-tag">Official</span></h3>
+<p>Semantic level enums, badge position enums, and layout managers for info badges and info bars (used to automatically arrange multiple <code>InfoBadge</code> widgets around a target widget or stack <code>InfoBar</code> notifications).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>Common methods</th><td><code>InfoLevel</code> (<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>); <code>InfoBadgePosition</code> (<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code>, etc.); <code>InfoBadgeManager.make(position, target, badge)</code>; <code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;Messages&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-state"><h2>States &amp; Skeletons</h2>
+      <section id="NoInternetStatusWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>NoInternetStatusWidget <span class="seo-tag">Custom</span></h3>
+<p>A no-internet-connection status widget. Can be imported directly via <code>from fluentkit import NoInternetStatusWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/NoInternetStatusWidget.png" alt="NoInternetStatusWidget screenshot" loading="lazy">
+<figcaption>NoInternetStatusWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import NoInternetStatusWidget</code></td></tr><tr><th>Signature</th><td><code>NoInternetStatusWidget(title=&#39;无网络连接&#39;, description=&#39;无法连接到网络，请检查您的网络设置后重试。&#39;, retryText=&#39;重试&#39;, parent=None, *, showRetryButton=True, icon=None)</code></td></tr><tr><th>Common methods</th><td><code>setRetryText</code>, <code>setShowRetryButton</code></td></tr><tr><th>Common signals</th><td><code>retryRequested</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NoInternetStatusWidget widget = NoInternetStatusWidget</code></pre>
+</section>
+      <section id="ArticleSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>ArticleSkeleton <span class="seo-tag">Custom</span></h3>
+<p>An article info skeleton. Can be imported directly via <code>from fluentkit import ArticleSkeleton</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/ArticleSkeleton.png" alt="ArticleSkeleton screenshot" loading="lazy">
+<figcaption>ArticleSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ArticleSkeleton</code></td></tr><tr><th>Signature</th><td><code>ArticleSkeleton(parent=None, showImage=True, showMeta=True, lineCount=3, animated=True)</code></td></tr><tr><th>Common methods</th><td><code>setShowImage</code>, <code>setShowMeta</code>, <code>setLineCount</code>, <code>setAnimated</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ArticleSkeleton widget = ArticleSkeleton</code></pre>
+</section>
+      <section id="CirclePersonaSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>CirclePersonaSkeleton <span class="seo-tag">Custom</span></h3>
+<p>A circular user info skeleton. Can be imported directly via <code>from fluentkit import CirclePersonaSkeleton</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/CirclePersonaSkeleton.png" alt="CirclePersonaSkeleton screenshot" loading="lazy">
+<figcaption>CirclePersonaSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CirclePersonaSkeleton</code></td></tr><tr><th>Signature</th><td><code>CirclePersonaSkeleton(parent=None, avatarSize=44, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>Common methods</th><td><code>setAvatarSize</code>, <code>setLineCount</code>, <code>setShowAction</code>, <code>setAnimated</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CirclePersonaSkeleton widget = CirclePersonaSkeleton</code></pre>
+</section>
+      <section id="SquarePersonaSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>SquarePersonaSkeleton <span class="seo-tag">Custom</span></h3>
+<p>A square user info skeleton. Can be imported directly via <code>from fluentkit import SquarePersonaSkeleton</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/SquarePersonaSkeleton.png" alt="SquarePersonaSkeleton screenshot" loading="lazy">
+<figcaption>SquarePersonaSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SquarePersonaSkeleton</code></td></tr><tr><th>Signature</th><td><code>SquarePersonaSkeleton(parent=None, avatarSize=44, avatarRadius=8, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>Common methods</th><td><code>setAvatarSize</code>, <code>setAvatarRadius</code>, <code>setLineCount</code>, <code>setShowAction</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SquarePersonaSkeleton widget = SquarePersonaSkeleton</code></pre>
+</section>
+      <section id="StateView" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>StateView <span class="seo-tag">Custom</span></h3>
+<p>Unified data state container: seamlessly switches among six states — content, loading (Skeleton), empty (EmptyState), error, offline, and forbidden — with retry callbacks.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/state-feedback.png" alt="StateView widget preview" loading="lazy">
+<figcaption>StateView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>Signature</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>Common methods</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>Common signals</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;Data content&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      <section id="EmptyState" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>EmptyState <span class="seo-tag">Custom</span></h3>
+<p>Unified data state container: seamlessly switches among six states — content, loading (Skeleton), empty (EmptyState), error, offline, and forbidden — with retry callbacks.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/state-feedback.png" alt="EmptyState widget preview" loading="lazy">
+<figcaption>EmptyState</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>Signature</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>Common methods</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>Common signals</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;Data content&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      <section id="Skeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>Skeleton <span class="seo-tag">Custom</span></h3>
+<p>Unified data state container: seamlessly switches among six states — content, loading (Skeleton), empty (EmptyState), error, offline, and forbidden — with retry callbacks.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/state-feedback.png" alt="Skeleton widget preview" loading="lazy">
+<figcaption>Skeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>Signature</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>Common methods</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>Common signals</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;Data content&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-status"><h2>Status Badges</h2>
+      <section id="StatusBadge" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>StatusBadge <span class="seo-tag">Custom</span></h3>
+<p>Lightweight semantic status widgets: StatusBadge (with semantic dot color), Tag (closable/checkable), and bottom StatusBar (persistent message + temporary notifications + custom widget area).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/status-indicators.png" alt="StatusBadge widget preview" loading="lazy">
+<figcaption>StatusBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>Signature</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>Common methods</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>Common signals</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;Ready&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;Ready&quot;)</code></pre>
+</section>
+      <section id="Tag" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>Tag <span class="seo-tag">Custom</span></h3>
+<p>Lightweight semantic status widgets: StatusBadge (with semantic dot color), Tag (closable/checkable), and bottom StatusBar (persistent message + temporary notifications + custom widget area).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/status-indicators.png" alt="Tag widget preview" loading="lazy">
+<figcaption>Tag</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>Signature</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>Common methods</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>Common signals</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;Ready&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;Ready&quot;)</code></pre>
+</section>
+      <section id="StatusBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>StatusBar <span class="seo-tag">Custom</span></h3>
+<p>Lightweight semantic status widgets: StatusBadge (with semantic dot color), Tag (closable/checkable), and bottom StatusBar (persistent message + temporary notifications + custom widget area).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-feedback/status-indicators.png" alt="StatusBar widget preview" loading="lazy">
+<figcaption>StatusBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>Signature</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>Common methods</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>Common signals</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;Ready&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;Ready&quot;)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-progress"><h2>Progress &amp; Gauges</h2>
+      <section id="StarWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>StarWidget <span class="seo-tag">Custom</span></h3>
+<p>A star widget. Can be imported directly via <code>from fluentkit import StarWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/StarWidget.png" alt="StarWidget screenshot" loading="lazy">
+<figcaption>StarWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StarWidget</code></td></tr><tr><th>Signature</th><td><code>StarWidget(fillRatio=1.0, size=24, parent=None, interactive=False)</code></td></tr><tr><th>Common methods</th><td><code>setFillRatio</code>, <code>setStarSize</code>, <code>setActiveColor</code>, <code>setInactiveColor</code></td></tr><tr><th>Common signals</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StarWidget widget = StarWidget</code></pre>
+</section>
+      <section id="SingleScoreWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>SingleScoreWidget <span class="seo-tag">Custom</span></h3>
+<p>A rating widget. Can be imported directly via <code>from fluentkit import SingleScoreWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/SingleScoreWidget.png" alt="SingleScoreWidget screenshot" loading="lazy">
+<figcaption>SingleScoreWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SingleScoreWidget</code></td></tr><tr><th>Signature</th><td><code>SingleScoreWidget(maxScore=5, score=0.0, allowHalf=True, readOnly=False, starSize=24, spacing=4, showValueText=False, allowClear=False, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setScore</code>, <code>setMaxScore</code>, <code>setReadOnly</code>, <code>setAllowHalf</code></td></tr><tr><th>Common signals</th><td><code>scoreChanged</code>, <code>hoverScoreChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SingleScoreWidget widget = SingleScoreWidget</code></pre>
+</section>
+      <section id="MultiScoreWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>MultiScoreWidget <span class="seo-tag">Custom</span></h3>
+<p>An interactive rating widget. Can be imported directly via <code>from fluentkit import MultiScoreWidget</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/feedback/MultiScoreWidget.png" alt="MultiScoreWidget screenshot" loading="lazy">
+<figcaption>MultiScoreWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MultiScoreWidget</code></td></tr><tr><th>Signature</th><td><code>MultiScoreWidget(items=None, maxScore=5, allowHalf=True, readOnly=False, showAverage=True, starSize=20, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setItems</code>, <code>addItem</code>, <code>removeItem</code>, <code>setScore</code></td></tr><tr><th>Common signals</th><td><code>scoreChanged</code>, <code>scoresChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MultiScoreWidget widget = MultiScoreWidget([(&quot;Experience&quot;, 4.5), (&quot;Speed&quot;, 4)])</code></pre>
+</section>
+      <section id="ProgressBar" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>ProgressBar <span class="seo-tag">Official</span></h3>
+<p>A linear progress bar supporting the semantic states <code>pause</code>, <code>resume</code>, and <code>error</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/progress-preview.png" alt="ProgressBar widget preview" loading="lazy">
+<figcaption>ProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressBar, IndeterminateProgressBar</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressBar, IndeterminateProgressBar bar = ProgressBar
+bar.setValue(68)
+loading = IndeterminateProgressBar</code></pre>
+</section>
+      <section id="IndeterminateProgressBar" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressBar <span class="seo-tag">Official</span></h3>
+<p>A linear progress bar supporting the semantic states <code>pause</code>, <code>resume</code>, and <code>error</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/progress-preview.png" alt="IndeterminateProgressBar widget preview" loading="lazy">
+<figcaption>IndeterminateProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressBar, IndeterminateProgressBar</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressBar, IndeterminateProgressBar bar = ProgressBar
+bar.setValue(68)
+loading = IndeterminateProgressBar</code></pre>
+</section>
+      <section id="ProgressRing" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>ProgressRing <span class="seo-tag">Official</span></h3>
+<p>A circular progress indicator; <code>ProgressRing</code> supports <code>setTextVisible(True)</code> to show a percentage label.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/progress-preview.png" alt="ProgressRing widget preview" loading="lazy">
+<figcaption>ProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressRing, IndeterminateProgressRing</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressRing, IndeterminateProgressRing ring = ProgressRing
+ring.setValue(72)
+ring.setTextVisible(True)
+ring.setFixedSize(64, 64)
+spinner = IndeterminateProgressRing</code></pre>
+</section>
+      <section id="IndeterminateProgressRing" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressRing <span class="seo-tag">Official</span></h3>
+<p>A circular progress indicator; <code>ProgressRing</code> supports <code>setTextVisible(True)</code> to show a percentage label.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/progress-preview.png" alt="IndeterminateProgressRing widget preview" loading="lazy">
+<figcaption>IndeterminateProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressRing, IndeterminateProgressRing</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressRing, IndeterminateProgressRing ring = ProgressRing
+ring.setValue(72)
+ring.setTextVisible(True)
+ring.setFixedSize(64, 64)
+spinner = IndeterminateProgressRing</code></pre>
+</section>
+      <section id="FilledProgressBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>FilledProgressBar <span class="seo-tag">Custom</span></h3>
+<p>A filled progress bar. Can be imported directly via <code>from fluentkit import FilledProgressBar</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/FilledProgressBar.png" alt="FilledProgressBar screenshot" loading="lazy">
+<figcaption>FilledProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FilledProgressBar</code></td></tr><tr><th>Signature</th><td><code>FilledProgressBar(parent=None, useAni=True, height=18)</code></td></tr><tr><th>Common methods</th><td><code>setVal</code>, <code>setUseAni</code>, <code>setBorderRadius</code>, <code>setCustomBarColor</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledProgressBar widget = FilledProgressBar</code></pre>
+</section>
+      <section id="ProgressPushButton" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>ProgressPushButton <span class="seo-tag">Custom</span></h3>
+<p>A progress button. Can be imported directly via <code>from fluentkit import ProgressPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/ProgressPushButton.png" alt="ProgressPushButton screenshot" loading="lazy">
+<figcaption>ProgressPushButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ProgressPushButton</code></td></tr><tr><th>Signature</th><td><code>ProgressPushButton(text=&#39;&#39;, parent=None, icon=None, minimum=0, maximum=100, useAni=True)</code></td></tr><tr><th>Common methods</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setUseAni</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code>, <code>progressChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressPushButton widget = ProgressPushButton(&quot;Save&quot;)
+widget.setValue(60)</code></pre>
+</section>
+      <section id="IndeterminateProgressPushButton" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressPushButton <span class="seo-tag">Custom</span></h3>
+<p>A loading-state button. Can be imported directly via <code>from fluentkit import IndeterminateProgressPushButton</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/IndeterminateProgressPushButton.png" alt="IndeterminateProgressPushButton screenshot" loading="lazy">
+<figcaption>IndeterminateProgressPushButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import IndeterminateProgressPushButton</code></td></tr><tr><th>Signature</th><td><code>IndeterminateProgressPushButton(text=&#39;&#39;, parent=None, icon=None, loadingText=&#39;&#39;, disableWhileLoading=True)</code></td></tr><tr><th>Common methods</th><td><code>setText</code>, <code>setLoadingText</code>, <code>setLoading</code>, <code>start</code></td></tr><tr><th>Common signals</th><td><code>loadingChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressPushButton widget = IndeterminateProgressPushButton(&quot;Save&quot;)
+widget.start</code></pre>
+</section>
+      <section id="StepProgressBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>StepProgressBar <span class="seo-tag">Custom</span></h3>
+<p>A step progress bar. Can be imported directly via <code>from fluentkit import StepProgressBar</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/StepProgressBar.png" alt="StepProgressBar screenshot" loading="lazy">
+<figcaption>StepProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import StepProgressBar</code></td></tr><tr><th>Signature</th><td><code>StepProgressBar(steps=None, parent=None, orientation=Qt.Horizontal)</code></td></tr><tr><th>Common methods</th><td><code>setSteps</code>, <code>addStep</code>, <code>setCurrentStep</code>, <code>nextStep</code></td></tr><tr><th>Common signals</th><td><code>currentStepChanged</code>, <code>stepClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StepProgressBar widget = StepProgressBar([&quot;Select file&quot;, &quot;Validate&quot;, &quot;Done&quot;])
+widget.setCurrentStep(1)</code></pre>
+</section>
+      <section id="MultiSegmentProgressRing" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>MultiSegmentProgressRing <span class="seo-tag">Custom</span></h3>
+<p>A segmented progress ring. Can be imported directly via <code>from fluentkit import MultiSegmentProgressRing</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/MultiSegmentProgressRing.png" alt="MultiSegmentProgressRing screenshot" loading="lazy">
+<figcaption>MultiSegmentProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MultiSegmentProgressRing</code></td></tr><tr><th>Signature</th><td><code>MultiSegmentProgressRing(parent=None, strokeWidth=10, gapAngle=2.0, useAni=True)</code></td></tr><tr><th>Common methods</th><td><code>setSegments</code>, <code>addSegment</code>, <code>clearSegments</code>, <code>setTotal</code></td></tr><tr><th>Common signals</th><td><code>segmentsChanged</code>, <code>segmentClicked</code>, <code>segmentHovered</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MultiSegmentProgressRing widget = MultiSegmentProgressRing</code></pre>
+</section>
+      <section id="RadialGauge" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>RadialGauge <span class="seo-tag">Custom</span></h3>
+<p>A radial gauge. Can be imported directly via <code>from fluentkit import RadialGauge</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/progress/RadialGauge.png" alt="RadialGauge screenshot" loading="lazy">
+<figcaption>RadialGauge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RadialGauge</code></td></tr><tr><th>Signature</th><td><code>RadialGauge(parent=None, minimum=0.0, maximum=100.0, unit=&#39;&#39;, title=&#39;&#39;, useAni=True)</code></td></tr><tr><th>Common methods</th><td><code>setRange</code>, <code>setValue</code>, <code>setUnit</code>, <code>setTitle</code></td></tr><tr><th>Common signals</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RadialGauge widget = RadialGauge</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-dialog"><h2>Dialogs</h2>
+      <section id="MessageBox" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageBox <span class="seo-tag">Official</span></h3>
+<p><code>MessageBox</code> shows a masked prompt inside the parent window; <code>Dialog</code> is a standalone frameless dialog; <code>MessageDialog</code> is a simplified message box; for custom forms, inherit <code>MessageBoxBase</code>. Note that <code>MessageBoxBase</code> requires a valid <code>parent</code> in its constructor (it calls <code>parent.width</code> internally).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/dialogs-preview.png" alt="MessageBox widget preview" loading="lazy">
+<figcaption>MessageBox</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>Common methods</th><td><code>validate</code>, <code>exec</code>, <code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;Rename project&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;Enter a new name&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="Dialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>Dialog <span class="seo-tag">Official</span></h3>
+<p><code>MessageBox</code> shows a masked prompt inside the parent window; <code>Dialog</code> is a standalone frameless dialog; <code>MessageDialog</code> is a simplified message box; for custom forms, inherit <code>MessageBoxBase</code>. Note that <code>MessageBoxBase</code> requires a valid <code>parent</code> in its constructor (it calls <code>parent.width</code> internally).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/dialogs-preview.png" alt="Dialog widget preview" loading="lazy">
+<figcaption>Dialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>Common methods</th><td><code>validate</code>, <code>exec</code>, <code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;Rename project&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;Enter a new name&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="MessageDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageDialog <span class="seo-tag">Official</span></h3>
+<p><code>MessageBox</code> shows a masked prompt inside the parent window; <code>Dialog</code> is a standalone frameless dialog; <code>MessageDialog</code> is a simplified message box; for custom forms, inherit <code>MessageBoxBase</code>. Note that <code>MessageBoxBase</code> requires a valid <code>parent</code> in its constructor (it calls <code>parent.width</code> internally).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/dialogs-preview.png" alt="MessageDialog widget preview" loading="lazy">
+<figcaption>MessageDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>Common methods</th><td><code>validate</code>, <code>exec</code>, <code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;Rename project&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;Enter a new name&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="MessageBoxBase" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageBoxBase <span class="seo-tag">Official</span></h3>
+<p><code>MessageBox</code> shows a masked prompt inside the parent window; <code>Dialog</code> is a standalone frameless dialog; <code>MessageDialog</code> is a simplified message box; for custom forms, inherit <code>MessageBoxBase</code>. Note that <code>MessageBoxBase</code> requires a valid <code>parent</code> in its constructor (it calls <code>parent.width</code> internally).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/dialogs-preview.png" alt="MessageBoxBase widget preview" loading="lazy">
+<figcaption>MessageBoxBase</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>Common methods</th><td><code>validate</code>, <code>exec</code>, <code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;Rename project&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;Enter a new name&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="FolderListDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>FolderListDialog <span class="seo-tag">Official</span></h3>
+<p><code>FolderListDialog</code> manages a directory list; <code>ColorDialog</code> provides an HSV color wheel, RGB/HEX input, and an alpha channel slider (likewise requires a valid parent window).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/folder-list-dialog-preview.png" alt="FolderListDialog widget preview" loading="lazy">
+<figcaption>FolderListDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FolderListDialog, ColorDialog</code></td></tr><tr><th>Common signals</th><td><code>ColorDialog.colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorDialog # window is a valid parent QWidget
+dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;Choose theme color&quot;, window, enableAlpha=False)
+dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
+</section>
+      <section id="ColorDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>ColorDialog <span class="seo-tag">Official</span></h3>
+<p><code>FolderListDialog</code> manages a directory list; <code>ColorDialog</code> provides an HSV color wheel, RGB/HEX input, and an alpha channel slider (likewise requires a valid parent window).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/folder-color-dialog-preview.png" alt="ColorDialog widget preview" loading="lazy">
+<figcaption>ColorDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FolderListDialog, ColorDialog</code></td></tr><tr><th>Common signals</th><td><code>ColorDialog.colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorDialog # window is a valid parent QWidget
+dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;Choose theme color&quot;, window, enableAlpha=False)
+dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
+</section>
+      <section id="MaskDialogBase" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MaskDialogBase <span class="seo-tag">Official</span></h3>
+<p>The base class for dialogs with a translucent mask and soft shadow (inherits <code>QDialog</code>); <code>MessageBoxBase</code>, <code>ColorDialog</code>, and <code>FolderListDialog</code> are all built on it. Supports dragging to move and clicking the mask to close.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MaskDialogBase</code></td></tr><tr><th>Signature</th><td><code>MaskDialogBase(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setShadowEffect(blurRadius=60, offset=(0, 10), color=...)</code>, <code>setMaskColor(color)</code>, <code>setClosableOnMaskClicked(isClosable)</code>, <code>isClosableOnMaskClicked</code>, <code>setDraggable(draggable)</code>, <code>isDraggable</code>, <code>done(code)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
+from fluentkit import MaskDialogBase, BodyLabel, PrimaryPushButton class CustomMaskDialog(MaskDialogBase): def __init__(self, parent): super.__init__(parent) self.setClosableOnMaskClicked(True) self.setDraggable(True) lay = QVBoxLayout(self.widget) lay.addWidget(BodyLabel(&quot;Custom masked dialog content&quot;, self.widget)) ok = PrimaryPushButton(&quot;Close&quot;, self.widget) ok.clicked.connect(self.accept) lay.addWidget(ok)</code></pre>
+</section>
+      <section id="FlyoutDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>FlyoutDialog <span class="seo-tag">PRO</span></h3>
+<p>A flyout dialog. Can be imported directly via <code>from fluentkit import FlyoutDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/FlyoutDialog.png" alt="FlyoutDialog screenshot" loading="lazy">
+<figcaption>FlyoutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlyoutDialog</code></td></tr><tr><th>Signature</th><td><code>FlyoutDialog(title=&#39;&#39;, content=&#39;&#39;, icon=None, image=None, isClosable=True, parent=None, *, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;, showButtons=True, target=None)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setImage</code></td></tr><tr><th>Common signals</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FlyoutDialog widget = FlyoutDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="TopNavigationDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>TopNavigationDialog <span class="seo-tag">PRO</span></h3>
+<p>A top-navigation dialog. Can be imported directly via <code>from fluentkit import TopNavigationDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/TopNavigationDialog.png" alt="TopNavigationDialog screenshot" loading="lazy">
+<figcaption>TopNavigationDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TopNavigationDialog</code></td></tr><tr><th>Signature</th><td><code>TopNavigationDialog(title=&#39;&#39;, parent=None, *, showButtons=True, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TopNavigationDialog widget = TopNavigationDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="IndeterminateProgressRingDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>IndeterminateProgressRingDialog <span class="seo-tag">PRO</span></h3>
+<p>A waiting dialog. Can be imported directly via <code>from fluentkit import IndeterminateProgressRingDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog screenshot" loading="lazy">
+<figcaption>IndeterminateProgressRingDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import IndeterminateProgressRingDialog</code></td></tr><tr><th>Signature</th><td><code>IndeterminateProgressRingDialog(title=&#39;Please wait&#39;, content=&#39;&#39;, parent=None, cancelable=True, ringSize=48)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>setContent</code>, <code>setCancelButtonVisible</code>, <code>setCancelButtonText</code></td></tr><tr><th>Common signals</th><td><code>canceled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressRingDialog widget = IndeterminateProgressRingDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="ShortcutDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>ShortcutDialog <span class="seo-tag">PRO</span></h3>
+<p>A shortcut key dialog. Can be imported directly via <code>from fluentkit import ShortcutDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/ShortcutDialog.png" alt="ShortcutDialog screenshot" loading="lazy">
+<figcaption>ShortcutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ShortcutDialog</code></td></tr><tr><th>Signature</th><td><code>ShortcutDialog(title=&#39;Set Shortcut&#39;, content=&#39;Press the key combination you want to assign.&#39;, shortcut=&#39;&#39;, parent=None, *, requireModifier=False, validator=None)</code></td></tr><tr><th>Common methods</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code></td></tr><tr><th>Common signals</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ShortcutDialog widget = ShortcutDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-flyout"><h2>Flyouts &amp; Tooltips</h2>
+      <section id="ToolTipFilter" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>ToolTipFilter <span class="seo-tag">Official</span></h3>
+<p><code>ToolTipFilter</code> enables Fluent hover tooltips through an event filter; <code>TeachingTip</code> / <code>PopupTeachingTip</code> (content view <code>TeachingTipView</code>) have a pointing arrow; <code>Flyout</code> (content view <code>FlyoutView</code>) is suited to lightweight custom interaction panels.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flyout-menu-preview.png" alt="ToolTipFilter widget preview" loading="lazy">
+<figcaption>ToolTipFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;Click for tooltip&quot;, window)
+btn.setToolTip(&quot;Open advanced settings&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;Notice&quot;, content=&quot;Draft saved automatically&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="TeachingTip" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>TeachingTip <span class="seo-tag">Official</span></h3>
+<p><code>ToolTipFilter</code> enables Fluent hover tooltips through an event filter; <code>TeachingTip</code> / <code>PopupTeachingTip</code> (content view <code>TeachingTipView</code>) have a pointing arrow; <code>Flyout</code> (content view <code>FlyoutView</code>) is suited to lightweight custom interaction panels.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flyout-menu-preview.png" alt="TeachingTip widget preview" loading="lazy">
+<figcaption>TeachingTip</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;Click for tooltip&quot;, window)
+btn.setToolTip(&quot;Open advanced settings&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;Notice&quot;, content=&quot;Draft saved automatically&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="Flyout" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>Flyout <span class="seo-tag">Official</span></h3>
+<p><code>ToolTipFilter</code> enables Fluent hover tooltips through an event filter; <code>TeachingTip</code> / <code>PopupTeachingTip</code> (content view <code>TeachingTipView</code>) have a pointing arrow; <code>Flyout</code> (content view <code>FlyoutView</code>) is suited to lightweight custom interaction panels.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flyout-menu-preview.png" alt="Flyout widget preview" loading="lazy">
+<figcaption>Flyout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;Click for tooltip&quot;, window)
+btn.setToolTip(&quot;Open advanced settings&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;Notice&quot;, content=&quot;Draft saved automatically&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ToolTip" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>ToolTip <span class="seo-tag">Official</span></h3>
+<p>The Fluent-style hover tooltip bubble itself (inherits <code>QFrame</code>), which can be created standalone and positioned next to a target widget; usually paired with <code>ToolTipFilter</code> for delayed show/hide.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolTip, ToolTipPosition</code></td></tr><tr><th>Signature</th><td><code>ToolTip(text=&#39;&#39;, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>text</code>, <code>setText(text)</code>, <code>duration</code>, <code>setDuration(duration)</code>, <code>adjustPos(widget, position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ToolTip, ToolTipPosition # window is the parent QWidget, btn is the target button
+tip = ToolTip(&quot;Shortcut: Ctrl+K&quot;, parent=window)
+tip.setDuration(2000)
+tip.adjustPos(btn, ToolTipPosition.TOP)
+tip.show</code></pre>
+</section>
+      <section id="TeachingTipTailPosition" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>TeachingTipTailPosition <span class="seo-tag">Official</span></h3>
+<p>Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for <code>RoundMenu</code> (standard / indicator bar / right-aligned shortcut).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      <section id="FlyoutAnimation" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>FlyoutAnimation* <span class="seo-tag">Official</span></h3>
+<p>Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for <code>RoundMenu</code> (standard / indicator bar / right-aligned shortcut).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      <section id="MenuDelegate" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>Menu*Delegate <span class="seo-tag">Official</span></h3>
+<p>Tooltip tail direction, flyout and menu animation policies, and three menu-item drawing delegates for <code>RoundMenu</code> (standard / indicator bar / right-aligned shortcut).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./basic-windows.html">Previous: Windows</a></div>
+        <div><a href="./basic-icons.html">Next: Icons</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

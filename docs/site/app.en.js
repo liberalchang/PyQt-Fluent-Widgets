@@ -44,15 +44,21 @@
   }
 
   function boot() {
+  var IA_DATA = window.DOCS_IA_EN || null;
+
   var PAGES = []
     .concat(window.DOCS_GUIDES_EN || [])
-    .concat(window.DOCS_OFFICIAL_EN || [])
-    .concat(window.DOCS_CUSTOM_EN || [])
-    .concat(window.DOCS_LIBER_EN || []);
+    .concat(IA_DATA ? (IA_DATA.pages || []) : []
+      .concat(window.DOCS_OFFICIAL_EN || [])
+      .concat(window.DOCS_CUSTOM_EN || [])
+      .concat(window.DOCS_LIBER_EN || []));
 
   // Null-prototype maps prevent prototype keys (constructor / __proto__ / toString) from resolving!
   var PAGE_MAP = Object.create(null);
   PAGES.forEach(function (p) { PAGE_MAP[p.id] = p; });
+
+  var LEGACY_ROUTES = (IA_DATA && IA_DATA.legacyRoutes) || Object.create(null);
+  var LEGACY_WIDGET_ROUTES = (IA_DATA && IA_DATA.legacyWidgetRoutes) || Object.create(null);
 
   // Legacy merged anchor aliases -> canonical section/widget anchor on the same page
   var ANCHOR_ALIASES = Object.create(null);
@@ -69,148 +75,26 @@
     (p.widgetGroups || []).forEach(function (g) { scan(g.widgets); });
   });
 
-  var NAV_GROUPS = [
-    {
-      id: 'grp-start',
-      title: 'Getting Started',
-      topGroup: 'guide',
-      items: [
-        { pageId: 'about', label: 'Overview' },
-        { pageId: 'quick-start', label: 'Quick Start' },
-        { pageId: 'source-install', label: 'Install from Source' },
-        { pageId: 'changelog', label: 'Changelog' },
-        { pageId: 'differences', label: 'Differences & Coverage' },
-        { pageId: 'designer', label: 'Qt Designer Promoted Widgets' },
-        { pageId: 'i18n', label: 'Internationalization' },
-        { pageId: 'faq', label: 'FAQ' }
-      ]
-    },
-    {
-      id: 'grp-inputs',
-      title: 'Basic Inputs',
-      topGroup: 'official',
-      items: [
-        { pageId: 'buttons', label: 'Buttons' },
-        { pageId: 'selection', label: 'Check Boxes / Radio / Toggles' },
-        { pageId: 'combos', label: 'Combo Boxes' },
-        { pageId: 'sliders', label: 'Sliders & Numeric Inputs', tag: 'enhanced' },
-        { pageId: 'text-inputs', label: 'Text & Label Inputs', tag: 'enhanced' },
-        { pageId: 'liber-input', label: 'Extended Inputs (M3/M8)', tag: 'custom' },
-        { pageId: 'labels-icons', label: 'Labels & Icons' }
-      ]
-    },
-    {
-      id: 'grp-layout',
-      title: 'Layout & Cards',
-      topGroup: 'official',
-      items: [
-        { pageId: 'cards-layout', label: 'Cards & Layout' },
-        { pageId: 'liber-layout', label: 'Adaptive & Dock Layouts (M5)', tag: 'custom' },
-        { pageId: 'workspace-tools', label: 'Workspace & Docking Shell (M14)', tag: 'custom' },
-        { pageId: 'splitter', label: 'Splitters', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-nav',
-      title: 'Windows & Navigation',
-      topGroup: 'official',
-      items: [
-        { pageId: 'windows', label: 'Fluent Windows' },
-        { pageId: 'top-navigation', label: 'Top Navigation', tag: 'custom' },
-        { pageId: 'liber-navigation', label: 'Top Navigation Lite Mode (M2)', tag: 'enhanced' },
-        { pageId: 'drawer-window', label: 'Drawer Window', tag: 'custom' },
-        { pageId: 'hybrid-window', label: 'QML Hybrid Window', tag: 'custom' },
-        { pageId: 'liber-windows', label: 'Window Extensions (Gallery Sync)', tag: 'custom' },
-        { pageId: 'navigation-widgets', label: 'Navigation Widgets' },
-        { pageId: 'menu-bar', label: 'Menu Bar', tag: 'custom' },
-        { pageId: 'command-bar', label: 'Command Bar', tag: 'enhanced' },
-        { pageId: 'liber-command', label: 'Command System (M6)', tag: 'enhanced' },
-        { pageId: 'tool-panel', label: 'Tool Panel', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-feedback',
-      title: 'Feedback & Overlays',
-      topGroup: 'official',
-      items: [
-        { pageId: 'feedback', label: 'Info Bars & Badges' },
-        { pageId: 'liber-feedback', label: 'State Views & Skeletons (M3)', tag: 'custom' },
-        { pageId: 'flyout-menu', label: 'Tooltips / Flyouts / Menus' },
-        { pageId: 'progress', label: 'Progress Indicators' }
-      ]
-    },
-    {
-      id: 'grp-data',
-      title: 'Data Views, Tables & Forms',
-      topGroup: 'official',
-      items: [
-        { pageId: 'data-views', label: 'Lists / Trees / Tables', tag: 'enhanced' },
-        { pageId: 'liber-data', label: 'Data Grid / Property / Form (M4)', tag: 'enhanced' },
-        { pageId: 'data-workspace', label: 'Data Workspace & App Workflows (M14/M28)', tag: 'custom' },
-        { pageId: 'tabs-scroll', label: 'Tabs / Paging / Scrolling' }
-      ]
-    },
-    {
-      id: 'grp-dialog',
-      title: 'Date & Dialogs',
-      topGroup: 'official',
-      items: [
-        { pageId: 'date-time', label: 'Date & Time' },
-        { pageId: 'dialogs', label: 'Dialogs & MessageBoxes' },
-        { pageId: 'color-pickers', label: 'Extended Color Pickers', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-settings',
-      title: 'Settings, Materials & Media',
-      topGroup: 'official',
-      items: [
-        { pageId: 'settings', label: 'Setting Cards' },
-        { pageId: 'material-media', label: 'Acrylic & Multimedia' }
-      ]
-    },
-    {
-      id: 'grp-viz',
-      title: 'Charts & Drawing',
-      topGroup: 'custom',
-      items: [
-        { pageId: 'vispy', label: 'Vispy 2D/3D & Drawing', tag: 'custom' },
-        { pageId: 'liber-drawing', label: 'Multi-format 3D Scenes (M7/M9)', tag: 'custom' },
-        { pageId: 'echarts', label: 'ECharts Charts', tag: 'custom' },
-        { pageId: 'liber-charts', label: 'ECharts Management & Fallback', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-chat',
-      title: 'Chat & AI',
-      topGroup: 'custom',
-      items: [
-        { pageId: 'chat-streaming', label: 'Streaming Chat (WebEngine)', tag: 'custom' },
-        { pageId: 'chat-native', label: 'Native Chat (Qt)', tag: 'custom' },
-        { pageId: 'liber-ai', label: 'AI Assistant & Cards (M8)', tag: 'custom' },
-        { pageId: 'ai-conversations', label: 'Multi-session AI Workspace (M16)', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-common',
-      title: 'Common & Extended Icons',
-      topGroup: 'official',
-      items: [
-        { pageId: 'common-utils', label: 'Theme / Config / Router' },
-        { pageId: 'icon', label: 'Icon Guide' },
-        { pageId: 'theme', label: 'Theme & Styling' },
-        { pageId: 'config', label: 'QConfig' },
-        { pageId: 'extra-icons', label: 'AntDesignIcon & DrawIcon', tag: 'custom' },
-        { pageId: 'liber-icons', label: 'Icon Library Browser (Gallery Sync)', tag: 'custom' }
-      ]
-    }
-  ];
+  var NAV_GROUPS = (IA_DATA && IA_DATA.nav && IA_DATA.nav.groups) ? IA_DATA.nav.groups : [];
+  var FILTER_LABELS = {
+    all: 'All',
+    official: 'Official',
+    pro: 'PRO',
+    enhanced: 'Enhanced',
+    custom: 'Custom'
+  };
 
   var ORDERED_PAGE_IDS = [];
   NAV_GROUPS.forEach(function (g) {
-    g.items.forEach(function (item) {
-      if (PAGE_MAP[item.pageId]) ORDERED_PAGE_IDS.push(item.pageId);
-    });
+    if (g.kind === 'section') {
+      (g.categories || []).forEach(function (cat) {
+        if (PAGE_MAP[cat.pageId]) ORDERED_PAGE_IDS.push(cat.pageId);
+      });
+    } else {
+      (g.items || []).forEach(function (item) {
+        if (PAGE_MAP[item.pageId]) ORDERED_PAGE_IDS.push(item.pageId);
+      });
+    }
   });
 
   // DOM refs
@@ -444,6 +328,7 @@
     if (!type) return '';
     var map = {
       official: ['badge-official', 'Official'],
+      pro: ['badge-pro', 'PRO'],
       custom: ['badge-custom', 'Custom'],
       enhanced: ['badge-enhanced', 'Enhanced'],
       optional: ['badge-optional', 'Optional dependency']
@@ -516,7 +401,7 @@
   }
 
   function renderWidgetEntry(page, w) {
-    var html = '<section class="widget-entry" id="' + escapeHtml(w.id) + '">';
+    var html = '<section class="widget-entry" id="' + escapeHtml(w.id) + '" data-widget-id="' + escapeHtml(w.id) + '" data-origin="' + escapeHtml(w.origin || '') + '" data-subcategory="' + escapeHtml(w.subcategory || '') + '">';
     html += '<div class="section-heading-row">';
     html += '<h2>' + escapeHtml(w.name) + '</h2>';
     html += '<a class="anchor-link" href="#/' + escapeHtml(page.id) + '/' + escapeHtml(w.id) + '" data-copy-anchor aria-label="Go to ' + escapeHtml(w.name) + '" title="Copy link to this widget">' + anchorIconSvg() + '</a>';
@@ -584,7 +469,13 @@
   function renderSidebar() {
     var activeGroupId = '';
     NAV_GROUPS.forEach(function (g) {
-      if (g.items.some(function (it) { return it.pageId === currentPageId; })) activeGroupId = g.id;
+      var hit = false;
+      if (g.kind === 'section') {
+        hit = (g.categories || []).some(function (cat) { return cat.pageId === currentPageId; });
+      } else {
+        hit = (g.items || []).some(function (it) { return it.pageId === currentPageId; });
+      }
+      if (hit) activeGroupId = g.id;
     });
     if (activeGroupId && collapsedGroups[activeGroupId]) collapsedGroups[activeGroupId] = false;
 
@@ -592,19 +483,40 @@
 
     sidebarContent.innerHTML = NAV_GROUPS.map(function (g) {
       var isCollapsed = !!collapsedGroups[g.id];
-      var listHtml = g.items.map(function (item) {
-        var active = item.pageId === currentPageId;
-        var tagHtml = '';
-        if (item.tag === 'custom') tagHtml = '<span class="nav-tag nav-tag-custom">Custom</span>';
-        else if (item.tag === 'enhanced') tagHtml = '<span class="nav-tag nav-tag-enhanced">Enhanced</span>';
-        return (
-          '<li>' +
-            '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(item.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
-              '<span>' + escapeHtml(item.label) + '</span>' + tagHtml +
-            '</a>' +
-          '</li>'
-        );
-      }).join('');
+      var listHtml = '';
+      if (g.kind === 'section') {
+        listHtml = (g.categories || []).map(function (cat) {
+          var active = cat.pageId === currentPageId;
+          var subHtml = (cat.subcategories || []).map(function (sub) {
+            return (
+              '<li>' +
+                '<a class="nav-sub-link" href="#/' + escapeHtml(cat.pageId) + '/' + escapeHtml(sub.id) + '">' +
+                  escapeHtml(sub.label) +
+                '</a>' +
+              '</li>'
+            );
+          }).join('');
+          return (
+            '<li class="nav-category-item">' +
+              '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(cat.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+                '<span>' + escapeHtml(cat.label) + '</span>' +
+              '</a>' +
+              (subHtml ? '<ul class="nav-sub-list">' + subHtml + '</ul>' : '') +
+            '</li>'
+          );
+        }).join('');
+      } else {
+        listHtml = (g.items || []).map(function (item) {
+          var active = item.pageId === currentPageId;
+          return (
+            '<li>' +
+              '<a class="nav-item-link' + (active ? ' is-active' : '') + '" href="#/' + escapeHtml(item.pageId) + '"' + (active ? ' aria-current="page"' : '') + '>' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+              '</a>' +
+            '</li>'
+          );
+        }).join('');
+      }
 
       return (
         '<div class="nav-group' + (isCollapsed ? ' is-collapsed' : '') + '" data-group-id="' + escapeHtml(g.id) + '">' +
@@ -618,7 +530,7 @@
 
     var topGroup = 'guide';
     if (currentPageId === 'quick-start' || currentPageId === 'source-install') topGroup = 'install';
-    else if (PAGE_MAP[currentPageId]) topGroup = PAGE_MAP[currentPageId].topGroup || 'guide';
+    else if (PAGE_MAP[currentPageId]) topGroup = PAGE_MAP[currentPageId].section || PAGE_MAP[currentPageId].topGroup || 'guide';
 
     document.querySelectorAll('.top-nav a[data-top-group], .sidebar-mobile-nav a[data-mobile-nav]').forEach(function (a) {
       var g = a.getAttribute('data-top-group') || a.getAttribute('data-mobile-nav');
@@ -642,14 +554,15 @@
     if (page.isHome) {
       html += '<div class="hero-panel">';
       html += '<div class="hero-kicker">' + escapeHtml(META.fullName) + ' · v' + escapeHtml(META.version) + '</div>';
-      html += '<h1 class="hero-title">Fluent Design Desktop Widget Library<br><span>PySide6 Extended Documentation</span></h1>';
+      html += '<h1 class="hero-title">Fluent Design Desktop Widget Library<br><span>PySide6 Fluent Documentation</span></h1>';
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
       html += '<div class="hero-actions">';
       html += '<a class="btn-primary" href="#/quick-start">Quick Start</a>';
       html += '<a class="btn-secondary" href="#/quick-start/download-gallery">Run / Get Gallery</a>';
       html += '<a class="btn-secondary" href="' + escapeHtml(META.releasesUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Releases</a>';
-      html += '<a class="btn-secondary" href="#/vispy">Browse Custom Widgets</a>';
-      html += '<a class="btn-secondary" href="#/buttons">Browse Official Widgets</a>';
+      html += '<a class="btn-secondary" href="#/basic-input">Basic Controls</a>';
+      html += '<a class="btn-secondary" href="#/materials">Materials & Theme</a>';
+      html += '<a class="btn-secondary" href="#/engineering-data">Engineering Components</a>';
       html += '</div>';
       if (page.stats) {
         html += '<div class="stats-strip">' + page.stats.map(function (s) {
@@ -675,6 +588,14 @@
       html += '<div class="doc-breadcrumb"><span>' + escapeHtml(page.category || 'Documentation') + '</span><span class="sep">/</span><span>' + escapeHtml(page.title) + '</span></div>';
       html += '<h1>' + escapeHtml(page.title) + '</h1>';
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
+      if (page.pageType === 'category') {
+        var filterKeys = page.filters || ['all', 'official', 'pro', 'enhanced', 'custom'];
+        html += '<div class="filter-bar" role="group" aria-label="Filter widgets by origin">';
+        filterKeys.forEach(function (key) {
+          html += '<button class="filter-btn' + (key === 'all' ? ' is-active' : '') + '" type="button" data-origin-filter="' + escapeHtml(key) + '" aria-pressed="' + (key === 'all' ? 'true' : 'false') + '">' + escapeHtml(FILTER_LABELS[key] || key) + '</button>';
+        });
+        html += '</div>';
+      }
       if (page.module || page.importHint || page.extraDep) {
         html += '<div class="page-meta-bar">';
         if (page.module) html += '<span>Module <code>' + escapeHtml(page.module) + '</code></span>';
@@ -696,11 +617,21 @@
 
     if (page.widgetGroups) {
       page.widgetGroups.forEach(function (wg) {
-        if (wg.title) html += '<div class="group-banner">' + escapeHtml(wg.title) + '</div>';
-        wg.widgets.forEach(function (w) {
-          html += renderWidgetEntry(page, w);
-          currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
-        });
+        if (page.pageType === 'category') {
+          html += '<section class="subcategory-block" id="' + escapeHtml(wg.id || '') + '" data-subcategory="' + escapeHtml(wg.id || '') + '">';
+          if (wg.title) html += '<h2 class="subcategory-title">' + escapeHtml(wg.title) + '</h2>';
+          wg.widgets.forEach(function (w) {
+            html += renderWidgetEntry(page, w);
+            currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
+          });
+          html += '</section>';
+        } else {
+          if (wg.title) html += '<div class="group-banner">' + escapeHtml(wg.title) + '</div>';
+          wg.widgets.forEach(function (w) {
+            html += renderWidgetEntry(page, w);
+            currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
+          });
+        }
       });
     }
 
@@ -768,6 +699,28 @@
               code: opt.code
             });
           });
+        });
+      });
+    }
+
+    var filterBar = docArticle.querySelector('.filter-bar');
+    if (filterBar) {
+      filterBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-origin-filter]');
+        if (!btn) return;
+        var origin = btn.getAttribute('data-origin-filter');
+        filterBar.querySelectorAll('[data-origin-filter]').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        docArticle.querySelectorAll('.widget-entry').forEach(function (entry) {
+          var match = origin === 'all' || entry.getAttribute('data-origin') === origin;
+          entry.classList.toggle('is-hidden', !match);
+        });
+        docArticle.querySelectorAll('.subcategory-block').forEach(function (block) {
+          var anyVisible = !!block.querySelector('.widget-entry:not(.is-hidden)');
+          block.classList.toggle('is-filter-empty', !anyVisible);
         });
       });
     }
@@ -936,6 +889,21 @@
     }
 
     var page = PAGE_MAP[route.pageId];
+    var requestedAnchor = route.anchorId;
+    if (!page) {
+      var legacy = null;
+      if (requestedAnchor && LEGACY_WIDGET_ROUTES[route.pageId + '/' + requestedAnchor]) {
+        legacy = LEGACY_WIDGET_ROUTES[route.pageId + '/' + requestedAnchor];
+      } else if (LEGACY_ROUTES[route.pageId]) {
+        legacy = LEGACY_ROUTES[route.pageId];
+      }
+      if (legacy && PAGE_MAP[legacy.pageId]) {
+        page = PAGE_MAP[legacy.pageId];
+        requestedAnchor = legacy.anchor || '';
+        var canonicalHash = '#/' + legacy.pageId + (requestedAnchor ? '/' + requestedAnchor : '');
+        try { window.history.replaceState(null, '', canonicalHash); } catch (e) {}
+      }
+    }
     if (!page) {
       currentPageId = '';
       renderSidebar();
@@ -946,7 +914,6 @@
     }
 
     // Resolve legacy merged anchor aliases transparently
-    var requestedAnchor = route.anchorId;
     var canonicalAnchor = requestedAnchor ? (ANCHOR_ALIASES[page.id + '/' + requestedAnchor] || requestedAnchor) : '';
     currentRouteKey = page.id + '/' + canonicalAnchor;
 

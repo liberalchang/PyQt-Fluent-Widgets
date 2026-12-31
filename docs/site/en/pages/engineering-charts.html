@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart Management | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="ECharts chart widgets and chart management with fallback.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, EChartsWidget, EChartsWidgetStrict, ChartManager">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Chart Management | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="ECharts chart widgets and chart management with fallback.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/echarts/EChartsWidget.png">
+  <meta property="og:image:alt" content="Chart Management — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chart Management | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="ECharts chart widgets and chart management with fallback.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/echarts/EChartsWidget.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chart Management | PySide6-Fluent-Kit Docs","description":"ECharts chart widgets and chart management with fallback.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/echarts/EChartsWidget.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, EChartsWidget, EChartsWidgetStrict, ChartManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Chart Management","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/engineering-charts">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/engineering-charts.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html" aria-current="page" class="is-active">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Engineering Components</p>
+      <h1>Chart Management</h1>
+      <p>ECharts chart widgets and chart management with fallback.</p>
+      <section class="seo-subcategory" id="eng-charts-e1-widget"><h2>E1 Chart Widgets</h2>
+      <section id="EChartsWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
+<h3>EChartsWidget <span class="seo-tag">Custom</span></h3>
+<p><code>EChartsWidget</code> includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use <code>echarts_widget_strict.EChartsWidgetStrict</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/echarts/EChartsWidget.png" alt="EChartsWidget widget preview" loading="lazy">
+<figcaption>EChartsWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>Signature</th><td><code>EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required</code></td></tr><tr><th>Common methods</th><td><code>setOption(option)</code>, <code>pushData(data)</code>, <code>contextMenuEvent(event)</code></td></tr><tr><th>Common signals</th><td><code>chartClicked(dict)</code>, <code>pageReloaded</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit.components.charts import EChartsWidget
+from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
+host = QWidget
+host.resize(860, 520)
+layout = QVBoxLayout(host) chart = EChartsWidget(host)
+option = basic_line_chart( x_data=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;Traffic Trend&quot;
+)
+chart.setOption(option)
+chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
+layout.addWidget(chart) host.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="EChartsWidgetStrict" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
+<h3>EChartsWidgetStrict <span class="seo-tag">Custom</span></h3>
+<p><code>EChartsWidget</code> includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use <code>echarts_widget_strict.EChartsWidgetStrict</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/echarts/EChartsWidget.png" alt="EChartsWidgetStrict widget preview" loading="lazy">
+<figcaption>EChartsWidgetStrict</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>Signature</th><td><code>EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required</code></td></tr><tr><th>Common methods</th><td><code>setOption(option)</code>, <code>pushData(data)</code>, <code>contextMenuEvent(event)</code></td></tr><tr><th>Common signals</th><td><code>chartClicked(dict)</code>, <code>pageReloaded</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit.components.charts import EChartsWidget
+from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
+host = QWidget
+host.resize(860, 520)
+layout = QVBoxLayout(host) chart = EChartsWidget(host)
+option = basic_line_chart( x_data=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;Traffic Trend&quot;
+)
+chart.setOption(option)
+chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
+layout.addWidget(chart) host.show
+sys.exit(app.exec)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="eng-charts-e2-manager"><h2>E2 Chart Management &amp; Fallback</h2>
+      <section id="ChartManager" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e2-manager">
+<h3>ChartManager <span class="seo-tag">Custom</span></h3>
+<p>Centrally manages configuration registration, hot updates, reloading, and unregistration for multiple <code>EChartsWidget</code> instances; the <code>presets</code> submodule provides line, bar, donut/pie, scatter, map, candlestick, radar, treemap, gauge, 3D, and <code>managed_*</code> presets.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/echarts/ChartManager.png" alt="ChartManager and the presets Library screenshot" loading="lazy">
+<figcaption>ChartManager and the presets Library</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.charts import ChartManager, get_chart_manager, register_chart, update_chart, reload_chart, reload_all_charts, get_chart_config, unregister_chart, get_registered_charts</code></td></tr><tr><th>Common signals</th><td><code>ChartManager.chartReloaded</code>, <code>dataUpdated(dict)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit.components.charts import ( EChartsWidget, register_chart, update_chart, reload_chart, get_chart_config, get_registered_charts, unregister_chart
+)
+from fluentkit.components.charts.presets import basic_bar_chart app = QApplication(sys.argv)
+host = QWidget
+layout = QVBoxLayout(host)
+chart = EChartsWidget(host)
+layout.addWidget(chart) opt = basic_bar_chart(x_data=[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], y_data=[10, 25, 18], title=&quot;Initial&quot;)
+chart.setOption(opt)
+register_chart(&quot;sales&quot;, chart, opt)
+print(&quot;registered:&quot;, get_registered_charts) new_opt = basic_bar_chart(x_data=[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], y_data=[14, 30, 22], title=&quot;Updated&quot;)
+update_chart(&quot;sales&quot;, new_opt)
+print(&quot;saved title:&quot;, get_chart_config(&quot;sales&quot;).get(&quot;title&quot;))
+reload_chart(&quot;sales&quot;)
+unregister_chart(&quot;sales&quot;)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./engineering-ai.html">Previous: AI Collaboration Workbench</a></div>
+        <div></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

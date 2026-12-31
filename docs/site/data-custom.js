@@ -1110,7 +1110,7 @@ window.DOCS_CUSTOM = [
   },
   {
     "id": "data-workspace",
-    "title": "数据工作区与业务组合 (M14 / M22 / M28)",
+    "title": "数据工作区与业务组合",
     "category": "数据视图、表格与表单",
     "topGroup": "custom",
     "module": "fluentkit.components.data_workspace / examples.app_workflows",
@@ -1383,7 +1383,7 @@ window.DOCS_CUSTOM = [
   },
   {
     "id": "workspace-tools",
-    "title": "工作区与停靠外壳 (M5 / M14)",
+    "title": "工作区与停靠外壳",
     "category": "布局与卡片",
     "topGroup": "custom",
     "module": "fluentkit.components.workspace",
@@ -1596,7 +1596,7 @@ window.DOCS_CUSTOM = [
   },
   {
     "id": "ai-conversations",
-    "title": "多会话 AI 协作工作台 (M8 / M16)",
+    "title": "多会话 AI 协作工作台",
     "category": "聊天与 AI",
     "topGroup": "custom",
     "module": "fluentkit.components.conversations",

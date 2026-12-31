@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导航 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 导航, 基础控件, NavigationInterface, NavigationBar, NavigationPanel, NavigationAvatarWidget, NavigationTreeWidget, NavigationWidget, NavigationPushButton, NavigationToolButton, NavigationBarPushButton, NavigationSeparator, NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FilledNavigationBar, FilledMSNavigationBar">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="导航 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/windows-nav-preview.png">
+  <meta property="og:image:alt" content="导航 — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="导航 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/windows-nav-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"导航 | PySide6-Fluent-Kit 文档","description":"侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/windows-nav-preview.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 导航, 基础控件, NavigationInterface, NavigationBar, NavigationPanel, NavigationAvatarWidget, NavigationTreeWidget, NavigationWidget, NavigationPushButton, NavigationToolButton, NavigationBarPushButton, NavigationSeparator, NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FilledNavigationBar, FilledMSNavigationBar","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"导航","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="./about.html">简介</a>
+        <a href="../#/basic-navigation">交互式文档</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./basic-input.html">输入</a></li>
+<li><a href="./basic-layout.html">布局</a></li>
+<li><a href="./basic-cards.html">卡片与设置</a></li>
+<li><a href="./basic-data.html">数据与表单</a></li>
+<li><a href="./basic-navigation.html" aria-current="page" class="is-active">导航</a></li>
+<li><a href="./basic-menu.html">菜单与命令</a></li>
+<li><a href="./basic-windows.html">窗口</a></li>
+<li><a href="./basic-feedback.html">反馈与弹窗</a></li>
+<li><a href="./basic-icons.html">图标</a></li>
+<li><a href="./basic-appearance.html">外观与标签</a></li>
+<li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./materials.html">材质与主题</a></li>
+<li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
+<li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
+<li><a href="./engineering-drawing.html">绘图与三维工作台</a></li>
+<li><a href="./engineering-ai.html">AI 协作工作台</a></li>
+<li><a href="./engineering-charts.html">图表管理</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基础控件</p>
+      <h1>导航</h1>
+      <p>侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。</p>
+      <section class="seo-subcategory" id="nav-sidebar"><h2>侧栏导航</h2>
+      <section id="NavigationInterface" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationInterface <span class="seo-tag">官方</span></h3>
+<p><code>NavigationInterface</code> 与 <code>NavigationPanel</code> 是 <code>FluentWindow</code> 内部使用的可展开侧栏导航组件；<code>NavigationBar</code> 为 Store 风格紧凑竖向图标导航栏。</p>
+<div class="seo-images">
+<figure><img src="../assets/windows-nav-preview.png" alt="NavigationInterface 控件预览" loading="lazy">
+<figcaption>NavigationInterface</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationInterface, NavigationBar, NavigationPanel, NavigationItemPosition, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationInterface, NavigationBar, NavigationItemPosition, FluentIcon bar = NavigationBar
+bar.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;Home&quot;)
+bar.addItem(&quot;cfg&quot;, FluentIcon.SETTING, &quot;Settings&quot;, position=NavigationItemPosition.BOTTOM)
+bar.setCurrentItem(&quot;home&quot;) nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
+nav.addItem(&quot;overview&quot;, FluentIcon.HOME, &quot;Overview&quot;)</code></pre>
+</section>
+      <section id="NavigationBar" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationBar <span class="seo-tag">官方</span></h3>
+<p><code>NavigationInterface</code> 与 <code>NavigationPanel</code> 是 <code>FluentWindow</code> 内部使用的可展开侧栏导航组件；<code>NavigationBar</code> 为 Store 风格紧凑竖向图标导航栏。</p>
+<div class="seo-images">
+<figure><img src="../assets/windows-nav-preview.png" alt="NavigationBar 控件预览" loading="lazy">
+<figcaption>NavigationBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationInterface, NavigationBar, NavigationPanel, NavigationItemPosition, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationInterface, NavigationBar, NavigationItemPosition, FluentIcon bar = NavigationBar
+bar.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;Home&quot;)
+bar.addItem(&quot;cfg&quot;, FluentIcon.SETTING, &quot;Settings&quot;, position=NavigationItemPosition.BOTTOM)
+bar.setCurrentItem(&quot;home&quot;) nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
+nav.addItem(&quot;overview&quot;, FluentIcon.HOME, &quot;Overview&quot;)</code></pre>
+</section>
+      <section id="NavigationPanel" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationPanel <span class="seo-tag">官方</span></h3>
+<p><code>NavigationInterface</code> 与 <code>NavigationPanel</code> 是 <code>FluentWindow</code> 内部使用的可展开侧栏导航组件；<code>NavigationBar</code> 为 Store 风格紧凑竖向图标导航栏。</p>
+<div class="seo-images">
+<figure><img src="../assets/windows-nav-preview.png" alt="NavigationPanel 控件预览" loading="lazy">
+<figcaption>NavigationPanel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationInterface, NavigationBar, NavigationPanel, NavigationItemPosition, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationInterface, NavigationBar, NavigationItemPosition, FluentIcon bar = NavigationBar
+bar.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;Home&quot;)
+bar.addItem(&quot;cfg&quot;, FluentIcon.SETTING, &quot;Settings&quot;, position=NavigationItemPosition.BOTTOM)
+bar.setCurrentItem(&quot;home&quot;) nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
+nav.addItem(&quot;overview&quot;, FluentIcon.HOME, &quot;Overview&quot;)</code></pre>
+</section>
+      <section id="NavigationAvatarWidget" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationAvatarWidget <span class="seo-tag">官方</span></h3>
+<p>侧边导航栏头像组件（继承 <code>NavigationWidget</code>），常放置在导航栏底部用于展示当前用户头像与名称并响应点击打开账户菜单或个人页。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationAvatarWidget, NavigationItemPosition</code></td></tr><tr><th>构造签名</th><td><code>NavigationAvatarWidget(name: str, avatar: str | QPixmap | QImage = None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setName(name)</code>、<code>setAvatar(avatar)</code></td></tr><tr><th>常用信号</th><td>继承 <code>NavigationWidget.clicked(bool)</code>、<code>selectedChanged(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationInterface, NavigationAvatarWidget, NavigationItemPosition nav = NavigationInterface
+nav.addWidget( routeKey=&quot;avatar&quot;, widget=NavigationAvatarWidget(&quot;Liber&quot;, &quot;:/icon/images/logo.png&quot;), onClick=lambda: print(&quot;open profile&quot;), position=NavigationItemPosition.BOTTOM,
+)</code></pre>
+</section>
+      <section id="NavigationTreeWidget" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationTreeWidget <span class="seo-tag">官方</span></h3>
+<p>支持多级折叠展开的侧边导航树状节点（继承 <code>NavigationTreeWidgetBase</code>），可嵌套子节点并记忆展开状态。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationTreeWidget, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationTreeWidget(icon, text: str, isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addChild(child)</code>、<code>insertChild(index, child)</code>、<code>removeChild(child)</code>、<code>childItems</code>、<code>setExpanded(isExpanded, ani=False)</code>、<code>isRoot</code>、<code>isLeaf</code>、<code>setRememberExpandState(remember)</code></td></tr><tr><th>常用信号</th><td><code>expanded</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationTreeWidget, FluentIcon root = NavigationTreeWidget(FluentIcon.FOLDER, &quot;组件库&quot;, isSelectable=False)
+child = NavigationTreeWidget(FluentIcon.DOCUMENT, &quot;按钮文档&quot;, isSelectable=True)
+root.addChild(child)
+root.setExpanded(True)</code></pre>
+</section>
+      <section id="NavigationWidget" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationWidget <span class="seo-tag">官方</span></h3>
+<p>所有侧边导航项的抽象基类（继承 <code>QWidget</code>），定义折叠态、选中态、文本颜色与指示条颜色协议，自定义导航项时继承此类。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationWidget</code></td></tr><tr><th>构造签名</th><td><code>NavigationWidget(isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>click</code>、<code>setCompacted(isCompacted)</code>、<code>setSelected(isSelected)</code>、<code>setTextColor(light, dark)</code>、<code>setLightTextColor(color)</code>、<code>setDarkTextColor(color)</code>、<code>setIndicatorColor(light, dark)</code>、<code>indicatorRect</code></td></tr><tr><th>常用信号</th><td><code>clicked(bool)</code>、<code>selectedChanged(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationWidget class CustomNavItem(NavigationWidget): def __init__(self, parent=None): super.__init__(isSelectable=True, parent=parent) self.setFixedHeight(40)</code></pre>
+</section>
+      <section id="NavigationPushButton" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationPushButton <span class="seo-tag">官方</span></h3>
+<p>标准侧边导航按钮（继承 <code>NavigationWidget</code>），用于 <code>NavigationInterface</code> / <code>NavigationPanel</code> 显示图标与文本。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationPushButton(icon, text: str, isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>text</code>、<code>setText(text)</code>、<code>icon</code>、<code>setIcon(icon)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationPushButton, FluentIcon item = NavigationPushButton(FluentIcon.HOME, &quot;首页&quot;, isSelectable=True)</code></pre>
+</section>
+      <section id="NavigationToolButton" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationToolButton <span class="seo-tag">官方</span></h3>
+<p>侧边导航栏紧凑图标工具按钮（继承 <code>NavigationPushButton</code>），用于顶部菜单按钮、返回按钮等纯图标操作。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationToolButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationToolButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCompacted(isCompacted)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationToolButton, FluentIcon btn = NavigationToolButton(FluentIcon.MENU)</code></pre>
+</section>
+      <section id="NavigationBarPushButton" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationBarPushButton <span class="seo-tag">官方</span></h3>
+<p><code>NavigationBar</code> 内部使用的竖向图标+文字导航按钮（继承 <code>NavigationPushButton</code>），支持单独指定选中态图标与颜色。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationBarPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationBarPushButton(icon, text: str, isSelectable: bool, selectedIcon=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>selectedIcon</code>、<code>setSelectedIcon(icon)</code>、<code>setSelectedColor(light, dark)</code>、<code>setSelectedTextVisible(isVisible)</code>、<code>indicatorRect</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationBarPushButton, FluentIcon btn = NavigationBarPushButton(FluentIcon.HOME, &quot;首页&quot;, isSelectable=True, selectedIcon=FluentIcon.HOME_FILL)</code></pre>
+</section>
+      <section id="NavigationSeparator" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationSeparator <span class="seo-tag">官方</span></h3>
+<p>侧边导航栏水平分隔线（继承 <code>NavigationWidget</code>），用于区分导航分组。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationSeparator</code></td></tr><tr><th>构造签名</th><td><code>NavigationSeparator(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCompacted(isCompacted)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationSeparator sep = NavigationSeparator</code></pre>
+</section>
+      <section id="NavigationItemHeader" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationItemHeader <span class="seo-tag">官方</span></h3>
+<p>侧边导航分组标题 <code>NavigationItemHeader</code>、底部用户卡片 <code>NavigationUserCard</code>（v1.10.0 新增）以及导航展开模式枚举 <code>NavigationDisplayMode</code>（<code>MINIMAL</code> / <code>COMPACT</code> / <code>EXPAND</code> / <code>MENU</code> / <code>AUTO</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode</code></td></tr><tr><th>构造签名</th><td><code>NavigationItemHeader(text, parent=None) / NavigationUserCard(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>NavigationItemHeader.setText(text)</code>、<code>setCompacted(bool)</code>；<code>NavigationUserCard.setTitle(text)</code>、<code>setSubtitle(text)</code>、<code>setAvatarIcon(icon)</code>、<code>setAvatarBackgroundColor(color)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FluentIcon header = NavigationItemHeader(&quot;工作区&quot;)
+card = NavigationUserCard
+card.setTitle(&quot;liber&quot;)
+card.setSubtitle(&quot;PySide6&quot;)
+card.setAvatarIcon(FluentIcon.ROBOT)</code></pre>
+</section>
+      <section id="NavigationUserCard" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationUserCard <span class="seo-tag">官方</span></h3>
+<p>侧边导航分组标题 <code>NavigationItemHeader</code>、底部用户卡片 <code>NavigationUserCard</code>（v1.10.0 新增）以及导航展开模式枚举 <code>NavigationDisplayMode</code>（<code>MINIMAL</code> / <code>COMPACT</code> / <code>EXPAND</code> / <code>MENU</code> / <code>AUTO</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode</code></td></tr><tr><th>构造签名</th><td><code>NavigationItemHeader(text, parent=None) / NavigationUserCard(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>NavigationItemHeader.setText(text)</code>、<code>setCompacted(bool)</code>；<code>NavigationUserCard.setTitle(text)</code>、<code>setSubtitle(text)</code>、<code>setAvatarIcon(icon)</code>、<code>setAvatarBackgroundColor(color)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FluentIcon header = NavigationItemHeader(&quot;工作区&quot;)
+card = NavigationUserCard
+card.setTitle(&quot;liber&quot;)
+card.setSubtitle(&quot;PySide6&quot;)
+card.setAvatarIcon(FluentIcon.ROBOT)</code></pre>
+</section>
+      <section id="NavigationDisplayMode" class="seo-widget" data-origin="official" data-subcategory="nav-sidebar">
+<h3>NavigationDisplayMode <span class="seo-tag">官方</span></h3>
+<p>侧边导航分组标题 <code>NavigationItemHeader</code>、底部用户卡片 <code>NavigationUserCard</code>（v1.10.0 新增）以及导航展开模式枚举 <code>NavigationDisplayMode</code>（<code>MINIMAL</code> / <code>COMPACT</code> / <code>EXPAND</code> / <code>MENU</code> / <code>AUTO</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode</code></td></tr><tr><th>构造签名</th><td><code>NavigationItemHeader(text, parent=None) / NavigationUserCard(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>NavigationItemHeader.setText(text)</code>、<code>setCompacted(bool)</code>；<code>NavigationUserCard.setTitle(text)</code>、<code>setSubtitle(text)</code>、<code>setAvatarIcon(icon)</code>、<code>setAvatarBackgroundColor(color)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FluentIcon header = NavigationItemHeader(&quot;工作区&quot;)
+card = NavigationUserCard
+card.setTitle(&quot;liber&quot;)
+card.setSubtitle(&quot;PySide6&quot;)
+card.setAvatarIcon(FluentIcon.ROBOT)</code></pre>
+</section>
+      <section id="FilledNavigationBar" class="seo-widget" data-origin="pro" data-subcategory="nav-sidebar">
+<h3>FilledNavigationBar <span class="seo-tag">PRO</span></h3>
+<p>填充导航栏。可通过 <code>from fluentkit import FilledNavigationBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/FilledNavigationBar.png" alt="FilledNavigationBar 控件截图" loading="lazy">
+<figcaption>FilledNavigationBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FilledNavigationBar</code></td></tr><tr><th>构造签名</th><td><code>FilledNavigationBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>removeWidget</code>, <code>insertItem</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledNavigationBar widget = FilledNavigationBar</code></pre>
+</section>
+      <section id="FilledMSNavigationBar" class="seo-widget" data-origin="pro" data-subcategory="nav-sidebar">
+<h3>FilledMSNavigationBar <span class="seo-tag">PRO</span></h3>
+<p>填充微软商店样式导航栏。可通过 <code>from fluentkit import FilledMSNavigationBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/FilledMSNavigationBar.png" alt="FilledMSNavigationBar 控件截图" loading="lazy">
+<figcaption>FilledMSNavigationBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FilledMSNavigationBar</code></td></tr><tr><th>构造签名</th><td><code>FilledMSNavigationBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>removeWidget</code>, <code>insertItem</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledMSNavigationBar widget = FilledMSNavigationBar</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="nav-top-segment"><h2>顶部与分段导航</h2>
+      <section id="Pivot" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>Pivot <span class="seo-tag">官方</span></h3>
+<p><code>Pivot</code> 为下划线式轻量导航；<code>SegmentedWidget</code> 为带滑块胶囊分段选择器（另有图标版 <code>SegmentedToolWidget</code>、<code>SegmentedToggleToolWidget</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-navigation.png" alt="Pivot 控件预览" loading="lazy">
+<figcaption>Pivot</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Pivot, SegmentedWidget, SegmentedToolWidget, SegmentedToggleToolWidget</code></td></tr><tr><th>常用方法</th><td><code>addItem(routeKey, text, onClick=None, icon=None)</code>、<code>setCurrentItem(routeKey)</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Pivot, SegmentedWidget pivot = Pivot
+pivot.addItem(&quot;overview&quot;, &quot;概览&quot;)
+pivot.addItem(&quot;api&quot;, &quot;API&quot;)
+pivot.setCurrentItem(&quot;overview&quot;) seg = SegmentedWidget
+seg.addItem(&quot;day&quot;, &quot;按天&quot;)
+seg.addItem(&quot;week&quot;, &quot;按周&quot;)
+seg.setCurrentItem(&quot;week&quot;)</code></pre>
+</section>
+      <section id="SegmentedWidget" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>SegmentedWidget <span class="seo-tag">官方</span></h3>
+<p><code>Pivot</code> 为下划线式轻量导航；<code>SegmentedWidget</code> 为带滑块胶囊分段选择器（另有图标版 <code>SegmentedToolWidget</code>、<code>SegmentedToggleToolWidget</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-navigation.png" alt="SegmentedWidget 控件预览" loading="lazy">
+<figcaption>SegmentedWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Pivot, SegmentedWidget, SegmentedToolWidget, SegmentedToggleToolWidget</code></td></tr><tr><th>常用方法</th><td><code>addItem(routeKey, text, onClick=None, icon=None)</code>、<code>setCurrentItem(routeKey)</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Pivot, SegmentedWidget pivot = Pivot
+pivot.addItem(&quot;overview&quot;, &quot;概览&quot;)
+pivot.addItem(&quot;api&quot;, &quot;API&quot;)
+pivot.setCurrentItem(&quot;overview&quot;) seg = SegmentedWidget
+seg.addItem(&quot;day&quot;, &quot;按天&quot;)
+seg.addItem(&quot;week&quot;, &quot;按周&quot;)
+seg.setCurrentItem(&quot;week&quot;)</code></pre>
+</section>
+      <section id="BreadcrumbBar" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>BreadcrumbBar <span class="seo-tag">官方</span></h3>
+<p>层级路径面包屑，空间不足时自动折叠前置节点。</p>
+<div class="seo-images">
+<figure><img src="../assets/breadcrumb-preview.png" alt="BreadcrumbBar 真实面包屑预览" loading="lazy">
+<figcaption>BreadcrumbBar：Workspace &gt; Docs &gt; Widgets &gt; BreadcrumbBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import BreadcrumbBar</code></td></tr><tr><th>常用方法</th><td><code>addItem(routeKey, text)</code>、<code>setCurrentItem(routeKey)</code>、<code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import BreadcrumbBar bc = BreadcrumbBar
+bc.addItem(&quot;root&quot;, &quot;工作区&quot;)
+bc.addItem(&quot;docs&quot;, &quot;文档&quot;)
+bc.currentItemChanged.connect(lambda key: print(&quot;jump:&quot;, key))</code></pre>
+</section>
+      <section id="BreadcrumbWidget" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>BreadcrumbWidget <span class="seo-tag">官方</span></h3>
+<p>面包屑按钮与省略按钮的共同基类（继承 <code>QWidget</code>），仅暴露 <code>clicked</code> 信号。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.navigation.breadcrumb import BreadcrumbWidget</code></td></tr><tr><th>构造签名</th><td><code>BreadcrumbWidget(parent=None)</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.navigation.breadcrumb import BreadcrumbWidget class CustomCrumb(BreadcrumbWidget): pass</code></pre>
+</section>
+      <section id="BreadcrumbItem" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>BreadcrumbItem <span class="seo-tag">官方</span></h3>
+<p><code>BreadcrumbBar</code> 的单个路径节点（继承 <code>BreadcrumbWidget</code>），管理 <code>routeKey</code>、文本、根节点与选中态。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import BreadcrumbItem</code></td></tr><tr><th>构造签名</th><td><code>BreadcrumbItem(routeKey: str, text: str, index: int, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText(text)</code>、<code>isRoot</code>、<code>setSelected(isSelected)</code>、<code>setFont(font)</code>、<code>setSpacing(spacing)</code></td></tr><tr><th>常用信号</th><td>继承 <code>BreadcrumbWidget.clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import BreadcrumbItem item = BreadcrumbItem(&quot;docs&quot;, &quot;文档&quot;, index=0)</code></pre>
+</section>
+      <section id="PivotItem" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>PivotItem <span class="seo-tag">官方</span></h3>
+<p><code>Pivot</code> 导航栏中的单项标签按钮（继承 <code>PushButton</code>），支持 <code>isSelected</code> 状态切换与 <code>itemClicked</code> 信号。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import PivotItem</code></td></tr><tr><th>构造签名</th><td><code>PivotItem(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setSelected(isSelected)</code></td></tr><tr><th>常用信号</th><td><code>itemClicked(PivotItem)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PivotItem item = PivotItem
+item.setText(&quot;概览&quot;)
+item.setSelected(True)</code></pre>
+</section>
+      <section id="SegmentedItem" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>SegmentedItem <span class="seo-tag">官方</span></h3>
+<p><code>SegmentedWidget</code> 的胶囊分段项（继承 <code>PivotItem</code>），复用 <code>setSelected</code> 与 <code>itemClicked</code> 信号并采用分段样式。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SegmentedItem</code></td></tr><tr><th>构造签名</th><td><code>SegmentedItem(parent=None)</code></td></tr><tr><th>常用方法</th><td>继承 <code>PivotItem.setSelected(isSelected)</code></td></tr><tr><th>常用信号</th><td>继承 <code>PivotItem.itemClicked(PivotItem)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SegmentedItem item = SegmentedItem
+item.setText(&quot;按天&quot;)</code></pre>
+</section>
+      <section id="SegmentedToolItem" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>SegmentedToolItem <span class="seo-tag">官方</span></h3>
+<p><code>SegmentedToolWidget</code> 与 <code>SegmentedToggleToolWidget</code> 的内部按钮项实现，支持选中态切换与图标展示。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SegmentedToolItem, SegmentedToggleToolItem</code></td></tr><tr><th>构造签名</th><td><code>SegmentedToolItem(parent=None) / SegmentedToggleToolItem(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setSelected(bool)</code></td></tr><tr><th>常用信号</th><td><code>itemClicked(item)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SegmentedToolWidget, SegmentedToggleToolWidget, FluentIcon seg = SegmentedToggleToolWidget
+seg.addItem(&quot;list&quot;, FluentIcon.MENU)
+seg.addItem(&quot;grid&quot;, FluentIcon.TILES)</code></pre>
+</section>
+      <section id="SegmentedToggleToolItem" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>SegmentedToggleToolItem <span class="seo-tag">官方</span></h3>
+<p><code>SegmentedToolWidget</code> 与 <code>SegmentedToggleToolWidget</code> 的内部按钮项实现，支持选中态切换与图标展示。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SegmentedToolItem, SegmentedToggleToolItem</code></td></tr><tr><th>构造签名</th><td><code>SegmentedToolItem(parent=None) / SegmentedToggleToolItem(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setSelected(bool)</code></td></tr><tr><th>常用信号</th><td><code>itemClicked(item)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SegmentedToolWidget, SegmentedToggleToolWidget, FluentIcon seg = SegmentedToggleToolWidget
+seg.addItem(&quot;list&quot;, FluentIcon.MENU)
+seg.addItem(&quot;grid&quot;, FluentIcon.TILES)</code></pre>
+</section>
+      <section id="TopNavigationBar" class="seo-widget" data-origin="custom" data-subcategory="nav-top-segment">
+<h3>TopNavigationBar <span class="seo-tag">二开</span></h3>
+<p>可独立嵌入任意 <code>QWidget</code> 的水平导航栏组件（子项 <code>TopNavigationBarPushButton</code>），支持图标/文字显隐切换、自定义选中色与 <code>QStackedWidget</code> 绑定。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/top-navigation/TopNavigationBar.png" alt="TopNavigationBar 控件截图" loading="lazy">
+<figcaption>TopNavigationBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TopNavigationBar, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>TopNavigationBar(parent=None, showReturnButton=False)</code></td></tr><tr><th>常用方法</th><td><code>addItem(...)</code>、<code>addWidget(...)</code>、<code>insertItem(...)</code>、<code>removeWidget(...)</code>、<code>setCurrentItem(key)</code>、<code>setTextVisible(bool)</code>、<code>setSelectedColor(color)</code>、<code>setResponsiveWidth(hideWidth, showWidth)</code>、<code>setReturnButtonVisible(bool)</code>、<code>setStackedWidget(sw)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication
+from fluentkit import TopNavigationBar, FluentIcon app = QApplication(sys.argv)
+bar = TopNavigationBar(showReturnButton=True)
+bar.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;Overview&quot;)
+bar.addItem(&quot;widgets&quot;, FluentIcon.APPLICATION, &quot;Widgets&quot;)
+bar.setCurrentItem(&quot;widgets&quot;)
+bar.setResponsiveWidth(760, 840)
+bar.resize(900, 56)
+bar.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="SegmentedToggleToolWidget" class="seo-widget" data-origin="official" data-subcategory="nav-top-segment">
+<h3>SegmentedToggleToolWidget <span class="seo-tag">官方</span></h3>
+<p>带图标的可切换分段工具条组件。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SegmentedToggleToolWidget</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="nav-tabs-pager"><h2>标签页与翻页</h2>
+      <section id="TabBar" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>TabBar <span class="seo-tag">官方</span></h3>
+<p>类似浏览器风格的可拖拽、可关闭标签栏与组合容器。</p>
+<div class="seo-images">
+<figure><img src="../assets/tabs-scroll-preview.png" alt="TabBar 控件预览" loading="lazy">
+<figcaption>TabBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TabBar, TabWidget, TabCloseButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TabBar, FluentIcon tabs = TabBar
+tabs.addTab(&quot;t1&quot;, &quot;日志&quot;, icon=FluentIcon.DOCUMENT)
+tabs.addTab(&quot;t2&quot;, &quot;性能&quot;, icon=FluentIcon.SPEED_HIGH)</code></pre>
+</section>
+      <section id="TabWidget" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>TabWidget <span class="seo-tag">官方</span></h3>
+<p>类似浏览器风格的可拖拽、可关闭标签栏与组合容器。</p>
+<div class="seo-images">
+<figure><img src="../assets/tabs-scroll-preview.png" alt="TabWidget 控件预览" loading="lazy">
+<figcaption>TabWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TabBar, TabWidget, TabCloseButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TabBar, FluentIcon tabs = TabBar
+tabs.addTab(&quot;t1&quot;, &quot;日志&quot;, icon=FluentIcon.DOCUMENT)
+tabs.addTab(&quot;t2&quot;, &quot;性能&quot;, icon=FluentIcon.SPEED_HIGH)</code></pre>
+</section>
+      <section id="FlipView" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>FlipView <span class="seo-tag">官方</span></h3>
+<p>轮播支持 <code>FlipView</code> / <code>HorizontalFlipView</code> / <code>VerticalFlipView</code>；翻页指示支持 <code>PipsPager</code> / <code>HorizontalPipsPager</code> / <code>VerticalPipsPager</code>；切换动画堆栈含 <code>PopUpAniStackedWidget</code>、<code>OpacityAniStackedWidget</code>、<code>TransitionStackedWidget</code>、<code>EntranceTransitionStackedWidget</code>、<code>DrillInTransitionStackedWidget</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/flip-pager-preview.png" alt="FlipView 控件预览" loading="lazy">
+<figcaption>FlipView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager pager = PipsPager
+pager.setPageNumber(6)
+pager.setCurrentIndex(2)</code></pre>
+</section>
+      <section id="PipsPager" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>PipsPager <span class="seo-tag">官方</span></h3>
+<p>轮播支持 <code>FlipView</code> / <code>HorizontalFlipView</code> / <code>VerticalFlipView</code>；翻页指示支持 <code>PipsPager</code> / <code>HorizontalPipsPager</code> / <code>VerticalPipsPager</code>；切换动画堆栈含 <code>PopUpAniStackedWidget</code>、<code>OpacityAniStackedWidget</code>、<code>TransitionStackedWidget</code>、<code>EntranceTransitionStackedWidget</code>、<code>DrillInTransitionStackedWidget</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/flip-pager-preview.png" alt="PipsPager 控件预览" loading="lazy">
+<figcaption>PipsPager</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager pager = PipsPager
+pager.setPageNumber(6)
+pager.setCurrentIndex(2)</code></pre>
+</section>
+      <section id="TransitionStackedWidget" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>TransitionStackedWidget <span class="seo-tag">官方</span></h3>
+<p>轮播支持 <code>FlipView</code> / <code>HorizontalFlipView</code> / <code>VerticalFlipView</code>；翻页指示支持 <code>PipsPager</code> / <code>HorizontalPipsPager</code> / <code>VerticalPipsPager</code>；切换动画堆栈含 <code>PopUpAniStackedWidget</code>、<code>OpacityAniStackedWidget</code>、<code>TransitionStackedWidget</code>、<code>EntranceTransitionStackedWidget</code>、<code>DrillInTransitionStackedWidget</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/flip-pager-preview.png" alt="TransitionStackedWidget 控件预览" loading="lazy">
+<figcaption>TransitionStackedWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager pager = PipsPager
+pager.setPageNumber(6)
+pager.setCurrentIndex(2)</code></pre>
+</section>
+      <section id="FlipImageDelegate" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>FlipImageDelegate <span class="seo-tag">官方</span></h3>
+<p><code>FlipView</code> 的默认图片绘制代理（继承 <code>QStyledItemDelegate</code>），负责圆角裁切与按比例渲染轮播图片。可通过 <code>setBorderRadius</code> 调整圆角或继承自定义绘制逻辑。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FlipImageDelegate</code></td></tr><tr><th>构造签名</th><td><code>FlipImageDelegate(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>itemSize(index)</code>、<code>setBorderRadius(radius)</code>、<code>paint(painter, option, index)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import HorizontalFlipView, FlipImageDelegate flip = HorizontalFlipView
+delegate = FlipImageDelegate(flip)
+delegate.setBorderRadius(10)
+flip.setItemDelegate(delegate)</code></pre>
+</section>
+      <section id="PipsScrollButtonDisplayMode" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>PipsScrollButtonDisplayMode <span class="seo-tag">官方</span></h3>
+<p>滚动条手柄显示模式（<code>ALWAYS</code> / <code>ON_HOVER</code>）与圆点翻页器 <code>PipsPager</code> 箭头按钮显示模式枚举（<code>ALWAYS</code> / <code>ON_HOVER</code> / <code>NEVER</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager, PipsScrollButtonDisplayMode, ScrollBarHandleDisplayMode pager = PipsPager
+pager.setNextButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)
+pager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)</code></pre>
+</section>
+      <section id="RoundTabBar" class="seo-widget" data-origin="pro" data-subcategory="nav-tabs-pager">
+<h3>RoundTabBar <span class="seo-tag">PRO</span></h3>
+<p>圆角标签栏。可通过 <code>from fluentkit import RoundTabBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tabs-scroll/RoundTabBar.png" alt="RoundTabBar 控件截图" loading="lazy">
+<figcaption>RoundTabBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTabBar</code></td></tr><tr><th>构造签名</th><td><code>RoundTabBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTabBorderRadius</code>, <code>setTabSpacing</code>, <code>insertTab</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTabBar widget = RoundTabBar</code></pre>
+</section>
+      <section id="RoundTabWidget" class="seo-widget" data-origin="pro" data-subcategory="nav-tabs-pager">
+<h3>RoundTabWidget <span class="seo-tag">PRO</span></h3>
+<p>圆角标签页组件。可通过 <code>from fluentkit import RoundTabWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tabs-scroll/RoundTabWidget.png" alt="RoundTabWidget 控件截图" loading="lazy">
+<figcaption>RoundTabWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTabWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>常用方法</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTabWidget widget = RoundTabWidget</code></pre>
+</section>
+      <section id="HorizontalPipsPager" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>HorizontalPipsPager <span class="seo-tag">官方</span></h3>
+<p>水平排列的圆点翻页指示器。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalPipsPager</code></td></tr></tbody></table></div>
+</section>
+      <section id="HorizontalFlipView" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>HorizontalFlipView <span class="seo-tag">官方</span></h3>
+<p>水平方向轮播视图。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalFlipView</code></td></tr></tbody></table></div>
+</section>
+      <section id="VerticalFlipView" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
+<h3>VerticalFlipView <span class="seo-tag">官方</span></h3>
+<p>垂直方向轮播视图。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalFlipView</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="nav-lite-filter"><h2>轻量筛选</h2>
+      <section id="ExclusiveLiteFilter" class="seo-widget" data-origin="pro" data-subcategory="nav-lite-filter">
+<h3>ExclusiveLiteFilter <span class="seo-tag">PRO</span></h3>
+<p>互斥过滤器。可通过 <code>from fluentkit import ExclusiveLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/ExclusiveLiteFilter.png" alt="ExclusiveLiteFilter 控件截图" loading="lazy">
+<figcaption>ExclusiveLiteFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ExclusiveLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>ExclusiveLiteFilter(items=None, parent=None, *, deselectable=False)</code></td></tr><tr><th>常用方法</th><td><code>setDeselectable</code>, <code>setCurrentIndex</code>, <code>setCurrentText</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ExclusiveLiteFilter widget = ExclusiveLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="MultiSelectionLiteFilter" class="seo-widget" data-origin="pro" data-subcategory="nav-lite-filter">
+<h3>MultiSelectionLiteFilter <span class="seo-tag">PRO</span></h3>
+<p>多选过滤器。可通过 <code>from fluentkit import MultiSelectionLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/MultiSelectionLiteFilter.png" alt="MultiSelectionLiteFilter 控件截图" loading="lazy">
+<figcaption>MultiSelectionLiteFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiSelectionLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionLiteFilter(items=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItemSelected</code>, <code>setSelectedIndexes</code>, <code>setSelectedTexts</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>itemToggled</code>, <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MultiSelectionLiteFilter widget = MultiSelectionLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="OutlinedExclusiveLiteFilter" class="seo-widget" data-origin="pro" data-subcategory="nav-lite-filter">
+<h3>OutlinedExclusiveLiteFilter <span class="seo-tag">PRO</span></h3>
+<p>描边互斥过滤器。可通过 <code>from fluentkit import OutlinedExclusiveLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png" alt="OutlinedExclusiveLiteFilter 控件截图" loading="lazy">
+<figcaption>OutlinedExclusiveLiteFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import OutlinedExclusiveLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>OutlinedExclusiveLiteFilter(items=None, parent=None, *, deselectable=False)</code></td></tr><tr><th>常用方法</th><td><code>setDeselectable</code>, <code>setCurrentIndex</code>, <code>setCurrentText</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import OutlinedExclusiveLiteFilter widget = OutlinedExclusiveLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="OutlinedMultiSelectionLiteFilter" class="seo-widget" data-origin="pro" data-subcategory="nav-lite-filter">
+<h3>OutlinedMultiSelectionLiteFilter <span class="seo-tag">PRO</span></h3>
+<p>描边多选过滤器。可通过 <code>from fluentkit import OutlinedMultiSelectionLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png" alt="OutlinedMultiSelectionLiteFilter 控件截图" loading="lazy">
+<figcaption>OutlinedMultiSelectionLiteFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import OutlinedMultiSelectionLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>OutlinedMultiSelectionLiteFilter(items=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItemSelected</code>, <code>setSelectedIndexes</code>, <code>setSelectedTexts</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>itemToggled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import OutlinedMultiSelectionLiteFilter widget = OutlinedMultiSelectionLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./basic-data.html">上一页：数据与表单</a></div>
+        <div><a href="./basic-menu.html">下一页：菜单与命令</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

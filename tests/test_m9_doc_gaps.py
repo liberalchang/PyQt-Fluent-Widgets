@@ -1101,21 +1101,23 @@ class TestM9DocGaps(unittest.TestCase):
             self.assertEqual(crossref["liberPageCount"], 11)
             self.assertEqual(crossref["entryCount"], len(ALL_ENTRIES))
 
-        # index.html & app.js integration check (merged into existing nav groups, no standalone Gallery tab)
+        # index.html & app.js integration check (new IA dataset, legacy routes preserved)
         index_html = (REPO_ROOT / "docs" / "site" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('src="data-liber.js"', index_html)
+        self.assertIn('src="data-ia.js"', index_html)
         self.assertNotIn('data-top-group="liber"', index_html)
         self.assertNotIn('data-mobile-nav="liber"', index_html)
         self.assertNotIn('#/liber-gallery', index_html)
         self.assertFalse((REPO_ROOT / "docs" / "site" / "pages" / "liber-gallery.html").exists())
 
         app_js = (REPO_ROOT / "docs" / "site" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("window.DOCS_LIBER", app_js)
+        self.assertIn("window.DOCS_IA", app_js)
         self.assertNotIn("grp-liber", app_js)
+        ia_raw = (REPO_ROOT / "docs" / "site" / "data-ia.js").read_text(encoding="utf-8")
+        ia_payload = json.loads(ia_raw.split("=", 1)[1].strip().rstrip(";"))
         self.assertEqual(len(pages), 11)
         for p in pages:
             self.assertIn(p.get("topGroup"), ("official", "custom"))
-            self.assertIn(f"pageId: '{p['id']}'", app_js)
+            self.assertIn(p["id"], ia_payload["legacyRoutes"])
             self.assertTrue((REPO_ROOT / "docs" / "site" / "pages" / f"{p['id']}.html").exists())
 
         # Syntax check with node when available
@@ -1150,7 +1152,7 @@ class TestM9DocGaps(unittest.TestCase):
             self.assertIsNone(forbidden_re.search(txt), f"Unpublished wording found in {cf}")
 
         # Gate 2: Changelog page exists in nav, static pages, sitemap, and has valid links
-        self.assertIn("pageId: 'changelog'", app_js)
+        self.assertIn('"pageId": "changelog"', (site_dir / "data-ia.js").read_text(encoding="utf-8"))
         self.assertTrue((site_dir / "pages" / "changelog.html").exists())
         sitemap = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("pages/changelog.html", sitemap)
@@ -1221,14 +1223,23 @@ print('OK_NO_NUMPY_VISPY')
         custom_by_id = {p["id"]: p for p in custom_pages}
         official_by_id = {p["id"]: p for p in official_pages}
 
-        # 1. New pages exist in data, nav, static HTML, sitemap, and noscript
+        # 1. New IA pages exist in data, static HTML, sitemap, and noscript;
+        #    the legacy post6 pages remain as static redirects and legacy routes.
+        ia_raw = (site_dir / "data-ia.js").read_text(encoding="utf-8")
+        ia_payload = json.loads(ia_raw.split("=", 1)[1].strip().rstrip(";"))
         new_page_ids = ("data-workspace", "workspace-tools", "ai-conversations")
-        for pid in new_page_ids:
-            self.assertIn(pid, custom_by_id)
-            self.assertIn(f"pageId: '{pid}'", app_js)
+        new_ia_page_ids = ("engineering-data", "engineering-workspace", "engineering-ai")
+        for pid in new_ia_page_ids:
+            self.assertIn(f'"id": "{pid}"', ia_raw)
             self.assertTrue((site_dir / "pages" / f"{pid}.html").exists())
             self.assertIn(f"pages/{pid}.html", sitemap)
             self.assertIn(f'href="pages/{pid}.html"', index_html)
+        for pid in new_page_ids:
+            self.assertIn(pid, custom_by_id)
+            self.assertIn(pid, ia_payload["legacyRoutes"])
+            legacy_html = (site_dir / "pages" / f"{pid}.html").read_text(encoding="utf-8")
+            self.assertIn('http-equiv="refresh"', legacy_html)
+            self.assertIn(f"pages/{pid}.html", sitemap)
         self.assertTrue(any(w["id"] == "VispyM15Extensions" for w in custom_by_id["vispy"]["widgets"]))
 
         # 2. Search indexes aliases; ToggleButton is mapped as public alias of TogglePushButton

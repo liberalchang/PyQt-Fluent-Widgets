@@ -105,372 +105,140 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/faq.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-icons.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-icons.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-appearance.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-appearance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-multimedia.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-multimedia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-workspace.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-workspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html"/>
-  </url>
-  <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"/>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html</loc>
@@ -561,371 +329,599 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/faq.html"/>
   </url>
   <url>
-    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html</loc>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-icons.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-appearance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-multimedia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-workspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html"/>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html</loc>
     <lastmod>2026-12-31</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html"/>
+    <priority>0.2</priority>
   </url>
 </urlset>

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials &amp; Theme | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Window materials, acrylic material-adapted controls, and themes and styling.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Materials &amp; Theme, Materials &amp; Theme, Fluent Window Material and Surface Resolver API, WindowMaterialController, material_surface, WindowMaterial, Window Material Acceptance Page, AcrylicComboBoxSettingCard, AcrylicMenu, AcrylicLineEdit, AcrylicComboBox, AcrylicLabel, AcrylicBrush, AcrylicWidget, AcrylicCheckableMenu, AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Materials &amp; Theme | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Window materials, acrylic material-adapted controls, and themes and styling.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/common-utils/WindowMaterialAPIs.png">
+  <meta property="og:image:alt" content="Materials &amp; Theme — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Materials &amp; Theme | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Window materials, acrylic material-adapted controls, and themes and styling.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/common-utils/WindowMaterialAPIs.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Materials & Theme | PySide6-Fluent-Kit Docs","description":"Window materials, acrylic material-adapted controls, and themes and styling.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/common-utils/WindowMaterialAPIs.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Materials & Theme, Materials & Theme, Fluent Window Material and Surface Resolver API, WindowMaterialController, material_surface, WindowMaterial, Window Material Acceptance Page, AcrylicComboBoxSettingCard, AcrylicMenu, AcrylicLineEdit, AcrylicComboBox, AcrylicLabel, AcrylicBrush, AcrylicWidget, AcrylicCheckableMenu, AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Materials & Theme","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/materials">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/materials.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html" aria-current="page" class="is-active">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Materials &amp; Theme</p>
+      <h1>Materials &amp; Theme</h1>
+      <p>Window materials, acrylic material-adapted controls, and themes and styling.</p>
+      <section class="seo-subcategory" id="material-window"><h2>Window Materials</h2>
+      <section id="WindowMaterialAPIs" class="seo-widget" data-origin="custom" data-subcategory="material-window">
+<h3>Fluent Window Material and Surface Resolver API <span class="seo-tag">Custom</span></h3>
+<p>A unified native window material controller and widget surface resolver system introduced in <code>1.11.3.post3</code>, supporting <code>solid</code> / <code>mica</code> / <code>mica_alt</code> / <code>acrylic</code> / <code>high_contrast</code> modes, the seven surface roles <code>BASE</code> / <code>NAV</code> / <code>CONTENT</code> / <code>CARD</code> / <code>INPUT</code> / <code>POPUP</code> / <code>DATA</code>, and the states <code>NORMAL</code> / <code>HOVER</code> / <code>PRESSED</code> / <code>FOCUS</code> / <code>SELECTED</code> / <code>DISABLED</code> / <code>ERROR</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/common-utils/WindowMaterialAPIs.png" alt="Fluent Window Material and Surface Resolver API screenshot" loading="lazy">
+<figcaption>Fluent Window Material and Surface Resolver API</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.common.material_policy import MaterialMode, MaterialPolicy, MaterialDecision, MaterialEnvironment, SystemConstraints, WindowEffect, normalize_material_mode, probe_environment, probe_system_constraints from fluentkit.common.material_surface import SurfaceRole, SurfaceState, SurfaceSpec, VALID_MATERIALS, TRANSLUCENT_MATERIALS, effective_material, is_high_contrast, is_translucent_material, effects_allowed, set_surface_material_override, surface_spec, surface_color, surface_border_color, control_state_spec, paint_focus_ring, has_user_custom_qss, subscribe_material_surface, unsubscribe_material_surface, clear_surface_cache, surface_cache_stats from fluentkit.window.material_controller import WindowMaterialController, MaterialCapabilities, WindowMaterialApplyResult, active_controllers, apply_native_backdrop, controller_for, forget_native_hwnd, has_native_backdrop_api</code></td></tr></tbody></table></div>
+<ul><li>Gallery acceptance page entry: <code>drawer-window/window-material</code>, corresponding to <code>examples.liber_gallery.pages.window_material_page.WindowMaterialPage(parent=None, *, controller_factory=None, surface_resolver=None, effects_checker=None)</code>.</li></ul>
+<pre class="seo-code"><code>from fluentkit.common.material_surface import ( SurfaceRole, SurfaceState, control_state_spec, effective_material, is_high_contrast
+) mode = effective_material(widget)
+spec = control_state_spec(widget, SurfaceRole.CARD, SurfaceState.NORMAL)
+print(mode, is_high_contrast(widget), spec.background.name)</code></pre>
+</section>
+      <section id="WindowMaterialController" class="seo-widget" data-origin="official" data-subcategory="material-window">
+<h3>WindowMaterialController <span class="seo-tag">Official</span></h3>
+<p>Window material controller for Solid, Mica, Mica Alt, and Acrylic materials.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import WindowMaterialController</code></td></tr></tbody></table></div>
+</section>
+      <section id="material_surface" class="seo-widget" data-origin="official" data-subcategory="material-window">
+<h3>material_surface <span class="seo-tag">Official</span></h3>
+<p>Material surface resolver that detects the material surface type of a widget window.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import material_surface</code></td></tr></tbody></table></div>
+</section>
+      <section id="WindowMaterial" class="seo-widget" data-origin="official" data-subcategory="material-window">
+<h3>WindowMaterial <span class="seo-tag">Official</span></h3>
+<p>Window material enum covering Solid, Mica, Mica Alt, Acrylic, and high-contrast modes.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import WindowMaterial</code></td></tr></tbody></table></div>
+</section>
+      <section id="window-material-acceptance" class="seo-widget" data-origin="custom" data-subcategory="material-window">
+<h3>Window Material Acceptance Page <span class="seo-tag">Custom</span></h3>
+<p>Acceptance demo page for window materials and transparent backgrounds.</p>
+</section>
+      </section>
+      <section class="seo-subcategory" id="material-adapted"><h2>Material-Adapted Controls</h2>
+      <section id="AcrylicComboBoxSettingCard" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicComboBoxSettingCard <span class="seo-tag">Official</span></h3>
+<p>A settings card using <code>AcrylicComboBox</code> to show an acrylic drop-down menu (inherits <code>SettingCard</code>); binds directly to <code>OptionsConfigItem</code> for config read/write.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicComboBoxSettingCard</code></td></tr><tr><th>Signature</th><td><code>AcrylicComboBoxSettingCard(configItem: OptionsConfigItem, icon, title, content=None, texts=None, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setValue(value)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentIcon, qconfig
+from fluentkit.components.material import AcrylicComboBoxSettingCard card = AcrylicComboBoxSettingCard( configItem=qconfig.themeMode, icon=FluentIcon.BRUSH, title=&quot;App theme&quot;, content=&quot;Choose light, dark, or follow system&quot;, texts=[&quot;Light&quot;, &quot;Dark&quot;, &quot;Follow system&quot;],
+)</code></pre>
+</section>
+      <section id="AcrylicMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicMenu <span class="seo-tag">Official</span></h3>
+<p><code>components.material</code> provides <code>AcrylicMenu</code>, <code>AcrylicLineEdit</code>, <code>AcrylicSearchLineEdit</code>, <code>AcrylicComboBox</code>, <code>AcrylicEditableComboBox</code>, <code>AcrylicFlyout</code>, <code>AcrylicToolTip</code>, and more. <code>AcrylicLabel</code> lives in <code>fluentkit.components.widgets.acrylic_label</code> and depends on <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/material-media-preview.png" alt="AcrylicMenu widget preview" loading="lazy">
+<figcaption>AcrylicMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicSearchLineEdit, AcrylicComboBox, AcrylicEditableComboBox, AcrylicFlyout, AcrylicToolTip</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicMenu
+from fluentkit import Action, FluentIcon # window is the parent QWidget
+menu = AcrylicMenu(parent=window)
+menu.addAction(Action(FluentIcon.SYNC, &quot;Refresh&quot;))</code></pre>
+</section>
+      <section id="AcrylicLineEdit" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicLineEdit <span class="seo-tag">Official</span></h3>
+<p><code>components.material</code> provides <code>AcrylicMenu</code>, <code>AcrylicLineEdit</code>, <code>AcrylicSearchLineEdit</code>, <code>AcrylicComboBox</code>, <code>AcrylicEditableComboBox</code>, <code>AcrylicFlyout</code>, <code>AcrylicToolTip</code>, and more. <code>AcrylicLabel</code> lives in <code>fluentkit.components.widgets.acrylic_label</code> and depends on <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/material-media-preview.png" alt="AcrylicLineEdit widget preview" loading="lazy">
+<figcaption>AcrylicLineEdit</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicSearchLineEdit, AcrylicComboBox, AcrylicEditableComboBox, AcrylicFlyout, AcrylicToolTip</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicMenu
+from fluentkit import Action, FluentIcon # window is the parent QWidget
+menu = AcrylicMenu(parent=window)
+menu.addAction(Action(FluentIcon.SYNC, &quot;Refresh&quot;))</code></pre>
+</section>
+      <section id="AcrylicComboBox" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicComboBox <span class="seo-tag">Official</span></h3>
+<p><code>components.material</code> provides <code>AcrylicMenu</code>, <code>AcrylicLineEdit</code>, <code>AcrylicSearchLineEdit</code>, <code>AcrylicComboBox</code>, <code>AcrylicEditableComboBox</code>, <code>AcrylicFlyout</code>, <code>AcrylicToolTip</code>, and more. <code>AcrylicLabel</code> lives in <code>fluentkit.components.widgets.acrylic_label</code> and depends on <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/material-media-preview.png" alt="AcrylicComboBox widget preview" loading="lazy">
+<figcaption>AcrylicComboBox</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicSearchLineEdit, AcrylicComboBox, AcrylicEditableComboBox, AcrylicFlyout, AcrylicToolTip</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicMenu
+from fluentkit import Action, FluentIcon # window is the parent QWidget
+menu = AcrylicMenu(parent=window)
+menu.addAction(Action(FluentIcon.SYNC, &quot;Refresh&quot;))</code></pre>
+</section>
+      <section id="AcrylicLabel" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicLabel <span class="seo-tag">Official</span></h3>
+<p><code>components.material</code> provides <code>AcrylicMenu</code>, <code>AcrylicLineEdit</code>, <code>AcrylicSearchLineEdit</code>, <code>AcrylicComboBox</code>, <code>AcrylicEditableComboBox</code>, <code>AcrylicFlyout</code>, <code>AcrylicToolTip</code>, and more. <code>AcrylicLabel</code> lives in <code>fluentkit.components.widgets.acrylic_label</code> and depends on <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/material-media-preview.png" alt="AcrylicLabel widget preview" loading="lazy">
+<figcaption>AcrylicLabel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicSearchLineEdit, AcrylicComboBox, AcrylicEditableComboBox, AcrylicFlyout, AcrylicToolTip</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicMenu
+from fluentkit import Action, FluentIcon # window is the parent QWidget
+menu = AcrylicMenu(parent=window)
+menu.addAction(Action(FluentIcon.SYNC, &quot;Refresh&quot;))</code></pre>
+</section>
+      <section id="AcrylicBrush" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicBrush <span class="seo-tag">Official</span></h3>
+<p>The core acrylic effect brush (supports DPR clipping, async blur, and bounded caching); can grab the background in any <code>QWidget.paintEvent</code> and paint a translucent frosted-glass texture with noise overlay.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.acrylic_label import AcrylicBrush</code></td></tr><tr><th>Signature</th><td><code>AcrylicBrush(device: QWidget, blurRadius: int, tintColor=QColor(242, 242, 242, 150), luminosityColor=QColor(255, 255, 255, 10), noiseOpacity=0.03)</code></td></tr><tr><th>Common methods</th><td><code>setBlurRadius(radius)</code>, <code>setTintColor(color)</code>, <code>setLuminosityColor(color)</code>, <code>setClipPath(path)</code>, <code>setImage(image)</code>, <code>grabImage(rect, host=None, asyncBlur=True)</code>, <code>paint(painter=None)</code>, <code>isAvailable</code>, <code>invalidateCache</code>, <code>dispose</code>, <code>waitForBlur(timeoutMs=2000)</code></td></tr></tbody></table></div>
+<ul><li>The same implementation can also be imported via <code>from fluentkit.components.material import AcrylicBrush</code>.</li><li>When the blur backend is unavailable or the material policy disables popup effects, it automatically falls back to a solid-color surface to avoid paint crashes.</li></ul>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor, QPainter
+from PySide6.QtWidgets import QWidget
+from fluentkit.components.widgets.acrylic_label import AcrylicBrush class FrostedPanel(QWidget): def __init__(self, parent=None): super.__init__(parent) self.brush = AcrylicBrush( self, blurRadius=25, tintColor=QColor(255, 255, 255, 160) ) def paintEvent(self, e): painter = QPainter(self) self.brush.paint(painter) super.paintEvent(e)</code></pre>
+</section>
+      <section id="AcrylicWidget" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicWidget <span class="seo-tag">Official</span></h3>
+<p>An acrylic mixin base class with a built-in <code>self.acrylicBrush = AcrylicBrush(self, 30)</code> that automatically adapts to light/dark themes and popup material policy in <code>paintEvent</code>. Override <code>acrylicClipPath</code> to customize the rounded clipping region.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicWidget</code></td></tr><tr><th>Signature</th><td><code>AcrylicWidget(*args, **kwargs)</code></td></tr><tr><th>Common methods</th><td><code>acrylicClipPath -&gt; QPainterPath</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QPainterPath
+from PySide6.QtWidgets import QWidget
+from fluentkit.components.material import AcrylicWidget class AcrylicCard(AcrylicWidget, QWidget): def acrylicClipPath(self): path = QPainterPath path.addRoundedRect(self.rect, 8, 8) return path</code></pre>
+</section>
+      <section id="AcrylicCheckableMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicCheckableMenu <span class="seo-tag">Official</span></h3>
+<p>An acrylic checkable menu (multiple-inherits <code>AcrylicMenuBase</code> and <code>CheckableMenu</code>), supporting check or radio indicators.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicCheckableMenu</code></td></tr><tr><th>Signature</th><td><code>AcrylicCheckableMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>Common methods</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Action, MenuIndicatorType
+from fluentkit.components.material import AcrylicCheckableMenu menu = AcrylicCheckableMenu(indicatorType=MenuIndicatorType.CHECK)
+act = Action(&quot;Enable auto-save&quot;, checkable=True)
+menu.addAction(act)</code></pre>
+</section>
+      <section id="AcrylicSystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicSystemTrayMenu <span class="seo-tag">Official</span></h3>
+<p>An acrylic rounded menu for system trays (inherits <code>AcrylicMenu</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicSystemTrayMenu</code></td></tr><tr><th>Signature</th><td><code>AcrylicSystemTrayMenu(title=&#39;&#39;, parent=None)</code></td></tr><tr><th>Common methods</th><td>Inherits <code>AcrylicMenu</code> and <code>RoundMenu</code> methods</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Action
+from fluentkit.components.material import AcrylicSystemTrayMenu tray_menu = AcrylicSystemTrayMenu
+tray_menu.addAction(Action(&quot;Show main window&quot;))</code></pre>
+</section>
+      <section id="AcrylicCheckableSystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicCheckableSystemTrayMenu <span class="seo-tag">Official</span></h3>
+<p>A system tray acrylic menu supporting a selected-state indicator (inherits <code>AcrylicCheckableMenu</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicCheckableSystemTrayMenu</code></td></tr><tr><th>Signature</th><td><code>AcrylicCheckableSystemTrayMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>Common methods</th><td>Inherits <code>AcrylicCheckableMenu</code> methods</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Action
+from fluentkit.components.material import AcrylicCheckableSystemTrayMenu menu = AcrylicCheckableSystemTrayMenu
+menu.addAction(Action(&quot;Mute&quot;, checkable=True))</code></pre>
+</section>
+      <section id="AcrylicCompleterMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicCompleterMenu <span class="seo-tag">Official</span></h3>
+<p>The acrylic auto-complete menu for <code>AcrylicLineEdit</code> (multiple-inherits <code>AcrylicMenuBase</code> and <code>CompleterMenu</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu</code></td></tr><tr><th>Signature</th><td><code>AcrylicCompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>Common methods</th><td><code>setItems(items)</code>, <code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicLineEdit
+from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu edit = AcrylicLineEdit
+completer = AcrylicCompleterMenu(edit)
+completer.setItems([&quot;Mica&quot;, &quot;Acrylic&quot;, &quot;Solid&quot;])</code></pre>
+</section>
+      <section id="AcrylicLineEditMenu" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicLineEditMenu <span class="seo-tag">Official</span></h3>
+<p>The acrylic context menu for single-line input boxes (multiple-inherits <code>AcrylicMenuBase</code> and <code>LineEditMenu</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicLineEditMenu</code></td></tr><tr><th>Signature</th><td><code>AcrylicLineEditMenu(parent: QLineEdit)</code></td></tr><tr><th>Common methods</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.material import AcrylicLineEdit, AcrylicLineEditMenu edit = AcrylicLineEdit
+menu = AcrylicLineEditMenu(edit)</code></pre>
+</section>
+      <section id="AcrylicFlyoutView" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicFlyoutView <span class="seo-tag">Official</span></h3>
+<p>The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in <code>fluentkit.components.material</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>Signature</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>Common methods</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>, <code>paintEvent(e)</code>; <code>AcrylicLineEditBase.setCompleter(c)</code>, <code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PushButton
+from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;Hover tooltip&quot;)
+btn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))
+view = AcrylicFlyoutView(title=&quot;Notice&quot;, content=&quot;Acrylic flyout view&quot;)</code></pre>
+</section>
+      <section id="AcrylicFlyoutViewBase" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicFlyoutViewBase <span class="seo-tag">Official</span></h3>
+<p>The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in <code>fluentkit.components.material</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>Signature</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>Common methods</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>, <code>paintEvent(e)</code>; <code>AcrylicLineEditBase.setCompleter(c)</code>, <code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PushButton
+from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;Hover tooltip&quot;)
+btn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))
+view = AcrylicFlyoutView(title=&quot;Notice&quot;, content=&quot;Acrylic flyout view&quot;)</code></pre>
+</section>
+      <section id="AcrylicLineEditBase" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicLineEditBase <span class="seo-tag">Official</span></h3>
+<p>The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in <code>fluentkit.components.material</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>Signature</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>Common methods</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>, <code>paintEvent(e)</code>; <code>AcrylicLineEditBase.setCompleter(c)</code>, <code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PushButton
+from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;Hover tooltip&quot;)
+btn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))
+view = AcrylicFlyoutView(title=&quot;Notice&quot;, content=&quot;Acrylic flyout view&quot;)</code></pre>
+</section>
+      <section id="AcrylicToolTipFilter" class="seo-widget" data-origin="official" data-subcategory="material-adapted">
+<h3>AcrylicToolTipFilter <span class="seo-tag">Official</span></h3>
+<p>The acrylic flyout view base class and standard implementation, the acrylic line edit base class, and a tooltip event filter supporting acrylic backgrounds (located in <code>fluentkit.components.material</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>Signature</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>Common methods</th><td><code>AcrylicFlyoutView.acrylicClipPath</code>, <code>paintEvent(e)</code>; <code>AcrylicLineEditBase.setCompleter(c)</code>, <code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PushButton
+from fluentkit.components.material import AcrylicFlyoutView, AcrylicToolTipFilter btn = PushButton(&quot;Hover tooltip&quot;)
+btn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))
+view = AcrylicFlyoutView(title=&quot;Notice&quot;, content=&quot;Acrylic flyout view&quot;)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="material-theme"><h2>Theme &amp; Styling</h2>
+      <section id="setTheme" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>setTheme <span class="seo-tag">Official</span></h3>
+<p>Globally controls the theme and primary accent color, and works with <code>SystemThemeListener</code> to follow dynamic system theme changes; <code>qconfig</code> provides JSON config read/write and validators (<code>BoolValidator</code>, <code>OptionsValidator</code>, <code>RangeValidator</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
+) # app is the QApplication, window is the main window instance
+setTheme(Theme.AUTO)
+setThemeColor(&quot;#009faa&quot;)
+translator = FluentTranslator
+app.installTranslator(translator) listener = SystemThemeListener(window)
+listener.start</code></pre>
+</section>
+      <section id="setThemeColor" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>setThemeColor <span class="seo-tag">Official</span></h3>
+<p>Globally controls the theme and primary accent color, and works with <code>SystemThemeListener</code> to follow dynamic system theme changes; <code>qconfig</code> provides JSON config read/write and validators (<code>BoolValidator</code>, <code>OptionsValidator</code>, <code>RangeValidator</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
+) # app is the QApplication, window is the main window instance
+setTheme(Theme.AUTO)
+setThemeColor(&quot;#009faa&quot;)
+translator = FluentTranslator
+app.installTranslator(translator) listener = SystemThemeListener(window)
+listener.start</code></pre>
+</section>
+      <section id="qconfig" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>qconfig <span class="seo-tag">Official</span></h3>
+<p>Globally controls the theme and primary accent color, and works with <code>SystemThemeListener</code> to follow dynamic system theme changes; <code>qconfig</code> provides JSON config read/write and validators (<code>BoolValidator</code>, <code>OptionsValidator</code>, <code>RangeValidator</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
+) # app is the QApplication, window is the main window instance
+setTheme(Theme.AUTO)
+setThemeColor(&quot;#009faa&quot;)
+translator = FluentTranslator
+app.installTranslator(translator) listener = SystemThemeListener(window)
+listener.start</code></pre>
+</section>
+      <section id="FluentTranslator" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>FluentTranslator <span class="seo-tag">Official</span></h3>
+<p>Globally controls the theme and primary accent color, and works with <code>SystemThemeListener</code> to follow dynamic system theme changes; <code>qconfig</code> provides JSON config read/write and validators (<code>BoolValidator</code>, <code>OptionsValidator</code>, <code>RangeValidator</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ( setTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator
+) # app is the QApplication, window is the main window instance
+setTheme(Theme.AUTO)
+setThemeColor(&quot;#009faa&quot;)
+translator = FluentTranslator
+app.installTranslator(translator) listener = SystemThemeListener(window)
+listener.start</code></pre>
+</section>
+      <section id="DesignTokensAndStyleHelpers" class="seo-widget" data-origin="enhanced" data-subcategory="material-theme">
+<h3>Design Tokens, Stylesheets, and Helper Utilities Full API <span class="seo-tag">Enhanced</span></h3>
+<p>design token manager (semantic colors, dimensions, three density levels, motion durations, per-widget overrides), theme color enums, stylesheet rendering, font/text wrapping, config validation and serialization, and SVG drawing helper APIs.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/common-utils/DesignTokensAndStyleHelpers.png" alt="Design Tokens, Stylesheets, and Helper Utilities Full API screenshot" loading="lazy">
+<figcaption>Design Tokens, Stylesheets, and Helper Utilities Full API</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DesignTokensManager, SemanticColor, MotionToken, MOTION_DURATIONS, DENSITY_METRICS, semanticColor, designMetrics, designMetric, motionDuration, isReducedMotion, colorToQss, setSemanticColorOverride, clearSemanticColorOverride, setMetricOverride, clearMetricOverride, setMotionDurationOverride, clearMotionDurationOverride, setWidgetDensity, setWidgetReducedMotion, setWidgetSemanticColor, setWidgetMetric, setWidgetMotionDuration, clearWidgetDesignOverrides, widgetDensity, widgetReducedMotion from fluentkit import ThemeColor, FluentThemeColor, FluentSystemColor, ConfigSerializer, ConfigValidator, StyleSheetBase, StyleSheetCompose, getStyleSheet, applyThemeColor, renderQss, fontStyleSheet, TextWrap, exceptionHandler, getIconColor, drawSvgIcon, drawIcon, writeSvg</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SemanticColor, MotionToken, semanticColor, motionDuration, setWidgetDensity, DensityMode accent = semanticColor(SemanticColor.ACCENT)
+dur_ms = motionDuration(MotionToken.FAST)
+setWidgetDensity(panel, DensityMode.COMPACT)</code></pre>
+</section>
+      <section id="theme-designer" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>Theme Designer <span class="seo-tag">Official</span></h3>
+<p>Visual theme designer for accent color, light/dark modes, and three density levels.</p>
+</section>
+      <section id="QConfig" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>QConfig <span class="seo-tag">Official</span></h3>
+<p>Global configuration singleton for theme mode, accent color, font, language, and animation switches.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import QConfig</code></td></tr></tbody></table></div>
+</section>
+      <section id="theme-style-guide" class="seo-widget" data-origin="official" data-subcategory="material-theme">
+<h3>Theme &amp; Styling Guide <span class="seo-tag">Official</span></h3>
+<p>Guide to theme tokens, stylesheets, and custom styling.</p>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./basic-multimedia.html">Previous: Multimedia</a></div>
+        <div><a href="./engineering-data.html">Next: Data Workspace &amp; Business Composition</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

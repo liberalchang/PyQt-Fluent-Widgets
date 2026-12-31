@@ -3,7 +3,7 @@
 window.DOCS_LIBER_EN = [
   {
     "id": "liber-input",
-    "title": "Input (M3–M9 Extensions)",
+    "title": "Input (Extensions)",
     "category": "Basic Input",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -11,7 +11,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Numeric, unit, path, enhanced input, color picker, and chat input widgets.",
     "widgets": [
@@ -157,7 +157,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-data",
-    "title": "Data (M3–M9 Extensions)",
+    "title": "Data (Extensions)",
     "category": "Data Views, Tables & Forms",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -165,7 +165,7 @@ window.DOCS_LIBER_EN = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Composite data management page, sortable table, data grid, property grid, and form.",
     "widgets": [
@@ -288,7 +288,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-navigation",
-    "title": "Navigation (M3–M9 Extensions)",
+    "title": "Navigation (Extensions)",
     "category": "Window & Navigation",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -296,7 +296,7 @@ window.DOCS_LIBER_EN = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Lightweight mode for the top horizontal navigation bar, the top navigation window, and the menu bar.",
     "widgets": [
@@ -373,7 +373,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-command",
-    "title": "Command (M3–M9 Extensions)",
+    "title": "Command (Extensions)",
     "category": "Window & Navigation",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -381,7 +381,7 @@ window.DOCS_LIBER_EN = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Command bar sharing QAction, command bar variants, tool panel, and command palette.",
     "widgets": [
@@ -481,7 +481,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-windows",
-    "title": "Windows (M3–M9 Extensions)",
+    "title": "Windows (Extensions)",
     "category": "Window & Navigation",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -489,7 +489,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Drawer window, QML Hybrid window, and multi-form window framework.",
     "widgets": [
@@ -544,7 +544,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-layout",
-    "title": "Layout (M3–M9 Extensions)",
+    "title": "Layout (Extensions)",
     "category": "Layout & Cards",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -552,7 +552,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Adaptive layout, list-details view, dock panel, and splitters.",
     "widgets": [
@@ -652,7 +652,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-feedback",
-    "title": "Feedback (M3–M9 Extensions)",
+    "title": "Feedback (Extensions)",
     "category": "Feedback & Overlays",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -660,7 +660,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "State views, empty states, skeletons, status badges, tags, and status bar.",
     "widgets": [
@@ -714,7 +714,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-icons",
-    "title": "Icons (M3–M9 Extensions)",
+    "title": "Icons (Extensions)",
     "category": "Common & Extended Icons",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -722,7 +722,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Browse the AntDesignIcon (600), DrawIcon (9), and FluentIcon icon libraries.",
     "widgets": [
@@ -753,7 +753,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-drawing",
-    "title": "Drawing (M3–M9 Extensions)",
+    "title": "Drawing (Extensions)",
     "category": "Charts & Drawing",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -761,7 +761,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "3D scene viewer, layer and property linkage, view aids, measurement, and Vispy 2D/3D/drawing.",
     "widgets": [
@@ -865,7 +865,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-charts",
-    "title": "Charts (M3–M9 Extensions)",
+    "title": "Charts (Extensions)",
     "category": "Charts & Drawing",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -873,7 +873,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "ECharts visualization and chart manager (graceful notice when dependencies are missing).",
     "widgets": [
@@ -905,7 +905,7 @@ window.DOCS_LIBER_EN = [
   },
   {
     "id": "liber-ai",
-    "title": "AI (M3–M9 Extensions)",
+    "title": "AI (Extensions)",
     "category": "Chat & AI",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -913,7 +913,7 @@ window.DOCS_LIBER_EN = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the M14–M16 extension entries. For the release changelog, see [Release Notes](#/changelog)."
+      "text": "This page collects Liber's new and enhanced components, all importable from `fluentkit` or the corresponding subpackage. The unified desktop Gallery navigates by 13 functional categories and widget-level entries, and is compatible with 53 original demos (17 official + 5 enhanced + 31 custom) plus the extension entries. For the release changelog, see [Release Notes](#/changelog)."
     },
     "lead": "Native streaming AI assistant, WebEngine streaming chat, native chat, tool calls, diffs, approvals, and citations.",
     "widgets": [
