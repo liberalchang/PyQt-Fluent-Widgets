@@ -1,7 +1,7 @@
 # PySide6-Fluent-Kit
 
-[![PyPI version](https://img.shields.io/pypi/v/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![PyPI version](https://img.shields.io/pypi/v/PySide6-Fluent-Kit.svg?cacheSeconds=3600)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/PySide6-Fluent-Kit.svg?cacheSeconds=3600)](https://pypi.org/project/PySide6-Fluent-Kit/)
 [![GitHub release](https://img.shields.io/github/v/release/liberalchang/PySide6-Fluent-Kit)](https://github.com/liberalchang/PySide6-Fluent-Kit/releases)
 [![Docs](https://img.shields.io/badge/docs-online-1bc7d4)](https://liberalchang.github.io/PySide6-Fluent-Kit/)
 [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
