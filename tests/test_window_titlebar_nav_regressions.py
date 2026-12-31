@@ -15,7 +15,7 @@ if REPO_ROOT not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QSize, Qt, qVersion
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QImage, QPainter, QRegion, QResizeEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QAbstractButton, QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from fluentkit.common.config import Theme
 from fluentkit.common.design_tokens import MaterialMode
@@ -24,6 +24,7 @@ from fluentkit.common.material_surface import has_user_custom_qss
 from fluentkit.common.style_sheet import setTheme
 from fluentkit.components.navigation import (
     NavigationDisplayMode,
+    NavigationInterface,
     NavigationItemPosition,
     NavigationPanel,
     NavigationWidget,
@@ -39,11 +40,14 @@ from fluentkit.components.widgets.views_windows import (
     GuideWindow,
 )
 from fluentkit.window.fluent_window import (
+    FluentTitleBar,
     FluentWindow,
     MSFluentWindow,
     SplitFluentWindow,
+    SplitTitleBar,
     TopNavigationFluentWindow,
 )
+from fluentkit.window.platform.backdrop import override_backdrop_applier
 
 app = QApplication.instance() or QApplication(sys.argv)
 
@@ -108,6 +112,19 @@ def _make_pages(win, items, prefix="pg"):
         win.addSubInterface(page, FIF.HOME if i % 2 == 0 else FIF.SETTING, text)
         widgets.append(page)
     return widgets
+
+
+class _SolidColorPage(QWidget):
+    """Self-painted opaque page used to verify title bar clipping over child content."""
+
+    def __init__(self, color):
+        super().__init__()
+        self.color = QColor(color)
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), self.color)
+        painter.end()
 
 
 class TestBug1FramelessFlags(unittest.TestCase):
@@ -2163,6 +2180,534 @@ class TestF3AutoDetectContentMinimumWidth(unittest.TestCase):
 
         win.deleteLater()
         _flush()
+
+
+class TestSidebarTitleBarClearance(unittest.TestCase):
+    """Title bar stays continuous; sidebar background, divider and hot zones stay below it."""
+
+    SPLIT_TITLEBAR_HEIGHT = 48 if sys.platform == "darwin" else 32
+    VARIANTS = (
+        (FluentWindow, False, 48),
+        (SplitFluentWindow, True, SPLIT_TITLEBAR_HEIGHT),
+        (FilledFluentWindow, False, 48),
+        (FilledSplitFluentWindow, True, SPLIT_TITLEBAR_HEIGHT),
+    )
+
+    def tearDown(self):
+        setTheme(Theme.LIGHT)
+        _flush()
+
+    def _add_red_page(self, win):
+        page = _SolidColorPage(QColor(255, 0, 0))
+        page.setObjectName(f"clearance_red_{id(win)}")
+        win.addSubInterface(page, FIF.HOME, "内容")
+        return page
+
+    def _titlebar_sample_xs(self, win):
+        w = win.width()
+        nav_w = win.navigationInterface.width()
+        panel_w = win.navigationInterface.panel.width()
+        stacked_x = win.stackedWidget.mapTo(win, QPoint(0, 0)).x()
+        xs = {
+            47, 48, 49,
+            max(1, nav_w // 2),
+            max(1, nav_w - 2),
+            max(1, nav_w - 1),
+            nav_w,
+            nav_w + 1,
+            max(1, panel_w - 1),
+            panel_w,
+            panel_w + 1,
+            stacked_x - 1,
+            stacked_x,
+            stacked_x + 1,
+            min(w - 2, max(nav_w + 24, stacked_x + 24)),
+            min(w - 2, w // 2),
+            max(1, w - 2),
+        }
+        return sorted(x for x in xs if 0 <= x < w)
+
+    def _assert_titlebar_continuous(self, win, *, transparent=False, label=""):
+        img = _render_widget(win)
+        tb_h = win.titleBar.height()
+        expected = QColor(win.backgroundColor)
+        rows = sorted({2, min(6, max(1, tb_h // 4))})
+        for y in rows:
+            for x in self._titlebar_sample_xs(win):
+                hit = win.titleBar.childAt(QPoint(x, y))
+                if isinstance(hit, QAbstractButton):
+                    continue
+                c = _sample_logical(img, x, y)
+                if transparent:
+                    self.assertEqual(
+                        c.alpha(),
+                        0,
+                        f"{label or type(win).__name__} title bar not transparent at ({x},{y}): {c.getRgb()}",
+                    )
+                else:
+                    self.assertEqual(
+                        c.getRgb(),
+                        QColor(expected.red(), expected.green(), expected.blue(), 255).getRgb(),
+                        f"{label or type(win).__name__} title bar discontinuity at ({x},{y})",
+                    )
+
+    def _assert_titlebar_layout(self, win, split: bool, *, check_mask=True):
+        tb_h = win.titleBar.height()
+        nav = win.navigationInterface
+        panel = nav.panel
+        stacked = win.stackedWidget
+        self.assertEqual(win.titleBar.geometry().top(), 0)
+        self.assertEqual(nav.mapTo(win, QPoint(0, 0)).y(), tb_h)
+        origin = panel.mapTo(win, QPoint(0, 0))
+        self.assertEqual(origin, QPoint(0, tb_h))
+        self.assertEqual(origin.y() + panel.height(), win.height())
+        self.assertGreaterEqual(panel.width(), 48)
+        if split:
+            self.assertEqual(stacked.mapTo(win, QPoint(0, 0)).y(), 0)
+            self.assertEqual(stacked.height(), win.height())
+        else:
+            self.assertEqual(stacked.mapTo(win, QPoint(0, 0)).y(), tb_h)
+            self.assertEqual(stacked.height(), win.height() - tb_h)
+        if check_mask:
+            clip = max(0, tb_h - win.widgetLayout.contentsMargins().top())
+            if clip > 0:
+                self.assertEqual(
+                    stacked.mask().boundingRect().getRect(),
+                    (0, clip, stacked.width(), stacked.height() - clip),
+                )
+            else:
+                self.assertTrue(stacked.mask().isEmpty())
+
+    def _assert_titlebar_hot_zones(self, win):
+        tb_h = win.titleBar.height()
+        btn = win.navigationInterface.panel.menuButton
+        btn_origin = btn.mapTo(win, QPoint(0, 0))
+        self.assertGreaterEqual(btn_origin.y(), tb_h)
+        hit = win.childAt(QPoint(btn_origin.x() + btn.width() // 2, btn_origin.y() + 1))
+        self.assertTrue(
+            hit is btn or btn.isAncestorOf(hit),
+            f"menu button top hot zone intercepted by {type(hit).__name__ if hit else None}",
+        )
+        title = win.titleBar.titleLabel
+        title_pt = title.mapTo(win, title.rect().center())
+        hit = win.childAt(title_pt)
+        self.assertTrue(hit is title or title.isAncestorOf(hit))
+        center_hit = win.childAt(QPoint(win.width() // 2, tb_h // 2))
+        self.assertTrue(center_hit is win.titleBar or win.titleBar.isAncestorOf(center_hit))
+
+    def test_titlebar_geometry_hotzones_modes_and_animation_all_variants(self):
+        for cls, split, expected_h in self.VARIANTS:
+            with self.subTest(window=cls.__name__):
+                win = cls()
+                win.setWindowTitle("Title Clearance")
+                self._add_red_page(win)
+                win.resize(840, 530)
+                win.show()
+                _flush()
+                win.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                panel = win.navigationInterface.panel
+                btn = panel.menuButton
+                self.assertEqual(win.titleBar.height(), expected_h)
+                self.assertEqual(panel.vBoxLayout.contentsMargins().top(), 0)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:compact")
+
+                # Clicking the top pixel row of the menu button must hit the button (not title bar).
+                QTest.mouseClick(btn, Qt.LeftButton, Qt.NoModifier, QPoint(btn.width() // 2, 1))
+                QTest.qWait(30)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:menu-mid")
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:menu")
+
+                QTest.mouseClick(btn, Qt.LeftButton, Qt.NoModifier, QPoint(btn.width() // 2, 1))
+                QTest.qWait(30)
+                _flush()
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:menu-collapse-mid")
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self.assertIs(panel.parent(), win.navigationInterface)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+
+                # Side-by-side EXPAND and collapse animations.
+                win.resize(1300, 700)
+                _flush()
+                panel.expand(useAni=True)
+                QTest.qWait(30)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:expand-mid")
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertEqual(panel.width(), win.navigationInterface.effectiveExpandWidth())
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:expand")
+
+                panel.collapse()
+                QTest.qWait(30)
+                _flush()
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:expand-collapse-mid")
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self._assert_titlebar_layout(win, split)
+
+                # Narrow MENU overlay restores into the layout after collapsing.
+                win.resize(840, 530)
+                _flush()
+                panel.expand(useAni=False)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self.assertIs(panel.parent(), win)
+                self._assert_titlebar_layout(win, split)
+                panel.collapse()
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self.assertIs(panel.parent(), win.navigationInterface)
+                self._assert_titlebar_layout(win, split)
+
+                win.close()
+                win.deleteLater()
+                _flush()
+
+    def test_runtime_titlebar_changes_detached_menu_and_explicit_margins(self):
+        for cls, split, orig_h in self.VARIANTS:
+            with self.subTest(window=cls.__name__):
+                win = cls()
+                self._add_red_page(win)
+                win.resize(840, 530)
+                win.show()
+                _flush()
+                win.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                nav = win.navigationInterface
+                panel = nav.panel
+                stacked = win.stackedWidget
+
+                win.titleBar.setFixedHeight(66)
+                _flush()
+                self.assertEqual(nav.mapTo(win, QPoint(0, 0)).y(), 66)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:h66")
+                if split:
+                    self.assertEqual(stacked.y(), 0)
+                else:
+                    self.assertEqual(stacked.y(), 66)
+                self.assertEqual(
+                    stacked.mask().boundingRect().getRect() if split else (),
+                    (0, 66, stacked.width(), stacked.height() - 66) if split else (),
+                )
+
+                # Detached MENU overlay follows runtime title bar height changes.
+                panel.expand(useAni=False)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self.assertEqual(panel.mapTo(win, QPoint(0, 0)).y(), 66)
+                self.assertEqual(panel.height(), win.height() - 66)
+                win.titleBar.setFixedHeight(80)
+                _flush()
+                self.assertEqual(panel.mapTo(win, QPoint(0, 0)).y(), 80)
+                self.assertEqual(panel.height(), win.height() - 80)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:h80-menu")
+                win.titleBar.setFixedHeight(orig_h)
+                _flush()
+                self.assertEqual(panel.mapTo(win, QPoint(0, 0)).y(), orig_h)
+                self.assertEqual(panel.height(), win.height() - orig_h)
+                panel.collapse()
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+                # Explicit layout margin and panel margin survive later syncs/resizes.
+                win.widgetLayout.setContentsMargins(0, 60, 0, 0)
+                _flush()
+                win.titleBar.setFixedHeight(66)
+                _flush()
+                self.assertEqual(win.widgetLayout.contentsMargins().top(), 60)
+                self.assertEqual(stacked.mapTo(win, QPoint(0, 0)).y(), 60)
+                self.assertEqual(
+                    stacked.mask().boundingRect().getRect(),
+                    (0, 6, stacked.width(), stacked.height() - 6),
+                )
+                win.titleBar.setFixedHeight(orig_h)
+                _flush()
+                self.assertEqual(win.widgetLayout.contentsMargins().top(), 60)
+
+                panel.vBoxLayout.setContentsMargins(0, 7, 0, 5)
+                win.resize(900, 600)
+                _flush()
+                self.assertEqual(panel.vBoxLayout.contentsMargins().top(), 7)
+
+                # Runtime title bar replacement re-syncs nav offset, content and mask.
+                if split:
+                    replacement = FluentTitleBar(win)
+                else:
+                    replacement = SplitTitleBar(win)
+                win.setTitleBar(replacement)
+                _flush()
+                self.assertEqual(win.titleBar.height(), replacement.height())
+                self.assertEqual(nav.mapTo(win, QPoint(0, 0)).y(), replacement.height())
+                self.assertEqual(panel.mapTo(win, QPoint(0, 0)).y(), win.titleBar.height())
+                if split:
+                    self.assertEqual(stacked.y(), 60)
+                else:
+                    self.assertEqual(stacked.y(), 60)
+                win.close()
+                win.deleteLater()
+                _flush()
+
+    def test_split_custom_paint_mask_preserves_user_mask_and_standalone_defaults(self):
+        class _CustomSplitWindow(FilledSplitFluentWindow):
+            pass
+
+        win = _CustomSplitWindow()
+        page = self._add_red_page(win)
+        win.resize(840, 530)
+        win.show()
+        _flush()
+        win.setMaterialMode(MaterialMode.SOLID)
+        _flush()
+        stacked = win.stackedWidget
+        self.assertEqual(stacked.y(), 0)
+        self.assertEqual(stacked.height(), win.height())
+        self.assertEqual(
+            stacked.mask().boundingRect().getRect(),
+            (0, win.titleBar.height(), stacked.width(), stacked.height() - win.titleBar.height()),
+        )
+        self._assert_titlebar_continuous(win, label="_CustomSplitWindow")
+        img = _render_widget(win)
+        nav_w = win.navigationInterface.width()
+        self.assertEqual(_sample_logical(img, nav_w + 4, win.titleBar.height()).getRgb(), (255, 0, 0, 255))
+        self.assertEqual(_sample_logical(img, nav_w + 4, win.titleBar.height() - 1).getRgb()[:3],
+                         QColor(win.backgroundColor).getRgb()[:3])
+
+        # Respect a caller-supplied mask across resizes, then resume our mask when cleared.
+        user_mask = QRegion(10, 50, 200, 200)
+        stacked.setMask(user_mask)
+        win.resize(900, 600)
+        _flush()
+        self.assertEqual(stacked.mask(), user_mask)
+        self.assertEqual(page.geometry().width(), stacked.width() - 1)
+        stacked.clearMask()
+        win.resize(920, 620)
+        _flush()
+        self.assertEqual(
+            stacked.mask().boundingRect().getRect(),
+            (0, win.titleBar.height(), stacked.width(), stacked.height() - win.titleBar.height()),
+        )
+        win.close()
+        win.deleteLater()
+        _flush()
+
+        # Standalone NavigationPanel/NavigationInterface keep their original 32px margin.
+        panel = NavigationPanel()
+        self.assertEqual(panel.vBoxLayout.contentsMargins().top(), 32)
+        th = panel.topLayout.minimumSize().height()
+        bh = panel.bottomLayout.minimumSize().height()
+        spacing = panel.topLayout.count() * panel.topLayout.spacing()
+        spacing += panel.bottomLayout.count() * panel.bottomLayout.spacing()
+        self.assertEqual(panel.layoutMinHeight(), 32 + 4 + th + bh + spacing)
+        self.assertEqual(NavigationInterface().panel.vBoxLayout.contentsMargins().top(), 32)
+
+    def test_bottom_navigation_and_layout_min_height_all_variants(self):
+        for cls, split, _tb in self.VARIANTS:
+            with self.subTest(window=cls.__name__):
+                win = cls()
+                self._add_red_page(win)
+                bottom_page = QLabel("bottom")
+                bottom_page.setObjectName(f"bottom_{id(win)}")
+                win.addSubInterface(bottom_page, FIF.SETTING, "底部", position=NavigationItemPosition.BOTTOM)
+                win.resize(840, 530)
+                win.show()
+                _flush()
+                win.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                panel = win.navigationInterface.panel
+                nav = win.navigationInterface
+                bottom_item = panel.widget(bottom_page.objectName())
+                origin = bottom_item.mapTo(win, QPoint(0, 0))
+                self.assertGreaterEqual(origin.y(), win.height() - 80)
+                self.assertLessEqual(origin.y() + bottom_item.height(), win.height())
+                self.assertEqual(panel.mapTo(win, QPoint(0, panel.height())).y(), win.height())
+                th = panel.topLayout.minimumSize().height()
+                bh = panel.bottomLayout.minimumSize().height()
+                spacing = panel.topLayout.count() * panel.topLayout.spacing()
+                spacing += panel.bottomLayout.count() * panel.bottomLayout.spacing()
+                self.assertEqual(panel.layoutMinHeight(), 4 + th + bh + spacing)
+                self.assertEqual(nav.minimumHeight(), panel.layoutMinHeight())
+                self.assertEqual(win.minimumHeight(), win.titleBar.height() + panel.layoutMinHeight())
+                win.close()
+                win.deleteLater()
+                _flush()
+
+    def test_auto_resize_modes_keep_titlebar_clearance(self):
+        for cls, split, _tb in self.VARIANTS:
+            with self.subTest(window=cls.__name__):
+                win = cls(
+                    autoResizeNavigation=True,
+                    autoExpandWidth=True,
+                    autoDetectContentMinimumWidth=True,
+                )
+                self._add_red_page(win)
+                win.resize(1300, 700)
+                win.show()
+                _wait_ani(win.navigationInterface.panel)
+                _flush()
+                win.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                panel = win.navigationInterface.panel
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:auto-expand")
+
+                narrow_w = max(360, min(560, panel._expandModeThreshold() - 20))
+                win.resize(narrow_w, 620)
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_hot_zones(win)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:auto-compact")
+
+                btn = panel.menuButton
+                QTest.mouseClick(btn, Qt.LeftButton, Qt.NoModifier, QPoint(btn.width() // 2, 1))
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:auto-menu")
+
+                win.resize(1300, 700)
+                _wait_ani(panel)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertIs(panel.parent(), win.navigationInterface)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:auto-menu-to-expand")
+                win.close()
+                win.deleteLater()
+                _flush()
+
+    def test_high_contrast_and_native_material_titlebar_continuity(self):
+        from tests.test_material_navigation_expand import _FakeBackdropDriver, _win11_env
+
+        # High contrast for all four variants.
+        for cls, split, _tb in self.VARIANTS:
+            with self.subTest(window=cls.__name__, material="high_contrast"):
+                win = cls()
+                self._add_red_page(win)
+                win.resize(840, 530)
+                win.show()
+                _flush()
+                win.setMaterialMode(MaterialMode.HIGH_CONTRAST)
+                _flush()
+                panel = win.navigationInterface.panel
+                self.assertEqual(win.materialResult().effective, MaterialMode.HIGH_CONTRAST)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:hc-compact")
+                panel.expand(useAni=False)
+                _flush()
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                self._assert_titlebar_layout(win, split)
+                self._assert_titlebar_continuous(win, label=f"{cls.__name__}:hc-menu")
+                win.close()
+                win.deleteLater()
+                _flush()
+
+        # Native Mica/Acrylic keep the title bar transparent (no sidebar/stacked painting).
+        for cls, split, _tb in self.VARIANTS:
+            for material in (MaterialMode.MICA, MaterialMode.ACRYLIC):
+                with self.subTest(window=cls.__name__, material=material.value):
+                    driver = _FakeBackdropDriver()
+                    with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+                        win = cls()
+                        self._add_red_page(win)
+                        win.resize(840, 530)
+                        win.show()
+                        _flush()
+                        ctrl = win.materialController()
+                        ctrl.set_environment_provider(_win11_env)
+                        win.setMaterialMode(material)
+                        _flush()
+                        self.assertEqual(ctrl.result.effective, material)
+                        self.assertTrue(ctrl.result.appliedToWindow and ctrl.result.apiAccepted)
+                        self.assertTrue(win.testAttribute(Qt.WA_TranslucentBackground))
+                        panel = win.navigationInterface.panel
+                        self._assert_titlebar_layout(win, split)
+                        self._assert_titlebar_continuous(win, transparent=True, label=f"{cls.__name__}:{material.value}:compact")
+                        panel.expand(useAni=False)
+                        _flush()
+                        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                        self._assert_titlebar_layout(win, split)
+                        self._assert_titlebar_continuous(win, transparent=True, label=f"{cls.__name__}:{material.value}:menu")
+                        win.close()
+                        win.deleteLater()
+                        _flush()
+
+    def test_local_acrylic_keeps_titlebar_clearance(self):
+        from tests.test_material_navigation_expand import _FakeBackdropDriver, _win11_env
+
+        split_h = self.SPLIT_TITLEBAR_HEIGHT
+        for cls, split, _tb in ((FilledFluentWindow, False, 48), (FilledSplitFluentWindow, True, split_h)):
+            with self.subTest(window=cls.__name__):
+                driver = _FakeBackdropDriver()
+                with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+                    win = cls()
+                    self._add_red_page(win)
+                    win.navigationInterface.setAcrylicEnabled(True)
+                    win.resize(840, 530)
+                    win.show()
+                    _flush()
+                    ctrl = win.materialController()
+                    ctrl.set_environment_provider(_win11_env)
+                    win.setMaterialMode(MaterialMode.MICA)
+                    _flush()
+                    panel = win.navigationInterface.panel
+                    self.assertTrue(panel.isAcrylicEnabled())
+                    self._assert_titlebar_continuous(win, transparent=True, label=f"{cls.__name__}:local-acrylic-compact")
+                    grab_calls = []
+                    controlled_bg = QImage(360, 560, QImage.Format_ARGB32_Premultiplied)
+                    controlled_bg.fill(QColor(120, 160, 200, 255))
+                    orig_grab = panel.acrylicBrush.grabImage
+
+                    def _controlled_grab(rect, host=None, asyncBlur=True):
+                        grab_calls.append(rect)
+                        panel.acrylicBrush.setImage(controlled_bg)
+
+                    panel.acrylicBrush.grabImage = _controlled_grab
+                    try:
+                        panel.expand(useAni=False)
+                        _flush()
+                    finally:
+                        panel.acrylicBrush.grabImage = orig_grab
+                    self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                    self._assert_titlebar_layout(win, split)
+                    self._assert_titlebar_continuous(win, transparent=True, label=f"{cls.__name__}:local-acrylic-menu")
+                    if panel._canDrawAcrylic():
+                        self.assertGreaterEqual(len(grab_calls), 1)
+                        img = _render_widget(panel)
+                        self.assertEqual(_sample_logical(img, 180, 200).alpha(), 255)
+                    win.close()
+                    win.deleteLater()
+                    _flush()
 
 
 if __name__ == "__main__":

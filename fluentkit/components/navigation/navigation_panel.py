@@ -1963,13 +1963,25 @@ class NavigationPanel(QFrame):
         for item in self.findChildren(NavigationWidget):
             item.setCompacted(isCompacted)
 
+    def _setHostedTopMargin(self, top: int):
+        """Adjust the panel's layout top margin for a host window-owned title bar."""
+        top = max(0, int(top))
+        m = self.vBoxLayout.contentsMargins()
+        if m.top() == top:
+            return
+        self.vBoxLayout.setContentsMargins(m.left(), top, m.right(), m.bottom())
+        self.updateGeometry()
+        if self._navigationInterfaceParent() is not None:
+            self._parent.setMinimumHeight(self.layoutMinHeight())
+
     def layoutMinHeight(self):
         th = self.topLayout.minimumSize().height()
         bh = self.bottomLayout.minimumSize().height()
         sh = sum(w.height() for w in self.findChildren(NavigationSeparator))
         spacing = self.topLayout.count() * self.topLayout.spacing()
         spacing += self.bottomLayout.count() * self.bottomLayout.spacing()
-        return 36 + th + bh + sh + spacing
+        top = self.vBoxLayout.contentsMargins().top()
+        return top + 4 + th + bh + sh + spacing
 
     def _canDrawAcrylic(self):
         if not effects_allowed(self):

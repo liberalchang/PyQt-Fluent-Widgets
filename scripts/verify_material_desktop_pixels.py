@@ -199,11 +199,14 @@ def _make_target_window(cls):
             super().__init__(parent)
             self.left_block = _ColorBlock(self)  # wholly under the MENU panel
             self.right_block = _ColorBlock(self)  # uncovered page sanity block
+            self.corner_block = _ColorBlock(self)  # deterministic contrast behind MENU top-right corner
+            self.corner_block.setFillColor((0, 120, 255))
 
         def resizeEvent(self, event):
             super().resizeEvent(event)
             self.left_block.setGeometry(60, 160, 220, 180)
             self.right_block.setGeometry(560, 180, 100, 100)
+            self.corner_block.setGeometry(250, 0, 120, 90)
 
         def set_block_color(self, color):
             for block in (self.left_block, self.right_block):
