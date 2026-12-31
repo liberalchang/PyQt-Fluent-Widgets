@@ -15,9 +15,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/top-navigation.png",
-            "alt": "完整顶部导航窗口实拍",
-            "caption": "TopNavigationFluentWindow 完整水平导航窗口效果"
+            "src": "assets/widgets/top-navigation/TopNavigationFluentWindow.png",
+            "alt": "TopNavigationFluentWindow 控件截图",
+            "caption": "TopNavigationFluentWindow"
           }
         ],
         "summary": "继承 `FluentWindowBase` 的水平导航主窗口，将导航项置于标题栏下方，适合希望释放横向空间的数据与工具应用。",
@@ -39,9 +39,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/top-nav-bar.png",
-            "alt": "TopNavigationBar 真实 Qt 渲染预览",
-            "caption": "TopNavigationBar 独立水平导航栏组件"
+            "src": "assets/widgets/top-navigation/TopNavigationBar.png",
+            "alt": "TopNavigationBar 控件截图",
+            "caption": "TopNavigationBar"
           }
         ],
         "summary": "可独立嵌入任意 `QWidget` 的水平导航栏组件（子项 `TopNavigationBarPushButton`），支持图标/文字显隐切换、自定义选中色与 `QStackedWidget` 绑定。",
@@ -74,9 +74,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/drawer-window.png",
-            "alt": "DrawerWindow 右侧滑出抽屉真实预览",
-            "caption": "DrawerWindow 右侧抽屉开启状态"
+            "src": "assets/widgets/drawer-window/DrawerWindow.png",
+            "alt": "DrawerWindow / Drawer 控件截图",
+            "caption": "DrawerWindow / Drawer"
           }
         ],
         "summary": "`DrawerWindow` 内置 `left_drawer`、`right_drawer`、`top_drawer`、`bottom_drawer` 四个 `Drawer` 实例及点击遮罩自动关闭逻辑。",
@@ -115,9 +115,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/hybrid-window.gif",
-            "alt": "QML Hybrid 窗口动效预览",
-            "caption": "FluentHybridWindow 动效预览（754 KB 轻量化 GIF）"
+            "src": "assets/widgets/hybrid-window/FluentHybridWindow.png",
+            "alt": "FluentHybridWindow 控件截图",
+            "caption": "FluentHybridWindow"
           }
         ],
         "summary": "继承 `FluentWindowBase`，通过 `fluentkit.hybrid` 内置 QML 壳层与通信桥渲染导航动效。",
@@ -138,9 +138,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/hybrid-splash.png",
-            "alt": "HybridSplashScreen 启动页预览",
-            "caption": "QML 动态启动页静态预览"
+            "src": "assets/widgets/hybrid-window/HybridSplashScreen.png",
+            "alt": "HybridSplashScreen (别名 QmlSplashScreen) 控件截图",
+            "caption": "HybridSplashScreen (别名 QmlSplashScreen)"
           }
         ],
         "summary": "QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。",
@@ -170,9 +170,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/splitter.png",
-            "alt": "FluentSplitter 与 DragOnlySplitter 实拍预览",
-            "caption": "带一键折叠按钮的 FluentSplitter 与极简 DragOnlySplitter"
+            "src": "assets/widgets/splitter/FluentSplitter.png",
+            "alt": "FluentSplitter 控件截图",
+            "caption": "FluentSplitter"
           }
         ],
         "summary": "使用带 `CollapseButton` 的分割手柄支持一键收起/展开相邻面板。",
@@ -190,9 +190,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/splitter.png",
-            "alt": "DragOnlySplitter 分割器预览",
-            "caption": "共用分割器图：无折叠按钮的仅拖拽分割线"
+            "src": "assets/widgets/splitter/DragOnlySplitter.png",
+            "alt": "DragOnlySplitter 控件截图",
+            "caption": "DragOnlySplitter"
           }
         ],
         "summary": "移除折叠按钮，保留纯净的拖拽调整分栏尺寸体验。",
@@ -224,9 +224,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/menu-bar.png",
-            "alt": "MenuBar 菜单栏示例预览",
-            "caption": "Fluent 风格应用菜单栏"
+            "src": "assets/widgets/menu-bar/MenuBar.png",
+            "alt": "MenuBar / MenuBarItem 控件截图",
+            "caption": "MenuBar / MenuBarItem"
           }
         ],
         "summary": "替代原生 `QMenuBar`，统一亮暗色背景与圆角弹出菜单（配合 `RoundMenu` / `CheckableMenu`）。",
@@ -284,14 +284,9 @@ window.DOCS_CUSTOM = [
         "origin": "enhanced",
         "images": [
           {
-            "src": "assets/command-bar.png",
-            "alt": "水平与垂直命令栏预览",
-            "caption": "VerticalCommandBar 与 ResponsiveCommandBar"
-          },
-          {
-            "src": "assets/command-bar-movable.png",
-            "alt": "MovableCommandBar 四边拖拽停靠预览",
-            "caption": "MovableCommandBar 四边停靠"
+            "src": "assets/widgets/command-bar/VerticalCommandBar.png",
+            "alt": "VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar 控件截图",
+            "caption": "VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar"
           }
         ],
         "summary": "`VerticalCommandBar` 适合侧边动作列；`ResponsiveCommandBar` 在宽度不足时自动把溢出动作收纳进「更多」菜单；`MovableCommandBar` 支持拖拽停靠至父容器四边（配合 `DockPosition` 枚举）。",
@@ -317,9 +312,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "非顶层导出",
         "images": [
           {
-            "src": "assets/command-bar-views.png",
-            "alt": "三种 CommandBarView 真实 Qt 渲染预览",
-            "caption": "左：VerticalCommandBarView；右上：ResponsiveCommandBarView；右下：MovableCommandBarView"
+            "src": "assets/widgets/command-bar/VerticalCommandBarView.png",
+            "alt": "VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView 控件截图",
+            "caption": "VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView"
           }
         ],
         "summary": "继承 `FlyoutViewBase` 的命令栏视图封装，未在顶层 `fluentkit` 自动导出。可直接挂载到布局或传入 `Flyout.make(view, target=btn, parent=window)`。",
@@ -348,9 +343,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/tool-panel.png",
-            "alt": "VerticalToolPanel 工具面板实拍",
-            "caption": "VerticalToolPanel 工具切换效果"
+            "src": "assets/widgets/tool-panel/VerticalToolPanel.png",
+            "alt": "VerticalToolPanel 控件截图",
+            "caption": "VerticalToolPanel"
           }
         ],
         "summary": "基于 `ToolPanel` 与 `ToolPanelButton`（支持 `subOptionChanged` 子工具切换），适合放置画笔、矩形、测距、放大等互斥工具。",
@@ -376,9 +371,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "非顶层导出",
         "images": [
           {
-            "src": "assets/tool-panel-views.png",
-            "alt": "ToolPanel View 封装家族真实预览",
-            "caption": "左：VerticalToolPanelView；右上：HorizontalToolPanelView；右下：ResponsiveToolPanelView"
+            "src": "assets/widgets/tool-panel/VerticalToolPanelView.png",
+            "alt": "VerticalToolPanelView / HorizontalToolPanelView / Scrollable / Responsive 控件截图",
+            "caption": "VerticalToolPanelView / HorizontalToolPanelView / Scrollable / Responsive"
           }
         ],
         "summary": "分别面向 Flyout 垂直/水平挂载、固定视口滚动（`ScrollableToolPanelView`）以及空间不足自动切换滚动（`ResponsiveToolPanelView`）。",
@@ -406,9 +401,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/color-picker.png",
-            "alt": "圆形预设色板与颜色按钮预览",
-            "caption": "顶部圆点列为 CircleColorPicker，下方为 DropDownColorPalette 与 ColorButton"
+            "src": "assets/widgets/color-pickers/CircleColorPicker.png",
+            "alt": "CircleColorPicker 控件截图",
+            "caption": "CircleColorPicker"
           }
         ],
         "summary": "横向排列的圆形预设色块组件，支持右键移除、追加自定义颜色及实时选中反馈。",
@@ -427,9 +422,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/screen-color-picker.png",
-            "alt": "ScreenColorPicker 触发按钮与 HEX 显示预览",
-            "caption": "ScreenColorPicker 控件外观；点击吸色按钮后弹出全屏放大镜采样叠层"
+            "src": "assets/widgets/color-pickers/ScreenColorPicker.png",
+            "alt": "ScreenColorPicker 控件截图",
+            "caption": "ScreenColorPicker"
           }
         ],
         "summary": "包含颜色预览、HEX 输入与吸色触发按钮，调用 `startPicking()` 或点击按钮启动全屏像素采样（支持滚轮缩放与 `Esc` 取消）。",
@@ -456,9 +451,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/color-picker.png",
-            "alt": "ColorPalette 与 ColorButton 家族预览",
-            "caption": "集成吸色、主题色板、预设圆点与 ColorDialog 的一体化颜色按钮"
+            "src": "assets/widgets/color-pickers/ColorButton.png",
+            "alt": "ColorButton / ColorPalette / DropDownColorPalette 控件截图",
+            "caption": "ColorButton / ColorPalette / DropDownColorPalette"
           }
         ],
         "summary": "`ColorPalette` 为主题色与标准色浮层网格；`DropDownColorPalette` 为其下拉按钮封装；`ColorButton` 集成全部入口，另有单一模式 `ColorDialogButton`、`CircleColorButton`、`ScreenColorButton`。",
@@ -486,9 +481,9 @@ window.DOCS_CUSTOM = [
         "code": "from fluentkit import CustomDropDownColorPalette\n\nwidget = CustomDropDownColorPalette()",
         "images": [
           {
-            "src": "assets/ext/ext-color-pickers.png",
-            "alt": "自定义下拉拾色与圆形拾色器总览（5 个真实 Qt 渲染）",
-            "caption": "自定义下拉拾色与圆形拾色器总览（5 个真实 Qt 渲染）"
+            "src": "assets/widgets/color-pickers/CustomDropDownColorPalette.png",
+            "alt": "CustomDropDownColorPalette 控件截图",
+            "caption": "CustomDropDownColorPalette"
           }
         ]
       },
@@ -505,7 +500,14 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "codeTitle": "CustomDropDownColorPicker 示例",
-        "code": "from fluentkit import CustomDropDownColorPicker\n\nwidget = CustomDropDownColorPicker()"
+        "code": "from fluentkit import CustomDropDownColorPicker\n\nwidget = CustomDropDownColorPicker()",
+        "images": [
+          {
+            "src": "assets/widgets/color-pickers/CustomDropDownColorPicker.png",
+            "alt": "CustomDropDownColorPicker 控件截图",
+            "caption": "CustomDropDownColorPicker"
+          }
+        ]
       },
       {
         "id": "HorizontalCircleColorPicker",
@@ -520,7 +522,14 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "codeTitle": "HorizontalCircleColorPicker 示例",
-        "code": "from fluentkit import HorizontalCircleColorPicker\n\nwidget = HorizontalCircleColorPicker()"
+        "code": "from fluentkit import HorizontalCircleColorPicker\n\nwidget = HorizontalCircleColorPicker()",
+        "images": [
+          {
+            "src": "assets/widgets/color-pickers/HorizontalCircleColorPicker.png",
+            "alt": "HorizontalCircleColorPicker 控件截图",
+            "caption": "HorizontalCircleColorPicker"
+          }
+        ]
       },
       {
         "id": "VerticalCircleColorPicker",
@@ -535,7 +544,14 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "codeTitle": "VerticalCircleColorPicker 示例",
-        "code": "from fluentkit import VerticalCircleColorPicker\n\nwidget = VerticalCircleColorPicker()"
+        "code": "from fluentkit import VerticalCircleColorPicker\n\nwidget = VerticalCircleColorPicker()",
+        "images": [
+          {
+            "src": "assets/widgets/color-pickers/VerticalCircleColorPicker.png",
+            "alt": "VerticalCircleColorPicker 控件截图",
+            "caption": "VerticalCircleColorPicker"
+          }
+        ]
       },
       {
         "id": "FlowCircleColorPicker",
@@ -550,7 +566,14 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "codeTitle": "FlowCircleColorPicker 示例",
-        "code": "from fluentkit import FlowCircleColorPicker\n\nwidget = FlowCircleColorPicker()"
+        "code": "from fluentkit import FlowCircleColorPicker\n\nwidget = FlowCircleColorPicker()",
+        "images": [
+          {
+            "src": "assets/widgets/color-pickers/FlowCircleColorPicker.png",
+            "alt": "FlowCircleColorPicker 控件截图",
+            "caption": "FlowCircleColorPicker"
+          }
+        ]
       }
     ]
   },
@@ -572,9 +595,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "需 [full]",
         "images": [
           {
-            "src": "assets/vispy-2d.png",
-            "alt": "VispyWidget2D 曲线与散点实拍",
-            "caption": "VispyWidget2D 曲线、散点与图形叠加"
+            "src": "assets/widgets/vispy/VispyWidget2D.png",
+            "alt": "VispyWidget2D 控件截图",
+            "caption": "VispyWidget2D"
           }
         ],
         "summary": "封装 2D 网格、缩放平移相机与常见图元管理接口。",
@@ -594,9 +617,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "需 [full]",
         "images": [
           {
-            "src": "assets/vispy-3d.png",
-            "alt": "VispyWidget3D 点云与坐标系实拍",
-            "caption": "VispyWidget3D 点云与 3D 坐标系"
+            "src": "assets/widgets/vispy/VispyWidget3D.png",
+            "alt": "VispyWidget3D 控件截图",
+            "caption": "VispyWidget3D"
           }
         ],
         "summary": "封装 3D 相机（默认 `turntable`）与点云、网格、曲面、体渲染能力。注意参数名为 `sizes`（复数）。",
@@ -619,9 +642,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "需 [full]",
         "images": [
           {
-            "src": "assets/vispy-drawing.png",
-            "alt": "InteractiveDrawingWidget 交互式绘图画布实拍",
-            "caption": "InteractiveDrawingWidget 图元绘制与编辑"
+            "src": "assets/widgets/vispy/InteractiveDrawingWidget.png",
+            "alt": "DrawingView / InteractiveDrawingWidget 控件截图",
+            "caption": "DrawingView / InteractiveDrawingWidget"
           }
         ],
         "summary": "`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged()` 以驱动叠加层即时同步。",
@@ -645,9 +668,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "非顶层导出 / 需 [full]",
         "images": [
           {
-            "src": "assets/liber/drawing-view-workbench.png",
-            "alt": "DrawingViewWorkbench 默认仓库示例场景浅色主题实拍",
-            "caption": "DrawingViewWorkbench（默认示例场景）：左侧 11 工具导轨、实时标尺、箭头路径、右侧属性/图层/对象面板与无遮挡缩放条"
+            "src": "assets/widgets/vispy/DrawingViewWorkbench.png",
+            "alt": "DrawingViewWorkbench 控件截图",
+            "caption": "DrawingViewWorkbench"
           }
         ],
         "summary": "基于 `InteractiveDrawingWidget` 与被动 `QPainter` 叠加层的原生 Fluent 2D 绘图工作台（Gallery 路由：`vispy-2d-3d-drawing/drawing-view-workbench`）。默认加载一号仓库示例场景并选中 `zone_a`；左侧工具栏包含选择(`V`)、平移(`H`)、功能区域(`Z`)、站点(`S`)、路径(`A`)、矩形(`R`)、多边形(`G`)、折线(`L`)、椭圆(`O`)、曲线(`B`)、点(`P`)，视口较矮时提供 `↓ 更多工具` 滚动提示。",
@@ -678,9 +701,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "非顶层导出 / 需 [full]",
         "images": [
           {
-            "src": "assets/liber/drawing-view-workbench-blank.png",
-            "alt": "DrawingViewWorkbench 空白画布浅色主题实拍",
-            "caption": "DrawingViewWorkbench(blank=True)：保留四语义空图层、引导文案与图层栏「示例底图」按需载入入口"
+            "src": "assets/widgets/vispy/DrawingViewWorkbenchBlank.png",
+            "alt": "DrawingViewWorkbench (空白画布) 控件截图",
+            "caption": "DrawingViewWorkbench (空白画布)"
           }
         ],
         "summary": "以 `blank=True` 启动（或点击顶栏「空白」按钮 / 调用 `new_blank_scene()`），清空全部示例对象、关系、底图配准与撤销历史，保留 `stations`、`paths`、`zones`、`basemap` 四个语义图层且 SVG/叠加层无示例底图残留，适合从零绘制仓库或平面布局（Gallery 路由：`vispy-2d-3d-drawing/drawing-view-workbench-blank`）。",
@@ -733,7 +756,14 @@ window.DOCS_CUSTOM = [
           "importPath": "from fluentkit import VispyCanvas2D, VispyCanvas3D, initialize_vispy, AssetFormat, AxisUp, ColorMode, ReadOptions, SceneError, LayerTransform, PointCloudData, SubMeshData, MeshData, ImagePlaneData, SceneAsset, LayerStatus, CameraState, SceneLayerInfo, MeasurementPoint, MeasurementSegment, VisualEntry, MarkersEntry, LineEntry, MeshEntry, ImagePlane3DEntry"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit import ReadOptions, ColorMode, LayerTransform, AssetFormat\n\nopts = ReadOptions(sample_step=2)\ntf = LayerTransform(position=(0.0, 0.0, 1.0))"
+        "code": "from fluentkit import ReadOptions, ColorMode, LayerTransform, AssetFormat\n\nopts = ReadOptions(sample_step=2)\ntf = LayerTransform(position=(0.0, 0.0, 1.0))",
+        "images": [
+          {
+            "src": "assets/widgets/vispy/VispyCoreModels.png",
+            "alt": "Vispy 画布、图层数据模型与场景元数据 控件截图",
+            "caption": "Vispy 画布、图层数据模型与场景元数据"
+          }
+        ]
       },
       {
         "id": "DrawingWorkbenchAPI",
@@ -820,7 +850,14 @@ window.DOCS_CUSTOM = [
           "signals": "`ColorPopover.previewChanged`、`committed`、`cancelled`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.vispy.drawing import (\n    PATH_DIRECTION_FORWARD,\n    PATH_DIRECTION_REVERSE,\n    validate_path_direction,\n    convert_length,\n)\n\nassert validate_path_direction(PATH_DIRECTION_FORWARD) == \"forward\"\nprint(\"120 cm in m:\", convert_length(120, \"cm\", \"m\"))"
+        "code": "from fluentkit.components.vispy.drawing import (\n    PATH_DIRECTION_FORWARD,\n    PATH_DIRECTION_REVERSE,\n    validate_path_direction,\n    convert_length,\n)\n\nassert validate_path_direction(PATH_DIRECTION_FORWARD) == \"forward\"\nprint(\"120 cm in m:\", convert_length(120, \"cm\", \"m\"))",
+        "images": [
+          {
+            "src": "assets/widgets/vispy/DrawingWorkbenchAPI.png",
+            "alt": "DrawingView 数据模型、颜色浮层与扩展协议 控件截图",
+            "caption": "DrawingView 数据模型、颜色浮层与扩展协议"
+          }
+        ]
       },
       {
         "id": "VispyM15Extensions",
@@ -864,7 +901,14 @@ window.DOCS_CUSTOM = [
           "methods": "`register_extended_readers()`、`save_scene_project(...)`、`load_scene_project(...)`、`apply_scene_project(...)`、`capture_scene_project(...)`、`relink_resource(...)`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.vispy.streaming import RenderBudget\nfrom fluentkit.components.vispy.io_ext import register_extended_readers, supported_extensions\n\nregister_extended_readers()\nbudget = RenderBudget()\nprint(\"supported:\", sorted(supported_extensions()))"
+        "code": "from fluentkit.components.vispy.streaming import RenderBudget\nfrom fluentkit.components.vispy.io_ext import register_extended_readers, supported_extensions\n\nregister_extended_readers()\nbudget = RenderBudget()\nprint(\"supported:\", sorted(supported_extensions()))",
+        "images": [
+          {
+            "src": "assets/widgets/vispy/VispyM15Extensions.png",
+            "alt": "M15 工程三维进阶（StreamingSceneView / SurfacePicker / SceneProject / io_ext） 控件截图",
+            "caption": "M15 工程三维进阶（StreamingSceneView / SurfacePicker / SceneProject / io_ext）"
+          }
+        ]
       }
     ]
   },
@@ -889,9 +933,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "需 QtWebEngine",
         "images": [
           {
-            "src": "assets/echarts-dynamic.png",
-            "alt": "EChartsWidget 动态折线图实拍",
-            "caption": "EChartsWidget 动态时序更新"
+            "src": "assets/widgets/echarts/EChartsWidget.png",
+            "alt": "EChartsWidget / EChartsWidgetStrict 控件截图",
+            "caption": "EChartsWidget / EChartsWidgetStrict"
           }
         ],
         "summary": "`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。",
@@ -910,9 +954,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/echarts-view.png",
-            "alt": "ChartManager 多图管理与预设实拍",
-            "caption": "ChartManager 注册管理与多图预设接口"
+            "src": "assets/widgets/echarts/ChartManager.png",
+            "alt": "ChartManager 与 presets 预设库 控件截图",
+            "caption": "ChartManager 与 presets 预设库"
           }
         ],
         "summary": "集中管理多个 `EChartsWidget` 的配置注册、热更新、重载与注销；`presets` 子模块内置折线、柱状、环形/饼图、散点、地图、K 线、雷达、树状、仪表盘、3D 与 `managed_*` 预设。",
@@ -947,9 +991,9 @@ window.DOCS_CUSTOM = [
         "extraDep": "需 QtWebEngine",
         "images": [
           {
-            "src": "assets/chat-streaming.png",
-            "alt": "StreamingChatView 真实 WebEngine 离屏渲染预览",
-            "caption": "StreamingChatView 暗色主题、Markdown 与代码块实拍（QtWebEngine 离屏渲染）"
+            "src": "assets/widgets/chat-streaming/StreamingChatView.png",
+            "alt": "StreamingChatView 控件截图",
+            "caption": "StreamingChatView"
           }
         ],
         "summary": "面向 LLM 流式回复的高质量对话视图，导出 `WEBENGINE_AVAILABLE` 布尔标记供无 WebEngine 环境自动降级至 `ChatConversationView`。",
@@ -981,9 +1025,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/chat-native.png",
-            "alt": "原生 ChatConversationView 真实 Qt 渲染预览",
-            "caption": "ChatConversationView 气泡、时间戳、代码高亮与操作栏"
+            "src": "assets/widgets/chat-native/ChatConversationView.png",
+            "alt": "ChatConversationView 控件截图",
+            "caption": "ChatConversationView"
           }
         ],
         "summary": "继承 `SmoothScrollArea` 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。",
@@ -1010,9 +1054,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/chat-native.png",
-            "alt": "ChatMessageWidget 与 CodeBlockWidget 预览",
-            "caption": "共用原生对话图：气泡与内置 Python 代码块即由此组组件构成"
+            "src": "assets/widgets/chat-native/ChatMessageWidget.png",
+            "alt": "ChatMessageWidget / CodeBlockWidget / ChatBubble 控件截图",
+            "caption": "ChatMessageWidget / CodeBlockWidget / ChatBubble"
           }
         ],
         "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
@@ -1049,14 +1093,9 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
-            "src": "assets/liber/extra-icons.png",
-            "alt": "AntDesignIcon 600 个图标浏览器实时预览",
-            "caption": "统一桌面 Gallery 图标浏览器：支持 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个）切换搜索与点击复制枚举名"
-          },
-          {
-            "src": "assets/official-labels-icons.png",
-            "alt": "FluentIcon / AntDesignIcon / DrawIcon 实拍对比",
-            "caption": "下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon 渲染对比"
+            "src": "assets/widgets/extra-icons/AntDesignIcon.png",
+            "alt": "AntDesignIcon / DrawIcon 控件截图",
+            "caption": "AntDesignIcon / DrawIcon"
           }
         ],
         "summary": "均继承自 `FluentIconBase`，可直接传入任意按钮、菜单、导航项与 `IconWidget`，自动随亮暗色切换 SVG 着色。",
@@ -1108,9 +1147,9 @@ window.DOCS_CUSTOM = [
         "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import (\n    Deterministic100kRemoteOptionSource,\n    RemoteMultiSelector,\n)\n\napp = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show()\nsys.exit(app.exec())",
         "images": [
           {
-            "src": "assets/liber/remote-selector-m28.png",
-            "alt": "M28 远程搜索单/多选选择器示例窗口（10 万条数据与分页）",
-            "caption": "RemoteSelectorDemoWindow：单选/多选对照、同名异 ID 选项（OPT-000001/2/3）、100,000 条分页与实时业务 ID 检查器（Windows Qt 渲染）"
+            "src": "assets/widgets/data-workspace/RemoteSearchSelector.png",
+            "alt": "RemoteSearchSelector / RemoteSingleSelector / RemoteMultiSelector 控件截图",
+            "caption": "RemoteSearchSelector / RemoteSingleSelector / RemoteMultiSelector"
           }
         ]
       },
@@ -1139,9 +1178,9 @@ window.DOCS_CUSTOM = [
         "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import (\n    AsyncFormWizard,\n    WizardStepSpec,\n    WizardValidationResult,\n)\nfrom fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType\n\ndef check_name(values, token, on_done, on_error):\n    if str(values.get(\"serviceCode\") or \"\").strip() == \"taken-svc\":\n        on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"已被占用\"}))\n    else:\n        on_done(WizardValidationResult(ok=True))\n\nsteps = [\n    WizardStepSpec(\n        key=\"basic\",\n        title=\"基础信息\",\n        fields=(FormFieldSpec(\"serviceCode\", \"服务编码\", FormFieldType.TEXT, required=True),),\n        asyncValidator=check_name,\n    ),\n    WizardStepSpec(key=\"review\", title=\"确认提交\"),\n]\n\napp = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show()\nsys.exit(app.exec())",
         "images": [
           {
-            "src": "assets/liber/async-form-wizard-m28.png",
-            "alt": "M28 异步表单步骤向导示例窗口（StepProgressBar 与 FluentForm）",
-            "caption": "AsyncFormWizardDemoWindow：三步服务部署向导、StepProgressBar 进度条、FluentForm 校验表单与故障注入工具栏（Windows Qt 渲染）"
+            "src": "assets/widgets/data-workspace/AsyncFormWizard.png",
+            "alt": "AsyncFormWizard 控件截图",
+            "caption": "AsyncFormWizard"
           }
         ]
       },
@@ -1170,7 +1209,14 @@ window.DOCS_CUSTOM = [
           "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode\n\nroots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)"
+        "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode\n\nroots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
+        "images": [
+          {
+            "src": "assets/widgets/data-workspace/FluentTreeGrid.png",
+            "alt": "FluentTreeGrid / FrozenColumnTableView / LazyTreeGridModel / GroupedDataModel 控件截图",
+            "caption": "FluentTreeGrid / FrozenColumnTableView / LazyTreeGridModel / GroupedDataModel"
+          }
+        ]
       },
       {
         "id": "VirtualListView",
@@ -1194,7 +1240,14 @@ window.DOCS_CUSTOM = [
           "signals": "`currentItemChanged`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.data_workspace import VirtualListView\n\nview = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])"
+        "code": "from fluentkit.components.data_workspace import VirtualListView\n\nview = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+        "images": [
+          {
+            "src": "assets/widgets/data-workspace/VirtualListView.png",
+            "alt": "VirtualListView / PagedDataGridModel / PagedDataSourceController 控件截图",
+            "caption": "VirtualListView / PagedDataGridModel / PagedDataSourceController"
+          }
+        ]
       },
       {
         "id": "FilterBuilder",
@@ -1222,7 +1275,14 @@ window.DOCS_CUSTOM = [
           "signals": "`filterChanged`、`validationError`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema\n\nfb = FilterBuilder(default_file_filter_schema())\nfb.filterChanged.connect(lambda g: print(fb.toJson()))"
+        "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema\n\nfb = FilterBuilder(default_file_filter_schema())\nfb.filterChanged.connect(lambda g: print(fb.toJson()))",
+        "images": [
+          {
+            "src": "assets/widgets/data-workspace/FilterBuilder.png",
+            "alt": "FilterBuilder 与安全过滤 AST 控件截图",
+            "caption": "FilterBuilder 与安全过滤 AST"
+          }
+        ]
       },
       {
         "id": "PropertyInspector",
@@ -1249,7 +1309,14 @@ window.DOCS_CUSTOM = [
           "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory\n\ninspector = PropertyInspector()\nhistory = DataEditHistory()"
+        "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory\n\ninspector = PropertyInspector()\nhistory = DataEditHistory()",
+        "images": [
+          {
+            "src": "assets/widgets/data-workspace/PropertyInspector.png",
+            "alt": "PropertyInspector / DataFormBinder / DataEditHistory 控件截图",
+            "caption": "PropertyInspector / DataFormBinder / DataEditHistory"
+          }
+        ]
       },
       {
         "id": "RequestEpochGuard",
@@ -1267,7 +1334,14 @@ window.DOCS_CUSTOM = [
           "signature": "RequestEpochGuard() / SubmissionLock() / AsyncPagedWindowCache(totalCount=0, *, pageSize=200, maxCachedPages=4, guard=None, parent=None)"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.data_workspace import RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache\n\nguard = RequestEpochGuard()\nlock = SubmissionLock()\ncache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, guard=guard)"
+        "code": "from fluentkit.components.data_workspace import RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache\n\nguard = RequestEpochGuard()\nlock = SubmissionLock()\ncache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, guard=guard)",
+        "images": [
+          {
+            "src": "assets/widgets/data-workspace/RequestEpochGuard.png",
+            "alt": "RequestEpochGuard / RequestToken / SubmissionLock / AsyncPagedWindowCache 控件截图",
+            "caption": "RequestEpochGuard / RequestToken / SubmissionLock / AsyncPagedWindowCache"
+          }
+        ]
       },
       {
         "id": "AppWorkflows",
@@ -1299,14 +1373,9 @@ window.DOCS_CUSTOM = [
         "code": "from examples.app_workflows import FilterBatchEditWindow, DropImportPipelineWindow\n\n# 命令行直接启动：\n# python -B examples/app_workflows/filter_batch_edit_app.py\n# python -B examples/app_workflows/drop_import_pipeline_app.py",
         "images": [
           {
-            "src": "assets/liber/filter-batch-edit-m22.png",
-            "alt": "M22 10 万行数据筛选与批量编辑工作流示例",
-            "caption": "FilterBatchEditWindow：10 万行分页、状态/大小多维筛选、故障注入与右侧批量编辑表单（Windows Qt 渲染）"
-          },
-          {
-            "src": "assets/liber/drop-import-pipeline-m22.png",
-            "alt": "M22 文件拖放导入流水线示例",
-            "caption": "DropImportPipelineWindow：四步拖放/预检/导入/追溯流程、两个示例文件的预检结果与导入状态（Windows Qt 渲染）"
+            "src": "assets/widgets/data-workspace/AppWorkflows.png",
+            "alt": "M22 / M28 完整业务工作流示例 (examples.app_workflows) 控件截图",
+            "caption": "M22 / M28 完整业务工作流示例 (examples.app_workflows)"
           }
         ]
       }
@@ -1347,9 +1416,9 @@ window.DOCS_CUSTOM = [
         "code": "from fluentkit.components.workspace import DocumentTabView\n\ntabs = DocumentTabView()\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
         "images": [
           {
-            "src": "assets/liber/m14-workspace-demo.png",
-            "alt": "M14 多文档工作区示例窗口（标签页、停靠面板与任务中心）",
-            "caption": "WorkspaceDemoWindow：DocumentTabView 多文档标签、可停靠「预设与状态」面板与底部任务中心/日志/通知中心（Windows Qt 渲染）"
+            "src": "assets/widgets/workspace-tools/DocumentTabView.png",
+            "alt": "DocumentTabView / DocumentRecord / CloseDecision 控件截图",
+            "caption": "DocumentTabView / DocumentRecord / CloseDecision"
           }
         ]
       },
@@ -1375,7 +1444,14 @@ window.DOCS_CUSTOM = [
           "signature": "WorkspaceManager(dockHost, *, documentTabs=None, commandManager=None, undoManager=None, autoHideManager=None, responsiveWorkspace=None, presetStore=None, window=None, parent=None)"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit import FluentDockHost\nfrom fluentkit.components.workspace import DocumentTabView, WorkspaceManager, WORKSPACE_SCHEMA_VERSION\n\nhost = FluentDockHost()\ntabs = DocumentTabView()\nmgr = WorkspaceManager(dockHost=host, documentTabs=tabs)\nprint(\"schema version:\", WORKSPACE_SCHEMA_VERSION)"
+        "code": "from fluentkit import FluentDockHost\nfrom fluentkit.components.workspace import DocumentTabView, WorkspaceManager, WORKSPACE_SCHEMA_VERSION\n\nhost = FluentDockHost()\ntabs = DocumentTabView()\nmgr = WorkspaceManager(dockHost=host, documentTabs=tabs)\nprint(\"schema version:\", WORKSPACE_SCHEMA_VERSION)",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/WorkspaceManager.png",
+            "alt": "WorkspaceManager / WorkspaceSnapshot / PresetStore 控件截图",
+            "caption": "WorkspaceManager / WorkspaceSnapshot / PresetStore"
+          }
+        ]
       },
       {
         "id": "ResponsiveWorkspace",
@@ -1392,7 +1468,14 @@ window.DOCS_CUSTOM = [
           "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.workspace import ResponsiveWorkspace\n\nws = ResponsiveWorkspace()"
+        "code": "from fluentkit.components.workspace import ResponsiveWorkspace\n\nws = ResponsiveWorkspace()",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/ResponsiveWorkspace.png",
+            "alt": "ResponsiveWorkspace / CompactPane 控件截图",
+            "caption": "ResponsiveWorkspace / CompactPane"
+          }
+        ]
       },
       {
         "id": "AutoHideDockManager",
@@ -1419,7 +1502,14 @@ window.DOCS_CUSTOM = [
           "signals": "`AutoHideDockManager`: `dockExpanded`、`dockCollapsed`、`dockPinnedChanged`；`FluentDockHost`: `layoutRestored`、`defaultLayoutRestored`、`dockRegistered`、`dockUnregistered`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager\n\nhost = FluentDockHost()\nassert isSupportedDockHost(host)"
+        "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager\n\nhost = FluentDockHost()\nassert isSupportedDockHost(host)",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/AutoHideDockManager.png",
+            "alt": "AutoHideDockManager / FluentDockHost / M5 布局辅助枚举 控件截图",
+            "caption": "AutoHideDockManager / FluentDockHost / M5 布局辅助枚举"
+          }
+        ]
       },
       {
         "id": "UndoRedoManager",
@@ -1437,7 +1527,14 @@ window.DOCS_CUSTOM = [
           "signals": "`activeDocumentChanged`、`stackChanged`、`canUndoChanged`、`canRedoChanged`、`commandUndone`、`commandRedone`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.workspace import UndoRedoManager\n\nundo_mgr = UndoRedoManager()"
+        "code": "from fluentkit.components.workspace import UndoRedoManager\n\nundo_mgr = UndoRedoManager()",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/UndoRedoManager.png",
+            "alt": "UndoRedoManager / UndoCommand / UndoStack 控件截图",
+            "caption": "UndoRedoManager / UndoCommand / UndoStack"
+          }
+        ]
       },
       {
         "id": "TaskCenter",
@@ -1461,7 +1558,14 @@ window.DOCS_CUSTOM = [
           "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter\n\ntasks = TaskCenter()\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter()\nlogs.info(\"工作区已初始化\")"
+        "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter\n\ntasks = TaskCenter()\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter()\nlogs.info(\"工作区已初始化\")",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/TaskCenter.png",
+            "alt": "TaskCenter / LogConsole / NotificationCenter 控件截图",
+            "caption": "TaskCenter / LogConsole / NotificationCenter"
+          }
+        ]
       },
       {
         "id": "WorkspaceUtils",
@@ -1479,7 +1583,14 @@ window.DOCS_CUSTOM = [
           "importPath": "from fluentkit.components.workspace import atomicWriteText, atomicWriteJson, readJsonFile, clampRectToScreens, currentScreenDicts"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.workspace import currentScreenDicts, atomicWriteJson\n\nprint(\"screens:\", len(currentScreenDicts()))"
+        "code": "from fluentkit.components.workspace import currentScreenDicts, atomicWriteJson\n\nprint(\"screens:\", len(currentScreenDicts()))",
+        "images": [
+          {
+            "src": "assets/widgets/workspace-tools/WorkspaceUtils.png",
+            "alt": "原子文件写入与多屏几何辅助函数 控件截图",
+            "caption": "原子文件写入与多屏几何辅助函数"
+          }
+        ]
       }
     ]
   },
@@ -1516,9 +1627,9 @@ window.DOCS_CUSTOM = [
         ],
         "images": [
           {
-            "src": "assets/liber/m16-conversations-demo.png",
-            "alt": "M16 多会话 AI 协作工作台示例窗口",
-            "caption": "M16ConversationsDemoWindow：多会话列表、消息回放、工具调用卡片与右侧详情面板（Windows Qt 渲染）"
+            "src": "assets/widgets/ai-conversations/ConversationWorkspace.png",
+            "alt": "ConversationWorkspace 控件截图",
+            "caption": "ConversationWorkspace"
           }
         ]
       },
@@ -1538,7 +1649,14 @@ window.DOCS_CUSTOM = [
           "signals": "`retryRequested`、`copyRequested`、`citationClicked`、`attachmentClicked`、`messageSelected`、`followBottomChanged`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import VirtualMessageList\n\nmsg_list = VirtualMessageList(overscan=3)"
+        "code": "from fluentkit.components.conversations import VirtualMessageList\n\nmsg_list = VirtualMessageList(overscan=3)",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/VirtualMessageList.png",
+            "alt": "VirtualMessageList / VirtualMessageRowWidget / ScrollAnchor 控件截图",
+            "caption": "VirtualMessageList / VirtualMessageRowWidget / ScrollAnchor"
+          }
+        ]
       },
       {
         "id": "ExtendedToolCallCard",
@@ -1558,7 +1676,14 @@ window.DOCS_CUSTOM = [
           "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import (\n    ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n)\n\ntool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec)\n\napp_rec = ApprovalRecord(\n    approvalId=\"apr-1\",\n    title=\"应用配置补丁\",\n    diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)"
+        "code": "from fluentkit.components.conversations import (\n    ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n)\n\ntool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec)\n\napp_rec = ApprovalRecord(\n    approvalId=\"apr-1\",\n    title=\"应用配置补丁\",\n    diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/ExtendedToolCallCard.png",
+            "alt": "ExtendedToolCallCard / EditableApprovalCard 控件截图",
+            "caption": "ExtendedToolCallCard / EditableApprovalCard"
+          }
+        ]
       },
       {
         "id": "SuggestionCardGroup",
@@ -1585,7 +1710,14 @@ window.DOCS_CUSTOM = [
           "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff\n\ngroup = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))"
+        "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff\n\ngroup = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/SuggestionCardGroup.png",
+            "alt": "SuggestionCardGroup / SuggestionCard / Diff 解析模型 (M8) 控件截图",
+            "caption": "SuggestionCardGroup / SuggestionCard / Diff 解析模型 (M8)"
+          }
+        ]
       },
       {
         "id": "AttachmentChip",
@@ -1608,7 +1740,14 @@ window.DOCS_CUSTOM = [
           "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList\n\nstrip = AttachmentStrip(removable=True)\ncites = SceneCitationList()"
+        "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList\n\nstrip = AttachmentStrip(removable=True)\ncites = SceneCitationList()",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/AttachmentChip.png",
+            "alt": "AttachmentChip / AttachmentStrip / SceneCitationCard / SceneCitationList 控件截图",
+            "caption": "AttachmentChip / AttachmentStrip / SceneCitationCard / SceneCitationList"
+          }
+        ]
       },
       {
         "id": "ConversationCoordinator",
@@ -1647,7 +1786,14 @@ window.DOCS_CUSTOM = [
           "methods": "`MockEventReplayer.reset()`、`step()`、`replayAll()`、`play()`、`stopPlayback()`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import (\n    ConversationCoordinator, buildSampleEvents, MockEventReplayer\n)\n\ncoordinator = ConversationCoordinator()\nevents = buildSampleEvents()\nreplayer = MockEventReplayer(coordinator, events)\nreplayer.replayAll()"
+        "code": "from fluentkit.components.conversations import (\n    ConversationCoordinator, buildSampleEvents, MockEventReplayer\n)\n\ncoordinator = ConversationCoordinator()\nevents = buildSampleEvents()\nreplayer = MockEventReplayer(coordinator, events)\nreplayer.replayAll()",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/ConversationCoordinator.png",
+            "alt": "ConversationCoordinator / ConversationRepository / MockEventReplayer 控件截图",
+            "caption": "ConversationCoordinator / ConversationRepository / MockEventReplayer"
+          }
+        ]
       },
       {
         "id": "ConversationAdapters",
@@ -1671,7 +1817,14 @@ window.DOCS_CUSTOM = [
           "importPath": "from fluentkit.components.conversations import ConversationViewAdapter, NativeConversationAdapter, WebConversationAdapter, SingleSessionFallbackAdapter, PersistenceAdapter, MemoryPersistenceAdapter, JsonFilePersistenceAdapter, TaskCenterBridge, InMemoryTaskCenterBridge, ConversationHostAdapter, RecordingHostAdapter"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import MemoryPersistenceAdapter, InMemoryTaskCenterBridge\n\nstore = MemoryPersistenceAdapter()\ntask_bridge = InMemoryTaskCenterBridge()"
+        "code": "from fluentkit.components.conversations import MemoryPersistenceAdapter, InMemoryTaskCenterBridge\n\nstore = MemoryPersistenceAdapter()\ntask_bridge = InMemoryTaskCenterBridge()",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/ConversationAdapters.png",
+            "alt": "视图、持久化、任务中心与宿主适配器 控件截图",
+            "caption": "视图、持久化、任务中心与宿主适配器"
+          }
+        ]
       },
       {
         "id": "StreamingMarkdownParser",
@@ -1690,7 +1843,14 @@ window.DOCS_CUSTOM = [
           "methods": "`parse(text, *, citationIndices=(), accentColor=\"#0067c0\", dark=False, highlightCode=False)`、`finalize(...)`、`renderHtml(...)`、`rawText()`、`clearCache()`、`cacheStats()`"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit.components.conversations import StreamingMarkdownParser\n\nparser = StreamingMarkdownParser()\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))"
+        "code": "from fluentkit.components.conversations import StreamingMarkdownParser\n\nparser = StreamingMarkdownParser()\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))",
+        "images": [
+          {
+            "src": "assets/widgets/ai-conversations/StreamingMarkdownParser.png",
+            "alt": "StreamingMarkdownParser 与行内渲染 控件截图",
+            "caption": "StreamingMarkdownParser 与行内渲染"
+          }
+        ]
       }
     ]
   }
