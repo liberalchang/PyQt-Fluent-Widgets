@@ -19,7 +19,7 @@ MANIFEST_PATH = SITE_DIR / "widget-screenshot-manifest.json"
 REPORT_PATH = SITE_DIR / "widget-screenshots-report.json"
 DIMS_PATH = SITE_DIR / "asset-dims.js"
 
-NON_VISUAL_REPRESENTATIVE_IDS = {
+FORMER_REPRESENTATIVE_IDS = {
     "AppWorkflows", "AsyncPagedWindowCache", "CloseDecision", "ConversationAdapters",
     "ConversationRepository", "DesignTokensAndStyleHelpers", "DocumentRecord",
     "DrawingWorkbenchAPI", "FluentTranslator", "InfoBadgeManager", "InfoBadgePosition",
@@ -29,6 +29,11 @@ NON_VISUAL_REPRESENTATIVE_IDS = {
     "WindowMaterialAPIs", "WorkspaceSnapshot",
     "WorkspaceUtils", "diff-parsing-models", "io_ext", "layout-helper-enums",
     "qconfig-singleton", "setTheme", "setThemeColor",
+}
+
+CODEBLOCK_MARKERS = {
+    "示例代码", "导入", "常用方法", "构造签名", "适用场景",
+    "Example", "Import", "Methods", "Scenarios", "Signature",
 }
 
 TRIGGER_CARD_PATTERNS = [
@@ -189,20 +194,37 @@ class TestPagesShots(unittest.TestCase):
             for lang in ("zh", "en"):
                 rec = self.by_key[(entry["id"], lang)]
                 self.assertEqual(rec["language"], lang)
-                self.assertIn(rec["source"].split(":", 1)[0], ("curated", "class", "preview", "representative"))
+                self.assertIn(rec["source"].split(":", 1)[0], ("curated", "class", "preview"))
                 if lang == "en":
                     self.assertEqual(rec["cjkRemaining"], [], f"English CJK remains for {entry['id']}")
                 if entry["id"] == "scene-viewer-page":
                     self.assertEqual(rec["source"], "curated:scene-viewer-page")
                     self.assertNotIn("prepareError", rec)
 
-    def test_representative_is_restricted_to_non_visual_whitelist(self):
-        representative_ids = {wid for (wid, lang), rec in self.by_key.items() if rec["source"] == "representative" and lang == "zh"}
-        self.assertTrue(
-            representative_ids <= NON_VISUAL_REPRESENTATIVE_IDS,
-            f"Visual widgets fell back to metadata panels: {sorted(representative_ids - NON_VISUAL_REPRESENTATIVE_IDS)}",
-        )
-        self.assertEqual(len(representative_ids), len(NON_VISUAL_REPRESENTATIVE_IDS))
+    def test_no_representative_codeblock_panels_remain(self):
+        representative_records = [
+            f"{wid} ({lang})"
+            for (wid, lang), rec in self.by_key.items()
+            if str(rec["source"]).startswith("representative")
+        ]
+        self.assertEqual(representative_records, [], f"Representative code-block panels remain: {representative_records[:6]}")
+        for wid in sorted(FORMER_REPRESENTATIVE_IDS):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                with self.subTest(id=wid, lang=lang):
+                    self.assertEqual(rec["source"], f"preview:{wid}", f"{wid} ({lang}) must use its dedicated visual preview")
+                    for key in ("previewError", "curatedError", "classError", "prepareError"):
+                        self.assertNotIn(key, rec, f"{wid} ({lang}) had {key}: {rec.get(key)}")
+                    texts = [str(t).strip() for t in (rec.get("visibleTexts") or [])]
+                    self.assertTrue(texts, f"{wid} ({lang}) missing visibleTexts audit")
+                    hits = [t for t in texts if t in CODEBLOCK_MARKERS]
+                    self.assertEqual(hits, [], f"{wid} ({lang}) still shows code-block metadata panels: {hits}")
+        render_src = (REPO_ROOT / "scripts" / "render_widget_screenshots.py").read_text(encoding="utf-8")
+        audit_src = (REPO_ROOT / "scripts" / "audit_widget_screenshots.py").read_text(encoding="utf-8")
+        self.assertNotIn("_build_representative_body", render_src)
+        self.assertNotIn("示例代码", render_src)
+        self.assertNotIn("NON_VISUAL_REPRESENTATIVE_IDS", audit_src)
+        self.assertIn("representativeCount", audit_src)
         for wid in sorted(VISUAL_DEDICATED_IDS):
             for lang in ("zh", "en"):
                 rec = self.by_key[(wid, lang)]
@@ -252,7 +274,14 @@ class TestPagesShots(unittest.TestCase):
         self.assertEqual(audit["summary"]["widgetCount"], 467)
         self.assertEqual(len(audit["widgets"]), 467)
         self.assertEqual(audit["summary"]["triggerCardRemaining"], 0)
+        self.assertEqual(audit["summary"].get("representativeCount", 0), 0)
         self.assertEqual(audit["summary"]["unexpectedRepresentative"], 0)
+        self.assertEqual(audit["summary"].get("retainedNonVisual", 0), 0)
+        self.assertEqual(audit["summary"].get("codeBlockPanelRemaining", 0), 0)
+        self.assertEqual(audit.get("retainedNonVisualIds", []), [])
+        for wid in sorted(FORMER_REPRESENTATIVE_IDS):
+            row = next(w for w in audit["widgets"] if w["id"] == wid)
+            self.assertEqual(row["source"], f"preview:{wid}", f"audit row for {wid} must use preview:{wid}")
         self.assertEqual(audit["summary"]["previewErrors"], 0)
         self.assertEqual(audit["summary"]["cjkErrors"], 0)
         self.assertEqual(audit["summary"]["widthErrors"], 0)
@@ -304,8 +333,7 @@ class TestPagesShots(unittest.TestCase):
             rec = self.by_key[(wid, "en")]
             self.assertEqual(rec["cjkRemaining"], [], f"CJK remains in {wid}")
             self.assertEqual([t for t in (rec.get("shotAuditTexts") or []) if cjk.search(t)], [], wid)
-            if wid not in NON_VISUAL_REPRESENTATIVE_IDS:
-                self.assertNotEqual(rec["source"], "representative", wid)
+            self.assertFalse(str(rec["source"]).startswith("representative"), wid)
 
     def test_data_ia_references_new_per_widget_screenshots(self):
         for lang, ia in (("zh", self.zh), ("en", self.en)):

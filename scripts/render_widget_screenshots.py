@@ -7,12 +7,17 @@ PNG per control and language:
 - ``docs/site/assets/en/widgets/<category>/<id>.png``   (English)
 
 Resolution order per control:
-1. Curated Liber Gallery preview target (``gallery_navigation`` item matched by
+1. Dedicated FluentKit visual preview factory
+   (``examples.liber_gallery.widget_shot_previews``) including visual demos for
+   data models, enums, managers and helper APIs.
+2. Curated Liber Gallery preview target (``gallery_navigation`` item matched by
    id / display name / alias).
-2. Direct fluentkit widget instance (resolved from the public export or the
+3. Direct fluentkit widget instance (resolved from the public export or the
    widget's documented ``importPath``) for simple visual controls.
-3. FluentKit-only representative panel built from the English/Chinese IA
-   metadata (summary, API, example) for non-visual or complex API groups.
+
+Code-block / metadata representative panels are not used: every control must
+resolve to a real FluentKit-rendered visual interface, otherwise rendering
+fails loudly.
 
 Native Windows Qt rendering is enforced on Windows; the offscreen plugin in
 this environment renders missing glyphs as tofu. Output is RGB PNG flattened
@@ -527,7 +532,7 @@ def _cleanup_widget(widget) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Resolution: curated Gallery previews, direct classes, representative panels
+# Resolution: dedicated previews, curated Gallery previews, direct classes
 # ---------------------------------------------------------------------------
 
 def _build_nav_index() -> Dict[str, Dict[str, Any]]:
@@ -968,103 +973,6 @@ def _build_class_body(cls, cls_name: str, lang: str):
         row.addStretch(1)
         lay.addLayout(row)
         lay.addStretch(0)
-    return body
-
-
-def _clean_text_en(value: Any, fallback: str) -> str:
-    text = str(value or "").strip()
-    if not text:
-        return fallback
-    if _has_cjk(text):
-        return fallback
-    return text
-
-
-def _build_representative_body(widget: Dict[str, Any], meta_lang: Optional[Dict[str, Any]], lang: str):
-    from PySide6.QtCore import Qt
-    from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout
-
-    from fluentkit import (
-        BodyLabel,
-        CaptionLabel,
-        CardWidget,
-        HorizontalSeparator,
-        SimpleCardWidget,
-        StrongBodyLabel,
-        Tag,
-        TagVariant,
-    )
-
-    name = str(widget.get("nameEn") if lang == "en" else widget.get("name") or widget["id"])
-    origin = str(widget.get("origin") or "custom")
-    origin_label = _S(lang, ORIGIN_LABEL.get(origin, ("二开", "Custom"))[0], ORIGIN_LABEL.get(origin, ("二开", "Custom"))[1])
-    category_label = (
-        str((meta_lang or {}).get("page", {}).get("title") or widget.get("category"))
-        if lang == "zh"
-        else str(widget.get("category") or "")
-    )
-    meta_text = str((meta_lang or {}).get("group", {}).get("title") or widget.get("categoryTitle") or "")
-    subtitle = " · ".join(part for part in (widget["id"], category_label, meta_text) if part)
-
-    body = SimpleCardWidget()
-    body.setObjectName("WidgetShotBody")
-    lay = QVBoxLayout(body)
-    lay.setContentsMargins(22, 20, 22, 20)
-    lay.setSpacing(10)
-
-    wmeta = (meta_lang or {}).get("widget") or {}
-    fallback_summary = (
-        f"{name} widget provided by PySide6-Fluent-Kit."
-        if lang == "en"
-        else f"PySide6-Fluent-Kit 提供的 {name} 控件。"
-    )
-    summary = _clean_text_en(wmeta.get("summary"), fallback_summary) if lang == "en" else str(wmeta.get("summary") or fallback_summary)
-    summary_label = BodyLabel(summary, body)
-    summary_label.setWordWrap(True)
-    lay.addWidget(summary_label)
-
-    api = wmeta.get("api") or {}
-    api_rows: List[Tuple[str, str]] = []
-    if api.get("importPath"):
-        api_rows.append(("Import" if lang == "en" else "导入", str(api["importPath"])))
-    if api.get("signature"):
-        api_rows.append(("Signature" if lang == "en" else "构造签名", str(api["signature"])))
-    if api.get("methods"):
-        api_rows.append(("Methods" if lang == "en" else "常用方法", str(api["methods"])))
-    if api.get("scenes"):
-        api_rows.append(("Scenarios" if lang == "en" else "适用场景", str(api["scenes"])))
-    if lang == "en":
-        api_rows = [(k, _clean_text_en(v, "")) for k, v in api_rows]
-        api_rows = [(k, v) for k, v in api_rows if v]
-
-    if api_rows or wmeta.get("code"):
-        card = CardWidget(body)
-        cl = QVBoxLayout(card)
-        cl.setContentsMargins(16, 12, 16, 12)
-        cl.setSpacing(8)
-        for key, value in api_rows[:4]:
-            k_lbl = CaptionLabel(key, card)
-            v_lbl = BodyLabel(value, card)
-            v_lbl.setWordWrap(True)
-            cl.addWidget(k_lbl)
-            cl.addWidget(v_lbl)
-        code = str(wmeta.get("code") or "").strip()
-        if code:
-            lines = code.splitlines()
-            if len(lines) > 12:
-                lines = lines[:12] + ["# ..."]
-            code = "\n".join(lines)
-        if code and (lang != "en" or not _has_cjk(code)):
-            c_lbl = CaptionLabel("Example" if lang == "en" else "示例代码", card)
-            cl.addWidget(c_lbl)
-            code_lbl = BodyLabel(code, card)
-            code_lbl.setWordWrap(True)
-            code_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-            code_lbl.setStyleSheet("font-family: Consolas, 'Courier New', monospace; font-size: 12px; background: transparent;")
-            cl.addWidget(code_lbl)
-        lay.addWidget(card)
-
-    body.setMinimumHeight(280)
     return body
 
 
@@ -1558,7 +1466,7 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
     group = str((meta_lang or {}).get("group", {}).get("title") or (widget_rec.get("subcategoryTitle") if lang == "zh" else ""))
 
     t0 = time.monotonic()
-    source = "representative"
+    source = ""
     evidence: Dict[str, Any] = {}
     body = None
     root = None
@@ -1618,10 +1526,9 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
                     except Exception as exc:
                         evidence["classError"] = f"{type(exc).__name__}: {exc}"
                         body = None
-            # 3) Representative FluentKit metadata panel
+            # 3) Every control must resolve to a real FluentKit visual preview
             if body is None:
-                body = _build_representative_body(widget_rec, meta_lang, lang)
-                source = "representative"
+                raise RuntimeError(f"No visual preview resolved for {wid} ({lang})")
 
             body.setObjectName("WidgetShotBody")
             root = _build_host(
@@ -1764,6 +1671,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         nav_index = _build_nav_index()
         meta = _widget_meta()
         for w in widgets:
+            if _dedicated_shot_factory(str(w["id"])) is not None:
+                print(f"{w['id']}\tpreview:{w['id']}")
+                continue
             item, exact = _match_curated(w, nav_index)
             if item is not None and not exact and _resolve_widget_class(w, meta["zh"].get(str(w["id"]))) is not None:
                 item = None
@@ -1774,7 +1684,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 if cls is not None:
                     print(f"{w['id']}\tclass:{cls.__name__}")
                 else:
-                    print(f"{w['id']}\trepresentative")
+                    print(f"{w['id']}\tunresolved")
         return 0
 
     _init_qt()
