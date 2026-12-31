@@ -1,5 +1,12 @@
 # 更新日志
 
+## v2.1.2 (2026-12-31)
+
+> Windows 对话框关闭时 HWND 误重建修复补丁版（PyPI: `PySide6-Fluent-Kit==2.1.2`，配套 `PySide6-Frameless-Kit==1.0.2`）。
+
+* **Windows 原生框架生命周期修复**：`fluentkit/common/theme_a11y.py` 统一通过 `internalWinId()` 解析原生窗口句柄，在对话框关闭/销毁的瞬态 `WinIdChange` 中（`windowHandle` 已存在但 `internalWinId()` 为 0）跳过主题同步，避免同级控件被提升为残留原生子 HWND；事件过滤器与批量同步仅处理已创建的窗口，保留显式 API 对未显示无父级顶层窗口的创建路径；`DWMMenu` 的 `WinIdChange` 阴影处理避免 `winId()` 重入。
+* **回归测试**：`tests/test_native_frame_theme.py` 新增关闭期 apply/filter/sync、菜单生命周期及真实 Windows 环境下 `FluentWindow` 对话框关闭场景回归测试。
+
 ## v2.1.1 (2026-12-31)
 
 > PyPI 元数据与搜索发现优化补丁版（PyPI: `PySide6-Fluent-Kit==2.1.1`，配套 `PySide6-Frameless-Kit==1.0.2`）。

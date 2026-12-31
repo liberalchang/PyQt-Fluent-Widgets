@@ -7,6 +7,13 @@
   <id>https://liberalchang.github.io/PySide6-Fluent-Kit/</id>
   <author><name>liber</name></author>
   <entry>
+    <title>2.1.2（2026-12-31，Windows 对话框关闭 HWND 误重建修复补丁版）</title>
+    <link href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-2"/>
+    <id>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-2</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>PyPI：https://pypi.org/project/PySide6-Fluent-Kit/2.1.2/；配套窗口依赖：PySide6-Frameless-Kit==1.0.2（导入名 framelesskit）；GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。 Windows 原生框架生命周期修复：通过 internalWinId() 解析原生窗口句柄，在对话框关闭/销毁的瞬态 WinIdChange 中跳过主题同步，避免同级控件被提升为残留原生子 HWND；事件过滤器与批量同步仅处理已创建窗口，保留显式 API 创建路径；DWMMenu 的 WinIdChange 阴影处理避免 winId() 重入。 回归测试：新增关闭期 apply/filter/sync、菜单生命周期及真实 Windows 环境下 FluentWindow 对话框关闭场景回归测试（tests/test_native_frame_theme.py）。</summary>
+  </entry>
+  <entry>
     <title>2.1.1（2026-12-31，PyPI 元数据与搜索发现优化补丁版）</title>
     <link href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-1"/>
     <id>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-1</id>
@@ -103,12 +110,5 @@
     <id>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v1-11-2</id>
     <updated>2026-12-31T00:00:00Z</updated>
     <summary>新组件：添加自适应流式布局 AdaptiveFlowLayout（卡片与布局）。 新特性：支持设置 AcrylicBrush 最大图片分辨率（亚克力与多媒体）。 修复：FastCalendarPicker 部分日期无法选择问题（日期与时间）。</summary>
-  </entry>
-  <entry>
-    <title>v1.11.0（上游基线）</title>
-    <link href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v1-11-0"/>
-    <id>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v1-11-0</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>新组件：添加 FluentTitleBarButton（Fluent 窗口）。 新特性：添加波兰语翻译（主题与配置）；优化平滑滚动算法在高分屏下的性能（标签页与滚动）。</summary>
   </entry>
 </feed>

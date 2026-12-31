@@ -2,7 +2,7 @@
 
 > PySide6-Fluent-Kit (import name fluentkit) is a modern Fluent Design / WinUI 3 style widget library for PySide6 (Qt 6) desktop applications, with Windows 11 Mica / Mica Alt / Acrylic window materials, 131+ extended widgets, Theme Designer, ECharts, Vispy 2D/3D, DrawingView, AI chat views and data workspace components.
 
-Version: 2.1.1 (2026-12-31)
+Version: 2.1.2 (2026-12-31)
 
 ## Key links
 
@@ -16,10 +16,10 @@ Version: 2.1.1 (2026-12-31)
 
 ## Documentation pages
 
-- [项目简介](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html): PySide6-Fluent-Kit（Python 导入包名 fluentkit）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 2.1.1（2026-12-31）。
+- [项目简介](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html): PySide6-Fluent-Kit（Python 导入包名 fluentkit）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 2.1.2（2026-12-31）。
 - [快速使用](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/quick-start.html): 两步接入 PySide6-Fluent-Kit：安装对应依赖，然后从 fluentkit 或对应子包导入控件。
 - [源码安装](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html): 需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。
-- [更新说明](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html): 按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.1.1，2026-12-31）及历史版本的主要变更。
+- [更新说明](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html): 按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.1.2，2026-12-31）及历史版本的主要变更。
 - [差异与覆盖清单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/differences.html): 本页保留 历史基线相对上游 v1.11.3 的模块统计与文档覆盖分类；当前版本为 2.0.0（已完成 112 项 PRO 对标扩展控件与 3 个业务子包专页全量补齐，57 个静态页），各版本变更详情见 更新说明。
 - [图标指南](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/icon.html): 全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。
 - [主题与样式](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/theme.html): 系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。
@@ -79,7 +79,7 @@ Version: 2.1.1 (2026-12-31)
 - [Project Overview](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html): PySide6-Fluent-Kit (Python import package fluentkit) is a modern Fluent Design widget library for PySide6 desktop applications.
 - [Quick Start](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html): Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.
 - [Install from Source](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html): When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.
-- [Changelog](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html): Release notes for PySide6-Fluent-Kit (current version 2.1.1, 2026-12-31) and historical versions, in reverse chronological order.
+- [Changelog](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html): Release notes for PySide6-Fluent-Kit (current version 2.1.2, 2026-12-31) and historical versions, in reverse chronological order.
 - [Differences & Coverage](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/differences.html): This page preserves the module statistics and documentation coverage classification of the historical baseline relative to upstream v1.11.3.
 - [Icon Guide](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/icon.html): A complete guide to the built-in FluentIcon set (174 icons), adapting icons for native Qt widgets, recoloring and ColoredFluentIcon.
 - [Theme & Styling](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/theme.html): Systematically covers light/dark/follow-system theme modes, accent colors, Windows native title bar dark sync, custom QSS style sheets.

@@ -5,9 +5,9 @@ window.DOCS_GUIDES_EN = [
     category: 'Getting Started',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Kit` (Python import package `fluentkit`) is a modern Fluent Design widget library for PySide6 desktop applications, currently at version `2.1.1` (2026-12-31). It covers the full set of base and extended widgets, Fluent window materials and Theme Designer, data workspaces (paged tables, remote selectors, async wizards), Vispy 2D/3D and the `DrawingView` workbench, ECharts charts, multi-session AI conversation workspaces and the QML Hybrid window; the unified desktop Gallery provides 13 functional categories and 294 control-level entries.',
+    lead: '`PySide6-Fluent-Kit` (Python import package `fluentkit`) is a modern Fluent Design widget library for PySide6 desktop applications, currently at version `2.1.2` (2026-12-31). It covers the full set of base and extended widgets, Fluent window materials and Theme Designer, data workspaces (paged tables, remote selectors, async wizards), Vispy 2D/3D and the `DrawingView` workbench, ECharts charts, multi-session AI conversation workspaces and the QML Hybrid window; the unified desktop Gallery provides 13 functional categories and 294 control-level entries.',
     stats: [
-      { num: '2.1.1', label: 'Current semantic version' },
+      { num: '2.1.2', label: 'Current semantic version' },
       { num: '13 / 294', label: 'Gallery categories / widget entries' },
       { num: '131 / 131', label: 'PRO parity coverage' },
       { num: '731', label: 'Top-level public exports' }
@@ -19,7 +19,7 @@ window.DOCS_GUIDES_EN = [
     overviewItems: [
       {
         title: 'Quick Start',
-        desc: 'Install `PySide6-Fluent-Kit==2.1.1`, run the minimal `FluentWindow` example and verify subpackage import paths.',
+        desc: 'Install `PySide6-Fluent-Kit==2.1.2`, run the minimal `FluentWindow` example and verify subpackage import paths.',
         href: '#/quick-start',
         linkText: 'Open Quick Start'
       },
@@ -37,7 +37,7 @@ window.DOCS_GUIDES_EN = [
       },
       {
         title: 'Changelog',
-        desc: 'Browse changes in reverse version order: `2.1.1`, `2.1.0`, `2.0.2`, `2.0.1` (clean repack revision), `2.0.0`, `1.11.3.post6` and earlier releases.',
+        desc: 'Browse changes in reverse version order: `2.1.2`, `2.1.1`, `2.1.0`, `2.0.2`, `2.0.1` (clean repack revision), `2.0.0`, `1.11.3.post6` and earlier releases.',
         href: '#/changelog',
         linkText: 'View changelog'
       },
@@ -85,7 +85,7 @@ window.DOCS_GUIDES_EN = [
             ['Maintained repository (PySide6)', 'https://github.com/liberalchang/PySide6-Fluent-Kit'],
             ['GitHub Releases', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases'],
             ['Online docs site (GitHub Pages)', 'https://liberalchang.github.io/PySide6-Fluent-Kit/'],
-            ['PyPI project page (`2.1.1`)', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
+            ['PyPI project page (`2.1.2`)', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
             ['Paired window package on PyPI (`1.0.2`)', 'https://pypi.org/project/PySide6-Frameless-Kit/'],
             ['Upstream repository', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
             ['Gitee legacy archive', 'No longer maintained; kept as a historical archive only']
@@ -97,7 +97,7 @@ window.DOCS_GUIDES_EN = [
         heading: 'License & Issue Reporting',
         paragraphs: [
           'Non-commercial use follows the GPLv3 license; maintainer: liber. Originally derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3).',
-          'When reporting an issue, include your operating system, package version (for example `2.1.1`), a minimal reproduction and steps; contact `changxianglong@outlook.com` or open a GitHub Issue.'
+          'When reporting an issue, include your operating system, package version (for example `2.1.2`), a minimal reproduction and steps; contact `changxianglong@outlook.com` or open a GitHub Issue.'
         ]
       }
     ]
@@ -114,7 +114,7 @@ window.DOCS_GUIDES_EN = [
         id: 'pypi-install',
         heading: 'Install from PyPI',
         paragraphs: [
-          'The currently recommended version is `2.1.1` (paired with `PySide6-Frameless-Kit==1.0.2`; import names `fluentkit` and `framelesskit`). Install directly from PyPI; do not install the first `2.0.0` / `1.0.0` builds that suffered from stale cache contamination. For offline installs, build a local wheel as described in [Install from Source](#/source-install).',
+          'The currently recommended version is `2.1.2` (paired with `PySide6-Frameless-Kit==1.0.2`; import names `fluentkit` and `framelesskit`). Install directly from PyPI; do not install the first `2.0.0` / `1.0.0` builds that suffered from stale cache contamination. For offline installs, build a local wheel as described in [Install from Source](#/source-install).',
           'Base widgets import directly without `numpy` (M1 isolated `numpy` / `vispy` behind lazy loading, M11 deferred image-processing dependencies, M19 enabled PEP 562 top-level on-demand exports, base import ~79-95 ms). 3D scene data components and some data features depend on `numpy` on demand; real 3D rendering and `AcrylicLabel` require `[full]`, and compressed PCD reading additionally needs optional `open3d`.'
         ],
         switcher: {
@@ -126,20 +126,20 @@ window.DOCS_GUIDES_EN = [
               label: 'Lite (base widgets)',
               lang: 'shell',
               note: 'Base dependencies: `PySide6>=6.5.0`, `PySide6-Frameless-Kit==1.0.2`, `darkdetect` (base widgets do not require `numpy`; add `numpy` on demand for 3D data components).',
-              code: 'pip install PySide6-Fluent-Kit==2.1.1'
+              code: 'pip install PySide6-Fluent-Kit==2.1.2'
             },
             {
               key: 'full',
               label: 'Full [full]',
               lang: 'shell',
               note: 'Extra dependencies: `scipy`, `pillow`, `colorthief`, `PySide6-Addons`, `vispy>=0.9.0`, `numpy>=1.20.0`, `PyOpenGL>=3.1.0` (compressed PCD additionally needs optional `open3d`).',
-              code: 'pip install "PySide6-Fluent-Kit[full]==2.1.1"'
+              code: 'pip install "PySide6-Fluent-Kit[full]==2.1.2"'
             }
           ]
         },
         callout: {
           type: 'warn',
-          text: 'If the first `2.0.0` / `1.0.0` builds were previously installed in this environment (they wrongly bundled `qfluentwidgets` / `qframelesswindow_liber` files), run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` first, then install `PySide6-Fluent-Kit==2.1.1` and `PySide6-Frameless-Kit==1.0.2`. If upstream `PySide6-Fluent-Widgets` is also installed in the same environment, run `pip install --force-reinstall PySide6-Fluent-Widgets` to verify and restore upstream files. See [Changelog](#/changelog) for version changes.'
+          text: 'If the first `2.0.0` / `1.0.0` builds were previously installed in this environment (they wrongly bundled `qfluentwidgets` / `qframelesswindow_liber` files), run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` first, then install `PySide6-Fluent-Kit==2.1.2` and `PySide6-Frameless-Kit==1.0.2`. If upstream `PySide6-Fluent-Widgets` is also installed in the same environment, run `pip install --force-reinstall PySide6-Fluent-Widgets` to verify and restore upstream files. See [Changelog](#/changelog) for version changes.'
         }
       },
       {
@@ -383,7 +383,7 @@ python tests\\test_command_bar_advanced.py`
         id: 'publish',
         heading: 'Release Validation and PyPI Upload',
         paragraphs: [
-          'Before a release, update the semantic version in `fluentkit/_version.py` (current version `2.1.1`); `setup.py` and the package entry share this single version source. Push the matching Git tag `v<version>` first and pass `twine check --strict`:'
+          'Before a release, update the semantic version in `fluentkit/_version.py` (current version `2.1.2`); `setup.py` and the package entry share this single version source. Push the matching Git tag `v<version>` first and pass `twine check --strict`:'
         ],
         codeBlocks: [
           {
@@ -405,8 +405,19 @@ $env:TWINE_PASSWORD = "<your-PyPI-token>"
     title: 'Changelog',
     category: 'Getting Started',
     topGroup: 'guide',
-    lead: 'Release notes for `PySide6-Fluent-Kit` (current version `2.1.1`, `2026-12-31`) and historical versions, in reverse chronological order.',
+    lead: 'Release notes for `PySide6-Fluent-Kit` (current version `2.1.2`, `2026-12-31`) and historical versions, in reverse chronological order.',
     sections: [
+      {
+        id: 'v2-1-2',
+        heading: '2.1.2 (2026-12-31, Windows dialog-close HWND re-creation fix)',
+        paragraphs: [
+          'PyPI: `https://pypi.org/project/PySide6-Fluent-Kit/2.1.2/`; paired window dependency: `PySide6-Frameless-Kit==1.0.2` (import name `framelesskit`); GitHub Releases: https://github.com/liberalchang/PySide6-Fluent-Kit/releases .'
+        ],
+        bullets: [
+          'Windows native frame lifecycle fix: resolve native window handles via `internalWinId()` and skip theme sync during transient `WinIdChange` states while a dialog closes or is destroyed, preventing sibling widgets from being promoted to ghost native child HWNDs; event filters and batch sync now only touch already-created windows while the explicit API creation path remains; `DWMMenu` shadow handling on `WinIdChange` avoids `winId()` re-entry.',
+          'Regression tests: added close-time apply/filter/sync, menu lifecycle and real-Windows `FluentWindow` dialog-close regression coverage (`tests/test_native_frame_theme.py`).'
+        ]
+      },
       {
         id: 'v2-1-1',
         heading: '2.1.1 (2026-12-31, PyPI metadata and search discovery patch)',
@@ -1380,7 +1391,7 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
         id: 'faq-install',
         heading: '1. First 2.0.0 / 1.0.0 builds installed by mistake, or coexistence issues with the upstream package',
         paragraphs: [
-          'Since the clean revisions `PySide6-Fluent-Kit==2.0.1` and `PySide6-Frameless-Kit==1.0.1`, the import names are `fluentkit` and `framelesskit` with no legacy compatibility shim, so they safely coexist with upstream `PySide6-Fluent-Widgets` (import name `qfluentwidgets`). If the first `2.0.0` / `1.0.0` builds were installed by mistake, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and reinstall `2.1.1` + `1.0.2`; if upstream `PySide6-Fluent-Widgets` is installed in the same environment, run `pip install --force-reinstall PySide6-Fluent-Widgets` to verify and restore upstream files.'
+          'Since the clean revisions `PySide6-Fluent-Kit==2.0.1` and `PySide6-Frameless-Kit==1.0.1`, the import names are `fluentkit` and `framelesskit` with no legacy compatibility shim, so they safely coexist with upstream `PySide6-Fluent-Widgets` (import name `qfluentwidgets`). If the first `2.0.0` / `1.0.0` builds were installed by mistake, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and reinstall `2.1.2` + `1.0.2`; if upstream `PySide6-Fluent-Widgets` is installed in the same environment, run `pip install --force-reinstall PySide6-Fluent-Widgets` to verify and restore upstream files.'
         ]
       },
       {

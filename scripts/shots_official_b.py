@@ -671,7 +671,7 @@ def _build_top_nav_dialog(lang: str, parent):
             Icon.INFO,
             T(lang, "关于", "About"),
             T(lang, "版本信息", "Version"),
-            T(lang, "PySide6-Fluent-Kit 2.1.1 · 基于 Qt 6 的 Fluent 控件库。", "PySide6-Fluent-Kit 2.1.1 · Fluent components for Qt 6."),
+            T(lang, "PySide6-Fluent-Kit 2.1.2 · 基于 Qt 6 的 Fluent 控件库。", "PySide6-Fluent-Kit 2.1.2 · Fluent components for Qt 6."),
         ),
     ]
     for key, icon, nav_label, title, desc in pages:

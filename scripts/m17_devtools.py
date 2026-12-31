@@ -75,9 +75,9 @@ def _dir_digest_map(root: Path, rel_paths: Sequence[Path]) -> Dict[str, str]:
 
 
 def _package_version_range(version: str) -> str:
-    m = re.match(r"^(\d+)\.(\d+)\.(\d+)", str(version or "2.1.1"))
+    m = re.match(r"^(\d+)\.(\d+)\.(\d+)", str(version or "2.1.2"))
     if not m:
-        return ">=2.1.1,<3.0.0"
+        return ">=2.1.2,<3.0.0"
     major, minor, patch = int(m.group(1)), int(m.group(2)), int(m.group(3))
     return f">={major}.{minor}.{patch},<{major + 1}.0.0"
 
@@ -815,7 +815,7 @@ def scaffold_project(
             "error": f"Unknown template '{template}', expected one of {sorted(TEMPLATE_BATCHES)}",
         }
     versions = read_static_version(repo_root)
-    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "2.1.1"
+    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "2.1.2"
     name = app_name or f"Liber {template.replace('-', ' ').title()}"
     files = _template_files(template, name, pkg_version)
 
