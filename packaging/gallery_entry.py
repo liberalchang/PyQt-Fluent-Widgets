@@ -373,7 +373,7 @@ def main() -> int:
 
     from examples.liber_gallery.official_loader import (
         ensure_official_translators,
-        official_logo_icon,
+        liber_gallery_icon,
     )
     from examples.liber_gallery.gallery_window import LiberGalleryWindow
 
@@ -382,7 +382,7 @@ def main() -> int:
     app.setOrganizationName("PySide6-Fluent-Kit")
 
     ensure_official_translators(app)
-    icon = official_logo_icon()
+    icon = liber_gallery_icon()
     if not icon.isNull():
         app.setWindowIcon(icon)
 

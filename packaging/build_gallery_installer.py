@@ -27,7 +27,7 @@ from typing import List, Optional
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ENTRY_SCRIPT = REPO_ROOT / "packaging" / "gallery_entry.py"
 ISS_SCRIPT = REPO_ROOT / "packaging" / "installer" / "gallery.iss"
-ICON_FILE = REPO_ROOT / "packaging" / "assets" / "gallery.ico"
+ICON_FILE = REPO_ROOT / "examples" / "liber_gallery" / "assets" / "gallery_icon.ico"
 
 APP_NAME = "PySide6-Fluent-Kit Gallery"
 APP_DISPLAY_VERSION = "2.1.1"

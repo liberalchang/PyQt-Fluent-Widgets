@@ -11,7 +11,7 @@
     <link href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-1"/>
     <id>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html#v2-1-1</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>PyPI：https://pypi.org/project/PySide6-Fluent-Kit/2.1.1/；配套窗口依赖：PySide6-Frameless-Kit==1.0.2（导入名 framelesskit）；GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。 PyPI 与包元数据：扩充 setup.py keywords、description、classifiers 与 project_urls；README 增加徽章、Qt 6 / WinUI 3 / Windows 11 Mica·Acrylic 关键词及英文文档站与 llms.txt 入口。 文档站搜索发现：新增英文落地页 /en/、llms.txt、Atom 更新订阅 feed.xml、IndexNow 验证与 Pages 部署后自动提交；首页与静态页补充 SoftwareApplication / BreadcrumbList / FAQPage 结构化数据、og:image 与 hreflang；首页加入 Bing msvalidate.01 验证。 测试稳定性：修复 Linux CI 无中文字体环境下自动展开宽度字体回归用例误判。</summary>
+    <summary>PyPI：https://pypi.org/project/PySide6-Fluent-Kit/2.1.1/；配套窗口依赖：PySide6-Frameless-Kit==1.0.2（导入名 framelesskit）；GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。 PyPI 与包元数据：扩充 setup.py keywords、description、classifiers 与 project_urls；README 增加徽章、Qt 6 / WinUI 3 / Windows 11 Mica·Acrylic 关键词及英文文档站与 llms.txt 入口。 文档站搜索发现：新增英文落地页 /en/、llms.txt、Atom 更新订阅 feed.xml、IndexNow 验证与 Pages 部署后自动提交；首页与静态页补充 SoftwareApplication / BreadcrumbList / FAQPage 结构化数据、og:image 与 hreflang；首页加入 Bing msvalidate.01 验证。 测试稳定性：修复 Linux CI 无中文字体环境下自动展开宽度字体回归用例误判。 Gallery 打包图标修复：打包脚本、Inno Setup 与冻结入口统一使用新的多尺寸 Liber Gallery 图标（含 256px），移除旧 packaging/assets/gallery.ico。</summary>
   </entry>
   <entry>
     <title>2.1.0（2026-12-31，窗口材质合成、标题栏与自适应导航增强）</title>

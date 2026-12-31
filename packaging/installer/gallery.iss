@@ -29,7 +29,7 @@
   #define MyOutputBaseFilename "PySide6-Fluent-Kit-Gallery_Setup_2.1.1_x64"
 #endif
 #ifndef MyIconFile
-  #define MyIconFile "..\assets\gallery.ico"
+  #define MyIconFile "..\..\examples\liber_gallery\assets\gallery_icon.ico"
 #endif
 
 [Setup]

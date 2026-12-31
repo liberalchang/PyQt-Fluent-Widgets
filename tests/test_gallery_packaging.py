@@ -46,6 +46,23 @@ class TestGalleryPackagingConfig(unittest.TestCase):
         self.assertEqual(m_num.group(1), bgi.APP_NUMERIC_VERSION)
         self.assertIn(pkg_version, m_base.group(1))
 
+    def test_exe_and_installer_use_new_liber_gallery_icon(self):
+        expected_icon = REPO_ROOT / "examples" / "liber_gallery" / "assets" / "gallery_icon.ico"
+        self.assertEqual(bgi.ICON_FILE, expected_icon)
+        self.assertTrue(expected_icon.is_file())
+        data = expected_icon.read_bytes()
+        self.assertEqual(data[:4], b"\x00\x00\x01\x00")
+        count = int.from_bytes(data[4:6], "little")
+        self.assertGreaterEqual(count, 7)
+        widths = [data[6 + i * 16] for i in range(count)]
+        self.assertIn(0, widths, "ICO should include a 256px entry")
+        iss_text = (PACKAGING_DIR / "installer" / "gallery.iss").read_text(encoding="utf-8")
+        self.assertIn("gallery_icon.ico", iss_text)
+        self.assertNotIn(r"assets\gallery.ico", iss_text)
+        entry_src = (PACKAGING_DIR / "gallery_entry.py").read_text(encoding="utf-8")
+        self.assertIn("icon = liber_gallery_icon()", entry_src)
+        self.assertNotIn("icon = official_logo_icon()", entry_src)
+
     def test_copied_example_subdirs_cover_all_gallery_imports(self):
         imported_subdirs = set()
         for py_file in (REPO_ROOT / "examples" / "liber_gallery").rglob("*.py"):

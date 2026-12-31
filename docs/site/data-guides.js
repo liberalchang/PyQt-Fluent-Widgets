@@ -416,7 +416,8 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         bullets: [
           'PyPI 与包元数据：扩充 `setup.py` keywords、description、classifiers 与 project_urls；README 增加徽章、Qt 6 / WinUI 3 / Windows 11 Mica·Acrylic 关键词及英文文档站与 llms.txt 入口。',
           '文档站搜索发现：新增英文落地页 `/en/`、`llms.txt`、Atom 更新订阅 `feed.xml`、IndexNow 验证与 Pages 部署后自动提交；首页与静态页补充 SoftwareApplication / BreadcrumbList / FAQPage 结构化数据、og:image 与 hreflang；首页加入 Bing `msvalidate.01` 验证。',
-          '测试稳定性：修复 Linux CI 无中文字体环境下自动展开宽度字体回归用例误判。'
+          '测试稳定性：修复 Linux CI 无中文字体环境下自动展开宽度字体回归用例误判。',
+          'Gallery 打包图标修复：打包脚本、Inno Setup 与冻结入口统一使用新的多尺寸 Liber Gallery 图标（含 256px），移除旧 packaging/assets/gallery.ico。'
         ]
       },
       {

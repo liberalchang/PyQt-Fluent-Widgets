@@ -7,6 +7,7 @@
 * **PyPI 与包元数据**：扩充 `setup.py` 的 keywords、description、classifiers 与 project_urls（English Documentation、Changelog、Releases）；README 增加 PyPI/下载/Release/Docs/License 徽章、Qt 6 / WinUI 3 / Windows 11 Mica·Acrylic 关键词以及英文文档站与 llms.txt 入口。
 * **文档站搜索发现**：新增英文落地页 `/en/`（含 hreflang 与 FAQPage/SoftwareApplication JSON-LD）、`llms.txt`、Atom 更新订阅 `feed.xml`、IndexNow 验证文件与 Pages 部署后自动提交脚本；首页与全部静态页补充 SoftwareApplication / BreadcrumbList / FAQPage 结构化数据、og:image 与 hreflang；首页加入 Bing Webmaster Tools `msvalidate.01` 验证标记。
 * **测试稳定性**：Linux CI 无中文字体环境下的自动展开宽度字体回归改用 ASCII 标签，修复 Ubuntu Full 作业误判。
+* **Gallery 打包图标修复**：打包脚本、Inno Setup 默认图标与冻结入口 `packaging/gallery_entry.py` 统一改用新的多尺寸 Liber Gallery 图标（`examples/liber_gallery/assets/gallery_icon.ico`，含 256px），移除旧 `packaging/assets/gallery.ico`，修复安装包与 `LiberGallery.exe` 仍显示旧图标的问题。
 
 ## v2.1.0 (2026-12-31)
 
