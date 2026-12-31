@@ -1841,12 +1841,11 @@ for i in range(6):
             methods="addWidget(w), setCurrentIndex(i), setCurrentWidget(w), currentIndex(), setAnimationEnabled(bool), isAnimationEnabled()",
             signals="currentChanged(int), aniStart(), aniFinished()",
             keywords="transitionstackedwidget stacked animation layout 过渡 堆叠 切换",
-            code="""from PySide6.QtWidgets import QLabel
-from fluentkit import EntranceTransitionStackedWidget
+            code="""from fluentkit import BodyLabel, EntranceTransitionStackedWidget
 
 stack = EntranceTransitionStackedWidget()
-stack.addWidget(QLabel("过渡页 A"))
-stack.addWidget(QLabel("过渡页 B"))
+stack.addWidget(BodyLabel("过渡页 A"))
+stack.addWidget(BodyLabel("过渡页 B"))
 stack.setCurrentIndex(1)
 """,
         ),

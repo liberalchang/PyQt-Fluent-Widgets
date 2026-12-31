@@ -19,12 +19,9 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (
     QBoxLayout,
-    QFrame,
     QHBoxLayout,
     QHeaderView,
-    QLabel,
     QSizePolicy,
-    QSplitter,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -36,6 +33,7 @@ from fluentkit import (
     CaptionLabel,
     CardWidget,
     ComboBox,
+    DragOnlySplitter,
     FluentIcon,
     FluentWindow,
     PrimaryPushButton,
@@ -100,7 +98,7 @@ def _format_snapshot_line(snap: MaterialDiagnosticSnapshot) -> str:
     )
 
 
-class _ComparisonToolbar(QFrame):
+class _ComparisonToolbar(QWidget):
     """Compact material switcher & live controller status bar inside comparison windows."""
 
     requestChosen = Signal(object)  # str or None
@@ -460,13 +458,12 @@ class WindowMaterialPage(QWidget):
         root.setSpacing(6)
         self._root_layout = root
 
-        self.splitter = QSplitter(Qt.Horizontal, self)
+        self.splitter = DragOnlySplitter(Qt.Horizontal, self)
         self.splitter.setChildrenCollapsible(False)
 
         self.compactScroll = ScrollArea(self)
         self.compactScroll.setObjectName("WindowMaterialCompactScroll")
         self.compactScroll.setWidgetResizable(True)
-        self.compactScroll.setFrameShape(QFrame.NoFrame)
         self.compactScroll.enableTransparentBackground()
         self.compactScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self._compact_host = QWidget(self.compactScroll)
@@ -483,7 +480,6 @@ class WindowMaterialPage(QWidget):
         self.leftScroll = ScrollArea(self.splitter)
         self.leftScroll.setObjectName("WindowMaterialLeftScroll")
         self.leftScroll.setWidgetResizable(True)
-        self.leftScroll.setFrameShape(QFrame.NoFrame)
         self.leftScroll.enableTransparentBackground()
         self.leftScroll.setMinimumWidth(205)
         self.leftScroll.setMaximumWidth(290)
@@ -609,7 +605,6 @@ class WindowMaterialPage(QWidget):
         self.rightScroll = ScrollArea(self.splitter)
         self.rightScroll.setObjectName("WindowMaterialRightScroll")
         self.rightScroll.setWidgetResizable(True)
-        self.rightScroll.setFrameShape(QFrame.NoFrame)
         self.rightScroll.enableTransparentBackground()
         self.rightScroll.setMinimumWidth(245)
         self.rightScroll.setMaximumWidth(380)

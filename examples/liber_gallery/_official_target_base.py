@@ -7,14 +7,14 @@ from typing import Callable, List, Optional
 
 from PySide6.QtCore import Qt, QThread, QUrl
 from PySide6.QtGui import QColor, QPixmap
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from fluentkit import (
     BodyLabel,
     CaptionLabel,
-    CardWidget,
     EmptyState,
     FluentIcon,
+    SimpleCardWidget,
     StrongBodyLabel,
 )
 
@@ -36,7 +36,8 @@ def _load_qrc_pixmap(qrc_path: str, width: int = 320, height: int = 200, fallbac
 
 
 def _build_dependency_fallback(title: str, reason: str, hint: str = "", parent: Optional[QWidget] = None) -> QWidget:
-    box = QWidget(parent)
+    box = SimpleCardWidget(parent)
+    box.setObjectName("GalleryDependencyFallback")
     lay = QVBoxLayout(box)
     lay.setContentsMargins(20, 20, 20, 20)
     desc = f"{reason}\n{hint}".strip()
@@ -104,25 +105,20 @@ def _make_card_host(
     subtitle: str = "",
     parent: Optional[QWidget] = None,
 ) -> tuple[QWidget, QVBoxLayout]:
-    outer = QWidget(parent)
+    outer = SimpleCardWidget(parent)
+    outer.setObjectName("GalleryPreviewPage")
     lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    lay.setContentsMargins(18, 16, 18, 16)
     lay.setSpacing(10)
 
-    card = CardWidget(outer)
-    card_lay = QVBoxLayout(card)
-    card_lay.setContentsMargins(18, 16, 18, 16)
-    card_lay.setSpacing(10)
-
-    card_lay.addWidget(StrongBodyLabel(title, card))
+    lay.addWidget(StrongBodyLabel(title, outer))
     if subtitle:
-        sub = CaptionLabel(subtitle, card)
+        sub = CaptionLabel(subtitle, outer)
         sub.setWordWrap(True)
-        card_lay.addWidget(sub)
+        sub.setObjectName("GalleryCardCaption")
+        lay.addWidget(sub)
 
-    lay.addWidget(card)
-    lay.addStretch(1)
-    return outer, card_lay
+    return outer, lay
 
 
 def _create_gallery_control_host(
@@ -176,15 +172,17 @@ def _create_gallery_widget_host(
     parent: Optional[QWidget] = None,
     callbacks: Optional[List[Callable[[], None]]] = None,
 ) -> QWidget:
-    """Wrap a focused official control in a plain compact QWidget (for non-12 demos)."""
-    outer = QWidget(parent)
+    """Wrap a focused official control in a themed compact FluentKit card (for non-12 demos)."""
+    outer = SimpleCardWidget(parent)
+    outer.setObjectName("GalleryPreviewPage")
     lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    lay.setContentsMargins(18, 16, 18, 16)
     lay.setSpacing(10)
     lay.addWidget(StrongBodyLabel(title, outer))
     if subtitle:
         sub = CaptionLabel(subtitle, outer)
         sub.setWordWrap(True)
+        sub.setObjectName("GalleryCardCaption")
         lay.addWidget(sub)
     lay.addWidget(content, 1)
     outer.primaryControl = content  # type: ignore[attr-defined]

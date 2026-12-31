@@ -13,7 +13,6 @@ from typing import Callable, Dict, Optional
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
-    QFrame,
     QHBoxLayout,
     QMainWindow,
     QTableWidgetItem,
@@ -63,6 +62,7 @@ from fluentkit import (
     ScrollArea,
     SemanticColor,
     SendShortcutMode,
+    SimpleCardWidget,
     Skeleton,
     SkeletonShape,
     Slider,
@@ -88,36 +88,47 @@ from fluentkit import (
 from .preview_i18n import is_english, t
 
 
+def preview_root(parent: Optional[QWidget] = None, *, object_name: str = "GalleryPreviewPage") -> SimpleCardWidget:
+    """Create a theme-aware FluentKit card surface used as a preview root."""
+    root = SimpleCardWidget(parent)
+    root.setObjectName(object_name)
+    return root
+
+
+def preview_page(
+    parent: Optional[QWidget] = None,
+    *,
+    margins=(18, 16, 18, 16),
+    spacing: int = 12,
+    object_name: str = "GalleryPreviewPage",
+    orientation: str = "vertical",
+):
+    """Create a themed preview card with a vertical (default) or horizontal layout."""
+    root = preview_root(parent, object_name=object_name)
+    lay = QHBoxLayout(root) if orientation == "horizontal" else QVBoxLayout(root)
+    lay.setContentsMargins(*margins)
+    lay.setSpacing(spacing)
+    return root, lay
+
+
 def _wrap_card(title: str, subtitle: str = "", parent: Optional[QWidget] = None):
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(18, 16, 18, 16)
-    lay.setSpacing(12)
+    outer, lay = preview_page(parent, margins=(18, 16, 18, 16), spacing=12)
 
-    card = CardWidget(outer)
-    card_lay = QVBoxLayout(card)
-    card_lay.setContentsMargins(18, 16, 18, 16)
-    card_lay.setSpacing(10)
-
-    head = StrongBodyLabel(title, card)
+    head = StrongBodyLabel(title, outer)
     head.setStyleSheet("font-weight: 600; font-size: 14px; background: transparent;")
-    card_lay.addWidget(head)
+    lay.addWidget(head)
     if subtitle:
-        sub = CaptionLabel(subtitle, card)
+        sub = CaptionLabel(subtitle, outer)
         sub.setWordWrap(True)
         sub.setObjectName("GalleryCardCaption")
         sub.setStyleSheet("font-size: 13px; background: transparent;")
-        card_lay.addWidget(sub)
+        lay.addWidget(sub)
 
-    lay.addWidget(card)
-    lay.addStretch(1)
-    return outer, card_lay
+    return outer, lay
 
 
 def build_dependency_fallback(title: str, reason: str, hint: str = "", parent: Optional[QWidget] = None) -> QWidget:
-    box = QWidget(parent)
-    lay = QVBoxLayout(box)
-    lay.setContentsMargins(20, 20, 20, 20)
+    box, lay = preview_page(parent, margins=(20, 20, 20, 20), spacing=0, object_name="GalleryDependencyFallback")
     desc = f"{reason}\n{hint}".strip()
     empty = EmptyState(
         title=title,
@@ -212,10 +223,7 @@ def _preview_file_manager_page(parent=None) -> QWidget:
 
 
 def _preview_sortable_table(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=10)
 
     tip = CaptionLabel("点击表头进行三态排序（降序 / 升序 / 恢复默认顺序），UserRole 与稀疏行数据完整保留。", outer)
     tip.setWordWrap(True)
@@ -257,9 +265,7 @@ def _preview_sortable_table(parent=None) -> QWidget:
 
 
 def _preview_fluent_data_grid(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=0)
     cols = [
         DataColumn("name", t("名称", "Name"), DataColumnType.TEXT, stretch=True, editable=True),
         DataColumn("size_kb", t("大小", "Size"), DataColumnType.NUMBER, width=100, unit="KB", decimals=1, editable=True),
@@ -283,9 +289,7 @@ def _preview_fluent_data_grid(parent=None) -> QWidget:
 
 
 def _preview_property_grid(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=0)
     specs = [
         PropertySpec("host", "主机", group="连接", valueType=PropertyType.TEXT, default="127.0.0.1"),
         PropertySpec("port", "端口", group="连接", valueType=PropertyType.INT, default=8080, minimum=1, maximum=65535),
@@ -299,10 +303,7 @@ def _preview_property_grid(parent=None) -> QWidget:
 
 
 def _preview_fluent_form(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=10)
 
     form = FluentForm(
         fields=[
@@ -458,19 +459,43 @@ def _preview_command_palette(parent=None) -> QWidget:
     return outer
 
 
+def _preview_command_manager(parent=None) -> QWidget:
+    outer, lay = _wrap_card(
+        "CommandManager 命令管理器",
+        "集中注册、绑定与执行 QAction 命令，统一维护分组、关键词、快捷键与最近命令。",
+        parent,
+    )
+    mgr = CommandManager(outer)
+    log = CaptionLabel(t("已注册 3 条命令，点击按钮通过管理器执行。", "3 commands registered; click a button to execute via the manager."), outer)
+    log.setObjectName("GalleryCardCaption")
+    row = QHBoxLayout()
+    for cid, text, grp in (
+        ("file.new", t("新建工程", "New Project"), t("文件", "File")),
+        ("file.save", t("保存", "Save"), t("文件", "File")),
+        ("view.fit", t("适配三维视角", "Fit 3D View"), t("视图", "View")),
+    ):
+        act = QAction(text, outer)
+        act.triggered.connect(lambda _c=False, txt=text, c=cid: log.setText(f"执行命令：{txt} ({c})"))
+        mgr.registerAction(cid, act, group=grp, keywords=[cid, text])
+        btn = PushButton(text, outer)
+        btn.clicked.connect(lambda _c=False, c=cid: mgr.execute(c))
+        row.addWidget(btn)
+    row.addStretch(1)
+    lay.addLayout(row)
+    lay.addWidget(log)
+    outer.commandManager = mgr
+    return outer
+
+
 # ---------------- 布局 ----------------
 def _preview_adaptive_layout(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=0)
     tip = CaptionLabel("AdaptiveGridLayout：随容器宽度自动切换列数（等高卡片）。", outer)
     lay.addWidget(tip)
 
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     content = QWidget(scroll)
     content.setObjectName("adaptiveScrollContent")
     content.setStyleSheet("#adaptiveScrollContent { background: transparent; }")
@@ -487,9 +512,7 @@ def _preview_adaptive_layout(parent=None) -> QWidget:
 
 
 def _preview_list_details_view(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=0)
     view = ListDetailsView(outer)
     lst = ListWidget(view)
     detail_label = BodyLabel("选择左侧条目查看详情。", view)
@@ -505,9 +528,7 @@ def _preview_list_details_view(parent=None) -> QWidget:
 
 
 def _preview_fluent_dock_widget(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=0)
     main = QMainWindow(outer)
     main.setObjectName("galleryDockPreviewMain")
     main.setWindowFlags(Qt.Widget)
@@ -532,10 +553,7 @@ def _preview_fluent_dock_widget(parent=None) -> QWidget:
 
 # ---------------- 反馈 ----------------
 def _preview_state_feedback(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=10)
 
     btns = QHBoxLayout()
     content = QWidget(outer)
@@ -610,7 +628,7 @@ def _preview_scene_property_panel(parent=None) -> QWidget:
     from fluentkit import LayerTransform, ReadOptions, ScenePropertyPanel, VispySceneView, read_asset
     from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
 
-    outer = QWidget(parent)
+    outer = preview_root(parent, object_name="GalleryScenePropertyPreview")
     tmp = tempfile.TemporaryDirectory(prefix="qfw_gallery_prop_")
     samples = generate_synthetic_samples(Path(tmp.name))
 
@@ -669,10 +687,7 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
             parent,
         )
 
-    outer = QWidget(parent)
-    root = QVBoxLayout(outer)
-    root.setContentsMargins(10, 10, 10, 10)
-    root.setSpacing(8)
+    outer, root = preview_page(parent, margins=(10, 10, 10, 10), spacing=8)
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_overlays_")
     scene = VispySceneView(outer)
@@ -778,6 +793,82 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
             pass
         try:
             measure.destroy()
+        except Exception:
+            pass
+        try:
+            scene.shutdown()
+        except Exception:
+            pass
+        try:
+            tmp.cleanup()
+        except Exception:
+            pass
+
+    outer.cleanup = _cleanup
+    return outer
+
+
+def _preview_scene_property_binder(parent=None) -> QWidget:
+    import tempfile
+    from pathlib import Path
+
+    try:
+        from fluentkit import PropertyGrid, ReadOptions, ScenePropertyBinder, VispySceneView, read_asset
+        from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
+    except Exception as exc:
+        return build_dependency_fallback(
+            "缺少三维可视化依赖",
+            f"无法加载 ScenePropertyBinder：{exc}",
+            '请安装完整依赖：pip install -e ".[full]"',
+            parent,
+        )
+
+    outer = preview_root(parent, object_name="GallerySceneBinderPreview")
+    lay = QHBoxLayout(outer)
+    lay.setContentsMargins(12, 12, 12, 12)
+    lay.setSpacing(10)
+
+    tmp = tempfile.TemporaryDirectory(prefix="liber_prop_binder_")
+    scene = VispySceneView(outer)
+    grid = PropertyGrid(parent=outer, showSearch=True, searchPlaceholder="搜索图层属性…")
+    grid.setMinimumWidth(300)
+    binder = ScenePropertyBinder(scene=None, property_grid=grid, parent=outer)
+
+    first_lid = ""
+    try:
+        samples = generate_synthetic_samples(Path(tmp.name))
+        if "pcd" in samples:
+            first_lid = scene.add_asset(read_asset(samples["pcd"], ReadOptions(sample_step=2)))
+    except Exception:
+        first_lid = ""
+
+    binder.bindScene(scene)
+    if first_lid:
+        try:
+            scene.select_layer(first_lid)
+        except Exception:
+            pass
+    binder.refresh()
+
+    status = CaptionLabel("模型选中图层后会与左侧属性表双向同步。", outer)
+    status.setObjectName("GalleryCardCaption")
+    binder.boundLayerChanged.connect(
+        lambda lid: status.setText(f"当前绑定图层：{lid}" if lid else "当前未选中图层")
+    )
+    lay.addWidget(scene, 1)
+    lay.addWidget(grid, 1)
+
+    outer.sceneView = scene
+    outer.propertyGrid = grid
+    outer.binder = binder
+    outer._cleaned = False
+
+    def _cleanup():
+        if outer._cleaned:
+            return
+        outer._cleaned = True
+        try:
+            binder.destroy()
         except Exception:
             pass
         try:
@@ -963,11 +1054,100 @@ def _preview_echarts_chart(parent=None) -> QWidget:
     return outer
 
 
+class _ChartManagerDemoCanvas(SimpleCardWidget):
+    """Lightweight FluentKit card standing in for a chart widget in ChartManager demos."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setMinimumHeight(160)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(18, 16, 18, 16)
+        lay.setSpacing(6)
+        lay.addWidget(StrongBodyLabel("ChartManager 托管图表占位", self))
+        self._value_label = CaptionLabel("尚未应用配置", self)
+        self._value_label.setObjectName("GalleryCardCaption")
+        lay.addWidget(self._value_label)
+
+    def setOption(self, option: dict) -> None:
+        series = option.get("series", []) if isinstance(option, dict) else []
+        points = series[0].get("data", []) if series and isinstance(series[0], dict) else []
+        self._value_label.setText(f"已应用配置：{len(points)} 个数据点 · 系列 {len(series)} 个")
+
+
+def _preview_chart_manager(parent=None) -> QWidget:
+    from fluentkit.components.charts import ChartManager
+
+    outer, lay = _wrap_card(
+        "ChartManager 图表管理器",
+        "统一注册、更新、重新加载与注销图表实例，自动清理信号连接与生命周期。",
+        parent,
+    )
+    mgr = ChartManager(outer)
+    canvas = _ChartManagerDemoCanvas(outer)
+    lay.addWidget(canvas)
+    log = CaptionLabel("尚未注册图表。", outer)
+    log.setObjectName("GalleryCardCaption")
+
+    def _register():
+        config = {
+            "title": {"text": "演示配置"},
+            "series": [{"name": "示例", "type": "bar", "data": [12, 24, 36, 48]}],
+        }
+        mgr.register_chart("demo", canvas, config)
+        canvas.setOption(config)
+        log.setText(f"已注册图表：{', '.join(mgr.get_registered_charts())}")
+
+    def _update():
+        config = {
+            "title": {"text": "更新后的配置"},
+            "series": [{"name": "示例", "type": "bar", "data": [20, 30, 40, 50, 60]}],
+        }
+        mgr.update_chart("demo", config)
+        canvas.setOption(config)
+        log.setText("已更新图表配置并触发 dataUpdated。")
+
+    def _reload():
+        mgr.reload_chart("demo")
+        log.setText("已触发 reload_chart 重新加载配置。")
+
+    def _clear():
+        mgr.clear_all()
+        log.setText("已清空全部图表注册。")
+
+    row = QHBoxLayout()
+    for text, handler in (
+        ("注册图表", _register),
+        ("更新配置", _update),
+        ("重新加载", _reload),
+        ("清空注册", _clear),
+    ):
+        btn = PushButton(text, outer)
+        btn.clicked.connect(lambda _c=False, fn=handler: fn())
+        row.addWidget(btn)
+    row.addStretch(1)
+    lay.addLayout(row)
+    lay.addWidget(log)
+    lay.addStretch(1)
+    outer.chartManager = mgr
+    outer.demoCanvas = canvas
+    outer._cleaned = False
+
+    def _cleanup():
+        if outer._cleaned:
+            return
+        outer._cleaned = True
+        try:
+            mgr.clear_all()
+        except Exception:
+            pass
+
+    outer.cleanup = _cleanup
+    return outer
+
+
 # ---------------- AI ----------------
 def _preview_assistant_panel(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=0)
     panel = AssistantPanel(
         outer,
         title="AI 助手（模拟流式）",
@@ -994,14 +1174,10 @@ def _preview_assistant_panel(parent=None) -> QWidget:
 
 
 def _preview_ai_cards_diff(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=0)
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     body = QWidget(scroll)
     body.setObjectName("aiCardsBody")
     body.setStyleSheet("#aiCardsBody { background: transparent; }")
@@ -1053,6 +1229,7 @@ PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "top_navigation_bar": _preview_top_navigation_bar,
     "command_bar": _preview_command_bar,
     "command_palette": _preview_command_palette,
+    "command_manager": _preview_command_manager,
     "adaptive_layout": _preview_adaptive_layout,
     "list_details_view": _preview_list_details_view,
     "fluent_dock_widget": _preview_fluent_dock_widget,
@@ -1060,8 +1237,10 @@ PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "status_indicators": _preview_status_indicators,
     "scene_viewer_page": _preview_scene_viewer_page,
     "scene_property_panel": _preview_scene_property_panel,
+    "scene_property_binder": _preview_scene_property_binder,
     "scene_overlays_measure": _preview_scene_overlays_measure,
     "echarts_chart": _preview_echarts_chart,
+    "chart_manager": _preview_chart_manager,
     "assistant_panel": _preview_assistant_panel,
     "ai_cards_diff": _preview_ai_cards_diff,
 }
@@ -1069,6 +1248,28 @@ PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
 from .extra_previews import EXTRA_PREVIEW_FACTORIES as _EXTRA_PREVIEW_FACTORIES
 
 PREVIEW_FACTORIES.update(_EXTRA_PREVIEW_FACTORIES)
+
+
+def _resolve_navigation_preview(key: str, parent: Optional[QWidget] = None) -> Optional[QWidget]:
+    """Resolve a Gallery navigation ``itemId`` (split child or entry) to its preview widget."""
+    try:
+        from .gallery_navigation import BY_ID
+    except Exception:
+        return None
+    item = BY_ID.get(key)
+    if item is None:
+        return None
+    if item.get("targetKey"):
+        origin = str(item.get("origin", "custom"))
+        if origin == "official":
+            from .official_targets import create_target
+        else:
+            from .custom_targets import create_target
+        return create_target(item, parent)
+    factory_key = str(item.get("previewFactory") or "")
+    if factory_key and factory_key != key and factory_key in PREVIEW_FACTORIES:
+        return PREVIEW_FACTORIES[factory_key](parent)
+    return None
 
 
 def create_preview_widget(factory_key: str, parent: Optional[QWidget] = None) -> QWidget:
@@ -1095,6 +1296,9 @@ def create_preview_widget(factory_key: str, parent: Optional[QWidget] = None) ->
 
     factory = PREVIEW_FACTORIES.get(factory_key)
     if factory is None:
+        resolved = _resolve_navigation_preview(factory_key, parent)
+        if resolved is not None:
+            return resolved
         return build_dependency_fallback("未注册预览", f"找不到预览工厂：{factory_key}", "", parent)
     try:
         return factory(parent)

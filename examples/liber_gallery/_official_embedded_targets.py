@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (
     QButtonGroup,
     QCompleter,
     QHBoxLayout,
-    QLabel,
     QListWidgetItem,
     QStackedWidget,
     QTableWidgetItem,
@@ -941,6 +940,8 @@ def _build_breadcrumb_bar(item, parent):
 
 
 def _build_pivot_like(item, parent, cls, source_rel):
+    from fluentkit import BodyLabel
+
     box = QWidget()
     lay = QVBoxLayout(box)
     lay.setContentsMargins(0, 0, 0, 0)
@@ -949,7 +950,7 @@ def _build_pivot_like(item, parent, cls, source_rel):
     stack = QStackedWidget(box)
     stack.setFixedHeight(90)
     for key, label in (("song", "Song"), ("album", "Album"), ("artist", "Artist")):
-        page = QLabel(f"{label} Interface", stack)
+        page = BodyLabel(f"{label} Interface", stack)
         page.setObjectName(key)
         page.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         stack.addWidget(page)
@@ -994,6 +995,7 @@ def _build_segmented_toggle_tool_widget(item, parent):
 
 def _build_tab_bar(item, parent):
     from fluentkit import (
+        BodyLabel,
         CheckBox,
         ComboBox,
         FluentIcon,
@@ -1017,7 +1019,7 @@ def _build_tab_bar(item, parent):
     tab_counter = {"n": 1}
 
     def _add_tab(key: str, text: str, icon=FluentIcon.DOCUMENT):
-        pg = QLabel(f"选项卡内容：{text}", stack)
+        pg = BodyLabel(f"选项卡内容：{text}", stack)
         pg.setObjectName(key)
         pg.setAlignment(Qt.AlignCenter)
         stack.addWidget(pg)
@@ -1031,7 +1033,7 @@ def _build_tab_bar(item, parent):
 
     def _remove(idx: int):
         ti = tab.tabItem(idx)
-        pg = stack.findChild(QLabel, ti.routeKey())
+        pg = stack.findChild(BodyLabel, ti.routeKey())
         tab.removeTab(idx)
         if pg is not None:
             stack.removeWidget(pg)

@@ -22,6 +22,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .previews import preview_page
+
 from fluentkit import (
     BodyLabel,
     CaptionLabel,
@@ -83,10 +85,7 @@ def _build_launcher_card(
     parent: Optional[QWidget] = None,
 ) -> QWidget:
     """Build an on-demand launcher panel that never spawns windows until clicked."""
-    outer = QWidget(parent)
-    root = QVBoxLayout(outer)
-    root.setContentsMargins(16, 16, 16, 16)
-    root.setSpacing(12)
+    outer, root = preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     card = CardWidget(outer)
     lay = QVBoxLayout(card)
@@ -383,10 +382,7 @@ def _build_m15_surface_picking(parent: Optional[QWidget] = None) -> QWidget:
 
 def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
     """Inline interactive runner for M15 SceneProject save/move/relink/export flow."""
-    outer = QWidget(parent)
-    root = QVBoxLayout(outer)
-    root.setContentsMargins(16, 16, 16, 16)
-    root.setSpacing(12)
+    outer, root = preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     card = CardWidget(outer)
     lay = QVBoxLayout(card)

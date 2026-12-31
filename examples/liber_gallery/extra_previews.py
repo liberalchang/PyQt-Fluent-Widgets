@@ -22,11 +22,8 @@ from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QColor, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
-    QFrame,
     QGridLayout,
     QHBoxLayout,
-    QSplitter,
-    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -80,9 +77,11 @@ from fluentkit import (
     ScrollArea,
     SearchLineEdit,
     SettingCardGroup,
+    SimpleCardWidget,
     StrongBodyLabel,
     SubtitleLabel,
     SwitchSettingCard,
+    TabWidget,
     TitleLabel,
     ToolButton,
     ToolTipSlider,
@@ -94,10 +93,24 @@ from fluentkit import (
 from .preview_i18n import is_english, t
 
 
+def _preview_page(
+    parent: Optional[QWidget] = None,
+    *,
+    margins=(16, 16, 16, 16),
+    spacing: int = 12,
+    orientation: str = "vertical",
+):
+    """Create a theme-aware FluentKit card surface for a preview page."""
+    root = SimpleCardWidget(parent)
+    root.setObjectName("GalleryPreviewPage")
+    lay = QHBoxLayout(root) if orientation == "horizontal" else QVBoxLayout(root)
+    lay.setContentsMargins(*margins)
+    lay.setSpacing(spacing)
+    return root, lay
+
+
 def _fallback(title: str, description: str, hint: str = "", parent: Optional[QWidget] = None) -> QWidget:
-    wrap = QWidget(parent)
-    lay = QVBoxLayout(wrap)
-    lay.setContentsMargins(16, 16, 16, 16)
+    wrap, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=0)
     msg = description if not hint else f"{description}\n{hint}"
     state = EmptyState(title=title, description=msg, icon=FluentIcon.INFO, parent=wrap)
     lay.addStretch(1)
@@ -127,10 +140,7 @@ def _attach_window_cleanup(outer: QWidget, windows: List[QWidget]) -> None:
 
 # ---------------- Icons (AntDesignIcon / DrawIcon / FluentIcon) ----------------
 def _preview_extra_icons(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = _preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     ant_items = list(AntDesignIcon)
     draw_items = list(DrawIcon)
@@ -158,9 +168,7 @@ def _preview_extra_icons(parent=None) -> QWidget:
 
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     grid_host = QWidget(scroll)
     grid_host.setObjectName("extraIconGridHost")
     grid_host.setStyleSheet("#extraIconGridHost { background: transparent; }")
@@ -262,53 +270,119 @@ def _preview_extra_icons(parent=None) -> QWidget:
 
 
 # ---------------- Enhanced Inputs & Color Pickers ----------------
-def _preview_enhanced_inputs(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(14)
-
-    card1 = CardWidget(outer)
-    l1 = QVBoxLayout(card1)
-    l1.addWidget(StrongBodyLabel("LabelLineEdit（前后缀标签输入框）", card1))
-    le_url = LabelLineEdit(card1, prefix="https://", suffix=".com")
+def _preview_label_line_edit(parent=None) -> QWidget:
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=10)
+    lay.addWidget(StrongBodyLabel("LabelLineEdit 前后缀标签输入框", outer))
+    sub = CaptionLabel("支持固定前缀与后缀显示，适合域名、端口、单位录入。", outer)
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+    le_url = LabelLineEdit(outer, prefix="https://", suffix=".com")
     le_url.setPlaceholderText("输入域名")
     le_url.setText("github")
-    le_port = LabelLineEdit(card1, prefix="端口", suffix="TCP")
+    le_port = LabelLineEdit(outer, prefix="端口", suffix="TCP")
     le_port.setText("8080")
-    l1.addWidget(le_url)
-    l1.addWidget(le_port)
-    lay.addWidget(card1)
+    readout = CaptionLabel("当前值：github / 8080", outer)
+    readout.setObjectName("GalleryCardCaption")
 
-    card2 = CardWidget(outer)
-    l2 = QVBoxLayout(card2)
-    l2.addWidget(StrongBodyLabel("ClickableSlider / ToolTipSlider", card2))
-    readout = BodyLabel("ClickableSlider: 35 · ToolTipSlider: 60", card2)
-    s_click = ClickableSlider(Qt.Horizontal, card2)
+    def _upd(*_a):
+        readout.setText(f"当前值：{le_url.text()} / {le_port.text()}")
+
+    le_url.textChanged.connect(_upd)
+    le_port.textChanged.connect(_upd)
+    lay.addWidget(le_url)
+    lay.addWidget(le_port)
+    lay.addWidget(readout)
+    outer.labelLineEdit = le_url
+    return outer
+
+
+def _preview_clickable_slider(parent=None) -> QWidget:
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=10)
+    lay.addWidget(StrongBodyLabel("ClickableSlider 可点击跳转滑动条", outer))
+    sub = CaptionLabel("点击轨道任意位置可直接跳转至对应数值。", outer)
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+    slider = ClickableSlider(Qt.Horizontal, outer)
+    slider.setRange(0, 100)
+    slider.setValue(35)
+    readout = CaptionLabel("当前值：35", outer)
+    readout.setObjectName("GalleryCardCaption")
+    slider.valueChanged.connect(lambda v: readout.setText(f"当前值：{v}"))
+    lay.addWidget(slider)
+    lay.addWidget(readout)
+    outer.slider = slider
+    return outer
+
+
+def _preview_tool_tip_slider(parent=None) -> QWidget:
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=10)
+    lay.addWidget(StrongBodyLabel("ToolTipSlider 浮标提示滑动条", outer))
+    sub = CaptionLabel("拖动或悬停时在滑块上方显示实时数值浮标。", outer)
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+    slider = ToolTipSlider(Qt.Horizontal, outer)
+    slider.setRange(0, 100)
+    slider.setValue(60)
+    readout = CaptionLabel("当前值：60", outer)
+    readout.setObjectName("GalleryCardCaption")
+    slider.valueChanged.connect(lambda v: readout.setText(f"当前值：{v}"))
+    lay.addWidget(slider)
+    lay.addWidget(readout)
+    outer.slider = slider
+    return outer
+
+
+def _preview_enhanced_inputs(parent=None) -> QWidget:
+    """Combined overview page kept for legacy entry-level screenshots."""
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=12)
+    lay.addWidget(StrongBodyLabel("Enhanced Inputs 增强输入总览", outer))
+    sub = CaptionLabel("LabelLineEdit、ClickableSlider 与 ToolTipSlider 组合预览；逐控件预览请使用各自独立工厂。", outer)
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+
+    lay.addWidget(CaptionLabel("LabelLineEdit（前后缀标签输入框）", outer))
+    le_url = LabelLineEdit(outer, prefix="https://", suffix=".com")
+    le_url.setPlaceholderText("输入域名")
+    le_url.setText("github")
+    le_port = LabelLineEdit(outer, prefix="端口", suffix="TCP")
+    le_port.setText("8080")
+    lay.addWidget(le_url)
+    lay.addWidget(le_port)
+
+    lay.addWidget(CaptionLabel("ClickableSlider（可点击跳转）", outer))
+    s_click = ClickableSlider(Qt.Horizontal, outer)
     s_click.setRange(0, 100)
     s_click.setValue(35)
-    s_tip = ToolTipSlider(Qt.Horizontal, card2)
+    lay.addWidget(s_click)
+
+    lay.addWidget(CaptionLabel("ToolTipSlider（数值浮标提示）", outer))
+    s_tip = ToolTipSlider(Qt.Horizontal, outer)
     s_tip.setRange(0, 100)
     s_tip.setValue(60)
+    lay.addWidget(s_tip)
+
+    readout = CaptionLabel("ClickableSlider: 35 · ToolTipSlider: 60", outer)
+    readout.setObjectName("GalleryCardCaption")
 
     def _upd():
         readout.setText(f"ClickableSlider: {s_click.value()} · ToolTipSlider: {s_tip.value()}")
 
     s_click.valueChanged.connect(lambda _v: _upd())
     s_tip.valueChanged.connect(lambda _v: _upd())
-    l2.addWidget(s_click)
-    l2.addWidget(s_tip)
-    l2.addWidget(readout)
-    lay.addWidget(card2)
+    lay.addWidget(readout)
     lay.addStretch(1)
+    outer.labelLineEdit = le_url
+    outer.clickableSlider = s_click
+    outer.toolTipSlider = s_tip
     return outer
 
 
 def _preview_color_pickers(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     status = StrongBodyLabel("当前颜色：#009faa", outer)
 
@@ -358,10 +432,7 @@ def _preview_color_pickers(parent=None) -> QWidget:
 
 # ---------------- Windows / Navigation / MenuBar ----------------
 def _preview_top_navigation_window(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     lay.addWidget(StrongBodyLabel("TopNavigationBar（card 默认 / light 轻量对比）", outer))
     for style_name in ("card", "light"):
@@ -383,10 +454,10 @@ def _preview_top_navigation_window(parent=None) -> QWidget:
         w = TopNavigationFluentWindow()
         w.setWindowTitle("TopNavigationFluentWindow 示例")
         w.resize(860, 560)
-        p1 = QWidget()
+        p1 = SimpleCardWidget()
         p1.setObjectName("topNavHome")
         QVBoxLayout(p1).addWidget(SubtitleLabel("顶部导航首页", p1))
-        p2 = QWidget()
+        p2 = SimpleCardWidget()
         p2.setObjectName("topNavData")
         QVBoxLayout(p2).addWidget(SubtitleLabel("顶部导航数据页", p2))
         w.addSubInterface(p1, FluentIcon.HOME, "首页")
@@ -402,10 +473,7 @@ def _preview_top_navigation_window(parent=None) -> QWidget:
 
 
 def _preview_drawer_window(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(10)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=10)
 
     btns = QHBoxLayout()
     stage = CardWidget(outer)
@@ -478,12 +546,9 @@ def _preview_hybrid_window(parent=None) -> QWidget:
             parent,
         )
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
-    card = CardWidget(outer)
+    card = SimpleCardWidget(outer)
     cl = QVBoxLayout(card)
     cl.addWidget(StrongBodyLabel("FluentHybridWindow / HybridSplashScreen", card))
     cl.addWidget(
@@ -517,7 +582,7 @@ def _preview_hybrid_window(parent=None) -> QWidget:
             hw = FluentHybridWindow()
             hw.setWindowTitle("FluentHybridWindow 示例")
             hw.resize(900, 580)
-            p_home = QWidget()
+            p_home = SimpleCardWidget()
             p_home.setObjectName("hybridHome")
             hl = QVBoxLayout(p_home)
             hl.setContentsMargins(24, 24, 24, 24)
@@ -526,7 +591,7 @@ def _preview_hybrid_window(parent=None) -> QWidget:
             hl.addWidget(BodyLabel("当前窗口由 QML 标题栏、QML 侧栏与 QWidget 内容页混合构成，可点击右上角灯泡或侧栏切换。", p_home))
             hl.addStretch(1)
 
-            p_set = QWidget()
+            p_set = SimpleCardWidget()
             p_set.setObjectName("hybridSettings")
             sl = QVBoxLayout(p_set)
             sl.setContentsMargins(24, 24, 24, 24)
@@ -557,10 +622,7 @@ def _preview_hybrid_window(parent=None) -> QWidget:
 
 
 def _preview_menu_bar(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     status = CaptionLabel("点击菜单项查看动作触发反馈", outer)
     menubar = MenuBar(outer)
@@ -589,12 +651,92 @@ def _preview_menu_bar(parent=None) -> QWidget:
     return outer
 
 
+def _preview_menu_bar_item(parent=None) -> QWidget:
+    from fluentkit import MenuBarItem, RoundMenu
+
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=10)
+    lay.addWidget(StrongBodyLabel("MenuBarItem 菜单栏项", outer))
+    sub = CaptionLabel("菜单栏中的顶级触发按钮，点击后弹出关联的 RoundMenu 下拉菜单。", outer)
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+
+    menu = RoundMenu("文件", outer)
+    for label in ("新建", "打开", "保存"):
+        menu.addAction(Action(FluentIcon.DOCUMENT, label, menu))
+    item = MenuBarItem("文件", menu, outer)
+    status = CaptionLabel("点击「文件」查看菜单触发反馈。", outer)
+    status.setObjectName("GalleryCardCaption")
+    item.clicked.connect(lambda: status.setText("已展开 MenuBarItem「文件」关联菜单。"))
+    lay.addWidget(item, 0, Qt.AlignLeft)
+    lay.addWidget(status)
+    lay.addStretch(1)
+    outer.menuBarItem = item
+    return outer
+
+
+def _preview_hybrid_splash_screen(parent=None) -> QWidget:
+    try:
+        from PySide6 import QtQuick  # noqa: F401
+        from fluentkit.hybrid import HybridSplashScreen
+    except Exception as exc:
+        return _fallback(
+            "QML Hybrid 依赖不可用",
+            f"无法导入 HybridSplashScreen：{exc}",
+            "请确认安装 PySide6 QtQuick / QtQml 相关组件。",
+            parent,
+        )
+
+    outer, lay = _preview_page(parent, margins=(18, 16, 18, 16), spacing=10)
+    lay.addWidget(StrongBodyLabel("HybridSplashScreen QML 启动屏", outer))
+    sub = CaptionLabel(
+        "基于 QML 渲染的居中图标与标题启动屏，支持 showFor(ms) 定时关闭；点击下方按钮可在独立窗口体验。",
+        outer,
+    )
+    sub.setWordWrap(True)
+    sub.setObjectName("GalleryCardCaption")
+    lay.addWidget(sub)
+
+    spawned: List[QWidget] = []
+    status = CaptionLabel("当前环境 QtQuick 与 QML 资源已就绪。", outer)
+    status.setObjectName("GalleryCardCaption")
+    btn = PrimaryPushButton("预览 HybridSplashScreen（1.2s 自动关闭）", outer, FluentIcon.PLAY)
+
+    def _launch():
+        if spawned:
+            w = spawned[0]
+            try:
+                w.show()
+                w.raise_()
+                status.setText("已重新展示 HybridSplashScreen。")
+                return
+            except RuntimeError:
+                spawned.clear()
+        try:
+            splash = HybridSplashScreen()
+            splash.setIcon(FluentIcon.APPLICATION)
+            splash.setTitle("Fluent Hybrid Splash")
+            splash.setDescription("QML 标题栏与内容页混合窗口启动屏")
+            spawned.append(splash)
+            splash.showFor(1200, lambda: spawned.remove(splash) if splash in spawned else None)
+            status.setText("已展示 HybridSplashScreen（1.2 秒后自动关闭）。")
+        except Exception as exc:
+            status.setText(f"启动失败：{exc}")
+
+    btn.clicked.connect(_launch)
+    lay.addWidget(btn, 0, Qt.AlignLeft)
+    lay.addWidget(status)
+    lay.addStretch(1)
+    outer._launch_button = btn
+    outer._launch_window = _launch
+    outer._status_label = status
+    _attach_window_cleanup(outer, spawned)
+    return outer
+
+
 # ---------------- Layout / Command / ToolPanel variants ----------------
 def _preview_fluent_splitter(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
-    lay.setSpacing(10)
+    outer, lay = _preview_page(parent, margins=(14, 14, 14, 14), spacing=10)
 
     lay.addWidget(StrongBodyLabel("FluentSplitter（带折叠按钮/样式）", outer))
     sp1 = FluentSplitter(Qt.Horizontal, outer)
@@ -629,10 +771,7 @@ def _preview_command_bar_variants(parent=None) -> QWidget:
         VerticalCommandBarView,
     )
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(14, 14, 14, 14), spacing=12)
 
     status = CaptionLabel("点击任意命令按钮测试响应", outer)
 
@@ -715,10 +854,7 @@ def _preview_tool_panel(parent=None) -> QWidget:
         VerticalToolPanelView,
     )
 
-    outer = QWidget(parent)
-    lay = QHBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(14, 14, 14, 14), spacing=12, orientation="horizontal")
 
     status = BodyLabel("请选择工具按钮", outer)
     tool_defs = [
@@ -823,12 +959,9 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
             parent,
         )
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
-    lay.setSpacing(8)
+    outer, lay = _preview_page(parent, margins=(10, 10, 10, 10), spacing=8)
 
-    view_split = QSplitter(Qt.Horizontal, outer)
+    view_split = FluentSplitter(Qt.Horizontal, outer)
     view_split.setHandleWidth(6)
     view_split.setChildrenCollapsible(False)
 
@@ -868,7 +1001,7 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
     view_split.setSizes([520, 520])
     lay.addWidget(view_split, 3)
 
-    tabs = QTabWidget(outer)
+    tabs = TabWidget(outer)
     dv = DrawingView(tabs)
     tabs.addTab(dv, "DrawingView")
 
@@ -932,10 +1065,7 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
             parent,
         )
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
-    lay.setSpacing(10)
+    outer, lay = _preview_page(parent, margins=(14, 14, 14, 14), spacing=10)
 
     from PySide6.QtWidgets import QSizePolicy
 
@@ -1034,10 +1164,7 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
 
 
 def _preview_chat_native(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = _preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     conv = ChatConversationView(outer)
     conv.addMessage(ChatRole.USER, "请展示原生纯 Qt 对话控件。")
@@ -1067,10 +1194,7 @@ def _preview_official_windows(parent=None) -> QWidget:
     from fluentkit import FluentWindow, MSFluentWindow, SplashScreen, SplitFluentWindow
     from ._adaptive_nav_window_demo import ADAPTIVE_NAV_WINDOW_NAMES, create_adaptive_nav_window_demo
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     spawned: List[QWidget] = []
     status = CaptionLabel(
@@ -1087,7 +1211,7 @@ def _preview_official_windows(parent=None) -> QWidget:
             w = cls()
             w.setWindowTitle(title)
             w.resize(820, 520)
-            page = QWidget()
+            page = SimpleCardWidget()
             page.setObjectName(f"page_{cls.__name__}")
             QVBoxLayout(page).addWidget(SubtitleLabel(f"{title} 内容页", page))
             w.addSubInterface(page, FluentIcon.HOME, "首页")
@@ -1119,7 +1243,7 @@ def _preview_official_windows(parent=None) -> QWidget:
         w = FluentWindow()
         w.setWindowTitle("SplashScreen 演示窗口")
         w.resize(760, 480)
-        pg = QWidget()
+        pg = SimpleCardWidget()
         pg.setObjectName("splashHome")
         QVBoxLayout(pg).addWidget(SubtitleLabel("启动完成，已进入主窗口", pg))
         w.addSubInterface(pg, FluentIcon.HOME, "首页")
@@ -1140,14 +1264,10 @@ def _preview_official_windows(parent=None) -> QWidget:
 
 
 def _preview_official_settings(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
+    outer, lay = _preview_page(parent, margins=(12, 12, 12, 12), spacing=0)
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     host = QWidget(scroll)
     host.setObjectName("officialSettingsHost")
     host.setStyleSheet("#officialSettingsHost { background: transparent; }")
@@ -1194,10 +1314,7 @@ def _preview_official_media(parent=None) -> QWidget:
             parent,
         )
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(12)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=12)
 
     lay.addWidget(StrongBodyLabel("SimpleMediaPlayBar", outer))
     simple = SimpleMediaPlayBar(outer)
@@ -1236,10 +1353,7 @@ def _preview_official_media(parent=None) -> QWidget:
 
 
 def _preview_official_labels_avatars(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(10)
+    outer, lay = _preview_page(parent, margins=(16, 16, 16, 16), spacing=10)
 
     lay.addWidget(DisplayLabel("DisplayLabel", outer))
     lay.addWidget(TitleLabel("TitleLabel 标题", outer))
@@ -1291,10 +1405,8 @@ def _preview_official_supplement(parent=None) -> QWidget:
     )
     from fluentkit.components.material import AcrylicComboBox, AcrylicLineEdit, AcrylicMenu
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
-    tabs = QTabWidget(outer)
+    outer, lay = _preview_page(parent, margins=(10, 10, 10, 10), spacing=0)
+    tabs = TabWidget(outer)
 
     # Tab 1: Inputs & Cards
     t1 = QWidget(tabs)
@@ -1449,11 +1561,16 @@ def _preview_official_supplement(parent=None) -> QWidget:
 EXTRA_PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "extra_icons": _preview_extra_icons,
     "enhanced_inputs": _preview_enhanced_inputs,
+    "label_line_edit": _preview_label_line_edit,
+    "clickable_slider": _preview_clickable_slider,
+    "tool_tip_slider": _preview_tool_tip_slider,
     "color_pickers": _preview_color_pickers,
     "top_navigation_window": _preview_top_navigation_window,
     "drawer_window": _preview_drawer_window,
     "hybrid_window": _preview_hybrid_window,
+    "hybrid_splash_screen": _preview_hybrid_splash_screen,
     "menu_bar": _preview_menu_bar,
+    "menu_bar_item": _preview_menu_bar_item,
     "fluent_splitter": _preview_fluent_splitter,
     "command_bar_variants": _preview_command_bar_variants,
     "tool_panel": _preview_tool_panel,

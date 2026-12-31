@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from fluentkit import CaptionLabel, PushButton
 
-from .previews import build_dependency_fallback
+from .previews import build_dependency_fallback, preview_page
 
 
 def _missing_vispy_fallback(title: str, exc: Exception, parent: Optional[QWidget]) -> QWidget:
@@ -88,10 +88,7 @@ def _target_layer_panel(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QHBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=10, orientation="horizontal")
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_layer_panel_")
     scene = VispySceneView(outer)
@@ -130,10 +127,7 @@ def _target_axis_indicator(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_axis_")
     scene = VispySceneView(outer)
@@ -163,10 +157,7 @@ def _target_view_cube(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_viewcube_")
     scene = VispySceneView(outer)
@@ -196,10 +187,7 @@ def _target_scale_bar(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_scalebar_")
     scene = VispySceneView(outer)
@@ -229,10 +217,7 @@ def _target_measure_tool(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     tmp = tempfile.TemporaryDirectory(prefix="liber_measure_")
     scene = VispySceneView(outer)
@@ -295,9 +280,7 @@ def _target_vispy_2d(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     w2d = VispyWidget2D(outer)
     xs = np.linspace(0, 10, 120)
     w2d.add_line(np.column_stack([xs, np.sin(xs)]), color="#009faa", width=2.5)
@@ -315,9 +298,7 @@ def _target_vispy_3d(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     w3d = VispyWidget3D(outer)
     t3 = np.linspace(0, 4 * np.pi, 180)
     helix = np.column_stack([np.cos(t3) * 2.0, np.sin(t3) * 2.0, np.linspace(-2.0, 2.0, 180)])
@@ -347,9 +328,7 @@ def _target_drawing_view(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     dv = DrawingView(outer)
     lay.addWidget(dv, 1)
     outer.dv = dv
@@ -364,9 +343,7 @@ def _target_drawing_view_workbench(parent: Optional[QWidget] = None) -> QWidget:
     except Exception as exc:
         return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(0, 0, 0, 0)
+    outer, lay = preview_page(parent, margins=(0, 0, 0, 0), spacing=0)
     wb = DrawingViewWorkbench(outer)
     lay.addWidget(wb, 1)
     outer.wb = wb
@@ -381,9 +358,7 @@ def _target_drawing_view_workbench_blank(parent: Optional[QWidget] = None) -> QW
     except Exception as exc:
         return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(0, 0, 0, 0)
+    outer, lay = preview_page(parent, margins=(0, 0, 0, 0), spacing=0)
     wb = DrawingViewWorkbench(outer, blank=True)
     lay.addWidget(wb, 1)
     outer.wb = wb
@@ -399,9 +374,7 @@ def _target_interactive_drawing_widget(parent: Optional[QWidget] = None) -> QWid
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(10, 10, 10, 10)
+    outer, lay = preview_page(parent, margins=(10, 10, 10, 10), spacing=6)
     idw = InteractiveDrawingWidget(outer)
     try:
         idw.addRectangle((-30.0, -20.0), (28.0, 20.0))

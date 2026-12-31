@@ -257,7 +257,7 @@ win.show()
             "signature": "AdaptiveLayout(parent=None, breakpoints=None, isTight=True)",
             "methods": "addWidget(w), currentBreakpoint(), setBreakpoints(bp)",
             "signals": "breakpointChanged(object)",
-            "code": """from PySide6.QtWidgets import QWidget, QLabel
+            "code": """from PySide6.QtWidgets import QWidget
 from fluentkit import AdaptiveLayout, CardWidget
 
 host = QWidget()
@@ -300,12 +300,11 @@ for i in range(6):
             "signature": "AdaptivePanel(parent=None, panelTitle='面板', panelSide='right', breakpoints=None, expandedPanelWidth=320, mediumPanelWidth=240, drawerWidth=300)",
             "methods": "setContentWidget(w), setPanelWidget(w), openPanel(), closePanel(), togglePanel(), breakpoint(), panelMode()",
             "signals": "breakpointChanged(object), panelModeChanged(object), panelOpenChanged(bool), panelCollapsedChanged(bool)",
-            "code": """from PySide6.QtWidgets import QLabel
-from fluentkit import AdaptivePanel
+            "code": """from fluentkit import AdaptivePanel, BodyLabel
 
 panel = AdaptivePanel(panelTitle="属性面板", panelSide="right")
-panel.setContentWidget(QLabel("主内容区"))
-panel.setPanelWidget(QLabel("自适应侧面板"))
+panel.setContentWidget(BodyLabel("主内容区"))
+panel.setPanelWidget(BodyLabel("自适应侧面板"))
 """,
         },
     ],
@@ -325,11 +324,11 @@ panel.setPanelWidget(QLabel("自适应侧面板"))
             "methods": "setWidget(w), setFloating(bool), toggleViewAction()",
             "signals": "dockLocationChanged(area), topLevelChanged(bool)",
             "code": """from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMainWindow, QLabel
-from fluentkit import FluentDockWidget
+from PySide6.QtWidgets import QMainWindow
+from fluentkit import BodyLabel, FluentDockWidget
 
 win = QMainWindow()
-dock = FluentDockWidget("属性", win, objectName="propDock", widget=QLabel("停靠内容"))
+dock = FluentDockWidget("属性", win, objectName="propDock", widget=BodyLabel("停靠内容"))
 win.addDockWidget(Qt.RightDockWidgetArea, dock)
 """,
         },
@@ -377,12 +376,11 @@ win.show()
             "methods": "addWidget(w), setSizes(list), setOrientation(o)",
             "signals": "splitterMoved(int, int)",
             "code": """from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QLabel
-from fluentkit import FluentSplitter
+from fluentkit import BodyLabel, FluentSplitter
 
 splitter = FluentSplitter(Qt.Horizontal)
-splitter.addWidget(QLabel("左栏"))
-splitter.addWidget(QLabel("主区"))
+splitter.addWidget(BodyLabel("左栏"))
+splitter.addWidget(BodyLabel("主区"))
 splitter.setSizes([200, 480])
 """,
         },
@@ -400,12 +398,11 @@ splitter.setSizes([200, 480])
             "methods": "addWidget(w), setSizes(list), setOrientation(o)",
             "signals": "splitterMoved(int, int)",
             "code": """from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QLabel
-from fluentkit import DragOnlySplitter
+from fluentkit import BodyLabel, DragOnlySplitter
 
 splitter = DragOnlySplitter(Qt.Horizontal)
-splitter.addWidget(QLabel("日志输出"))
-splitter.addWidget(QLabel("控制台"))
+splitter.addWidget(BodyLabel("日志输出"))
+splitter.addWidget(BodyLabel("控制台"))
 splitter.setSizes([360, 360])
 """,
         },
@@ -734,10 +731,9 @@ page.show()
             "signature": "StateView(content=None, state=ViewState.CONTENT, parent=None)",
             "methods": "setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)",
             "signals": "stateChanged(object), retryRequested()",
-            "code": """from PySide6.QtWidgets import QLabel
-from fluentkit import StateView, ViewState
+            "code": """from fluentkit import BodyLabel, StateView, ViewState
 
-sv = StateView(content=QLabel("数据内容"), state=ViewState.CONTENT)
+sv = StateView(content=BodyLabel("数据内容"), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
 sv.setState(ViewState.EMPTY)
 sv.setState(ViewState.ERROR)
