@@ -500,7 +500,7 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                             win_point = panel.mapTo(win, local_point)
                             seam_point = panel.mapTo(win, QPoint(48, 200))
                             inner_point = panel.mapTo(win, QPoint(180, 200))
-                            corner_point = panel.mapTo(win, QPoint(panel.width() - 1, 0))
+                            corner_point = panel.mapTo(win, QPoint(panel.width() - 1, 2))
 
                             img_red = _render_widget(win)
                             px_red = _sample_logical(img_red, win_point.x(), win_point.y())
@@ -511,8 +511,15 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                                 _sample_logical(img_red, seam_point.x(), seam_point.y()).getRgb(),
                                 _sample_logical(img_red, inner_point.x(), inner_point.y()).getRgb(),
                             )
+                            # The MENU overlay now stays below the title bar; its rounded
+                            # top-right cutout exposes the underlying red page instead of
+                            # transparent window backdrop.
                             self.assertEqual(
-                                _sample_logical(img_red, corner_point.x(), corner_point.y()).alpha(), 0
+                                _sample_logical(img_red, corner_point.x(), corner_point.y()).getRgb(),
+                                (255, 0, 0, 255),
+                            )
+                            self.assertEqual(
+                                panel.mapTo(win, QPoint(0, 0)).y(), win.titleBar.height()
                             )
                             uncovered_red = _sample_logical(img_red, 700, 300)
                             self.assertEqual(uncovered_red.getRgb(), (255, 0, 0, 255))

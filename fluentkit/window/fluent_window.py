@@ -2,8 +2,8 @@
 from typing import Optional, Union
 import sys
 
-from PySide6.QtCore import Qt, QSize, QRect, QRectF
-from PySide6.QtGui import QIcon, QPainter, QColor
+from PySide6.QtCore import Qt, QSize, QRect, QRectF, QEvent
+from PySide6.QtGui import QIcon, QPainter, QColor, QRegion
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLabel, QApplication, QGraphicsOpacityEffect
 
 from ..common.config import qconfig, WindowEffect
@@ -532,14 +532,24 @@ class FluentWindow(FluentWindowBase):
             self.titleBar.returnButton.setDisabled(True)
             self.navigationInterface.panel.history.emptyChanged.connect(self.titleBar.returnButton.setDisabled)
         self.widgetLayout = QHBoxLayout()
+        self._navigationLayout = QVBoxLayout()
+        self._navigationLayout.setContentsMargins(0, 0, 0, 0)
+        self._navigationLayout.setSpacing(0)
 
         # initialize layout
-        self.hBoxLayout.addWidget(self.navigationInterface)
+        self._navigationLayout.addWidget(self.navigationInterface)
+        self.hBoxLayout.addLayout(self._navigationLayout)
         self.hBoxLayout.addLayout(self.widgetLayout)
         self.hBoxLayout.setStretchFactor(self.widgetLayout, 1)
 
         self.widgetLayout.addWidget(self.stackedWidget)
-        self.widgetLayout.setContentsMargins(0, 48, 0, 0)
+        self._autoContentTopInset = self.titleBar.height()
+        self.widgetLayout.setContentsMargins(0, self._autoContentTopInset, 0, 0)
+        self.titleBar.installEventFilter(self)
+        self.stackedWidget.installEventFilter(self)
+        self.navigationInterface.installEventFilter(self)
+        self.navigationInterface.panel._setHostedTopMargin(0)
+        self._syncNavigationTitleBarInset()
 
         self.navigationInterface.displayModeChanged.connect(self.titleBar.raise_)
         self.titleBar.raise_()
@@ -550,6 +560,67 @@ class FluentWindow(FluentWindowBase):
             self.navigationInterface.setAutoDetectContentMinimumWidthEnabled(True)
         if autoResizeNavigation:
             self.navigationInterface.setAutoResizeEnabled(True)
+
+    def setTitleBar(self, titleBar):
+        super().setTitleBar(titleBar)
+        # FluentWidget installs the initial title bar before the layouts exist.
+        if hasattr(self, "_navigationLayout"):
+            titleBar.installEventFilter(self)
+            self._syncNavigationTitleBarInset()
+
+    def eventFilter(self, obj, e):
+        if e.type() == QEvent.Resize:
+            if obj is self.titleBar and e.size().height() != e.oldSize().height():
+                self._syncNavigationTitleBarInset()
+            elif obj is self.stackedWidget:
+                self._updateContentMask()
+        elif e.type() == QEvent.Move and obj is self.navigationInterface:
+            self._syncDetachedMenuGeometry()
+        return super().eventFilter(obj, e)
+
+    def _syncNavigationTitleBarInset(self):
+        inset = self.titleBar.height()
+        self._navigationLayout.setContentsMargins(0, inset, 0, 0)
+        # Keep explicit page margins and Split's full-height page coordinates.
+        margins = self.widgetLayout.contentsMargins()
+        if margins.top() == self._autoContentTopInset:
+            margins.setTop(inset)
+            self.widgetLayout.setContentsMargins(margins)
+            self._autoContentTopInset = inset
+        self._updateContentMask()
+
+    def _syncDetachedMenuGeometry(self):
+        # MENU is reparented to the window. Follow the actual layout position
+        # even if the title bar changes height in the middle of an animation.
+        nav = self.navigationInterface
+        panel = nav.panel
+        if panel.parentWidget() is not self:
+            return
+        panel.move(nav.pos())
+        ani = panel.expandAni
+        if ani.state() == ani.State.Running:
+            start, end = ani.startValue(), ani.endValue()
+            for rect in (start, end):
+                rect.moveTopLeft(nav.pos())
+                rect.setHeight(nav.height())
+            ani.setStartValue(start)
+            ani.setEndValue(end)
+
+    def _updateContentMask(self):
+        # A Split page can paint a fully opaque background of its own. Clip
+        # the entire subtree, leaving a mask supplied by the caller untouched.
+        stacked = self.stackedWidget
+        clip = self.titleBar.height() - self.widgetLayout.contentsMargins().top()
+        region = QRegion()
+        if clip > 0:
+            region = QRegion(stacked.rect().adjusted(0, clip, 0, 0))
+        current = stacked.mask()
+        last = getattr(self, "_fluentContentMask", None)
+        if not current.isEmpty() and (last is None or current != last):
+            return
+        if current != region:
+            stacked.setMask(region)
+        self._fluentContentMask = region
 
     def addSubInterface(self, interface: QWidget, icon: Union[FluentIconBase, QIcon, str], text: str,
                         position=NavigationItemPosition.TOP, parent=None, isTransparent=False) -> NavigationTreeWidget:
@@ -787,7 +858,9 @@ class SplitFluentWindow(FluentWindow):
         if sys.platform == "darwin":
             self.titleBar.setFixedHeight(48)
 
+        self._autoContentTopInset = None
         self.widgetLayout.setContentsMargins(0, 0, 0, 0)
+        self._syncNavigationTitleBarInset()
 
         self.titleBar.raise_()
         self.navigationInterface.displayModeChanged.connect(self.titleBar.raise_)
