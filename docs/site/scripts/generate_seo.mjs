@@ -10,13 +10,14 @@ const BASE_URL = 'https://liberalchang.github.io/PySide6-Fluent-Kit';
 const REPO_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Kit/';
 const RELEASES_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases';
-const CURRENT_VERSION = '2.1.0';
+const CURRENT_VERSION = '2.1.1';
 const LASTMOD = '2026-12-31';
 // 32-hex IndexNow key; its file <key>.txt must sit at the site root for host verification.
 const INDEXNOW_KEY = 'a8c4e6f2b9d1473f8e5a6c0b2d7f1e93';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/assets/top-navigation.png`;
 const HOME_URL = `${BASE_URL}/`;
 const EN_URL = `${BASE_URL}/en/`;
+const FEED_URL = `${BASE_URL}/feed.xml`;
 const EN_DIR = path.join(SITE_DIR, 'en');
 
 function loadDocsData() {
@@ -305,6 +306,7 @@ function renderStaticPage(page, allPages, idx) {
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="alternate" hreflang="zh-CN" href="${esc(canonical)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonical)}">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="${esc(FEED_URL)}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="${esc(fullTitle)}">
@@ -492,6 +494,7 @@ function renderEnglishPage(allPages) {
   <link rel="alternate" hreflang="zh-CN" href="${esc(HOME_URL)}">
   <link rel="alternate" hreflang="en" href="${esc(EN_URL)}">
   <link rel="alternate" hreflang="x-default" href="${esc(EN_URL)}">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="${esc(FEED_URL)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="${esc(fullTitle)}">
@@ -650,6 +653,7 @@ function main() {
     `- [PyPI package](${PYPI_URL})`,
     `- [Releases](${RELEASES_URL})`,
     `- [Sitemap](${BASE_URL}/sitemap.xml)`,
+    `- [Atom feed](${FEED_URL})`,
     '',
     '## Documentation pages',
     '',
@@ -657,6 +661,49 @@ function main() {
     ''
   ].join('\n');
   fs.writeFileSync(path.join(SITE_DIR, 'llms.txt'), llms, 'utf8');
+
+  const changelogPage = allPages.find(p => p.id === 'changelog');
+  const feedEntries = [];
+  if (changelogPage && Array.isArray(changelogPage.sections)) {
+    for (const sec of changelogPage.sections.slice(0, 15)) {
+      const heading = stripMd(sec.heading || '');
+      if (!heading) continue;
+      const dateMatch = heading.match(/(\d{4}-\d{2}-\d{2})/);
+      const updated = dateMatch ? dateMatch[1] : LASTMOD;
+      let summaryRaw = '';
+      if (Array.isArray(sec.paragraphs) && sec.paragraphs.length) summaryRaw = sec.paragraphs.join(' ');
+      if (Array.isArray(sec.bullets) && sec.bullets.length) summaryRaw += (summaryRaw ? ' ' : '') + sec.bullets.join(' ');
+      const summary = stripMd(summaryRaw).slice(0, 1000);
+      feedEntries.push({
+        title: heading,
+        url: `${pageUrl('changelog')}#${sec.id || ''}`,
+        updated,
+        summary
+      });
+    }
+  }
+  const feed = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    '  <title>PySide6-Fluent-Kit 更新</title>',
+    `  <link href="${esc(FEED_URL)}" rel="self"/>`,
+    `  <link href="${esc(pageUrl('changelog'))}"/>`,
+    `  <updated>${LASTMOD}T00:00:00Z</updated>`,
+    `  <id>${esc(HOME_URL)}</id>`,
+    '  <author><name>liber</name></author>',
+    ...feedEntries.map(e => [
+      '  <entry>',
+      `    <title>${esc(e.title)}</title>`,
+      `    <link href="${esc(e.url)}"/>`,
+      `    <id>${esc(e.url)}</id>`,
+      `    <updated>${e.updated}T00:00:00Z</updated>`,
+      `    <summary>${esc(e.summary)}</summary>`,
+      '  </entry>'
+    ].join('\n')),
+    '</feed>',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(SITE_DIR, 'feed.xml'), feed, 'utf8');
 
   const robots = [
     'User-agent: *',
@@ -767,7 +814,7 @@ function main() {
 
   fs.writeFileSync(indexPath, indexHtml, 'utf8');
 
-  console.log(`Generated ${allPages.length} static pages, English landing page, sitemap.xml (${urls.length} URLs), robots.txt, llms.txt, IndexNow key file, and updated index.html noscript & visible footer directory.`);
+  console.log(`Generated ${allPages.length} static pages, English landing page, sitemap.xml (${urls.length} URLs), robots.txt, llms.txt, feed.xml, IndexNow key file, and updated index.html noscript & visible footer directory.`);
 }
 
 main();

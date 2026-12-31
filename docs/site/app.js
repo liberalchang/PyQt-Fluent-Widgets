@@ -10,7 +10,7 @@
   var META = {
     title: 'PySide6-Fluent-Kit',
     fullName: 'PySide6-Fluent-Kit',
-    version: '2.1.0',
+    version: '2.1.1',
     upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (GPLv3)',
     repoUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit',
     pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Kit/',

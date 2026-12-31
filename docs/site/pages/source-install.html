@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html">
   <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html">
   <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="源码安装 | PySide6-Fluent-Kit 文档">
@@ -202,7 +203,7 @@ python tests\test_command_bar_advanced.py</code></pre>
 </section>
       <section id="publish" class="seo-section">
 <h2>发版校验与上传 PyPI</h2>
-<p>发版前统一更新 <code>fluentkit/_version.py</code> 中的语义化版本号（当前版本 <code>2.1.0</code>），<code>setup.py</code> 与包入口共用该单一版本源，先推送对应 Git 标签 <code>v&lt;version&gt;</code>，并通过 <code>twine check --strict</code>：</p>
+<p>发版前统一更新 <code>fluentkit/_version.py</code> 中的语义化版本号（当前版本 <code>2.1.1</code>），<code>setup.py</code> 与包入口共用该单一版本源，先推送对应 Git 标签 <code>v&lt;version&gt;</code>，并通过 <code>twine check --strict</code>：</p>
 <p class="seo-muted">校验并上传</p>
 <pre class="seo-code"><code>.\.venv\Scripts\twine.exe check --strict dist\*
 

@@ -1,5 +1,13 @@
 # 更新日志
 
+## v2.1.1 (2026-12-31)
+
+> PyPI 元数据与搜索发现优化补丁版（PyPI: `PySide6-Fluent-Kit==2.1.1`，配套 `PySide6-Frameless-Kit==1.0.2`）。
+
+* **PyPI 与包元数据**：扩充 `setup.py` 的 keywords、description、classifiers 与 project_urls（English Documentation、Changelog、Releases）；README 增加 PyPI/下载/Release/Docs/License 徽章、Qt 6 / WinUI 3 / Windows 11 Mica·Acrylic 关键词以及英文文档站与 llms.txt 入口。
+* **文档站搜索发现**：新增英文落地页 `/en/`（含 hreflang 与 FAQPage/SoftwareApplication JSON-LD）、`llms.txt`、Atom 更新订阅 `feed.xml`、IndexNow 验证文件与 Pages 部署后自动提交脚本；首页与全部静态页补充 SoftwareApplication / BreadcrumbList / FAQPage 结构化数据、og:image 与 hreflang；首页加入 Bing Webmaster Tools `msvalidate.01` 验证标记。
+* **测试稳定性**：Linux CI 无中文字体环境下的自动展开宽度字体回归改用 ASCII 标签，修复 Ubuntu Full 作业误判。
+
 ## v2.1.0 (2026-12-31)
 
 > 窗口材质合成、标题栏与自适应导航增强版本（PyPI: `PySide6-Fluent-Kit==2.1.0`，配套 `PySide6-Frameless-Kit==1.0.2`）。

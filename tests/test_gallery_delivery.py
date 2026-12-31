@@ -122,6 +122,7 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                     Path("index.html"),
                     Path("llms.txt"),
                     Path("en/index.html"),
+                    Path("feed.xml"),
                 ]
                 rels.extend(p.relative_to(tmp_site) for p in sorted((tmp_site / "pages").glob("*.html")))
                 rels.extend(

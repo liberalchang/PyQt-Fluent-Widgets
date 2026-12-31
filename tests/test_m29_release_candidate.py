@@ -107,7 +107,7 @@ class TestM29VersionConsistency(unittest.TestCase):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         manifest_ver = manifest["packageVersion"]
 
-        self.assertEqual(version_py, "2.1.0")
+        self.assertEqual(version_py, "2.1.1")
         self.assertEqual(setup_ver, version_py)
         self.assertEqual(manifest_ver, version_py)
         self.assertGreater(
